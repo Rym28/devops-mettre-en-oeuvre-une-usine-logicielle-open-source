@@ -1876,6 +1876,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#etape-4-verifier-lacces-a-lusine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Vérifier l'accès à l'usine
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2191,7 +2202,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>GITLAB_URL</code></td>
-<td style="text-align: left;"><strong>GitLab</strong></td>
+<td style="text-align: left;"><a href="https://gitlab.52-1-185-78.sslip.io"><strong>GitLab</strong></a></td>
 <td style="text-align: left;">Dépôt Padel365, branches <code>pratique-*-depart</code>, Merge Requests (Atelier 01)</td>
 </tr>
 <tr>
@@ -2201,12 +2212,12 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>JENKINS_URL</code></td>
-<td style="text-align: left;"><strong>Jenkins</strong></td>
+<td style="text-align: left;"><a href="https://jenkins.52-44-165-100.sslip.io"><strong>Jenkins</strong></a></td>
 <td style="text-align: left;">Pipelines d'intégration continue (Ateliers 04 et 07)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>SONAR_URL</code></td>
-<td style="text-align: left;"><strong>SonarQube</strong></td>
+<td style="text-align: left;"><a href="https://sonar.52-44-165-100.sslip.io"><strong>SonarQube</strong></a></td>
 <td style="text-align: left;">Qualité et sécurité du code (Atelier 07)</td>
 </tr>
 </tbody>
@@ -2219,7 +2230,7 @@
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">done</span>
 </span></code></pre></div>
 <p>Résultat attendu : un code différent de <code>000</code> et inférieur à <code>500</code> sur chaque ligne (par exemple <code>302</code>, <code>401</code> ou <code>403</code> : le serveur répond et demande de se connecter). Si vous voyez <code>???</code> ou <code>000</code>, l'usine n'est pas encore en ligne : relancez les commandes ci-dessus un peu plus tard.</p>
-<p>Ce fichier ne contient que des adresses : n'y écrivez <strong>ni mot de passe, ni jeton</strong>.</p>
+<p>Ces adresses sont <strong>fixes</strong> : elles restent les mêmes pendant toute la formation. Ce fichier ne contient que des adresses : n'y écrivez <strong>ni mot de passe, ni jeton</strong>.</p>
 <h3 id="etape-2-ouvrir-les-trois-services">Étape 2 : Ouvrir les trois services<a class="headerlink" href="#etape-2-ouvrir-les-trois-services" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> dans le navigateur de <strong>votre poste</strong>, ouvrez un onglet par service, avec l'adresse affichée à l'étape 1, et connectez-vous. Votre identifiant est le même partout (exemple : <code>lea</code>), mais chaque service a <strong>son propre mot de passe</strong>.</p>
 <table>
@@ -2371,9 +2382,17 @@
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
 </span></code></pre></div>
 <p>Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : <code>Cluster prêt</code>. Vérifiez ensuite avec <code>ssh bootstrap kubectl get nodes</code> : vos objets des ateliers précédents sont toujours en place.</p>
+<h3 id="etape-4-verifier-lacces-a-lusine">Étape 4 : Vérifier l'accès à l'usine<a class="headerlink" href="#etape-4-verifier-lacces-a-lusine" title="Permanent link">&para;</a></h3>
+<p>L'usine garde les mêmes adresses et le formateur la relance : vous n'avez rien à reconfigurer.</p>
+<p><strong>À faire :</strong> ouvrez le terminal <code>bootstrap</code> (<code>ssh bootstrap</code>), puis vérifiez que GitLab répond.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Affiche le code HTTP de GitLab : 200 ou 302 = disponible</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">"</span>
+</span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : la reprise échoue</strong></summary>
 <ul>
+<li><strong>GitLab renvoie <code>000</code> ou <code>502</code></strong> : l'usine démarre encore. Patientez ; si cela dure, prévenez le formateur.</li>
 <li><strong>« AWS refuse les identifiants »</strong> : la session n'est pas démarrée. Refaites l'étape 1, puis l'étape 2.</li>
 <li><strong>Nœuds <code>NotReady</code> après 5 minutes</strong> : <code>ssh bootstrap kubectl get pods -n calico-system</code>, puis relancez <code>ssh bootstrap cluster-create</code>.</li>
 <li><strong><code>Could not resolve hostname bootstrap</code></strong> : CloudShell est ouvert dans une autre région que <code>us-east-1</code>.</li>
