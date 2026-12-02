@@ -1889,7 +1889,8 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a>. Le Learner Lab est démarré, AWS CloudShell est ouvert en région <code>us-east-1</code>, <code>ssh bootstrap</code> fonctionne et <code>kubectl get nodes</code> affiche 3 nœuds <code>Ready</code>. Tous les outils (Docker, <code>kubectl</code>, Helm, <code>k6</code>, <code>jq</code>) sont déjà sur <code>bootstrap</code>.</li>
-<li><strong>Fournis par le formateur :</strong> votre identifiant et votre jeton GitLab.</li>
+<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab.</li>
+<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 4, étape 3).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, refaites l'étape 1 de son exercice 4.</li>
 <li><strong>Jeton GitLab :</strong> il doit avoir les portées <code>read_repository</code>, <code>read_registry</code> et <code>write_registry</code>. Celui de l'<a href="../01-Git-Workflow-Collaboratif/README.md">Atelier 01</a> (<code>read_repository</code>, <code>write_repository</code>) ne donne pas accès au registre : créez-en un nouveau (avatar → <em>Edit profile</em> → <em>Access</em> → <em>Personal access tokens</em> → <em>Generate token</em> → <em>Legacy token</em>).</li>
 <li><strong>Branche de départ :</strong> <code>pratique-9.1-depart</code>.</li>

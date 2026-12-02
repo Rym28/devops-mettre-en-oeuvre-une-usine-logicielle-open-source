@@ -1766,10 +1766,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-relire-la-merge-request-de-votre-binome" class="md-nav__link">
+  <a href="#etape-2-relire-une-merge-request" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Relire la Merge Request de votre binôme
+        Étape 2 : Relire une Merge Request
       
     </span>
   </a>
@@ -1860,7 +1860,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a>. Les commandes se tapent dans le <strong>Terminal <code>bootstrap</code></strong> (ouvert depuis AWS CloudShell avec <code>ssh bootstrap</code>), où Git est installé ; GitLab s'ouvre dans votre navigateur. Rien ne s'installe sur votre poste.</li>
-<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab, le nom de votre <strong>binôme</strong> (la personne qui relira votre Merge Request, et dont vous relirez la sienne) et, si le serveur utilise un certificat interne, le fichier de ce certificat.</li>
+<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab, le nom de votre <strong>relecteur</strong> (il relira votre Merge Request) et celui de la personne dont vous relirez la Merge Request. À deux, c'est la même personne ; à trois, les relectures tournent (A relit B, B relit C, C relit A) et, si le serveur utilise un certificat interne, le fichier de ce certificat.</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, refaites l'étape 1 de son exercice 4.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-2.1-depart</code>.</li>
 </ul>
@@ -1882,7 +1882,7 @@
 <li>Les encadrés <strong>« Résultat attendu »</strong> montrent ce que votre terminal doit afficher : ouvrez-les <strong>après</strong> avoir lancé les commandes et répondu aux questions, pour vérifier.</li>
 <li><strong>C'est vous qui écrivez.</strong> Un tableau vous dit ce qu'il faut obtenir ; les encadrés <strong>« Indice »</strong> vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec <code>--help</code>.</li>
 <li>Remplacez partout <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent (exemple : <code>lea</code>).</li>
-<li>Les captures suivent <strong>Léa</strong>, dont le binôme est <strong>Hugo</strong>, sur un serveur de démonstration en HTTP (<code>http://gitlab.local</code>). Vos numéros de commit et l'adresse de votre serveur seront différents.</li>
+<li>Les captures suivent <strong>Léa</strong>, qui travaille à deux avec <strong>Hugo</strong> (ils se relisent mutuellement), sur un serveur de démonstration en HTTP (<code>http://gitlab.local</code>). Vos numéros de commit et l'adresse de votre serveur seront différents.</li>
 </ul>
 </div>
 <hr />
@@ -2111,7 +2111,7 @@
 <li><strong>Target branch :</strong> <code>pratique-2.1-depart</code> (attention : <strong>pas</strong> <code>main</code>)</li>
 <li><strong>Title :</strong> <code>feat(api): ajouter GET /api/version (&lt;prenom&gt;)</code></li>
 <li><strong>Description :</strong> une phrase sur le <em>quoi</em> et le <em>pourquoi</em>, puis la façon de tester (<code>curl http://localhost:8080/api/version</code>).</li>
-<li><strong>Reviewer :</strong> votre binôme.</li>
+<li><strong>Reviewer :</strong> votre relecteur.</li>
 </ul>
 <p><img alt="Formulaire de nouvelle Merge Request : de feature/version-lea vers pratique-2.1-depart, titre, description et reviewer" src="../img/atelier01-11-gitlab-nouvelle-mr-branches.png" /></p>
 <p>Cliquez sur <em>Create merge request</em>. <strong>Ne fusionnez pas.</strong></p>
@@ -2120,7 +2120,7 @@
 <p>GitLab propose <code>main</code> par défaut. Une MR vers la mauvaise branche embarque tous les écarts entre les deux branches : vérifiez l'onglet <em>Changes</em>, qui ne doit montrer <strong>qu'un seul fichier</strong> et quelques lignes.</p>
 </div>
 <p><img alt="Onglet Changes : un seul fichier modifié, 4 lignes ajoutées et 1 supprimée" src="../img/atelier01-12-gitlab-mr-changes.png" /></p>
-<h3 id="etape-2-relire-la-merge-request-de-votre-binome">Étape 2 : Relire la Merge Request de votre binôme<a class="headerlink" href="#etape-2-relire-la-merge-request-de-votre-binome" title="Permanent link">&para;</a></h3>
+<h3 id="etape-2-relire-une-merge-request">Étape 2 : Relire une Merge Request<a class="headerlink" href="#etape-2-relire-une-merge-request" title="Permanent link">&para;</a></h3>
 <p>Ouvrez la MR dont vous êtes reviewer, onglet <em>Changes</em>. Vérifiez :</p>
 <ul>
 <li>la branche cible est <code>pratique-2.1-depart</code> ;</li>
@@ -2131,7 +2131,7 @@
 <p>Puis survolez la ligne <code>@GetMapping</code>, cliquez sur l'icône de commentaire qui apparaît à côté de son numéro, et demandez à l'auteur d'<strong>ajouter une ligne de Javadoc</strong> au-dessus de la méthode pour expliquer à quoi elle sert. Cliquez sur <em>Add comment now</em> (ou sur <em>Start a review</em> pour regrouper plusieurs commentaires, puis <em>Submit review</em>).</p>
 <p><img alt="Commentaire de revue de Hugo sur la ligne @GetMapping de la MR de Léa" src="../img/atelier01-13-gitlab-commentaire-revue.png" /></p>
 <h3 id="etape-3-integrer-la-demande-de-correction">Étape 3 : Intégrer la demande de correction<a class="headerlink" href="#etape-3-integrer-la-demande-de-correction" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> lorsque votre binôme a commenté votre MR, ouvrez le fichier et ajoutez au-dessus de <code>@GetMapping</code> une ligne de Javadoc <strong>rédigée avec vos propres mots</strong>, au format <code>/** … */</code>.</p>
+<p><strong>À faire :</strong> lorsque votre relecteur a commenté votre MR, ouvrez le fichier et ajoutez au-dessus de <code>@GetMapping</code> une ligne de Javadoc <strong>rédigée avec vos propres mots</strong>, au format <code>/** … */</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Ouvre le contrôleur dans nano (Ctrl+O, Entrée, Ctrl+X pour enregistrer et quitter)</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>nano<span class="w"> </span>api/src/main/java/fr/padel365/version/VersionController.java
@@ -2161,7 +2161,7 @@
 <p><img alt="MR de Léa : 2 commits, fil de discussion résolu, nouveau commit visible dans l'activité" src="../img/atelier01-14-gitlab-mr-fil-resolu.png" /></p>
 </details>
 <h3 id="etape-4-approuver">Étape 4 : Approuver<a class="headerlink" href="#etape-4-approuver" title="Permanent link">&para;</a></h3>
-<p>Quand votre binôme a intégré votre demande, cliquez sur <em>Approve</em> dans sa MR. Le formateur fusionnera une MR en démonstration.</p>
+<p>Quand l'auteur de la MR que vous relisez a intégré votre demande, cliquez sur <em>Approve</em> dans sa MR. Le formateur fusionnera une MR en démonstration.</p>
 <p><img alt="MR de Hugo approuvée par Léa : « Approved by you »" src="../img/atelier01-15-gitlab-mr-approuvee.png" /></p>
 <div class="admonition info">
 <p class="admonition-title"><strong>Git et intégration continue</strong></p>
@@ -2232,7 +2232,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>git branch</code> affiche <code>feature/version-&lt;prenom&gt;</code>, et <code>git branch -r</code> affiche <code>origin/feature/version-&lt;prenom&gt;</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>git log --oneline pratique-2.1-depart..feature/version-&lt;prenom&gt;</code> affiche vos <strong>2 commits</strong>, aux messages conformes à la convention.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre MR cible <code>pratique-2.1-depart</code>, ne modifie qu'un fichier et a son fil de discussion résolu.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous avez relu, commenté puis approuvé la MR de votre binôme.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous avez relu, commenté puis approuvé la MR qui vous est confiée.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez expliquer la différence entre feature branches et trunk-based development.</li>
 </ul>
 <details class="example">
