@@ -1750,10 +1750,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-ouvrir-les-trois-services" class="md-nav__link">
+  <a href="#etape-1-recuperer-les-adresses-de-lusine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Ouvrir les trois services
+        Étape 1 : Récupérer les adresses de l'usine
       
     </span>
   </a>
@@ -1761,10 +1761,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-creer-votre-jeton-dacces-gitlab" class="md-nav__link">
+  <a href="#etape-2-ouvrir-les-trois-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Créer votre jeton d'accès GitLab
+        Étape 2 : Ouvrir les trois services
       
     </span>
   </a>
@@ -1772,10 +1772,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-enregistrer-les-adresses-de-lusine" class="md-nav__link">
+  <a href="#etape-3-creer-votre-jeton-dacces-gitlab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Enregistrer les adresses de l'usine
+        Étape 3 : Créer votre jeton d'accès GitLab
       
     </span>
   </a>
@@ -1916,7 +1916,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Outils :</strong> un navigateur. Rien ne s'installe sur votre poste.</li>
-<li><strong>Fournis par le formateur :</strong> votre accès <strong>AWS Academy Learner Lab</strong>, votre <strong>fiche d'accès à l'usine</strong> : les adresses (GitLab, registre d'images, Jenkins, SonarQube), votre identifiant et un mot de passe <strong>par service</strong>.</li>
+<li><strong>Fournis par le formateur :</strong> votre accès <strong>AWS Academy Learner Lab</strong>, votre identifiant sur l'usine et un mot de passe <strong>par service</strong> (GitLab, Jenkins, SonarQube).</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> (le terminal de la console AWS) ou <strong>Terminal <code>bootstrap</code></strong> (ouvert depuis CloudShell avec <code>ssh bootstrap</code>).</li>
 </ul>
 </div>
@@ -2167,63 +2167,50 @@
 <hr />
 <h2 id="exercice-4-se-connecter-a-lusine-logicielle">Exercice 4 : Se connecter à l'usine logicielle<a class="headerlink" href="#exercice-4-se-connecter-a-lusine-logicielle" title="Permanent link">&para;</a></h2>
 <p>L'usine est <strong>partagée</strong> par toute la session : vos collègues relisent vos Merge Requests dans le même GitLab, vos pipelines tournent sur le même Jenkins.</p>
-<h3 id="etape-1-ouvrir-les-trois-services">Étape 1 : Ouvrir les trois services<a class="headerlink" href="#etape-1-ouvrir-les-trois-services" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> reportez les adresses de votre fiche d'accès dans la dernière colonne, ouvrez les trois services dans votre navigateur et connectez-vous. Votre identifiant est le même partout, mais chaque service a <strong>son propre mot de passe</strong>.</p>
+<h3 id="etape-1-recuperer-les-adresses-de-lusine">Étape 1 : Récupérer les adresses de l'usine<a class="headerlink" href="#etape-1-recuperer-les-adresses-de-lusine" title="Permanent link">&para;</a></h3>
+<p>Les adresses sont publiées dans le dépôt de la formation. Les ateliers suivants les utilisent dans leurs commandes : vous les chargez une seule fois, comme <strong>variables d'environnement</strong>.</p>
+<p><strong>À faire :</strong> téléchargez les adresses, chargez-les et affichez-les.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Télécharge le fichier des adresses de l'usine</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/main/labs/00-Installation-Cluster-CloudShell/usine.env<span class="w"> </span>-o<span class="w"> </span>~/usine.env
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Charge ce fichier à chaque ouverture de terminal (ajouté une seule fois)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>grep<span class="w"> </span>-q<span class="w"> </span>usine.env<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'. ~/usine.env'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Charge les adresses dans le terminal actuel</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>.<span class="w"> </span>~/usine.env
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Affiche les adresses</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>cat<span class="w"> </span>~/usine.env
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
+<th style="text-align: left;">Variable</th>
 <th style="text-align: left;">Service</th>
 <th style="text-align: left;">Rôle dans la formation</th>
-<th style="text-align: left;">Adresse (à compléter)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;"><code>GITLAB_URL</code></td>
 <td style="text-align: left;"><strong>GitLab</strong></td>
 <td style="text-align: left;">Dépôt Padel365, branches <code>pratique-*-depart</code>, Merge Requests (Atelier 01)</td>
-<td style="text-align: left;"><code>https://</code> ………………</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>REGISTRE</code></td>
 <td style="text-align: left;"><strong>Registre d'images</strong> (intégré à GitLab)</td>
 <td style="text-align: left;">Images Docker (Ateliers 02 à 08). Ne s'ouvre pas dans le navigateur</td>
-<td style="text-align: left;">……………… (sans <code>https://</code>)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>JENKINS_URL</code></td>
 <td style="text-align: left;"><strong>Jenkins</strong></td>
 <td style="text-align: left;">Pipelines d'intégration continue (Ateliers 04 et 07)</td>
-<td style="text-align: left;"><code>https://</code> ………………</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>SONAR_URL</code></td>
 <td style="text-align: left;"><strong>SonarQube</strong></td>
 <td style="text-align: left;">Qualité et sécurité du code (Atelier 07)</td>
-<td style="text-align: left;"><code>https://</code> ………………</td>
 </tr>
 </tbody>
 </table>
-<h3 id="etape-2-creer-votre-jeton-dacces-gitlab">Étape 2 : Créer votre jeton d'accès GitLab<a class="headerlink" href="#etape-2-creer-votre-jeton-dacces-gitlab" title="Permanent link">&para;</a></h3>
-<p>Git, sur <code>bootstrap</code>, s'authentifie auprès de GitLab avec un <strong>jeton d'accès personnel</strong>, pas avec votre mot de passe :</p>
-<ol>
-<li>GitLab → votre avatar (en haut à droite) → <em>Edit profile</em> → menu <em>Access</em> → <em>Personal access tokens</em> ;</li>
-<li><em>Generate token</em> → <em>Legacy token</em> ;</li>
-<li>nom <code>formation</code>, portées <code>read_repository</code>, <code>write_repository</code>, <code>read_registry</code> et <code>write_registry</code> (dépôt Git et registre d'images), puis <em>Generate token</em> ;</li>
-<li>copiez le jeton tout de suite : GitLab ne l'affichera plus. Gardez-le pour toute la formation, sans jamais l'écrire dans un fichier du dépôt.</li>
-</ol>
-<h3 id="etape-3-enregistrer-les-adresses-de-lusine">Étape 3 : Enregistrer les adresses de l'usine<a class="headerlink" href="#etape-3-enregistrer-les-adresses-de-lusine" title="Permanent link">&para;</a></h3>
-<p>Les ateliers suivants utilisent ces adresses dans leurs commandes. Vous les enregistrez une seule fois, dans des <strong>variables d'environnement</strong>.</p>
-<p><strong>À faire :</strong> remplacez chaque <code>???</code> par l'adresse de votre fiche, sans <code>/</code> final, puis lancez le bloc.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Écrit les quatre adresses dans le fichier ~/usine.env</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>~/usine.env<span class="w"> </span><span class="s">&lt;&lt;'FIN'</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s">export GITLAB_URL='https://???'</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s">export REGISTRE='???'</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s">export JENKINS_URL='https://???'</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s">export SONAR_URL='https://???'</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s">FIN</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># Charge ce fichier à chaque ouverture de terminal (ajouté une seule fois)</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>grep<span class="w"> </span>-q<span class="w"> </span>usine.env<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'. ~/usine.env'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># Charge les adresses dans le terminal actuel</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>.<span class="w"> </span>~/usine.env
-</span></code></pre></div>
 <p><strong>À faire :</strong> vérifiez que les quatre serveurs répondent.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Affiche le code HTTP renvoyé par chaque adresse</span>
@@ -2231,8 +2218,54 @@
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$u</span><span class="s2"> : </span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}'</span><span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$u</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">done</span>
 </span></code></pre></div>
-<p>Résultat attendu : un code différent de <code>000</code> et inférieur à <code>500</code> sur chaque ligne (par exemple <code>302</code>, <code>401</code> ou <code>403</code> : le serveur répond et demande de se connecter). Le code <code>000</code> signale une adresse fausse ou un serveur arrêté : relisez <code>~/usine.env</code>, corrigez-le avec <code>nano ~/usine.env</code>, puis relancez <code>. ~/usine.env</code>.</p>
+<p>Résultat attendu : un code différent de <code>000</code> et inférieur à <code>500</code> sur chaque ligne (par exemple <code>302</code>, <code>401</code> ou <code>403</code> : le serveur répond et demande de se connecter). Si vous voyez <code>???</code> ou <code>000</code>, l'usine n'est pas encore en ligne : relancez les commandes ci-dessus un peu plus tard.</p>
 <p>Ce fichier ne contient que des adresses : n'y écrivez <strong>ni mot de passe, ni jeton</strong>.</p>
+<h3 id="etape-2-ouvrir-les-trois-services">Étape 2 : Ouvrir les trois services<a class="headerlink" href="#etape-2-ouvrir-les-trois-services" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> dans le navigateur de <strong>votre poste</strong>, ouvrez un onglet par service, avec l'adresse affichée à l'étape 1, et connectez-vous. Votre identifiant est le même partout (exemple : <code>lea</code>), mais chaque service a <strong>son propre mot de passe</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Ce que vous saisissez</th>
+<th style="text-align: left;">Vous êtes connecté quand…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GitLab</strong></td>
+<td style="text-align: left;"><em>Username</em> : votre identifiant ; <em>Password</em> : le mot de passe <strong>GitLab</strong>, puis <em>Sign in</em></td>
+<td style="text-align: left;">votre avatar s'affiche et le projet <code>padel365/padel365</code> s'ouvre à l'adresse <code>&lt;adresse GitLab&gt;/padel365/padel365</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Jenkins</strong></td>
+<td style="text-align: left;"><em>Username</em> : votre identifiant ; <em>Password</em> : le mot de passe <strong>Jenkins</strong>, puis <em>Sign in</em></td>
+<td style="text-align: left;">le tableau de bord s'affiche, avec votre identifiant en haut de la page</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SonarQube</strong></td>
+<td style="text-align: left;"><em>Login</em> : votre identifiant ; <em>Password</em> : le mot de passe <strong>SonarQube</strong>, puis <em>Log in</em></td>
+<td style="text-align: left;">la page des projets s'affiche (elle peut être vide)</td>
+</tr>
+</tbody>
+</table>
+<p>Si un service demande de changer le mot de passe, choisissez-en un nouveau et notez-le.</p>
+<details class="warning">
+<summary><strong>Vous ne parvenez pas à vous connecter ?</strong></summary>
+<ul>
+<li><strong>Page introuvable ou délai dépassé :</strong> comparez l'adresse à celle qu'affiche <code>cat ~/usine.env</code>. Si elle est exacte, l'usine est arrêtée : prévenez le formateur.</li>
+<li><strong>Mot de passe refusé :</strong> vous utilisez peut-être celui d'un autre service. Recopiez-le sans espace avant ni après.</li>
+<li><strong>Avertissement de certificat :</strong> vérifiez que l'adresse commence par <code>https://</code> et n'entrez pas votre mot de passe ; prévenez le formateur.</li>
+<li><strong>Projet Padel365 absent (erreur 404) :</strong> vous n'êtes pas connecté, ou votre compte n'a pas été ajouté au projet : prévenez le formateur.</li>
+</ul>
+</details>
+<h3 id="etape-3-creer-votre-jeton-dacces-gitlab">Étape 3 : Créer votre jeton d'accès GitLab<a class="headerlink" href="#etape-3-creer-votre-jeton-dacces-gitlab" title="Permanent link">&para;</a></h3>
+<p>Git, sur <code>bootstrap</code>, s'authentifie auprès de GitLab avec un <strong>jeton d'accès personnel</strong>, pas avec votre mot de passe :</p>
+<ol>
+<li>GitLab → votre avatar (en haut à droite) → <em>Edit profile</em> → menu <em>Access</em> → <em>Personal access tokens</em> ;</li>
+<li><em>Generate token</em> → <em>Legacy token</em> ;</li>
+<li>nom <code>formation</code>, portées <code>read_repository</code>, <code>write_repository</code>, <code>read_registry</code> et <code>write_registry</code> (dépôt Git et registre d'images), puis <em>Generate token</em> ;</li>
+<li>copiez le jeton tout de suite : GitLab ne l'affichera plus. Gardez-le pour toute la formation, sans jamais l'écrire dans un fichier du dépôt.</li>
+</ol>
 <h3 id="etape-4-ouvrir-une-application-dans-votre-navigateur">Étape 4 : Ouvrir une application dans votre navigateur<a class="headerlink" href="#etape-4-ouvrir-une-application-dans-votre-navigateur" title="Permanent link">&para;</a></h3>
 <p>Les NodePorts du cluster (<code>30000-32767</code>) sont ouverts sur Internet. Affichez les IP publiques des nœuds :</p>
 <p><strong>À faire :</strong> relevez les adresses publiques des nœuds.</p>
