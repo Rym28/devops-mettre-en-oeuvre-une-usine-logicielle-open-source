@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ateliers pratiques d'orchestration et déploiement de conteneurs avec Kubernetes.">
+        <meta name="description" content="Ateliers pratiques de la formation ib Cegos MG7080 : DevOps - Mettre en oeuvre une usine logicielle Open Source.">
       
       
         <meta name="author" content="Rym Regaieg">
       
       
-        <link rel="canonical" href="https://rym28.github.io/kubernetes-training/labs/04-integration-continue-jenkins/">
+        <link rel="canonical" href="https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/04-integration-continue-jenkins/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>Atelier 04 : Intégration continue avec Jenkins et Pipeline as Code - Kubernetes & Orchestration — Ateliers Pratiques</title>
+        <title>Atelier 04 : Intégration continue avec Jenkins et Pipeline as Code - DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)</title>
       
     
     
@@ -94,7 +94,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-header__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+    <a href="../.." title="DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)" class="md-header__button md-logo" aria-label="DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -108,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Kubernetes & Orchestration — Ateliers Pratiques
+            DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -196,13 +196,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+        <a href="https://github.com/Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source" title="Aller au dépôt" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    Rym28/kubernetes-training
+    Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source
   </div>
 </a>
       </div>
@@ -366,23 +366,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-nav__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+    <a href="../.." title="DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)" class="md-nav__button md-logo" aria-label="DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Kubernetes & Orchestration — Ateliers Pratiques
+    DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+      <a href="https://github.com/Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source" title="Aller au dépôt" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    Rym28/kubernetes-training
+    Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source
   </div>
 </a>
     </div>
@@ -1829,9 +1829,9 @@
 <ul>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> : AWS CloudShell, puis <code>ssh bootstrap</code>. Vous modifiez le code dans le <strong>Terminal <code>bootstrap</code></strong> et suivez le pipeline dans votre <strong>navigateur</strong>.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant et votre mot de passe Jenkins (adresse : <code>echo $JENKINS_URL</code>), votre identifiant GitLab.</li>
-<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 4, étape 3).</li>
+<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li><strong>GitLab de l'usine :</strong> <a href="https://gitlab.52-1-185-78.sslip.io/padel365/padel365">https://gitlab.52-1-185-78.sslip.io</a> (projet <code>padel365/padel365</code>).</li>
-<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, refaites l'étape 1 de son exercice 4.</li>
+<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-5.1-depart</code> (pas de <code>Jenkinsfile</code>).</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>.</li>
 </ul>
@@ -1873,7 +1873,7 @@
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Liste les fichiers : aucun Jenkinsfile</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>ls
 </span></code></pre></div>
-<p>Git demande votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe (créé à l'Atelier 00, exercice 4, étape 3). Le dépôt n'a pas de <code>Jenkinsfile</code> : c'est vous qui allez l'écrire.</p>
+<p>Git demande votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe (créé à l'Atelier 00, exercice 1, étape 4). Le dépôt n'a pas de <code>Jenkinsfile</code> : c'est vous qui allez l'écrire.</p>
 <hr />
 <h2 id="exercice-1-un-premier-pipeline">Exercice 1 : Un premier pipeline<a class="headerlink" href="#exercice-1-un-premier-pipeline" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
