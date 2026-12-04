@@ -1830,7 +1830,7 @@
 <li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> : AWS CloudShell, puis <code>ssh bootstrap</code>. Vous modifiez le code dans le <strong>Terminal <code>bootstrap</code></strong> et suivez le pipeline dans votre <strong>navigateur</strong>.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant et votre mot de passe Jenkins (adresse : <code>echo $JENKINS_URL</code>), votre identifiant GitLab.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
-<li><strong>GitLab de l'usine :</strong> <a href="https://gitlab.52-1-185-78.sslip.io/padel365/padel365">https://gitlab.52-1-185-78.sslip.io</a> (projet <code>padel365/padel365</code>).</li>
+<li><strong>GitLab de l'usine :</strong> l'adresse affichée par <code>echo $GITLAB_URL</code> (projet <code>padel365/padel365</code>).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-5.1-depart</code> (pas de <code>Jenkinsfile</code>).</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>.</li>
@@ -1863,7 +1863,7 @@
 <p><strong>À faire :</strong> clonez Padel365, placez-vous sur la branche de départ, puis créez votre branche personnelle.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Clone le dépôt de l'usine dans ~/padel365-ci</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.52-1-185-78.sslip.io/padel365/padel365.git<span class="w"> </span>~/padel365-ci
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365-ci
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Se place dans le dépôt</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">cd</span><span class="w"> </span>~/padel365-ci
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Bascule sur la branche de départ de l'atelier</span>
