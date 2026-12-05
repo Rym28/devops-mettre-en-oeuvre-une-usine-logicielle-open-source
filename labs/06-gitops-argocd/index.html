@@ -1581,6 +1581,11 @@
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Liste les composants</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
 </span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Tous les pods sont <code>Running</code>. Vos noms de pods et vos âges sont différents.</p>
+<p><img alt="Terminal bootstrap : les six Deployments d'Argo CD disponibles, puis ses sept pods Running" src="../img/atelier06-argocd-pods.png" /></p>
+</details>
 <h3 id="etape-2-ouvrir-lacces">Étape 2 : Ouvrir l'accès<a class="headerlink" href="#etape-2-ouvrir-lacces" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> exposez le serveur Argo CD sur le port <code>30443</code> des nœuds.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -1601,6 +1606,10 @@
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MDP</span><span class="s2">"</span>
 </span></code></pre></div>
 <p>Résultat attendu : <code>'admin:login' logged in successfully</code>.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : Service argocd-server en NodePort 443:30443, puis connexion du CLI réussie" src="../img/atelier06-argocd-acces.png" /></p>
+</details>
 <p>Ouvrez aussi l'interface dans votre navigateur : <code>https://&lt;IP publique d'un nœud&gt;:30443</code>, identifiant <code>admin</code> (acceptez l'avertissement de certificat). Les IP publiques s'affichent avec la commande de l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.</p>
 <details class="warning">
 <summary><strong>Nouveau terminal ?</strong></summary>
@@ -1686,6 +1695,11 @@
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># Publie</span>
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>git<span class="w"> </span>push
 </span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Seul votre dossier <code>envs/&lt;prenom&gt;</code> est dans le commit (<code>1 file changed</code>).</p>
+<p><img alt="Terminal bootstrap : commit env(lea), git pull --rebase à jour, puis push sur main du dépôt gitops" src="../img/atelier06-gitops-push.png" /></p>
+</details>
 <h3 id="etape-2-connecter-le-depot-a-argo-cd">Étape 2 : Connecter le dépôt à Argo CD<a class="headerlink" href="#etape-2-connecter-le-depot-a-argo-cd" title="Permanent link">&para;</a></h3>
 <p>Le dépôt est privé : Argo CD a besoin de vos accès en lecture.</p>
 <p><strong>À faire :</strong> déclarez le dépôt dans Argo CD.</p>
@@ -1697,6 +1711,10 @@
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># La colonne STATUS doit afficher Successful</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
 </span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : dépôt gitops ajouté à Argo CD, statut Successful" src="../img/atelier06-repo-list.png" /></p>
+</details>
 <h3 id="etape-3-creer-lapplication">Étape 3 : Créer l'application<a class="headerlink" href="#etape-3-creer-lapplication" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> écrivez la définition de l'application.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -1816,6 +1834,11 @@
 <summary><strong>Résultat attendu</strong></summary>
 <p><img alt="Application padel365-adam dans Argo CD après synchronisation : Healthy, Synced, Sync OK ; chaque Deployment est relié à son ReplicaSet puis à ses pods" src="../img/atelier06-argocd-synced-healthy.png" /></p>
 </details>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Le même résultat dans le terminal :</p>
+<p><img alt="Terminal bootstrap : synchronisation réussie, application Synced et Healthy, quatre pods Running, puis /api/version" src="../img/atelier06-sync-sain.png" /></p>
+</details>
 <details class="tip">
 <summary><strong>Indice : l'application reste <code>Progressing</code> ou <code>Degraded</code></strong></summary>
 <ul>
@@ -1849,6 +1872,11 @@
 <li>Dans le <code>diff</code>, quelle valeur est dans Git ? Dans le cluster ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Dans le <code>diff</code>, la ligne <code>&lt;</code> est le cluster, la ligne <code>&gt;</code> est Git.</p>
+<p><img alt="Terminal bootstrap : API passée à 5 répliques, application OutOfSync, le diff montre replicas 5 dans le cluster et 2 dans Git" src="../img/atelier06-derive.png" /></p>
+</details>
 <h3 id="etape-2-activer-lautomatisation">Étape 2 : Activer l'automatisation<a class="headerlink" href="#etape-2-activer-lautomatisation" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> activez la synchronisation automatique, <strong>avec</strong> réparation des dérives et suppression de ce qui disparaît de Git. Observez le nombre de répliques, puis supprimez le Deployment du frontend et regardez-le revenir.</p>
 <details class="tip">
@@ -1866,6 +1894,11 @@
 <li>Un collègue veut corriger la production en urgence avec <code>kubectl edit</code>. Que va-t-il se passer ? Que doit-il faire à la place ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>L'âge du Deployment <code>padel365-web</code> (15 s) montre qu'il vient d'être recréé par Argo CD.</p>
+<p><img alt="Terminal bootstrap : automatisation activée, l'API revient à 2 répliques, le frontend supprimé est recréé en quelques secondes" src="../img/atelier06-self-heal.png" /></p>
+</details>
 <hr />
 <h2 id="exercice-4-deployer-et-revenir-en-arriere-par-git">Exercice 4 : Déployer et revenir en arrière par Git<a class="headerlink" href="#exercice-4-deployer-et-revenir-en-arriere-par-git" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1885,6 +1918,10 @@
 <p><code>argocd app get</code> accepte une option de rafraîchissement ; attendez 20 s, puis <code>argocd app wait</code> avec <code>--sync</code> et <code>--health</code>.</p>
 </details>
 <p>Le champ <code>commit</code> de <code>/api/version</code> doit avoir changé (<code>1.4.1</code>) ; le champ <code>version</code> vient du code de l'API et reste <code>1.4.0</code>.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : commit deploy(lea) 1.4.1 poussé, application Synced et Healthy, /api/version indique le commit 1.4.1, historique à deux déploiements" src="../img/atelier06-deploy-141.png" /></p>
+</details>
 <h3 id="etape-2-revenir-en-arriere">Étape 2 : Revenir en arrière<a class="headerlink" href="#etape-2-revenir-en-arriere" title="Permanent link">&para;</a></h3>
 <p>La version 1.4.1 pose problème : revenez à la précédente.</p>
 <p><strong>À faire :</strong> revenez à la version précédente <strong>sans supprimer de commit</strong>, publiez, puis vérifiez <code>/api/version</code>.</p>
@@ -1900,6 +1937,11 @@
 <li>Dans le <code>Jenkinsfile</code> de Padel365, l'étape « Déployer (GitOps) » n'utilise ni <code>kubectl</code> ni <code>helm</code>. Que fait-elle, et quel avantage de sécurité en tirez-vous ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Le retour arrière est un <strong>nouveau</strong> déploiement (ID 2) : l'historique garde la trace du 1.4.1.</p>
+<p><img alt="Terminal bootstrap : git revert du commit 1.4.1, push, /api/version revenu à 1.4.0, troisième entrée dans l'historique, rollback refusé car l'automatisation est active" src="../img/atelier06-revert.png" /></p>
+</details>
 <details class="warning">
 <summary><strong>🔄 Repartez de zéro</strong></summary>
 <p><strong>À faire :</strong> supprimez l'application, ses objets et les données de la base.</p>

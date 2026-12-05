@@ -1452,12 +1452,22 @@
 <p>L'usine (GitLab, Jenkins, SonarQube) est créée par le formateur et partagée par toute la session. Il vous remet, <strong>en privé</strong>, votre identifiant (le même partout) et un mot de passe <strong>par service</strong>. Les adresses sont celles affichées à l'étape 3.</p>
 <p><strong>À faire :</strong> dans le navigateur de <strong>votre poste</strong>, ouvrez un onglet par service et connectez-vous avec votre identifiant et le mot de passe de ce service.</p>
 <p>Vous êtes connecté quand votre avatar s'affiche dans GitLab et que le projet <code>padel365/padel365</code> s'ouvre.</p>
+<p><img alt="GitLab connecté : l'avatar en haut à droite et le projet padel365/padel365 ouvert, encadrés" src="../img/atelier00-gitlab-connecte.png" /></p>
 <p><strong>À faire :</strong> créez votre jeton d'accès GitLab. Git, sur <code>bootstrap</code>, l'utilise à la place de votre mot de passe.</p>
 <ol>
 <li>GitLab → votre avatar → <em>Edit profile</em> → <em>Access</em> → <em>Personal access tokens</em> → <em>Generate token</em> → <em>Legacy token</em> ;</li>
 <li>nom <code>formation</code>, portées <code>read_repository</code>, <code>write_repository</code>, <code>read_registry</code> et <code>write_registry</code>, puis <em>Generate token</em> ;</li>
 <li>copiez le jeton tout de suite : GitLab ne l'affichera plus. Gardez-le pour toute la formation, sans jamais l'écrire dans un fichier du dépôt.</li>
 </ol>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><strong>Point 1 :</strong> sur la page <em>Personal access tokens</em>, le bouton <em>Generate token</em> ouvre un menu ; choisissez <em>Legacy token</em>.</p>
+<p><img alt="Page Personal access tokens : le bouton Generate token et l'entrée Legacy token du menu, encadrés" src="../img/atelier00-gitlab-jeton-menu.png" /></p>
+<p><strong>Point 2 :</strong> le nom du jeton. La date d'expiration proposée par défaut convient.</p>
+<p><img alt="Formulaire Generate legacy token : le champ Token name rempli avec formation, encadré" src="../img/atelier00-gitlab-jeton-nom.png" /></p>
+<p>Plus bas, les quatre portées cochées, puis le bouton <em>Generate token</em>.</p>
+<p><img alt="Les portées read_repository, read_registry, write_repository et write_registry cochées, et le bouton Generate token, encadrés" src="../img/atelier00-gitlab-jeton-portees.png" /></p>
+</details>
 <details class="tip">
 <summary><strong>Indice : vous ne parvenez pas à vous connecter</strong></summary>
 <ul>
