@@ -125,14 +125,6 @@ L'invite `ubuntu@bootstrap:~$` confirme que vous êtes sur `bootstrap`. Les troi
 
 </details>
 
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Votre invite de commande est maintenant `ubuntu@bootstrap:~$`. Sur quelle machine s'exécutent vos commandes ?
-2. Les adresses de l'usine sont des variables d'environnement. Pourquoi est-ce plus pratique que de les recopier dans chaque commande ?
-
-</div>
-
 <details class="tip" markdown>
 <summary><strong>Indice : un nœud n'est pas <code>Ready</code> ou les adresses sont vides</strong></summary>
 

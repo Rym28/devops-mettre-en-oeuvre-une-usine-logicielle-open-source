@@ -205,20 +205,27 @@ Le multi-stage met **deux** étapes dans un seul Dockerfile : la première const
 
 Avant de construire, `docker build` envoie tout le dossier `api` au moteur Docker : c'est le **contexte de construction**. Le fichier `api/.dockerignore` dit ce qu'il ne faut pas envoyer, à raison d'un motif par ligne.
 
-**À faire :** écrivez `api/.dockerignore` (`nano api/.dockerignore`). Il doit exclure :
+**À faire :** créez `api/.dockerignore` (`nano api/.dockerignore`) et collez-y ce contenu, fourni prêt.
 
-* le dossier de sortie de Maven (`target`) ;
-* les métadonnées Git ;
-* les fichiers des éditeurs IntelliJ IDEA (dossier `.idea`, fichiers `*.iml`) et VS Code (dossier `.vscode`) ;
-* le fichier de secrets `.env` ;
-* tous les Dockerfile du dossier.
+```text
+target/
+.git
+.idea
+*.iml
+.vscode
+.env
+Dockerfile*
+```
 
-<details class="tip" markdown>
-<summary><strong>Indice : les motifs</strong></summary>
+Ligne par ligne, il exclut :
+
+* `target/` : le dossier de sortie de Maven ;
+* `.git` : les métadonnées Git ;
+* `.idea`, `*.iml` et `.vscode` : les fichiers des éditeurs IntelliJ IDEA et VS Code ;
+* `.env` : le fichier de secrets ;
+* `Dockerfile*` : tous les Dockerfile du dossier.
 
 Un motif s'écrit comme dans un `.gitignore` : un nom (`.idea`), un dossier suivi de `/`, ou un joker `*` qui remplace n'importe quelle suite de caractères.
-
-</details>
 
 **À faire :** créez `api/Dockerfile` (`nano api/Dockerfile`) : collez-y le squelette ci-dessous. Remplacez chaque `???`, puis remplacez chaque ligne `# À ÉCRIRE` par **une instruction** Docker. Tout ce qui concerne Java est déjà écrit.
 
