@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/04-integration-continue-jenkins/">
       
       
+        <link rel="prev" href="../03-kubernetes-helm/">
+      
+      
+        <link rel="next" href="../05-iac-opentofu-ansible/">
       
       
         
@@ -25,7 +29,7 @@
     
     
       
-        <title>Atelier 04 : Intégration continue avec Jenkins et Pipeline as Code - DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)</title>
+        <title>Atelier 04 : Intégration continue avec Jenkins - DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)</title>
       
     
     
@@ -114,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 04 : Intégration continue avec Jenkins et Pipeline as Code
+              Atelier 04 : Intégration continue avec Jenkins
             
           </span>
         </div>
@@ -238,32 +242,12 @@
   
   
   
-  
     
-    
-      <li class="md-tabs__item">
-        <a href="../../application/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Architecture & Environnement
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
   
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
   
@@ -271,28 +255,6 @@
     
   
   Ateliers Pratiques
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../corrections/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Corrigés
 
         </a>
       </li>
@@ -420,156 +382,7 @@
       
   
   
-  
-  
     
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture & Environnement
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Architecture & Environnement
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../application/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Application Fil Rouge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../setup-environnement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Prérequis & Environnement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cluster-aws-express/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster AWS en une commande
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
   
   
   
@@ -588,16 +401,19 @@
     
     
       
+        
+        
+      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -619,14 +435,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -642,8 +458,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -655,30 +473,35 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+      
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1
   
 
     
@@ -689,12 +512,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1
   
 
           </label>
@@ -707,14 +530,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-provisionnement-cluster/" class="md-nav__link">
+      <a href="../00-installation-cluster-cloudshell/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Provisionnement du Cluster
+    Atelier 00 : Préparer l'environnement
   
 
     
@@ -735,14 +558,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-pods-trois-briques/" class="md-nav__link">
+      <a href="../01-git-workflow-collaboratif/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal
+    Atelier 01 : Workflow collaboratif avec Git
   
 
     
@@ -763,14 +586,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-deploiements-resilience-rollback/" class="md-nav__link">
+      <a href="../02-conteneurisation-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Déploiements — Résilience & Rollback
+    Atelier 02 : Conteneuriser Padel365 avec Docker
   
 
     
@@ -791,14 +614,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../04-reseau-services-dns/" class="md-nav__link">
+      <a href="../03-kubernetes-helm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 04 : Réseau, Services & Découverte DNS
+    Atelier 03 : Kubernetes et Helm
   
 
     
@@ -807,6 +630,286 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Intégration continue avec Jenkins
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Intégration continue avec Jenkins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-votre-branche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer votre branche
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-un-premier-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Un premier pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Un premier pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ecrire-le-pipeline-minimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Écrire le pipeline minimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-pousser-et-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Pousser et observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-compiler-et-tester-a-chaque-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Compiler et tester à chaque push
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Compiler et tester à chaque push">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ajouter-les-etapes-build-et-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ajouter les étapes Build et Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-casser-un-test-puis-le-reparer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Casser un test, puis le réparer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-construire-et-publier-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Construire et publier l'image
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Construire et publier l&#39;image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-nommer-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Nommer l'image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-construire-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Construire l'image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-publier-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Publier l'image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-verifier-limage-publiee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Vérifier l'image publiée
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-jenkins-github-actions-gitlab-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Jenkins, GitHub Actions, GitLab CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -835,30 +938,35 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+      
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2
   
 
     
@@ -869,12 +977,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2
   
 
           </label>
@@ -887,14 +995,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-configuration-stockage-persistant/" class="md-nav__link">
+      <a href="../05-iac-opentofu-ansible/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
+    Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible
   
 
     
@@ -915,14 +1023,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-exploitation-observabilite-debugging/" class="md-nav__link">
+      <a href="../06-gitops-argocd/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 06 : Exploitation, Observabilité & Reverse Debugging
+    Atelier 06 : Déploiement continu GitOps avec Argo CD
   
 
     
@@ -943,138 +1051,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+      <a href="../07-devsecops-sonarqube-trivy/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../corrections/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigés
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Corrigés
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/02-pods/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 02 : Les Pods
+    Atelier 07 : DevSecOps, qualité et sécurité
   
 
     
@@ -1095,390 +1079,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../corrections/03-deploiements/" class="md-nav__link">
+      <a href="../08-observabilite-prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Corrigé Atelier 03 : Déploiements
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/04-services/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 04 : Services & DNS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 05 : Configuration & Stockage
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 06 : Exploitation & Observabilité
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 07 : Sécurité & Isolement Réseau
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Versions longues
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Versions longues
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/04-services-version-longue/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 04 (énoncé + corrigé)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : corrigé
+    Atelier 08 : Observabilité avec Prometheus et Grafana
   
 
     
@@ -1827,11 +1435,11 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> : AWS CloudShell, puis <code>ssh bootstrap</code>. Vous modifiez le code dans le <strong>Terminal <code>bootstrap</code></strong> et suivez le pipeline dans votre <strong>navigateur</strong>.</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : AWS CloudShell, puis <code>ssh bootstrap</code>. Vous modifiez le code dans le <strong>Terminal <code>bootstrap</code></strong> et suivez le pipeline dans votre <strong>navigateur</strong>.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant et votre mot de passe Jenkins (adresse : <code>echo $JENKINS_URL</code>), votre identifiant GitLab.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li><strong>GitLab de l'usine :</strong> l'adresse affichée par <code>echo $GITLAB_URL</code> (projet <code>padel365/padel365</code>).</li>
-<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
+<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-5.1-depart</code> (pas de <code>Jenkinsfile</code>).</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>.</li>
 </ul>
@@ -1939,6 +1547,10 @@
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/ci-&lt;prenom&gt;
 </span></code></pre></div>
 <p>Ouvrez Jenkins dans votre navigateur, puis le job <strong><code>padel365</code></strong>. En quelques secondes, votre branche <code>feature/ci-&lt;prenom&gt;</code> y apparaît et un premier build démarre. Ouvrez ce build, puis son journal (<strong>Console Output</strong>).</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Console Output du build #1 de feature/ci-adam : le message de l'étape Outils, puis les versions de Java, Maven et Docker, et Finished: SUCCESS" src="../img/atelier04-jenkins-console.png" /></p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -1999,7 +1611,11 @@
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Pousse : le webhook relance le pipeline</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>git<span class="w"> </span>push
 </span></code></pre></div>
-<p>Dans Jenkins, suivez le nouveau build : les étapes <code>Outils</code>, <code>Build</code> et <code>Tests</code> s'enchaînent. À la fin, la page du build affiche un lien <strong>Test Result</strong> : ouvrez-le.</p>
+<p>Dans Jenkins, suivez le nouveau build : les étapes <code>Outils</code>, <code>Build</code> et <code>Tests</code> s'enchaînent. À la fin, la page du build affiche un lien <strong>Tests</strong> (« Tests (no failures) ») : ouvrez-le.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Page Tests d'un build vert : 13 tests passés, répartis en trois paquets" src="../img/atelier04-jenkins-tests.png" /></p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2013,13 +1629,21 @@
 <summary><strong>Indice : où modifier ?</strong></summary>
 <p>Cherchez le nom du test avec <code>Ctrl+W</code> dans <code>nano</code> : une seule lettre change.</p>
 </details>
-<p>Le build passe au <strong>rouge</strong> : l'étape <code>Tests</code> échoue et la suite du pipeline n'est pas exécutée. Lisez la cause dans <strong>Test Result</strong>.</p>
+<p>Le build passe au <strong>rouge</strong> : l'étape <code>Tests</code> échoue et la suite du pipeline n'est pas exécutée. Lisez la cause dans <strong>Tests</strong>.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Page Tests du build rouge : 1 test en échec, victoire_en_deux_sets de fr.padel365.match.ScoreTest, marqué Regression" src="../img/atelier04-jenkins-test-echoue.png" /></p>
+</details>
 <p><strong>À faire :</strong> annulez le commit fautif <strong>sans le supprimer de l'historique</strong>, puis poussez.</p>
 <details class="tip">
 <summary><strong>Indice : annuler</strong></summary>
 <p>La commande a été vue à l'Atelier 01 ; <code>HEAD</code> désigne le dernier commit.</p>
 </details>
 <p>Le build suivant repasse au vert.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Page de la branche feature/ci-adam dans Jenkins : le build rouge #3, puis le build #4 de nouveau vert ; la courbe Test Result Trend montre la régression" src="../img/atelier04-jenkins-branche.png" /></p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2078,7 +1702,7 @@
 </span></code></pre></div>
 </details>
 <h3 id="etape-2-construire-limage">Étape 2 : Construire l'image<a class="headerlink" href="#etape-2-construire-limage" title="Permanent link">&para;</a></h3>
-<p>Ajoutez une étape <code>Image</code> après <code>Tests</code>. Écrivez vous-même la commande : c'est celle de l'<a href="../02-Conteneurisation-Docker/README.md">Atelier 02</a>, avec le nom <code>$IMAGE_API</code> et le dossier <code>api/</code>.</p>
+<p>Ajoutez une étape <code>Image</code> après <code>Tests</code>. Écrivez vous-même la commande : c'est celle de l'<a href="../02-conteneurisation-docker/">Atelier 02</a>, avec le nom <code>$IMAGE_API</code> et le dossier <code>api/</code>.</p>
 <div class="language-groovy highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>

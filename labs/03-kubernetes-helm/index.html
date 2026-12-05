@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/03-kubernetes-helm/">
       
       
+        <link rel="prev" href="../02-conteneurisation-docker/">
+      
+      
+        <link rel="next" href="../04-integration-continue-jenkins/">
       
       
         
@@ -25,7 +29,7 @@
     
     
       
-        <title>Atelier 03 : Orchestration de conteneurs avec Kubernetes et Helm - DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)</title>
+        <title>Atelier 03 : Kubernetes et Helm - DevOps - Mettre en oeuvre une usine logicielle Open Source (MG7080)</title>
       
     
     
@@ -114,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 03 : Orchestration de conteneurs avec Kubernetes et Helm
+              Atelier 03 : Kubernetes et Helm
             
           </span>
         </div>
@@ -238,32 +242,12 @@
   
   
   
-  
     
-    
-      <li class="md-tabs__item">
-        <a href="../../application/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Architecture & Environnement
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
   
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
   
@@ -271,28 +255,6 @@
     
   
   Ateliers Pratiques
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../corrections/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Corrigés
 
         </a>
       </li>
@@ -420,156 +382,7 @@
       
   
   
-  
-  
     
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture & Environnement
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Architecture & Environnement
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../application/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Application Fil Rouge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../setup-environnement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Prérequis & Environnement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cluster-aws-express/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster AWS en une commande
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
   
   
   
@@ -588,16 +401,19 @@
     
     
       
+        
+        
+      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -619,14 +435,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -642,8 +458,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -655,30 +473,35 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+      
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1
   
 
     
@@ -689,12 +512,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1
   
 
           </label>
@@ -707,14 +530,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-provisionnement-cluster/" class="md-nav__link">
+      <a href="../00-installation-cluster-cloudshell/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Provisionnement du Cluster
+    Atelier 00 : Préparer l'environnement
   
 
     
@@ -735,14 +558,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-pods-trois-briques/" class="md-nav__link">
+      <a href="../01-git-workflow-collaboratif/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal
+    Atelier 01 : Workflow collaboratif avec Git
   
 
     
@@ -763,14 +586,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-deploiements-resilience-rollback/" class="md-nav__link">
+      <a href="../02-conteneurisation-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Déploiements — Résilience & Rollback
+    Atelier 02 : Conteneuriser Padel365 avec Docker
   
 
     
@@ -788,17 +611,380 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../04-reseau-services-dns/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Kubernetes et Helm
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 04 : Réseau, Services & Découverte DNS
+    Atelier 03 : Kubernetes et Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-lire-les-objets-kubernetes-de-padel365" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Lire les objets Kubernetes de Padel365
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Lire les objets Kubernetes de Padel365">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-les-manifestes-a-la-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Les manifestes « à la main »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-le-chart-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Le chart Helm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-completer-le-template-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Compléter le template de l'API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Compléter le template de l&#39;API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-reperer-les-trous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Repérer les trous
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-les-completer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Les compléter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-le-rendu-sans-rien-deployer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier le rendu sans rien déployer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-parametrer-les-valeurs-pour-votre-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Paramétrer les valeurs pour votre cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Paramétrer les valeurs pour votre cluster">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ecrire-vos-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Écrire vos valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-donner-au-cluster-lacces-au-registre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Donner au cluster l'accès au registre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-la-fusion-des-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier la fusion des valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-deployer-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Déployer et vérifier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Déployer et vérifier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-installer-la-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Installer la release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-verifier-la-version-servie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Vérifier la version servie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-supprimer-un-pod-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Supprimer un pod de l'API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-subir-une-livraison-defectueuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Subir une livraison défectueuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-revenir-a-la-version-saine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Revenir à la version saine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-6-ce-que-coute-le-deploiement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 6 : Ce que coûte le déploiement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-7-desinstaller-la-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 7 : Désinstaller la release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-integration-continue-jenkins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Intégration continue avec Jenkins
   
 
     
@@ -835,30 +1021,35 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+      
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2
   
 
     
@@ -869,12 +1060,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2
   
 
           </label>
@@ -887,14 +1078,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-configuration-stockage-persistant/" class="md-nav__link">
+      <a href="../05-iac-opentofu-ansible/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
+    Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible
   
 
     
@@ -915,14 +1106,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-exploitation-observabilite-debugging/" class="md-nav__link">
+      <a href="../06-gitops-argocd/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 06 : Exploitation, Observabilité & Reverse Debugging
+    Atelier 06 : Déploiement continu GitOps avec Argo CD
   
 
     
@@ -943,138 +1134,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+      <a href="../07-devsecops-sonarqube-trivy/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../corrections/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigés
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Corrigés
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/02-pods/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 02 : Les Pods
+    Atelier 07 : DevSecOps, qualité et sécurité
   
 
     
@@ -1095,390 +1162,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../corrections/03-deploiements/" class="md-nav__link">
+      <a href="../08-observabilite-prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Corrigé Atelier 03 : Déploiements
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/04-services/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 04 : Services & DNS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 05 : Configuration & Stockage
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 06 : Exploitation & Observabilité
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corrigé Atelier 07 : Sécurité & Isolement Réseau
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Versions longues
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Versions longues
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/04-services-version-longue/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 04 (énoncé + corrigé)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : corrigé
+    Atelier 08 : Observabilité avec Prometheus et Grafana
   
 
     
@@ -1733,10 +1424,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-verifier-la-fusion-des-valeurs" class="md-nav__link">
+  <a href="#etape-2-donner-au-cluster-lacces-au-registre" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Vérifier la fusion des valeurs
+        Étape 2 : Donner au cluster l'accès au registre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-la-fusion-des-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier la fusion des valeurs
       
     </span>
   </a>
@@ -1900,10 +1602,10 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> : AWS CloudShell, <code>ssh bootstrap</code>, cluster <code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code> à l'état <code>Ready</code>. <code>kubectl</code> et <code>helm</code> sont prêts sur <code>bootstrap</code>.</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : AWS CloudShell, <code>ssh bootstrap</code>, cluster <code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code> à l'état <code>Ready</code>. <code>kubectl</code> et <code>helm</code> sont prêts sur <code>bootstrap</code>.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant GitLab. Dans un fichier YAML, <code>$REGISTRE</code> n'est pas remplacé : écrivez à la place de <code>&lt;REGISTRE&gt;</code> l'adresse affichée par <code>echo $REGISTRE</code>.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
-<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-Installation-Cluster-CloudShell/README.md">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
+<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-4.2-depart</code>.</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>.</li>
 </ul>
@@ -2172,6 +1874,10 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;">Accès au registre privé</td>
+<td style="text-align: left;">le secret <code>gitlab-registry</code>, que vous créez à l'étape 2 (clé <code>imagePullSecrets</code>, en tête du fichier)</td>
+</tr>
+<tr>
 <td style="text-align: left;">API</td>
 <td style="text-align: left;">2 répliques ; image <code>&lt;REGISTRE&gt;/padel365/padel365/api</code> (le tag vient d'ailleurs)</td>
 </tr>
@@ -2195,25 +1901,48 @@
 </details>
 <details class="tip">
 <summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">api</span><span class="p">:</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">api</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
 </span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span>
 </span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nt">web</span><span class="p">:</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nt">web</span><span class="p">:</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
 </span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="nt">ingress</span><span class="p">:</span>
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="nt">ingress</span><span class="p">:</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span></code></pre></div>
 </details>
-<h3 id="etape-2-verifier-la-fusion-des-valeurs">Étape 2 : Vérifier la fusion des valeurs<a class="headerlink" href="#etape-2-verifier-la-fusion-des-valeurs" title="Permanent link">&para;</a></h3>
+<h3 id="etape-2-donner-au-cluster-lacces-au-registre">Étape 2 : Donner au cluster l'accès au registre<a class="headerlink" href="#etape-2-donner-au-cluster-lacces-au-registre" title="Permanent link">&para;</a></h3>
+<p>Le registre de l'usine est <strong>privé</strong> : sans identifiants, chaque nœud se voit refuser le téléchargement des images (<code>ErrImagePull</code>, puis <code>ImagePullBackOff</code>). Kubernetes lit ces identifiants dans un <strong>Secret</strong> de type <code>docker-registry</code>, que le chart cite par <code>imagePullSecrets</code>. Le jeton est celui de l'Atelier 00 (portée <code>read_registry</code>).</p>
+<p><strong>À faire :</strong> créez le namespace, puis le secret d'accès au registre, sans écrire votre jeton en clair dans l'historique du terminal.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Crée le namespace de l'application (Helm le réutilisera)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Lit votre jeton GitLab sans l'afficher (collez-le, puis Entrée)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Jeton GitLab : "</span><span class="w"> </span>JETON<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Enregistre vos identifiants du registre dans un Secret du namespace</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w">   </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Vérifie que le Secret existe et qu'il est du bon type</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span></code></pre></div>
+<p>Résultat attendu : <code>secret/gitlab-registry created</code>, puis une ligne <code>gitlab-registry   kubernetes.io/dockerconfigjson   1</code>.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Pourquoi le secret doit-il être dans le namespace <code>padel365-dev</code>, et pas dans <code>default</code> ?</li>
+<li>Sur votre <code>bootstrap</code>, <code>docker login</code> suffisait pour télécharger une image. Pourquoi ne suffit-il pas pour les nœuds du cluster ?</li>
+</ol>
+</div>
+<h3 id="etape-3-verifier-la-fusion-des-valeurs">Étape 3 : Vérifier la fusion des valeurs<a class="headerlink" href="#etape-3-verifier-la-fusion-des-valeurs" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> <strong>sans rien installer</strong>, générez le chart avec <code>values-dev.yaml</code> puis vos valeurs, et contrôlez les répliques, les images, le NodePort et l'absence de <code>ServiceMonitor</code> et d'<code>Ingress</code>.</p>
 <details class="tip">
 <summary><strong>Indice : générer et filtrer</strong></summary>
@@ -2228,22 +1957,6 @@
 <li>Pourquoi ne pas modifier directement <code>values.yaml</code> pour votre cluster ?</li>
 </ol>
 </div>
-<details class="tip">
-<summary><strong>Indice : le registre demande un mot de passe</strong></summary>
-<p>Si le formateur vous indique que le registre est <strong>privé</strong>, Kubernetes doit s'y authentifier pour télécharger les images. Créez le namespace et un secret avec votre jeton GitLab (portée <code>read_registry</code>) :</p>
-<p><strong>À faire :</strong> créez le namespace et le secret d'accès au registre.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Crée le namespace (Helm le réutilisera)</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Enregistre vos identifiants du registre dans un secret Kubernetes</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span>&lt;jeton&gt;
-</span></code></pre></div>
-<p>puis ajoutez en tête de <code>~/mes-valeurs.yaml</code> :</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gitlab-registry</span>
-</span></code></pre></div>
-</details>
 <hr />
 <h2 id="exercice-4-deployer-et-verifier">Exercice 4 : Déployer et vérifier<a class="headerlink" href="#exercice-4-deployer-et-verifier" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -2254,10 +1967,10 @@
 </ul>
 </div>
 <h3 id="etape-1-installer-la-release">Étape 1 : Installer la release<a class="headerlink" href="#etape-1-installer-la-release" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> installez la release <code>padel365</code> dans le namespace <code>padel365-dev</code> (à créer par Helm), avec vos deux fichiers de valeurs, par une commande <strong>relançable</strong>. Suivez le démarrage des pods en continu.</p>
+<p><strong>À faire :</strong> installez la release <code>padel365</code> dans le namespace <code>padel365-dev</code> (créé à l'exercice 3), avec vos deux fichiers de valeurs, par une commande <strong>relançable</strong>. Suivez le démarrage des pods en continu.</p>
 <details class="tip">
 <summary><strong>Indice : la commande relançable</strong></summary>
-<p><code>helm upgrade</code> avec une option qui installe si la release n'existe pas, et une autre qui crée le namespace : <code>helm upgrade --help</code>.</p>
+<p><code>helm upgrade</code> avec l'option qui installe la release si elle n'existe pas encore : <code>helm upgrade --help</code>. Le namespace existe déjà (exercice 3).</p>
 </details>
 <details class="tip">
 <summary><strong>Indice : suivre en continu</strong></summary>
@@ -2267,7 +1980,7 @@
 <details class="tip">
 <summary><strong>Indice : un pod ne démarre pas</strong></summary>
 <ul>
-<li><code>ErrImagePull</code> / <code>ImagePullBackOff</code> : <code>kubectl describe pod -n padel365-dev &lt;pod&gt;</code> affiche la raison. <code>not found</code> : adresse du registre ou tag erronés dans <code>~/mes-valeurs.yaml</code>. <code>unauthorized</code> : registre privé, suivez l'indice de l'exercice 3.</li>
+<li><code>ErrImagePull</code> / <code>ImagePullBackOff</code> : <code>kubectl describe pod -n padel365-dev &lt;pod&gt;</code> affiche la raison. <code>not found</code> : adresse du registre ou tag erronés dans <code>~/mes-valeurs.yaml</code>. <code>unauthorized</code> ou <code>access forbidden</code> : le secret <code>gitlab-registry</code> manque, est dans un autre namespace, ou porte un jeton erroné (exercice 3, étape 2) ; corrigez-le, puis supprimez les pods en erreur pour qu'ils retentent.</li>
 <li><code>padel365-db-0</code> reste <code>Pending</code> : <code>kubectl get pvc -n padel365-dev</code> ; le volume attend la StorageClass <code>local-path</code> de l'Atelier 00 (<code>kubectl get storageclass</code>).</li>
 <li><code>padel365-api</code> redémarre (<code>RESTARTS</code> &gt; 0) au début : normal tant que la base n'est pas prête ; sinon, <code>kubectl logs -n padel365-dev deploy/padel365-api</code>.</li>
 </ul>
@@ -2275,18 +1988,18 @@
 <h3 id="etape-2-verifier-la-version-servie">Étape 2 : Vérifier la version servie<a class="headerlink" href="#etape-2-verifier-la-version-servie" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> vérifiez la release, puis interrogez l'API à travers le frontend.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Affiche la release, sa révision et son statut</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Affiche les Services : le frontend est en NodePort 30365</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Ouvre en arrière-plan un tunnel du port 8080 de bootstrap vers le Service du frontend</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>kubectl<span class="w"> </span>port-forward<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>svc/padel365-web<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>sleep<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="c1"># Demande la version déployée (le frontend relaie /api vers l'API)</span>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># Affiche le début du classement : l'API lit bien la base</span>
-</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/classement<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Affiche la release, sa révision et son statut</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Affiche les Services : le frontend est en NodePort 30365</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Ouvre en arrière-plan un tunnel du port 8080 de bootstrap vers le Service du frontend</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>kubectl<span class="w"> </span>port-forward<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>svc/padel365-web<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="p">&amp;</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>sleep<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># Demande la version déployée (le frontend relaie /api vers l'API)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># Affiche le début du classement : l'API lit bien la base</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/classement<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </span></code></pre></div>
 <p>Le <code>port-forward</code> reste actif en arrière-plan : il resservira à l'étape 4.</p>
 <p>Résultat attendu : <code>{"application":"padel365-api","version":"1.4.0","commit":"1.4.0"}</code>, puis le début du classement (8 joueurs de démonstration).</p>
@@ -2295,15 +2008,15 @@
 <p>Ouvrez un <strong>deuxième</strong> terminal <code>bootstrap</code> (nouvel onglet CloudShell, puis <code>ssh bootstrap</code>).</p>
 <p><strong>À faire :</strong> dans le deuxième terminal, surveillez les pods de l'API.</p>
 <p><strong>Terminal <code>bootstrap</code></strong> (deuxième terminal)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Suit en continu les pods de l'API et leur nœud (Ctrl+C pour arrêter)</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span>--watch
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Suit en continu les pods de l'API et leur nœud (Ctrl+C pour arrêter)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span>--watch
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans le premier terminal, supprimez <strong>un</strong> des deux pods de l'API, puis regardez le Deployment et son ReplicaSet.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Supprime le premier pod de l'API, sans attendre la fin de son arrêt</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--wait<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Affiche le Deployment et le ReplicaSet qu'il pilote</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,rs<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Supprime le premier pod de l'API, sans attendre la fin de son arrêt</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--wait<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Affiche le Deployment et le ReplicaSet qu'il pilote</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,rs<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2317,14 +2030,14 @@
 <p>Une nouvelle version de l'API est livrée avec une étiquette d'image erronée. <code>--reuse-values</code> garde toutes les valeurs de la révision en cours et n'en change qu'une :</p>
 <p><strong>À faire :</strong> livrez une image qui n'existe pas, puis regardez l'historique de la release, les pods et le service.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Met à jour la release en ne changeant que le tag de l'image de l'API</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="m">1</span>.4.1-introuvable
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Affiche les révisions de la release</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>helm<span class="w"> </span><span class="nb">history</span><span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Affiche les pods de l'API : anciens et nouveau</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1"># Vérifie que Padel365 répond toujours</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Met à jour la release en ne changeant que le tag de l'image de l'API</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="m">1</span>.4.1-introuvable
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Affiche les révisions de la release</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>helm<span class="w"> </span><span class="nb">history</span><span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Affiche les pods de l'API : anciens et nouveau</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Vérifie que Padel365 répond toujours</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </span></code></pre></div>
 <p>Si la dernière commande ne répond pas, le <code>port-forward</code> de l'étape 2 s'est arrêté : relancez ses lignes <code>kubectl port-forward … &amp;</code> et <code>sleep 2</code>.</p>
 <div class="admonition question">
@@ -2355,8 +2068,8 @@
 <h3 id="etape-6-ce-que-coute-le-deploiement">Étape 6 : Ce que coûte le déploiement<a class="headerlink" href="#etape-6-ce-que-coute-le-deploiement" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> affichez les ressources réservées par chaque pod.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Affiche, pour chaque pod, le CPU et la mémoire réservés (requests)</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'POD:.metadata.name,CPU:.spec.containers[0].resources.requests.cpu,MEMOIRE:.spec.containers[0].resources.requests.memory'</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Affiche, pour chaque pod, le CPU et la mémoire réservés (requests)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'POD:.metadata.name,CPU:.spec.containers[0].resources.requests.cpu,MEMOIRE:.spec.containers[0].resources.requests.memory'</span>
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2370,14 +2083,14 @@
 <p>À l'Atelier 06, c'est <strong>Argo CD</strong> qui déploiera Padel365 dans <code>padel365-dev</code>. Libérez le namespace :</p>
 <p><strong>À faire :</strong> fermez le tunnel, désinstallez la release, regardez ce qui reste, puis supprimez le namespace.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Ferme le tunnel ouvert à l'étape 2</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">kill</span><span class="w"> </span>%1<span class="w"> </span><span class="m">2</span>&gt;/dev/null
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Désinstalle la release et tous ses objets</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Liste ce qui reste dans le namespace</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>all,pvc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="c1"># Supprime le namespace et son contenu</span>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Ferme le tunnel ouvert à l'étape 2</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">kill</span><span class="w"> </span>%1<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Désinstalle la release et tous ses objets</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Liste ce qui reste dans le namespace</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>all,pvc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Supprime le namespace et son contenu</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
