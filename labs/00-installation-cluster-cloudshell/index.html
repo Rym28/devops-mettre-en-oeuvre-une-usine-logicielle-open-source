@@ -1429,6 +1429,11 @@
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"SonarQube : </span><span class="nv">$SONAR_URL</span><span class="s2">"</span>
 </span></code></pre></div>
 <p>Résultat attendu : <code>k8s-control</code>, <code>k8s-worker-1</code> et <code>k8s-worker-2</code> à l'état <code>Ready</code>, puis trois adresses en <code>sslip.io</code>. Gardez-les : vous les ouvrez à l'étape 4.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>L'invite <code>ubuntu@bootstrap:~$</code> confirme que vous êtes sur <code>bootstrap</code>. Les trois nœuds sont <code>Ready</code>. Vos adresses sont différentes : elles contiennent les adresses IP de l'usine de votre session.</p>
+<p><img alt="Terminal bootstrap : les trois nœuds Ready, puis les adresses GitLab, Jenkins et SonarQube en sslip.io" src="../img/atelier00-verification-bootstrap.png" /></p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>

@@ -1992,12 +1992,23 @@
 <li>Essayez <code>-var nb_nodes=5</code>. Que se passe-t-il, et <strong>avant</strong> quel appel à AWS ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><code>fmt</code> n'affiche rien quand le code est déjà bien mis en forme. Vos IP et identifiants sont différents.</p>
+<p><img alt="Terminal bootstrap : fmt, init, validate, puis le plan : 9 ressources à créer, IP connues après l'application" src="../img/atelier05-init-plan.png" /></p>
+<p><img alt="Terminal bootstrap : apply du plan enregistré, 9 ressources créées, puis la sortie ips" src="../img/atelier05-apply.png" /></p>
+</details>
 <h3 id="etape-3-prouver-lidempotence">Étape 3 : Prouver l'idempotence<a class="headerlink" href="#etape-3-prouver-lidempotence" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> montrez, par deux plans <strong>sans rien appliquer</strong>, que relancer ne change rien, et que passer à 3 machines ne touche pas aux deux existantes. Affichez ensuite la liste des ressources connues de l'état.</p>
 <details class="tip">
 <summary><strong>Indice : que regarder ?</strong></summary>
 <p>La dernière ligne du plan : <code>No changes</code> ou <code>Plan: … to add</code>. Pour l'état : <code>tofu state --help</code>.</p>
 <p>Le plan affiche <code>Changes to Outputs</code> sans aucune ressource à changer ? Vos machines ont été arrêtées puis redémarrées (fin de session du Learner Lab) : AWS leur a donné de <strong>nouvelles IP publiques</strong>, que l'état ne connaît pas encore. <code>tofu apply -refresh-only -var-file=formation.tfvars</code> met l'état et la sortie <code>ips</code> à jour sans rien modifier dans AWS.</p>
+</details>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Le premier plan ne change rien ; le second n'<strong>ajoute</strong> que <code>aws_instance.node[2]</code> et ne touche pas aux deux machines existantes.</p>
+<p><img alt="Terminal bootstrap : plan sans changement, plan à 3 machines qui n'ajoute que node[2], puis la liste des ressources de l'état" src="../img/atelier05-idempotence.png" /></p>
 </details>
 <p><strong>À faire :</strong> vérifiez vos étiquettes dans AWS.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -2013,6 +2024,10 @@
 <li>Que contient <code>terraform.tfstate</code> (<code>jq -c keys terraform.tfstate</code>) ? Pourquoi est-il chiffré ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : tableau AWS des deux machines avec le centre de coût CC-1042, puis les clés du fichier d'état chiffré" src="../img/atelier05-etiquettes-etat.png" /></p>
+</details>
 <hr />
 <h2 id="exercice-3-ecrire-le-playbook-ansible">Exercice 3 : Écrire le playbook Ansible<a class="headerlink" href="#exercice-3-ecrire-le-playbook-ansible" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -2035,6 +2050,10 @@
 <details class="tip">
 <summary><strong>Indice : UNREACHABLE</strong></summary>
 <p>Machine qui démarre (attendez une minute), clé non exportée, <code>cidr_admin</code> faux au moment de l'<code>apply</code>, ou IP périmées après un redémarrage du Learner Lab (voir l'indice « que regarder ? » de l'exercice 2, puis régénérez l'inventaire).</p>
+</details>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : inventaire généré depuis la sortie OpenTofu, puis ping des deux machines : SUCCESS et pong" src="../img/atelier05-inventaire-ping.png" /></p>
 </details>
 <h3 id="etape-2-les-paquets-et-le-compte">Étape 2 : Les paquets et le compte<a class="headerlink" href="#etape-2-les-paquets-et-le-compte" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> écrivez <code>socle.yml</code> : un <em>play</em> sur le groupe <code>nodes</code>, avec les droits administrateur et une variable <code>admin</code> valant <code>&lt;prenom&gt;</code>, puis trois tâches.</p>
@@ -2155,6 +2174,11 @@
 <li>Modifiez une machine à la main (supprimez <code>fail2ban</code>), relancez. Que fait Ansible ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Capture du playbook complet (étapes 2 et 3). Première passe : tout est <code>changed</code> (en jaune) et le handler redémarre SSH. Seconde passe : tout est <code>ok</code> (en vert), <code>changed=0</code>, et le handler ne s'exécute pas.</p>
+<p><img alt="Terminal bootstrap : première application, changed=5 et handler exécuté ; seconde application, changed=0" src="../img/atelier05-playbook-deux-passes.png" /></p>
+</details>
 <h3 id="etape-4-prevoir-avant-dagir">Étape 4 : Prévoir avant d'agir<a class="headerlink" href="#etape-4-prevoir-avant-dagir" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ajoutez le paquet <code>tree</code> au playbook et montrez ce qui <strong>changerait</strong>, sans l'installer. Puis connectez-vous à une machine avec <strong>votre</strong> compte.</p>
 <details class="tip">
@@ -2164,6 +2188,11 @@
 <details class="tip">
 <summary><strong>Indice : se connecter</strong></summary>
 <p><code>ssh -i &lt;clé privée&gt; &lt;prenom&gt;@&lt;IP&gt;</code>. L'IP est dans votre inventaire.</p>
+</details>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Rien n'est installé : <code>--check</code> simule, <code>--diff</code> montre l'écart. Votre compte appartient au groupe <code>sudo</code>.</p>
+<p><img alt="Terminal bootstrap : simulation avec --check --diff, tree serait installé (changed=1), puis connexion avec le compte lea, membre du groupe sudo" src="../img/atelier05-check-diff-ssh.png" /></p>
 </details>
 <hr />
 <h2 id="exercice-4-detruire">Exercice 4 : Détruire<a class="headerlink" href="#exercice-4-detruire" title="Permanent link">&para;</a></h2>
@@ -2178,6 +2207,11 @@
 <li>Comment OpenTofu sait-il quoi détruire, sans toucher à <code>bootstrap</code> ni au cluster ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><code>tofu state list</code> n'affiche plus rien : l'état est vide.</p>
+<p><img alt="Terminal bootstrap : destroy, 9 ressources détruites, puis tofu state list qui n'affiche plus rien" src="../img/atelier05-destroy.png" /></p>
+</details>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
