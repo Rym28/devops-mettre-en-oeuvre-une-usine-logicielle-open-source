@@ -305,6 +305,23 @@ helm template padel365 . --show-only templates/api-deployment.yaml --set api.rep
 | API | 2 répliques ; image `<REGISTRE>/padel365/padel365/api` (le tag vient d'ailleurs) |
 | Frontend | image `<REGISTRE>/padel365/padel365/web` ; Service `NodePort` sur `30365` |
 
+**Terminal `bootstrap`**
+
+```bash
+# Affiche l'adresse du registre de l'usine : c'est elle qui remplace <REGISTRE>
+echo $REGISTRE
+# Crée et ouvre votre fichier de valeurs, dans votre dossier personnel (hors du chart)
+micro ~/mes-valeurs.yaml
+```
+
+Dans un fichier YAML, `$REGISTRE` n'est pas remplacé : recopiez l'adresse affichée. Avec le registre `registry.3-228-190-10.sslip.io`, la ligne de l'image de l'API s'écrit :
+
+```yaml
+    repo: registry.3-228-190-10.sslip.io/padel365/padel365/api
+```
+
+Pas de `:1.4.0` à la fin : le tag est une autre clé, déjà donnée par `values-dev.yaml`.
+
 <details class="tip" markdown>
 <summary><strong>Indice : où sont les clés ?</strong></summary>
 
@@ -365,12 +382,20 @@ Résultat attendu : `secret/gitlab-registry created`, puis une ligne `gitlab-reg
 
 **À faire :** **sans rien installer**, générez le chart avec `values-dev.yaml` puis vos valeurs, et contrôlez les répliques, les images et le NodePort.
 
-<details class="tip" markdown>
-<summary><strong>Indice : générer et filtrer</strong></summary>
+**Terminal `bootstrap`**
 
-`helm template` accepte plusieurs `-f` : le dernier l'emporte. La sortie est longue : `--show-only` n'affiche qu'un template (par exemple `templates/services.yaml`).
+```bash
+# Se place dans le chart (si ce n'est pas déjà le cas)
+cd ~/padel365-k8s/charts/padel365
+# Génère le Deployment de l'API avec les deux fichiers de valeurs : le dernier -f l'emporte
+helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml --show-only templates/api-deployment.yaml
+# Génère le Deployment du frontend
+helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml --show-only templates/web-deployment.yaml
+# Génère les Services : repérez le type et le nodePort de padel365-web
+helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml --show-only templates/services.yaml
+```
 
-</details>
+Rien n'est envoyé au cluster : `helm template` affiche seulement les manifestes calculés. `--show-only` limite la sortie à un seul template.
 
 Résultat attendu : `replicas: 2` pour l'API, vos deux images avec le tag `1.4.0`, et le Service en `NodePort` sur `30365`.
 
