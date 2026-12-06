@@ -906,6 +906,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#annexe-jenkinsfile-complet-en-cas-de-blocage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : Jenkinsfile complet, en cas de blocage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1400,6 +1411,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#annexe-jenkinsfile-complet-en-cas-de-blocage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : Jenkinsfile complet, en cas de blocage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1587,40 +1609,68 @@
 </ul>
 </div>
 <h3 id="etape-1-ajouter-les-etapes-build-et-tests">Étape 1 : Ajouter les étapes Build et Tests<a class="headerlink" href="#etape-1-ajouter-les-etapes-build-et-tests" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> ajoutez deux étapes après <code>Outils</code>.</p>
+<p><strong>À faire :</strong> ajoutez deux étapes après <code>Outils</code>, dans le bloc <code>stages</code>, en complétant les trois <code>???</code> de ce squelette.</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Build'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">      </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="n">always</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">junit</span><span class="w"> </span><span class="s1">'???'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="o">}</span>
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Étape</th>
+<th style="text-align: left;"><code>???</code></th>
 <th style="text-align: left;">Ce qu'il faut obtenir</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>Build</code></td>
+<td style="text-align: left;">dans <code>Build</code></td>
 <td style="text-align: left;">compiler et empaqueter l'API avec Maven, <strong>sans</strong> lancer les tests</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>Tests</code></td>
-<td style="text-align: left;">lancer <code>verify</code> ; publier les rapports <code>api/target/surefire-reports/*.xml</code> dans Jenkins, <strong>même si les tests échouent</strong></td>
+<td style="text-align: left;">dans <code>Tests</code></td>
+<td style="text-align: left;">lancer les tests avec Maven (<code>verify</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">dans <code>junit</code></td>
+<td style="text-align: left;">les rapports de tests : <code>api/target/surefire-reports/*.xml</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mot-clé</th>
+<th style="text-align: left;">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>dir('api') { … }</code></td>
+<td style="text-align: left;">exécute la commande dans le dossier <code>api</code> du dépôt</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>post { always { … } }</code></td>
+<td style="text-align: left;">s'exécute à la fin de l'étape, <strong>même si les tests échouent</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>junit '…'</code></td>
+<td style="text-align: left;">publie les rapports de tests dans Jenkins (page <strong>Tests</strong>)</td>
 </tr>
 </tbody>
 </table>
 <details class="tip">
-<summary><strong>Indice : travailler dans le dossier api</strong></summary>
-<p><code>dir('api') { … }</code> entoure les commandes d'une étape.</p>
-</details>
-<details class="tip">
 <summary><strong>Indice : les commandes Maven</strong></summary>
 <p><code>mvn -B package</code> et <code>mvn -B verify</code>. Les tests se sautent avec <code>-DskipTests</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : publier même en échec</strong></summary>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">post</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="o">???</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">junit</span><span class="w"> </span><span class="s1">'???'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="o">}</span>
-</span></code></pre></div>
-<p><code>post</code> se place dans l'étape, après <code>steps</code>. La condition « toujours » se dit <code>always</code>.</p>
 </details>
 <p><strong>À faire :</strong> commitez et poussez le <code>Jenkinsfile</code> enrichi.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -1645,14 +1695,18 @@
 <p>Vous allez simuler l'erreur d'un développeur : un test qui attend un mauvais résultat. La modification du code de test est fournie, elle tient en une commande.</p>
 <p><strong>À faire :</strong> introduisez la régression, vérifiez-la avec <code>git diff</code>, puis committez, poussez et observez le pipeline.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Fait attendre au test « victoire_en_deux_sets » la victoire de l'équipe B au lieu de A</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'/"6-4 6-3"/s/Equipe.A/Equipe.B/'</span><span class="w"> </span>api/src/test/java/fr/padel365/match/ScoreTest.java
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Ouvre le fichier de tests du score dans micro</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>micro<span class="w"> </span>api/src/test/java/fr/padel365/match/ScoreTest.java
+</span></code></pre></div>
+<p>Dans <code>micro</code> : <code>Ctrl+F</code>, tapez <code>6-4 6-3</code>, puis Entrée. Sur la ligne trouvée, remplacez <code>Equipe.A</code> par <code>Equipe.B</code> (une seule lettre change). Enregistrez (<code>Ctrl+S</code>) et quittez (<code>Ctrl+Q</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Affiche la modification : une seule ligne, une seule lettre</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>git<span class="w"> </span>diff
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu de <code>git diff</code></strong></summary>
 <p>Une seule ligne change, une seule lettre aussi :</p>
-<div class="language-diff highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gd">-        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.A);</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="gi">+        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.B);</span>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gd">-        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.A);</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="gi">+        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.B);</span>
 </span></code></pre></div>
 </details>
 <details class="tip">
@@ -1691,114 +1745,92 @@
 </ul>
 </div>
 <h3 id="etape-1-nommer-limage">Étape 1 : Nommer l'image<a class="headerlink" href="#etape-1-nommer-limage" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> ajoutez, après la ligne <code>agent</code>, un bloc <code>environment</code> qui définit :</p>
+<p><strong>À faire :</strong> ajoutez, juste après la ligne <code>agent</code>, le bloc <code>environment</code> ci-dessous, en remplaçant <code>&lt;prenom&gt;</code> par votre prénom. Il est fourni : il donne à l'image un nom unique.</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">  </span><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">REGISTRY_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"${env.PADEL365_REGISTRY_HOST}"</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">TAG</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"ci-&lt;prenom&gt;-${env.GIT_COMMIT.take(8)}"</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">IMAGE_API</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"${REGISTRY_HOST}/padel365/padel365/api:${TAG}"</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="o">}</span>
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Valeur</th>
+<th style="text-align: left;">Ce qu'elle contient</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>REGISTRY_HOST</code></td>
-<td style="text-align: left;">la variable d'environnement <code>PADEL365_REGISTRY_HOST</code>, réglée dans Jenkins par le formateur</td>
+<td style="text-align: left;">l'adresse du registre de l'usine, réglée dans Jenkins par le formateur</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>TAG</code></td>
-<td style="text-align: left;"><code>ci-&lt;prenom&gt;-</code> suivi des 8 premiers caractères du commit</td>
+<td style="text-align: left;"><code>ci-</code>, votre prénom, puis les 8 premiers caractères du commit, par exemple <code>ci-lea-3f9c2a1b</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>IMAGE_API</code></td>
-<td style="text-align: left;">le nom complet : registre, <code>padel365/padel365/api</code>, puis le tag</td>
+<td style="text-align: left;">le nom complet de l'image : registre, <code>padel365/padel365/api</code>, puis le tag</td>
 </tr>
 </tbody>
 </table>
-<details class="tip">
-<summary><strong>Indice : lire une variable de Jenkins</strong></summary>
-<p><code>env.NOM</code>, dans une chaîne à guillemets <strong>doubles</strong> : <code>"${env.NOM}"</code>. Le commit est <code>env.GIT_COMMIT</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : les 8 premiers caractères</strong></summary>
-<p><code>.take(8)</code> sur une chaîne.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : le squelette</strong></summary>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">REGISTRY_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"???"</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="n">TAG</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"ci-&lt;prenom&gt;-${???}"</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="n">IMAGE_API</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"${???}/padel365/padel365/api:${???}"</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="o">}</span>
-</span></code></pre></div>
-</details>
+<p>Ces trois variables sont utilisables dans toutes les étapes, sous la forme <code>$IMAGE_API</code>.</p>
 <h3 id="etape-2-construire-limage">Étape 2 : Construire l'image<a class="headerlink" href="#etape-2-construire-limage" title="Permanent link">&para;</a></h3>
 <p>Ajoutez une étape <code>Image</code> après <code>Tests</code>. Écrivez vous-même la commande : c'est celle de l'<a href="../02-conteneurisation-docker/">Atelier 02</a>, avec le nom <code>$IMAGE_API</code> et le dossier <code>api/</code>.</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : la commande de construction</strong></summary>
 <p><code>docker build -t &lt;nom de l'image&gt; &lt;dossier contenant le Dockerfile&gt;</code>. Avec des guillemets simples, <code>$IMAGE_API</code> est remplacée par le shell de l'agent, pas par Jenkins.</p>
 </details>
 <h3 id="etape-3-publier-limage">Étape 3 : Publier l'image<a class="headerlink" href="#etape-3-publier-limage" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> ajoutez l'étape <code>Publier</code>, puis un bloc final.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Où</th>
-<th style="text-align: left;">Ce qu'il faut obtenir</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Étape <code>Publier</code></td>
-<td style="text-align: left;">se connecter au registre avec le credential <code>registry</code> (type identifiant + mot de passe), puis publier l'image</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fin du pipeline</td>
-<td style="text-align: left;">en cas de <strong>succès</strong>, archiver <code>api/target/padel365-api.jar</code> ; <strong>toujours</strong>, se déconnecter du registre</td>
-</tr>
-</tbody>
-</table>
-<details class="tip">
-<summary><strong>Indice : utiliser un credential</strong></summary>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'???'</span><span class="o">,</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="o">}</span>
+<p><strong>À faire :</strong> ajoutez l'étape <code>Publier</code> après <code>Image</code>. Le bloc qui donne accès au registre est fourni : écrivez seulement la commande qui publie l'image.</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Publier'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span><span class="c1">// Récupère dans Jenkins le credential « registry » : identifiant dans U, mot de passe dans P</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">        </span><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'registry'</span><span class="o">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">            </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">          </span><span class="c1">// Se connecte au registre ; Jenkins masque le mot de passe dans le journal</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">          </span><span class="c1">// À ÉCRIRE : publier l'image $IMAGE_API</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
-</details>
 <details class="tip">
-<summary><strong>Indice : se connecter sans afficher le mot de passe</strong></summary>
-<p><code>echo $P | docker login &lt;registre&gt; -u &lt;identifiant&gt; --password-stdin</code>, entre guillemets <strong>simples</strong>.</p>
+<summary><strong>Indice : publier une image</strong></summary>
+<p><code>docker push &lt;nom de l'image&gt;</code>, comme à l'Atelier 02 (« Pour aller plus loin »).</p>
 </details>
-<details class="tip">
-<summary><strong>Indice : le bloc final</strong></summary>
-<p><code>post</code>, au même niveau que <code>stages</code>, avec <code>success { … }</code> et <code>always { … }</code>. Pour archiver : <code>archiveArtifacts '…'</code>.</p>
-</details>
-<div class="admonition warning">
-<p class="admonition-title"><strong>Les guillemets simples protègent le secret</strong></p>
-<p>Écrivez <code>sh 'echo $P | …'</code> avec des guillemets <strong>simples</strong> : c'est le shell qui lit <code>$P</code>, et Jenkins masque sa valeur dans le journal. Avec des guillemets doubles, Groovy insérerait le mot de passe en clair dans la commande, et Jenkins le signalerait comme une fuite possible.</p>
-</div>
+<p><strong>À faire :</strong> ajoutez enfin, après l'accolade qui ferme <code>stages</code>, ce bloc final, fourni.</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="w">  </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="c1">// En cas de succès : garde le JAR avec le build</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="n">success</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">archiveArtifacts</span><span class="w"> </span><span class="s1">'api/target/padel365-api.jar'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="c1">// Dans tous les cas : se déconnecte du registre</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="n">always</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker logout $REGISTRY_HOST'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="o">}</span>
+</span></code></pre></div>
+<p>Le mot de passe du registre n'est jamais écrit dans le <code>Jenkinsfile</code> : il reste dans Jenkins, qui le remplace par <code>****</code> dans le journal.</p>
 <p><strong>À faire :</strong> commitez et poussez le pipeline complet.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Commite le Jenkinsfile complet</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"ci: image et publication"</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Pousse : le pipeline construit et publie l'image</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>git<span class="w"> </span>push
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Commite le Jenkinsfile complet</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"ci: image et publication"</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Pousse : le pipeline construit et publie l'image</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>git<span class="w"> </span>push
 </span></code></pre></div>
 <h3 id="etape-4-verifier-limage-publiee">Étape 4 : Vérifier l'image publiée<a class="headerlink" href="#etape-4-verifier-limage-publiee" title="Permanent link">&para;</a></h3>
 <p>Dans le journal du build, relevez la ligne <code>docker push</code> et le tag publié. <strong>À faire :</strong> récupérez l'image publiée depuis <code>bootstrap</code>, comme le fera Kubernetes, et comparez son tag à votre dernier commit.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Se connecte au registre de l'usine (identifiant GitLab + jeton)</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Télécharge votre image depuis le registre</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>docker<span class="w"> </span>pull<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:ci-&lt;prenom&gt;-&lt;<span class="m">8</span><span class="w"> </span>premiers<span class="w"> </span>caractères<span class="w"> </span>du<span class="w"> </span>commit&gt;
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Affiche votre dernier commit : son identifiant complet est sur la ligne « commit »</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>git<span class="w"> </span>log<span class="w"> </span>-1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Se connecte au registre de l'usine (identifiant GitLab + jeton)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Télécharge votre image depuis le registre</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>docker<span class="w"> </span>pull<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:ci-&lt;prenom&gt;-&lt;<span class="m">8</span><span class="w"> </span>premiers<span class="w"> </span>caractères<span class="w"> </span>du<span class="w"> </span>commit&gt;
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Affiche votre dernier commit : son identifiant complet est sur la ligne « commit »</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>git<span class="w"> </span>log<span class="w"> </span>-1
 </span></code></pre></div>
 <p><code>docker login</code> demande votre identifiant GitLab et votre jeton (portées <code>read_registry</code> et <code>write_registry</code>).</p>
 <div class="admonition question">
@@ -1813,35 +1845,35 @@
 <h2 id="exercice-4-jenkins-github-actions-gitlab-ci">Exercice 4 : Jenkins, GitHub Actions, GitLab CI<a class="headerlink" href="#exercice-4-jenkins-github-actions-gitlab-ci" title="Permanent link">&para;</a></h2>
 <p>Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils :</p>
 <p><strong>Jenkins (<code>Jenkinsfile</code>)</strong></p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="o">}</span>
 </span></code></pre></div>
 <p><strong>GitHub Actions (<code>.github/workflows/ci.yml</code>)</strong></p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">push</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">jobs</span><span class="p">:</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">tests</span><span class="p">:</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-java@v4</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> distribution</span><span class="p">:</span><span class="w"> </span><span class="nv">temurin</span><span class="p p-Indicator">,</span><span class="nt"> java-version</span><span class="p">:</span><span class="w"> </span><span class="nv">21</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvn -B verify</span>
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">        </span><span class="nt">working-directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">push</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nt">jobs</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="nt">tests</span><span class="p">:</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-java@v4</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> distribution</span><span class="p">:</span><span class="w"> </span><span class="nv">temurin</span><span class="p p-Indicator">,</span><span class="nt"> java-version</span><span class="p">:</span><span class="w"> </span><span class="nv">21</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvn -B verify</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">        </span><span class="nt">working-directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api</span>
 </span></code></pre></div>
 <p><strong>GitLab CI (<code>.gitlab-ci.yml</code>)</strong></p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">tests</span><span class="p">:</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven:3.9-eclipse-temurin-21</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api &amp;&amp; mvn -B verify</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">tests</span><span class="p">:</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven:3.9-eclipse-temurin-21</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api &amp;&amp; mvn -B verify</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1904,17 +1936,6 @@
 <li>Votre équipe héberge déjà son code sur GitLab. Quel argument pour GitLab CI ? Et pour garder Jenkins ?</li>
 </ol>
 </div>
-<details class="tip">
-<summary><strong>Pour aller plus loin : l'image du frontend et les étapes en parallèle</strong></summary>
-<p>Ajoutez une variable <code>IMAGE_WEB</code> et construisez aussi l'image <code>web/</code>. Les deux constructions sont indépendantes : placez-les dans un bloc <code>parallel</code> à l'intérieur de l'étape <code>Image</code>, comme deux jobs GitHub Actions sans <code>needs:</code>.</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">      </span><span class="n">parallel</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">        </span><span class="n">stage</span><span class="o">(</span><span class="s1">'API'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $IMAGE_API api/'</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">        </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Web'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $IMAGE_WEB web/'</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">    </span><span class="o">}</span>
-</span></code></pre></div>
-</details>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1922,7 +1943,7 @@
 <li>Un <strong>webhook</strong> GitLab déclenche le pipeline à chaque push : compiler et tester ne dépend plus de la mémoire de chacun.</li>
 <li>Les étapes (<code>stage</code>) s'enchaînent dans l'ordre ; une étape qui échoue <strong>arrête</strong> la chaîne : un test cassé ne produit pas d'image.</li>
 <li>L'<strong>artefact</strong> publié (image, jar) porte un tag unique qui le relie à son commit.</li>
-<li>Les secrets restent dans Jenkins (<code>withCredentials</code>), jamais dans le <code>Jenkinsfile</code>, et passent au shell entre guillemets simples.</li>
+<li>Les secrets restent dans Jenkins (<code>withCredentials</code>), jamais dans le <code>Jenkinsfile</code>.</li>
 </ul>
 <p>Chaque push produit désormais une image testée et tracée. Reste un geste manuel en amont : les environnements de recette qui accueillent ces images sont encore montés à la main dans la console AWS, et divergent d'une fois sur l'autre. L'Atelier 05 les décrit en <strong>code</strong> avec OpenTofu et Ansible.</p>
 <hr />
@@ -1935,6 +1956,60 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>docker pull $REGISTRE/padel365/padel365/api:ci-&lt;prenom&gt;-&lt;commit&gt;</code> récupère votre image depuis <code>bootstrap</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez situer <code>agent</code>, <code>stage</code>, <code>when</code> et <code>withCredentials</code> par rapport à leurs équivalents GitHub Actions et GitLab CI.</li>
 </ul>
+<hr />
+<h2 id="annexe-jenkinsfile-complet-en-cas-de-blocage">Annexe : <code>Jenkinsfile</code> complet, en cas de blocage<a class="headerlink" href="#annexe-jenkinsfile-complet-en-cas-de-blocage" title="Permanent link">&para;</a></h2>
+<p>À n'utiliser que si vous restez bloqué après les indices. Remplacez <code>&lt;prenom&gt;</code> par votre prénom (deux endroits).</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">  </span><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="n">REGISTRY_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"${env.PADEL365_REGISTRY_HOST}"</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">    </span><span class="n">TAG</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"ci-&lt;prenom&gt;-${env.GIT_COMMIT.take(8)}"</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="n">IMAGE_API</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"${REGISTRY_HOST}/padel365/padel365/api:${TAG}"</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Outils'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">        </span><span class="n">echo</span><span class="w"> </span><span class="s2">"Pipeline de &lt;prenom&gt;, branche ${env.BRANCH_NAME}"</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'java -version &amp;&amp; mvn -v &amp;&amp; docker --version'</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Build'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B package -DskipTests'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-20-22"><a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-23"><a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-24"><a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-25"><a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-26"><a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">      </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-27"><a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a><span class="w">        </span><span class="n">always</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">junit</span><span class="w"> </span><span class="s1">'api/target/surefire-reports/*.xml'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-28"><a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-29"><a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-20-30"><a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-31"><a id="__codelineno-20-31" name="__codelineno-20-31" href="#__codelineno-20-31"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-32"><a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $IMAGE_API api/'</span>
+</span><span id="__span-20-33"><a id="__codelineno-20-33" name="__codelineno-20-33" href="#__codelineno-20-33"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-34"><a id="__codelineno-20-34" name="__codelineno-20-34" href="#__codelineno-20-34"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-20-35"><a id="__codelineno-20-35" name="__codelineno-20-35" href="#__codelineno-20-35"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Publier'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-36"><a id="__codelineno-20-36" name="__codelineno-20-36" href="#__codelineno-20-36"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-37"><a id="__codelineno-20-37" name="__codelineno-20-37" href="#__codelineno-20-37"></a><span class="w">        </span><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'registry'</span><span class="o">,</span>
+</span><span id="__span-20-38"><a id="__codelineno-20-38" name="__codelineno-20-38" href="#__codelineno-20-38"></a><span class="w">            </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-39"><a id="__codelineno-20-39" name="__codelineno-20-39" href="#__codelineno-20-39"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'</span>
+</span><span id="__span-20-40"><a id="__codelineno-20-40" name="__codelineno-20-40" href="#__codelineno-20-40"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker push $IMAGE_API'</span>
+</span><span id="__span-20-41"><a id="__codelineno-20-41" name="__codelineno-20-41" href="#__codelineno-20-41"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-20-42"><a id="__codelineno-20-42" name="__codelineno-20-42" href="#__codelineno-20-42"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-20-43"><a id="__codelineno-20-43" name="__codelineno-20-43" href="#__codelineno-20-43"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-20-44"><a id="__codelineno-20-44" name="__codelineno-20-44" href="#__codelineno-20-44"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-20-45"><a id="__codelineno-20-45" name="__codelineno-20-45" href="#__codelineno-20-45"></a>
+</span><span id="__span-20-46"><a id="__codelineno-20-46" name="__codelineno-20-46" href="#__codelineno-20-46"></a><span class="w">  </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-20-47"><a id="__codelineno-20-47" name="__codelineno-20-47" href="#__codelineno-20-47"></a><span class="w">    </span><span class="n">success</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">archiveArtifacts</span><span class="w"> </span><span class="s1">'api/target/padel365-api.jar'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-48"><a id="__codelineno-20-48" name="__codelineno-20-48" href="#__codelineno-20-48"></a><span class="w">    </span><span class="n">always</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker logout $REGISTRY_HOST'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-20-49"><a id="__codelineno-20-49" name="__codelineno-20-49" href="#__codelineno-20-49"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-20-50"><a id="__codelineno-20-50" name="__codelineno-20-50" href="#__codelineno-20-50"></a><span class="o">}</span>
+</span></code></pre></div>
 
 
 
