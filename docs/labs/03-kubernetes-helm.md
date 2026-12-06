@@ -265,11 +265,11 @@ readinessProbe:
 grep -c "???" templates/api-deployment.yaml
 # Vérifie la structure et la syntaxe du chart
 helm lint .
-# Génère le Deployment de l'API et filtre les répliques, l'image et la mémoire
-helm template padel365 . --show-only templates/api-deployment.yaml | grep -E "replicas:|image:|memory:"
+# Génère le seul Deployment de l'API, sans rien installer
+helm template padel365 . --show-only templates/api-deployment.yaml
 ```
 
-Résultat attendu : `1 chart(s) linted, 0 chart(s) failed`, puis `replicas: 1`, l'image `registry.usine.local/padel365/padel365/api:1.4.0` (adresse d'exemple du chart) et les mémoires `256Mi` / `512Mi`.
+Résultat attendu : `1 chart(s) linted, 0 chart(s) failed`, puis, dans le manifeste affiché, `replicas: 1`, l'image `registry.usine.local/padel365/padel365/api:1.4.0` (adresse d'exemple du chart) et les mémoires `256Mi` / `512Mi`.
 
 `helm template` remplit les templates et affiche les manifestes obtenus, **sans** contacter le cluster. Changez une valeur à la volée :
 
@@ -278,8 +278,8 @@ Résultat attendu : `1 chart(s) linted, 0 chart(s) failed`, puis `replicas: 1`, 
 **Terminal `bootstrap`**
 
 ```bash
-# Remplace une valeur à la volée avec --set, puis affiche le nombre de répliques
-helm template padel365 . --show-only templates/api-deployment.yaml --set api.replicas=4 | grep replicas:
+# Remplace une valeur à la volée avec --set : repérez la ligne replicas
+helm template padel365 . --show-only templates/api-deployment.yaml --set api.replicas=4
 ```
 
 <div class="admonition question" markdown>
@@ -369,8 +369,8 @@ Le registre de l'usine est **privé** : sans identifiants, chaque nœud se voit 
 ```bash
 # Crée le namespace de l'application (Helm le réutilisera)
 kubectl create namespace padel365-dev
-# Lit votre jeton GitLab sans l'afficher (collez-le, puis Entrée)
-read -rsp "Jeton GitLab : " JETON; echo
+# Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)
+read -s JETON
 # Enregistre vos identifiants du registre dans un Secret du namespace
 kubectl create secret docker-registry gitlab-registry -n padel365-dev   --docker-server=$REGISTRE --docker-username=<identifiant GitLab> --docker-password="$JETON"
 # Vérifie que le Secret existe et qu'il est du bon type
@@ -394,7 +394,7 @@ Résultat attendu : `secret/gitlab-registry created`, puis une ligne `gitlab-reg
 <details class="tip" markdown>
 <summary><strong>Indice : générer et filtrer</strong></summary>
 
-`helm template` accepte plusieurs `-f` : le dernier l'emporte. Filtrez avec `grep -E "mot1|mot2"`.
+`helm template` accepte plusieurs `-f` : le dernier l'emporte. La sortie est longue : `--show-only` n'affiche qu'un template (par exemple `templates/services.yaml`). Pour l'absence d'un objet, cherchez `kind: Ingress` en faisant défiler la sortie complète.
 
 </details>
 
@@ -461,21 +461,24 @@ Attendez que les 4 pods soient `Running` et `READY 1/1` (une à deux minutes : l
 helm list -n padel365-dev
 # Affiche les Services : le frontend est en NodePort 30365
 kubectl get svc -n padel365-dev
-# Ouvre en arrière-plan un tunnel du port 8080 de bootstrap vers le Service du frontend
-kubectl port-forward -n padel365-dev svc/padel365-web 8080:80 >/dev/null &
-# Laisse au tunnel le temps de s'ouvrir
-sleep 2
-# Demande la version déployée (le frontend relaie /api vers l'API)
-curl -s localhost:8080/api/version; echo
-# Affiche le début du classement : l'API lit bien la base
-curl -s localhost:8080/api/classement | head -c 200; echo
+# Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)
+kubectl get nodes -o wide
 ```
 
-Le `port-forward` reste actif en arrière-plan : il resservira à l'étape 4.
+**À faire :** rangez l'adresse interne d'un nœud dans la variable `NOEUD`, puis interrogez l'API à travers le NodePort du frontend.
 
-Résultat attendu : `{"application":"padel365-api","version":"1.4.0","commit":"1.4.0"}`, puis le début du classement (8 joueurs de démonstration).
+**Terminal `bootstrap`**
 
-Pour l'ouvrir dans votre navigateur : `http://<IP publique d'un nœud>:30365`. Les IP publiques des nœuds s'affichent avec la commande de l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Si le réseau de votre entreprise bloque les NodePorts, utilisez le secours par le port 80 de la même annexe (encadré « Secours ») avec la fin de commande `-n padel365-dev svc/padel365-web 80:80`.
+```bash
+# Remplacez 10.0.1.23 par une INTERNAL-IP affichée ci-dessus
+NOEUD=10.0.1.23
+# Demande la version déployée au frontend (NodePort 30365), qui relaie /api vers l'API
+curl $NOEUD:30365/api/version
+```
+
+Résultat attendu : `{"application":"padel365-api","version":"1.4.0","commit":"1.4.0"}`. La variable `NOEUD` resservira à l'étape 4 ; elle disparaît si vous fermez le terminal (refaites alors `NOEUD=…`).
+
+Pour l'ouvrir dans votre navigateur : `http://<IP publique d'un nœud>:30365`. Les IP publiques des nœuds se lisent dans la console AWS (**EC2** → **Instances**), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Si le réseau de votre entreprise bloque les NodePorts, utilisez le secours par le port 80 de la même annexe (encadré « Secours ») avec la fin de commande `-n padel365-dev svc/padel365-web 80:80`.
 
 ### Étape 3 : Supprimer un pod de l'API
 
@@ -490,13 +493,15 @@ Ouvrez un **deuxième** terminal `bootstrap` (nouvel onglet CloudShell, puis `ss
 kubectl get pods -n padel365-dev -l app=padel365-api -o wide --watch
 ```
 
-**À faire :** dans le premier terminal, supprimez **un** des deux pods de l'API, puis regardez le Deployment et son ReplicaSet.
+**À faire :** dans le premier terminal, supprimez **un** des deux pods de l'API (copiez son nom dans la colonne `NAME`), puis regardez le Deployment et son ReplicaSet.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Supprime le premier pod de l'API, sans attendre la fin de son arrêt
-kubectl delete -n padel365-dev --wait=false $(kubectl get pod -n padel365-dev -l app=padel365-api -o name | head -1)
+# Liste les pods de l'API
+kubectl get pods -n padel365-dev -l app=padel365-api
+# Supprime un pod : remplacez <nom-du-pod> par un nom affiché (la commande rend la main quand il est arrêté)
+kubectl delete pod -n padel365-dev <nom-du-pod>
 # Affiche le Deployment et le ReplicaSet qu'il pilote
 kubectl get deploy,rs -n padel365-dev -l app=padel365-api
 ```
@@ -526,10 +531,8 @@ helm history padel365 -n padel365-dev
 # Affiche les pods de l'API : anciens et nouveau
 kubectl get pods -n padel365-dev -l app=padel365-api
 # Vérifie que Padel365 répond toujours
-curl -s localhost:8080/api/version; echo
+curl $NOEUD:30365/api/version
 ```
-
-Si la dernière commande ne répond pas, le `port-forward` de l'étape 2 s'est arrêté : relancez ses lignes `kubectl port-forward … &` et `sleep 2`.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -590,13 +593,11 @@ kubectl get pods -n padel365-dev -o custom-columns='POD:.metadata.name,CPU:.spec
 
 À l'Atelier 06, c'est **Argo CD** qui déploiera Padel365 dans `padel365-dev`. Libérez le namespace :
 
-**À faire :** fermez le tunnel, désinstallez la release, regardez ce qui reste, puis supprimez le namespace.
+**À faire :** désinstallez la release, regardez ce qui reste, puis supprimez le namespace.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Ferme le tunnel ouvert à l'étape 2
-kill %1 2>/dev/null
 # Désinstalle la release et tous ses objets
 helm uninstall padel365 -n padel365-dev
 # Liste ce qui reste dans le namespace
@@ -633,7 +634,7 @@ Padel365 tourne désormais sur un cluster qui se répare tout seul. Reste un ges
 - [ ] `helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml` ne contient ni `ServiceMonitor` ni `Ingress`.
 - [ ] Avant la désinstallation, `helm list -n padel365-dev` affichait la release `padel365` à l'état `deployed`.
 - [ ] Avant la désinstallation, `kubectl get pods -n padel365-dev` montrait 2 pods `padel365-api`, 1 `padel365-web`, 1 `padel365-db-0`, tous `Running` et `1/1`.
-- [ ] `curl -s localhost:8080/api/version` (avec le `port-forward` de l'étape 2) renvoie la version `1.4.0`.
+- [ ] `curl $NOEUD:30365/api/version` renvoie la version `1.4.0`.
 - [ ] Après la livraison défectueuse, `helm rollback` a rétabli l'image `1.4.0` ; `helm history` affichait 3 révisions.
 - [ ] La release est désinstallée et le namespace `padel365-dev` supprimé.
 - [ ] Vous savez expliquer qui recrée un pod supprimé, et pourquoi les `requests` pèsent sur le coût du cluster.

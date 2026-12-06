@@ -66,17 +66,17 @@ ssh bootstrap
 **Terminal `bootstrap`**
 
 ```bash
-# Clone le dépôt s'il n'est pas déjà là
-[ -d ~/padel365 ] || git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
+# Clone Padel365 (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)
+git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
 # Entre dans le dépôt
 cd ~/padel365
-# Met de côté d'éventuels restes d'un atelier précédent
-git stash -u
 # Récupère les branches à jour
 git fetch origin
 # Se place sur la branche de départ
 git switch pratique-8.1-depart
 ```
+
+Si `git switch` refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (`rm -rf ~/padel365`), revenez dans votre dossier personnel (`cd ~`) et recommencez ce bloc.
 
 **À faire :** préparez le nom de votre image et connectez Docker au registre de l'usine.
 
@@ -125,8 +125,10 @@ Refaites `cd ~/padel365` et l'`export IMAGE=…`.
 ```bash
 # Adresse de SonarQube, enregistrée à l'Atelier 00
 export SONAR_HOST_URL=$SONAR_URL
-# Saisie masquée du jeton d'analyse
-read -rsp "Jeton SonarQube : " SONAR_TOKEN; echo; export SONAR_TOKEN
+# Range le jeton d'analyse dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)
+read -s SONAR_TOKEN
+# Rend le jeton visible pour le conteneur d'analyse
+export SONAR_TOKEN
 # Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict
 docker run --rm -e SONAR_HOST_URL -e SONAR_TOKEN -v "$PWD/api:/src" -v maven-cache:/root/.m2 -w /src \
   maven:3.9-eclipse-temurin-21 \
@@ -304,7 +306,7 @@ Trivy masque la valeur de la clé (`****`) : le rapport lui-même ne doit pas di
 
 ### Étape 1 : Générer le SBOM
 
-**À faire :** produisez l'inventaire de `$IMAGE` au format CycloneDX dans `sbom.cdx.json`. Puis, avec `jq`, répondez : combien de composants ? Contient-il `commons-text`, et en quelle version ?
+**À faire :** produisez l'inventaire de `$IMAGE` au format CycloneDX dans `sbom.cdx.json`. Puis ouvrez-le avec `micro` et répondez : contient-il `commons-text`, et en quelle version ?
 
 <details class="tip" markdown>
 <summary><strong>Indice : générer</strong></summary>
@@ -316,14 +318,12 @@ Toujours `trivy image`, avec `--format` et `-o`.
 <details class="tip" markdown>
 <summary><strong>Indice : interroger</strong></summary>
 
-Les composants sont dans le tableau `.components`. `length` compte ; `select(.name=="…")` filtre ; `.version` lit la version.
+Dans `micro`, `Ctrl+F` puis `commons-text` : la ligne `"version"` du même composant suit de près. `Ctrl+Q` pour quitter.
 
 </details>
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
-
-Le nombre de composants peut varier légèrement selon l'image.
 
 ![Terminal bootstrap : SBOM CycloneDX généré, 169 composants, commons-text en version 1.10.0](img/atelier07-sbom.png)
 
@@ -336,10 +336,17 @@ Le nombre de composants peut varier légèrement selon l'image.
 **Terminal `bootstrap`**
 
 ```bash
-# Publie l'image dans le registre de l'usine
+# Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…
 docker push $IMAGE
-# Référence par empreinte : registre/image@sha256:…
-export REF=$(docker inspect --format '{{index .RepoDigests 0}}' $IMAGE)
+```
+
+**À faire :** rangez la référence **par empreinte** de l'image dans la variable `REF` : l'adresse de l'image, `@`, puis l'empreinte copiée (sans le tag).
+
+**Terminal `bootstrap`**
+
+```bash
+# Remplacez sha256:… par l'empreinte affichée par docker push
+export REF=$REGISTRE/padel365/padel365/api@sha256:…
 # Affiche la référence
 echo $REF
 ```
@@ -349,8 +356,10 @@ echo $REF
 **Terminal `bootstrap`**
 
 ```bash
-# Saisie masquée du mot de passe de la clé, gardé pour les commandes suivantes
-read -rsp "Mot de passe de la clé : " COSIGN_PASSWORD; echo; export COSIGN_PASSWORD
+# Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)
+read -s COSIGN_PASSWORD
+# Le rend visible pour cosign, qui ne le redemandera pas
+export COSIGN_PASSWORD
 # Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)
 cosign generate-key-pair
 # Configuration sans journal public : rien n'est publié hors de l'usine
@@ -461,10 +470,8 @@ sh '''
 **Terminal `bootstrap`**
 
 ```bash
-# Étapes du pipeline de référence
-git show origin/main:Jenkinsfile | grep "stage("
-# Son étape Scan
-git show origin/main:Jenkinsfile | sed -n "/stage('Scan')/,/stage('Publier')/p"
+# Affiche le Jenkinsfile de référence : repérez les lignes stage(…), puis l'étape Scan
+git show origin/main:Jenkinsfile
 ```
 
 <div class="admonition question" markdown>
@@ -505,6 +512,6 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 
 - [ ] Le projet `padel365-<prenom>` existe dans SonarQube, avec un verdict de Quality Gate.
 - [ ] Le premier scan Trivy renvoie `1` et cite `CVE-2022-42889` ; après correction, elle a disparu.
-- [ ] `jq` affiche la version corrigée de `commons-text` dans le SBOM.
+- [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
 - [ ] `cosign verify` réussit sur l'empreinte signée et échoue (`no signatures found`) sur le tag remplacé.
 - [ ] Votre étape `Scan` est écrite, au bon endroit du `Jenkinsfile`.

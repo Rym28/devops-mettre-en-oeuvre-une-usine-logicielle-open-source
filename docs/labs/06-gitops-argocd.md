@@ -77,8 +77,8 @@ kubectl create namespace padel365-dev
 **Terminal `bootstrap`**
 
 ```bash
-# Saisie masquée de votre jeton GitLab
-read -rsp "Jeton GitLab : " JETON; echo
+# Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)
+read -s JETON
 # Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)
 kubectl create secret docker-registry gitlab-registry -n padel365-dev \
   --docker-server=$REGISTRE --docker-username=<votre identifiant GitLab> --docker-password="$JETON"
@@ -140,14 +140,19 @@ kubectl get svc argocd-server -n argocd
 **Terminal `bootstrap`**
 
 ```bash
-# Adresse privée d'un nœud du cluster
-NOEUD=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-# Mot de passe initial, généré par Argo CD et stocké dans un Secret
-MDP=$(kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d)
-# Connexion (--insecure : le certificat d'Argo CD est auto-signé)
-argocd login $NOEUD:30443 --username admin --password "$MDP" --insecure
-# Affiche le mot de passe, pour l'interface web
-echo "$MDP"
+# Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)
+kubectl get nodes -o wide
+# Affiche le mot de passe initial d'admin, généré par Argo CD : copiez-le
+argocd admin initial-password -n argocd
+```
+
+**Terminal `bootstrap`**
+
+```bash
+# Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée
+NOEUD=10.0.1.23
+# Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié
+argocd login $NOEUD:30443 --username admin --insecure
 ```
 
 Résultat attendu : `'admin:login' logged in successfully`.
@@ -159,12 +164,12 @@ Résultat attendu : `'admin:login' logged in successfully`.
 
 </details>
 
-Ouvrez aussi l'interface dans votre navigateur : `https://<IP publique d'un nœud>:30443`, identifiant `admin` (acceptez l'avertissement de certificat). Les IP publiques s'affichent avec la commande de l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.
+Ouvrez aussi l'interface dans votre navigateur : `https://<IP publique d'un nœud>:30443`, identifiant `admin`, même mot de passe (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (**EC2** → **Instances**), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.
 
 <details class="warning" markdown>
 <summary><strong>Nouveau terminal ?</strong></summary>
 
-Les variables `NOEUD` et `MDP` disparaissent avec le terminal : relancez le bloc ci-dessus.
+La variable `NOEUD` disparaît avec le terminal : refaites `NOEUD=…` avec la même adresse.
 
 </details>
 
@@ -270,8 +275,8 @@ Le dépôt est privé : Argo CD a besoin de vos accès en lecture.
 **Terminal `bootstrap`**
 
 ```bash
-# Saisie masquée du jeton (inutile si JETON est encore défini)
-read -rsp "Jeton GitLab : " JETON; echo
+# Range le jeton dans JETON, comme à l'étape 0 (inutile si JETON est encore défini)
+read -s JETON
 # Enregistre le dépôt et ses identifiants dans Argo CD
 argocd repo add "$GITLAB_URL/padel365/gitops.git" --username <votre identifiant GitLab> --password "$JETON"
 # La colonne STATUS doit afficher Successful
@@ -358,9 +363,7 @@ spec:
 ```bash
 # Crée l'objet Application
 kubectl apply -f ~/application.yaml
-# Laisse à Argo CD le temps de comparer
-sleep 10
-# Affiche l'état de l'application et de chaque objet
+# Affiche (si l'état est encore vide, attendez dix secondes et relancez) l'état de l'application et de chaque objet
 argocd app get padel365-<prenom>
 ```
 

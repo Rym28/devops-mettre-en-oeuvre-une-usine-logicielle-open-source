@@ -11,7 +11,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Environnement :** celui de l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md). Le Learner Lab est démarré (voyant vert), AWS CloudShell est ouvert en région `us-east-1`, et `ssh bootstrap` fonctionne. OpenTofu, Ansible, jq et l'AWS CLI y sont installés (installés par l'Atelier 00). Rien ne s'installe sur votre poste.
+* **Environnement :** celui de l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md). Le Learner Lab est démarré (voyant vert), AWS CloudShell est ouvert en région `us-east-1`, et `ssh bootstrap` fonctionne. OpenTofu, Ansible et l'AWS CLI y sont installés (installés par l'Atelier 00). Rien ne s'installe sur votre poste.
 * **Fournis par le formateur :** votre identifiant GitLab.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
@@ -80,12 +80,10 @@ Le prompt devient `ubuntu@bootstrap`.
 **Terminal `bootstrap`**
 
 ```bash
-# Clone Padel365, sauf si vous l'avez déjà fait dans un atelier précédent
-[ -d ~/padel365 ] || git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
+# Clone Padel365 (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)
+git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
 # Entre dans le dépôt
 cd ~/padel365
-# Met de côté d'éventuels restes d'un atelier précédent
-git stash -u
 # Récupère les branches à jour
 git fetch origin
 # Se place sur la branche de départ de l'atelier
@@ -94,7 +92,7 @@ git switch pratique-6.1-depart
 ls infra ansible
 ```
 
-Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe.
+Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Si `git switch` refuse de changer de branche à cause de fichiers modifiés, suivez « Repartez de zéro » ci-dessous.
 
 <details class="warning" markdown>
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
@@ -337,24 +335,43 @@ L'attribut est `public_ip`. `[*]` désigne tous les exemplaires d'une ressource 
 
 ### Étape 1 : Fournir les valeurs personnelles
 
-**À faire :** créez la clé SSH des machines, puis fournissez les trois valeurs qui ne vont pas dans Git. Notez votre passphrase.
+**À faire :** créez la clé SSH des machines et affichez les deux informations à recopier.
 
 **Terminal `bootstrap`**
 
 ```bash
 # Crée une paire de clés dédiée aux machines
 ssh-keygen -t ed25519 -f ~/.ssh/padel365 -N "" -C "padel365-<prenom>"
-# Clé publique à déposer
-export TF_VAR_cle_ssh_publique="$(cat ~/.ssh/padel365.pub)"
-# Adresse publique de bootstrap, seule autorisée en SSH
-export TF_VAR_cidr_admin="$(curl -s https://checkip.amazonaws.com)/32"
-# Passphrase de l'état, 16 caractères au moins, saisie masquée
-read -rsp "Passphrase : " TF_VAR_passphrase_etat; echo; export TF_VAR_passphrase_etat
-# Garde l'état sur bootstrap au lieu du GitLab partagé (atelier uniquement)
-printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
+# Affiche la clé publique (une ligne qui commence par ssh-ed25519)
+cat ~/.ssh/padel365.pub
+# Affiche l'adresse publique de bootstrap
+curl https://checkip.amazonaws.com
 ```
 
-*Nouveau terminal : refaites `cd ~/padel365/infra` et ces exports, sauf `ssh-keygen`.*
+**À faire :** fournissez à OpenTofu les trois valeurs qui ne vont pas dans Git, sous forme de variables `TF_VAR_…`. Notez votre passphrase.
+
+**Terminal `bootstrap`**
+
+```bash
+# Clé publique à déposer : collez la ligne ssh-ed25519 entre les guillemets
+export TF_VAR_cle_ssh_publique="ssh-ed25519 AAAA… padel365-<prenom>"
+# Seule adresse autorisée en SSH : l'adresse de bootstrap suivie de /32
+export TF_VAR_cidr_admin="<adresse affichée>/32"
+# Passphrase de l'état, 16 caractères au moins : tapez-la puis Entrée (rien ne s'affiche, c'est voulu)
+read -s TF_VAR_passphrase_etat
+# Rend la passphrase visible pour OpenTofu
+export TF_VAR_passphrase_etat
+```
+
+**À faire :** pour l'atelier, gardez l'état sur `bootstrap` au lieu du GitLab partagé : créez `backend_override.tf` (`micro backend_override.tf`) avec ce contenu.
+
+```hcl
+terraform {
+  backend "local" {}
+}
+```
+
+*Nouveau terminal : refaites `cd ~/padel365/infra` et les trois variables `TF_VAR_…`.*
 
 ### Étape 2 : De l'initialisation à l'application
 
@@ -431,17 +448,15 @@ Le premier plan ne change rien ; le second n'**ajoute** que `aws_instance.node[2
 **Terminal `bootstrap`**
 
 ```bash
-# Nom et centre de coût de vos machines en marche
-aws ec2 describe-instances --region us-east-1 \
-  --filters Name=tag:projet,Values=padel365 Name=instance-state-name,Values=running \
-  --query "Reservations[].Instances[].{Nom:Tags[?Key=='Name']|[0].Value,CentreCout:Tags[?Key=='centre_cout']|[0].Value}" --output table
+# Affiche, sous forme de tableau, l'étiquette centre_cout de vos machines
+aws ec2 describe-tags --region us-east-1 --filters Name=key,Values=centre_cout --output table
 ```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Vous n'avez pas écrit `centre_cout` dans `aws_instance`. D'où vient-elle ?
-2. Que contient `terraform.tfstate` (`jq -c keys terraform.tfstate`) ? Pourquoi est-il chiffré ?
+2. Que contient `terraform.tfstate` (`cat terraform.tfstate`) ? Pourquoi est-il chiffré ?
 
 </div>
 
@@ -466,12 +481,12 @@ aws ec2 describe-instances --region us-east-1 \
 
 ### Étape 1 : L'inventaire
 
-**À faire :** dans `~/padel365/ansible`, produisez un fichier `inventaire` contenant un groupe `nodes` et vos deux IP, **sans les recopier à la main**. Puis testez la connexion à toutes les machines.
+**À faire :** dans `~/padel365/ansible`, écrivez avec `micro` un fichier `inventaire` contenant un groupe `nodes` et vos deux IP. Puis testez la connexion à toutes les machines.
 
 <details class="tip" markdown>
-<summary><strong>Indice : partir de la sortie OpenTofu</strong></summary>
+<summary><strong>Indice : les IP et le format</strong></summary>
 
-`tofu -chdir=../infra output -json ips` affiche une liste JSON ; `jq -r '.[]'` la transforme en lignes. `{ commande1; commande2; } > fichier` écrit les deux résultats.
+`tofu -chdir=../infra output ips` affiche vos IP. Un inventaire, c'est le nom du groupe entre crochets (`[nodes]`), puis une IP par ligne.
 
 </details>
 

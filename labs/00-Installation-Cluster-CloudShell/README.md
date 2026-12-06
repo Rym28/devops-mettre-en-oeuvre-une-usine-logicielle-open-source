@@ -228,36 +228,27 @@ Résultat attendu : `Destroy complete!` (le cluster), puis `bootstrap supprimée
 
 Les ateliers 03, 06 et 08 vous y renvoient. Les NodePorts du cluster (`30000-32767`) sont ouverts sur Internet. Affichez les IP publiques des nœuds :
 
-**À faire :** relevez les adresses publiques des nœuds.
-
-**AWS CloudShell**
-
-```bash
-# Nom et IP publique de chaque nœud en marche, en tableau
-aws ec2 describe-instances --filters Name=tag:Name,Values=k8s-control,k8s-worker-1,k8s-worker-2 Name=instance-state-name,Values=running --query "Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,PublicIpAddress]" --output table
-```
+**À faire :** relevez les adresses publiques des nœuds dans la console AWS : **EC2** → **Instances**, colonne **Adresse IPv4 publique** des lignes `k8s-control`, `k8s-worker-1` et `k8s-worker-2`.
 
 Une application exposée par un NodePort s'ouvre ensuite à l'adresse `http://<IP publique d'un nœud>:<NodePort>`. Les ateliers indiquent le NodePort à utiliser.
 
 <details class="tip" markdown>
 <summary><strong>Secours : le réseau de l'entreprise bloque les NodePorts</strong></summary>
 
-Vérifiez d'abord, depuis CloudShell, que l'application répond : `curl -s -o /dev/null -w "%{http_code}\n" http://<IP publique d'un nœud>:<NodePort>` doit afficher `200`. Si c'est le cas, c'est votre réseau qui bloque les ports `30000-32767` : faites passer l'application par le port **80** de `bootstrap`.
+Vérifiez d'abord, depuis CloudShell, que l'application répond : `curl http://<IP publique d'un nœud>:<NodePort>` doit afficher une page (du HTML). Si c'est le cas, c'est votre réseau qui bloque les ports `30000-32767` : faites passer l'application par le port **80** de `bootstrap`.
 
-1. Ouvrez le port 80 de `bootstrap` (une seule fois) et affichez son adresse :
+1. Ouvrez le port 80 de `bootstrap` (une seule fois) :
 
-    **À faire :** ouvrez le port et relevez l'adresse.
+    **À faire :** ouvrez le port, puis relevez l'adresse de `bootstrap` dans la console (**EC2** → **Instances**, colonne **Adresse IPv4 publique**).
 
     **AWS CloudShell**
 
     ```bash
     # Ouvre le port 80 de bootstrap
     aws ec2 authorize-security-group-ingress --group-name bootstrap-sg --protocol tcp --port 80 --cidr 0.0.0.0/0
-    # Adresse publique de bootstrap
-    aws ec2 describe-instances --filters Name=tag:Name,Values=bootstrap Name=instance-state-name,Values=running --query "Reservations[0].Instances[0].PublicIpAddress" --output text
     ```
 
-    Si la première commande répond `InvalidPermission.Duplicate`, le port est déjà ouvert : continuez.
+    Si la commande répond `InvalidPermission.Duplicate`, le port est déjà ouvert : continuez.
 
 2. Dans le **Terminal `bootstrap`**, ouvrez un tunnel vers le Service, et laissez le terminal ouvert. Pour le frontend Padel365 :
 

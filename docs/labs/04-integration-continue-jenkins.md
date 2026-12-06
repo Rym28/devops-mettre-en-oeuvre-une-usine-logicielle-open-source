@@ -432,8 +432,8 @@ Dans le journal du build, relevez la ligne `docker push` et le tag publié. **À
 docker login $REGISTRE
 # Télécharge votre image depuis le registre
 docker pull $REGISTRE/padel365/padel365/api:ci-<prenom>-<8 premiers caractères du commit>
-# Affiche l'identifiant complet de votre dernier commit
-git log -1 --format=%H
+# Affiche votre dernier commit : son identifiant complet est sur la ligne « commit »
+git log -1
 ```
 
 `docker login` demande votre identifiant GitLab et votre jeton (portées `read_registry` et `write_registry`).
