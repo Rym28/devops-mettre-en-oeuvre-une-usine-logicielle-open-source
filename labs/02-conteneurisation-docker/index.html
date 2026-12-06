@@ -2010,10 +2010,10 @@
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>Dans <code>compose.yaml</code>, l'API se connecte à <code>db:5432</code>. Comment le nom <code>db</code> est-il résolu ?</li>
-<li>La requête <code>/api/version</code> arrive sur le port 8080, celui du <strong>frontend</strong>. Qui la relaie jusqu'à l'API ?</li>
-<li>La valeur <code>commit</code> vaut <code>local</code> : dans <code>compose.yaml</code>, d'où vient cette valeur par défaut ? Quand la chaîne d'intégration y mettra le vrai commit Git, à quoi cela servira-t-il sur un cluster ?</li>
-<li>Sous quel utilisateur tourne l'API ? Et l'image <code>simple</code>, dont le Dockerfile n'a pas d'instruction <code>USER</code> ? Pourquoi est-ce important si l'application est compromise ?</li>
+<li>Dans <code>compose.yaml</code>, l'API se connecte à <code>db:5432</code>. Que désigne <code>db</code> ?</li>
+<li>Vous avez interrogé le port 8080, celui du frontend. Quel service a fourni la réponse ?</li>
+<li>Cherchez <code>GIT_COMMIT</code> dans <code>compose.yaml</code> : pourquoi <code>commit</code> vaut-il <code>local</code> ?</li>
+<li>Sous quel utilisateur tourne l'API : root ou non ?</li>
 </ol>
 </div>
 <h3 id="etape-3-verifier-la-persistance-des-donnees">Étape 3 : Vérifier la persistance des données<a class="headerlink" href="#etape-3-verifier-la-persistance-des-donnees" title="Permanent link">&para;</a></h3>
