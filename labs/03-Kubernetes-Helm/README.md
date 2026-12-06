@@ -220,18 +220,7 @@ Remplacez chaque `???` :
 | `image` | l'image complète de l'API, par la fonction `padel365.image` |
 | port du conteneur | nommé `http`, 8080 |
 | `SPRING_DATASOURCE_USERNAME` | l'utilisateur de la base, lu dans les valeurs, entre guillemets |
-| `readinessProbe`, `livenessProbe` | **fournies** : remplacez ces deux lignes par le bloc ci-dessous |
 | `resources` | tout le bloc de l'API, recopié depuis les valeurs |
-
-Les deux lignes `readinessProbe: ???` et `livenessProbe: ???` se remplacent par ce bloc, réglé par l'équipe de développement (gardez ses 10 espaces en début de ligne, comme `startupProbe` juste au-dessus) :
-
-```yaml
-          readinessProbe:
-            httpGet: { path: /actuator/health/readiness, port: http }
-            periodSeconds: 5
-          livenessProbe:
-            httpGet: { path: /actuator/health/liveness, port: http }
-```
 
 <details class="tip" markdown>
 <summary><strong>Indice : trois expressions ont un modèle</strong></summary>
