@@ -536,8 +536,7 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 
 1. Dans `compose.yaml`, l'API se connecte à `db:5432`. Que désigne `db` ?
 2. Vous avez interrogé le port 8080, celui du frontend. Quel service a fourni la réponse ?
-3. Cherchez `GIT_COMMIT` dans `compose.yaml` : pourquoi `commit` vaut-il `local` ?
-4. Sous quel utilisateur tourne l'API : root ou non ?
+3. Sous quel utilisateur tourne l'API : root ou non ?
 
 </div>
 
