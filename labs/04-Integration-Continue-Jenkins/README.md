@@ -139,7 +139,23 @@ git commit -m "ci: pipeline minimal"
 git push -u origin feature/ci-<prenom>
 ```
 
-Ouvrez Jenkins dans votre navigateur, puis le job **`padel365`**. En quelques secondes, votre branche `feature/ci-<prenom>` y apparaît et un premier build démarre. Ouvrez ce build, puis son journal (**Console Output**).
+**À faire :** ouvrez Jenkins dans votre navigateur (adresse : `echo $JENKINS_URL`) et connectez-vous avec votre identifiant Jenkins. Puis suivez votre build, en quatre clics.
+
+1. Sur le tableau de bord, cliquez sur le job **`padel365`**.
+
+    ![Écran du stagiaire, tableau de bord Jenkins : le job padel365, encadré en rouge](img/atelier04-jenkins-tableau.png)
+
+2. En quelques secondes, votre branche `feature/ci-<prenom>` apparaît dans la liste (les branches barrées sont d'anciennes branches supprimées). Cliquez sur votre branche.
+
+    ![Écran du stagiaire, job padel365 : la liste des branches, feature/ci-testeur encadrée en rouge, avec son build #1 réussi](img/atelier04-jenkins-branches.png)
+
+3. Dans le cadre **Builds**, à gauche, cliquez sur le build **#1** (un rond vert : réussi ; une croix rouge : en échec).
+
+    ![Écran du stagiaire, page de la branche feature/ci-testeur : le build #1, encadré en rouge, dans le cadre Builds](img/atelier04-jenkins-build.png)
+
+4. Cliquez sur **Console Output** : c'est le journal complet du build.
+
+    ![Écran du stagiaire, page du build #1 : le lien Console Output, encadré en rouge, dans le menu de gauche](img/atelier04-jenkins-build-console.png)
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
