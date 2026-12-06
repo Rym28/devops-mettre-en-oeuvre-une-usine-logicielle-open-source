@@ -505,7 +505,7 @@ cp .env.example .env
 docker compose up -d --build
 # Affiche l'état des services (relancez-la tant que l'API est en « health: starting »)
 docker compose ps
-# Interroge l'API à travers le frontend (port 8080) : nom, version et commit
+# Interroge l'API à travers le frontend (port 8080) : nom et version de l'application
 curl localhost:8080/api/version
 # Exécute la commande id DANS le conteneur api qui tourne : affiche l'utilisateur de l'application
 docker compose exec api id
@@ -522,11 +522,11 @@ padel365-api-1   padel365/api:dev     api       Up (healthy)
 padel365-db-1    postgres:17-alpine   db        Up (healthy)
 padel365-web-1   padel365/web:dev     web       Up (healthy)
 
-{"application":"padel365-api","version":"1.4.0","commit":"inconnu"}
+{"application":"padel365-api","version":"1.4.0",…}
 uid=10001(app) gid=10001(app) groups=10001(app)
 ```
 
-(colonnes abrégées ; la réponse de `curl` s'affiche sans retour à la ligne, juste avant l'invite)
+(colonnes et réponse abrégées : seuls le nom et la version comptent ici ; la réponse de `curl` s'affiche sans retour à la ligne, juste avant l'invite)
 
 </details>
 
