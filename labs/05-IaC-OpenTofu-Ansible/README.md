@@ -52,7 +52,7 @@ AWS CloudShell -> ssh bootstrap -> tofu apply          -> VPC + 2 instances pade
 * **C'est vous qui écrivez le code.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord, ouvrez le premier indice seulement ensuite.
 * Quand une commande a déjà été vue, elle n'est plus donnée : retrouvez-la dans le cours, ou avec `tofu --help` et `ansible-doc <module>`.
 * Remplacez partout `<prenom>` par votre prénom en minuscules, sans accent (exemple : `lea`).
-* Pour modifier un fichier sur `bootstrap` : `nano fichier`, puis `Ctrl+O` et `Entrée` pour enregistrer, `Ctrl+X` pour quitter. Dans CloudShell, collez avec `Ctrl+Maj+V`.
+* Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
 </div>
 

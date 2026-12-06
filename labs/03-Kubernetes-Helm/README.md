@@ -54,7 +54,7 @@ helm upgrade --install  ->  Deployment padel365-api (2 répliques) + Service
 * Les encadrés rouges **« À vous de répondre »** contiennent les questions : notez vos réponses, elles sont reprises en fin d'atelier.
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
 * Les encadrés **« Indice »** sont repliés : ouvrez-les seulement si vous bloquez.
-* Pour modifier un fichier sur `bootstrap` : `nano fichier`, puis `Ctrl+O` et `Entrée` pour enregistrer, `Ctrl+X` pour quitter. Dans CloudShell, collez avec `Ctrl+Maj+V`.
+* Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
 </div>
 
@@ -210,7 +210,7 @@ grep -n "{{" templates/web-deployment.yaml
 
 ```bash
 # Ouvre le template de l'API dans l'éditeur
-nano templates/api-deployment.yaml
+micro templates/api-deployment.yaml
 ```
 
 Remplacez chaque `???` :

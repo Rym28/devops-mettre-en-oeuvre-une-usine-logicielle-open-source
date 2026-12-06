@@ -276,6 +276,94 @@ Vérifiez d'abord, depuis CloudShell, que l'application répond : `curl -s -o /d
 
 ---
 
+## Annexe : modifier les fichiers de `bootstrap`
+
+### L'éditeur des ateliers : `micro`
+
+Les ateliers modifient des fichiers sur `bootstrap` avec **`micro`**, un éditeur dans le terminal qui reprend les raccourcis de Windows. Il est installé avec votre environnement.
+
+**Terminal `bootstrap`**
+
+```bash
+# Ouvre (ou crée) un fichier dans micro
+micro essai.txt
+```
+
+| Action | Raccourci |
+| :--- | :--- |
+| Enregistrer | `Ctrl+S` |
+| Quitter | `Ctrl+Q` |
+| Copier, couper, coller (dans micro) | `Ctrl+C`, `Ctrl+X`, `Ctrl+V` |
+| Coller un texte copié dans le navigateur | `Ctrl+Maj+V` (ou clic droit → **Coller**) |
+| Chercher | `Ctrl+F` |
+| Annuler | `Ctrl+Z` |
+
+La souris sélectionne du texte et place le curseur. Si `micro` est introuvable (environnement créé avant son ajout) : `sudo apt-get install -y micro`.
+
+### Facultatif : VS Code sur votre poste
+
+Si vous pouvez installer **Visual Studio Code** sur votre poste, il peut ouvrir directement les fichiers de `bootstrap`, avec un terminal intégré. C'est un confort, pas une obligation : tous les ateliers se font avec CloudShell et `micro`.
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Avant de commencer</strong></p>
+
+* Il faut avoir le droit d'installer VS Code et une extension sur votre poste.
+* Votre réseau doit laisser sortir le **port 22** (SSH). Beaucoup de réseaux d'entreprise le bloquent : si la connexion de l'étape 5 échoue (`Connection timed out`), restez sur CloudShell et `micro`.
+* La clé privée créée à l'étape 2 reste sur votre poste : ne la copiez nulle part et ne la versionnez jamais.
+
+</div>
+
+**Étape 1 : installer l'extension.** Dans VS Code, ouvrez les extensions (`Ctrl+Maj+X`), cherchez **Remote - SSH** (éditeur : Microsoft), puis cliquez sur **Install**.
+
+**Étape 2 : créer une clé SSH sur votre poste.**
+
+**Terminal PowerShell, sur votre poste** (sous macOS ou Linux : le Terminal, avec `mkdir -p ~/.ssh` en première ligne)
+
+```powershell
+# Crée le dossier des clés s'il n'existe pas
+mkdir -Force $HOME/.ssh
+# Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)
+ssh-keygen -t ed25519 -f "$HOME/.ssh/bootstrap_poste"
+# Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)
+cat "$HOME/.ssh/bootstrap_poste.pub"
+```
+
+**Étape 3 : autoriser cette clé sur `bootstrap`.** Remplacez `COLLEZ-ICI-LA-CLÉ` par la ligne copiée, en gardant les apostrophes.
+
+**AWS CloudShell**
+
+```bash
+# Ajoute votre clé publique à la liste des clés autorisées sur bootstrap
+ssh bootstrap "echo 'COLLEZ-ICI-LA-CLÉ' >> ~/.ssh/authorized_keys"
+# Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la
+grep -A1 "^Host bootstrap" ~/.ssh/config
+```
+
+**Étape 4 : déclarer `bootstrap` dans VS Code.** Appuyez sur `F1`, tapez **Remote-SSH: Open SSH Configuration File**, choisissez le fichier de votre dossier personnel (`C:\Users\<vous>\.ssh\config` sous Windows), ajoutez ces lignes, puis enregistrez :
+
+```text
+Host bootstrap
+  HostName <adresse IP notée à l'étape 3>
+  User ubuntu
+  IdentityFile ~/.ssh/bootstrap_poste
+```
+
+**Étape 5 : se connecter.** `F1` → **Remote-SSH: Connect to Host** → `bootstrap` → plateforme **Linux** → **Continue** (empreinte du serveur). VS Code s'installe sur `bootstrap` à la première connexion (une minute).
+
+* **File → Open Folder** → `/home/ubuntu/padel365` : l'explorateur affiche les fichiers du dépôt ;
+* **Terminal → New Terminal** : un terminal sur `bootstrap`, utilisable pour tous les blocs **Terminal `bootstrap`** des ateliers.
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+En bas à gauche, VS Code affiche **SSH: bootstrap**, et l'invite du terminal intégré est `ubuntu@bootstrap`.
+
+</details>
+
+L'adresse de `bootstrap` est fixe : la configuration reste valable toute la formation. Le soir, quand `bootstrap` est arrêté, VS Code perd la connexion ; le matin, une fois l'environnement redémarré (« Le matin : tout redémarrer »), reconnectez-vous par l'étape 5.
+
+---
+
 ## À retenir
 
 * Tout se passe dans le navigateur : **CloudShell** → `ssh bootstrap` → le cluster. Votre poste n'a besoin de rien.

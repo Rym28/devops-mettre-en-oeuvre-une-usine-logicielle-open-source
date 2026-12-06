@@ -43,7 +43,7 @@ git push ─► GitLab ─(webhook)─► Jenkins ─► Build ─► Tests ─�
 * Les encadrés **« Indice »** sont repliés : ouvrez-les seulement si vous bloquez.
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
 * Remplacez partout `<prenom>` par votre prénom en minuscules, sans accent (exemple : `lea`).
-* Pour modifier un fichier sur `bootstrap` : `nano fichier`, puis `Ctrl+O` et `Entrée` pour enregistrer, `Ctrl+X` pour quitter. Dans CloudShell, collez avec `Ctrl+Maj+V`.
+* Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
 </div>
 
@@ -99,7 +99,7 @@ Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de
 
 ```bash
 # Crée et ouvre le fichier Jenkinsfile
-nano Jenkinsfile
+micro Jenkinsfile
 ```
 
 ```groovy

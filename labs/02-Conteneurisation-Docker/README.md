@@ -42,7 +42,7 @@ compose.yaml ── web  (React + Nginx, port 8080) ──/api──> api (Sprin
 * Les encadrés **« Indice »** donnent une **piste** (une option, une page d'aide, une question à se poser), jamais la réponse. Cherchez d'abord.
 * Les encadrés **« Indice »** sont repliés : ouvrez-les seulement si vous bloquez.
 * Les encadrés **« Résultat attendu »** montrent ce que votre terminal doit afficher : ouvrez-les **après** avoir lancé les commandes.
-* Pour modifier un fichier sur `bootstrap` : `nano fichier`, puis `Ctrl+O` et `Entrée` pour enregistrer, `Ctrl+X` pour quitter. Dans CloudShell, collez avec `Ctrl+Maj+V`.
+* Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
 </div>
 
@@ -82,7 +82,7 @@ git switch pratique-3.1-depart
 ls -a api
 ```
 
-Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dossier `api` ne contient que `Dockerfile.simple`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
+Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dossier `api` contient `Dockerfile.simple`, `.dockerignore`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
 
 <details class="warning" markdown>
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
@@ -227,18 +227,15 @@ padel365/api   simple   1.13GB
 
 Le multi-stage met **deux** étapes dans un seul Dockerfile : la première construit le JAR (la cuisine), la seconde part d'une image légère et n'y copie que le JAR (le plat).
 
-Avant de construire, `docker build` envoie tout le dossier `api` au moteur Docker : c'est le **contexte de construction**. Le fichier `api/.dockerignore` dit ce qu'il ne faut pas envoyer, à raison d'un motif par ligne.
+Avant de construire, `docker build` envoie tout le dossier `api` au moteur Docker : c'est le **contexte de construction**. Le fichier `api/.dockerignore`, déjà présent dans la branche, dit ce qu'il ne faut pas envoyer, à raison d'un motif par ligne.
 
-**À faire :** créez `api/.dockerignore` (`nano api/.dockerignore`) et collez-y ce contenu, fourni prêt.
+**À faire :** affichez-le.
 
-```text
-target/
-.git
-.idea
-*.iml
-.vscode
-.env
-Dockerfile*
+**Terminal `bootstrap`**
+
+```bash
+# Affiche la liste de ce que Docker ne doit pas recevoir
+cat api/.dockerignore
 ```
 
 Ligne par ligne, il exclut :
@@ -251,7 +248,7 @@ Ligne par ligne, il exclut :
 
 Un motif s'écrit comme dans un `.gitignore` : un nom (`.idea`), un dossier suivi de `/`, ou un joker `*` qui remplace n'importe quelle suite de caractères.
 
-**À faire :** créez `api/Dockerfile` (`nano api/Dockerfile`) : collez-y le squelette ci-dessous. Remplacez chaque `???`, puis remplacez chaque ligne `# À ÉCRIRE` par **une instruction** Docker. Tout ce qui concerne Java est déjà écrit.
+**À faire :** créez `api/Dockerfile` (`micro api/Dockerfile`) : collez-y le squelette ci-dessous. Remplacez chaque `???`, puis remplacez chaque ligne `# À ÉCRIRE` par **une instruction** Docker. Tout ce qui concerne Java est déjà écrit.
 
 ```dockerfile
 # --- Étape 1 : construction (la cuisine : Maven + JDK) ---
@@ -447,7 +444,7 @@ cat .env.example
 cp .env.example .env
 ```
 
-**À faire :** ouvrez `compose.yaml` (`nano compose.yaml`) et collez le squelette ci-dessous **entre** le service `db` et la clé `volumes:`, en gardant son indentation (deux espaces avant `api:` et `web:`). Remplacez ensuite chaque `???` en suivant les spécifications.
+**À faire :** ouvrez `compose.yaml` (`micro compose.yaml`) et collez le squelette ci-dessous **entre** le service `db` et la clé `volumes:`, en gardant son indentation (deux espaces avant `api:` et `web:`). Remplacez ensuite chaque `???` en suivant les spécifications.
 
 ```yaml
   api:

@@ -5,7 +5,7 @@
 # À lancer sur bootstrap, en utilisateur ubuntu (sudo sans mot de passe) :
 #   curl -fsSL https://raw.githubusercontent.com/Rym28/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/main/labs/00-Installation-Cluster-CloudShell/scripts/outils-devops.sh | bash
 #
-# Installe : OpenTofu, Ansible, jq, Trivy, Cosign, k6, CLI Argo CD
+# Installe : OpenTofu, Ansible, jq, micro (éditeur), Trivy, Cosign, k6, CLI Argo CD
 # (en plus de Docker, kubectl, Helm, Terraform et AWS CLI installés par le lanceur).
 # Remplace le dépôt ~/formation (formation Kubernetes) par celui de cette formation,
 # en conservant le cluster : l'ancien dépôt, qui contient l'état Terraform du cluster
@@ -55,9 +55,9 @@ trap 'rm -rf "$TMP"' EXIT
 export DEBIAN_FRONTEND=noninteractive
 
 # ------------------------------------------------------------------------------
-etape "1/7 Paquets Ubuntu : Ansible, jq, git, unzip"
+etape "1/7 Paquets Ubuntu : Ansible, jq, git, unzip, micro"
 # ------------------------------------------------------------------------------
-if sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q ansible jq git unzip >/dev/null; then
+if sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q ansible jq git unzip micro >/dev/null; then
   ok "$(ansible --version | head -1), $(jq --version)"
 else
   echec "Ansible/jq" "apt-get install ansible jq a échoué"

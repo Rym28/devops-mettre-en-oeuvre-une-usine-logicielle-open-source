@@ -44,7 +44,7 @@ Vous -> git push -> dépôt gitops  <- Argo CD (dans le cluster) compare et appl
 * Remplacez `<prenom>` par votre prénom en minuscules, sans accent, et, **dans les fichiers YAML**, `<registre>` par l'adresse affichée par `echo $REGISTRE` et l'URL du dépôt par celle qu'affiche `echo $GITLAB_URL/padel365/gitops.git` (un fichier YAML ne remplace pas les variables).
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
 * Répondez aux encadrés rouges avant d'ouvrir les encadrés « Résultat attendu ».
-* Dans `nano` : `Ctrl+O` puis `Entrée` pour enregistrer, `Ctrl+X` pour quitter.
+* Dans `micro` : `Ctrl+S` pour enregistrer, `Ctrl+Q` pour quitter.
 
 </div>
 
@@ -198,7 +198,7 @@ git config user.name
 # Crée votre dossier
 mkdir -p envs/<prenom>
 # Ouvre votre fichier de valeurs
-nano envs/<prenom>/values.yaml
+micro envs/<prenom>/values.yaml
 ```
 
 **À faire :** écrivez les valeurs de votre environnement :
@@ -293,7 +293,7 @@ argocd repo list
 
 ```bash
 # Ouvre un nouveau fichier, hors du dépôt
-nano ~/application.yaml
+micro ~/application.yaml
 ```
 
 | Champ | Ce qu'il faut obtenir |

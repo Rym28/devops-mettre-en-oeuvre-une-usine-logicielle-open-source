@@ -200,8 +200,8 @@ git status
 **Terminal `bootstrap`**
 
 ```bash
-# Ouvre le fichier dans l'éditeur nano (Ctrl+X pour quitter sans modifier)
-nano api/src/main/java/fr/padel365/version/VersionController.java
+# Ouvre le fichier dans l'éditeur micro (Ctrl+Q pour quitter sans modifier)
+micro api/src/main/java/fr/padel365/version/VersionController.java
 ```
 
 <details class="example" markdown>
@@ -280,8 +280,8 @@ L'équipe Padel365 préfixe les branches par leur nature : `feature/` pour une �
 **Terminal `bootstrap`**
 
 ```bash
-# Ouvre le contrôleur dans nano
-nano api/src/main/java/fr/padel365/version/VersionController.java
+# Ouvre le contrôleur dans micro
+micro api/src/main/java/fr/padel365/version/VersionController.java
 ```
 
 Code à écrire à la place du `TODO` :
@@ -293,7 +293,7 @@ Code à écrire à la place du `TODO` :
     }
 ```
 
-Enregistrez avec `Ctrl+O` puis `Entrée`, et quittez avec `Ctrl+X`.
+Enregistrez avec `Ctrl+S`, et quittez avec `Ctrl+Q`.
 
 ### Étape 3 : Inspecter la modification avant de la committer
 
@@ -501,8 +501,8 @@ Votre relecteur a laissé un commentaire sur **votre** MR : il vous demande d'ex
 ```bash
 # Affiche la branche courante
 git branch --show-current
-# Ouvre le contrôleur dans nano (Ctrl+O, Entrée, Ctrl+X pour enregistrer et quitter)
-nano api/src/main/java/fr/padel365/version/VersionController.java
+# Ouvre le contrôleur dans micro (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
+micro api/src/main/java/fr/padel365/version/VersionController.java
 ```
 
 Le fichier doit ressembler à ceci : seule la première ligne est nouvelle.
@@ -522,7 +522,7 @@ Le fichier doit ressembler à ceci : seule la première ligne est nouvelle.
 
 </details>
 
-Ne recopiez pas cet exemple : écrivez la phrase **avec vos propres mots**. Si tout le monde écrivait la même ligne, la démonstration de conflit du formateur ne fonctionnerait pas.
+Ne recopiez pas cet exemple : écrivez la phrase **avec vos propres mots**.
 
 **À faire :** committez cette correction avec un message de type `docs`, puis poussez-la. Vous avez déjà utilisé les trois commandes.
 
@@ -616,69 +616,6 @@ Dans l'Atelier 04, chaque `git push` sur une branche déclenchera automatiquemen
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin : résoudre un conflit</strong></summary>
-
-Une fois que le formateur a fusionné la MR d'un collègue, toutes les autres modifient les mêmes lignes de la branche cible : GitLab les signale en conflit et bloque leur fusion. Mettez votre branche à jour en local :
-
-**À faire :** récupérez l'état du serveur, puis rejouez vos commits au-dessus de la branche cible.
-
-**Terminal `bootstrap`**
-
-```bash
-# Télécharge les nouveautés du serveur, sans modifier vos fichiers
-git fetch origin
-# Rejoue vos commits au-dessus de la branche cible à jour
-git rebase origin/pratique-2.1-depart
-```
-
-Git rejoue vos commits un par un au-dessus de la branche cible :
-
-* votre premier commit (`feat(api): …`) est **identique** à celui du collègue : Git l'écarte (`warning: skipped previously applied commit`) ;
-* votre second commit ajoute **votre** ligne de Javadoc là où le collègue a déjà mis **la sienne** : Git s'arrête sur un conflit (`CONFLICT (content): Merge conflict in …VersionController.java`).
-
-**À faire :** ouvrez le fichier en conflit et repérez les marqueurs.
-
-**Terminal `bootstrap`**
-
-```bash
-# Ouvre le fichier en conflit dans nano
-nano api/src/main/java/fr/padel365/version/VersionController.java
-```
-
-Le bloc en conflit ressemble à ceci :
-
-```text
-<<<<<<< HEAD
-    /** Renvoie la version déployée : sert à vérifier chaque mise en production. */
-=======
-    /** Version et commit en cours d'exécution : témoin de chaque déploiement. */
->>>>>>> ae664ed (docs(api): documenter GET /api/version)
-```
-
-`HEAD` est la version déjà fusionnée (celle du collègue), la partie du bas est la vôtre. Gardez **votre** ligne, supprimez l'autre et les trois marqueurs, enregistrez, puis :
-
-**À faire :** marquez le conflit comme résolu, terminez le rebase, puis remplacez votre branche distante.
-
-**Terminal `bootstrap`**
-
-```bash
-# Marque le fichier comme résolu
-git add api/src/main/java/fr/padel365/version/VersionController.java
-# Termine le rebase (nano s'ouvre sur le message du commit)
-git rebase --continue
-# Remplace la branche distante, sauf si quelqu'un d'autre y a poussé entre-temps
-git push --force-with-lease
-```
-
-`git rebase --continue` ouvre l'éditeur **nano** sur le message du commit : gardez-le tel quel, enregistrez avec `Ctrl+O` puis `Entrée`, et quittez avec `Ctrl+X`. Votre MR n'est plus en conflit : elle propose maintenant de remplacer la Javadoc du collègue par la vôtre, à discuter avec votre reviewer.
-
-Si vous gardez au contraire la version du collègue, votre second commit devient vide : Git l'écarte aussi, et votre MR ne contient plus aucune modification. Elle peut alors être fermée.
-
-`--force-with-lease` réécrit votre branche distante, mais refuse de le faire si quelqu'un d'autre y a poussé entre-temps. Ne réécrivez jamais l'historique d'une branche partagée comme `main`.
-
-</details>
-
 ---
 
 ## À retenir
@@ -687,7 +624,6 @@ Si vous gardez au contraire la version du collègue, votre second commit devient
 * Une évolution = une **branche de fonctionnalité** courte, des commits au message explicite (`type(périmètre): description`).
 * La **Merge Request** est le lieu de la revue ; un nouveau push la met à jour, on n'en recrée pas une.
 * La branche principale est **protégée** : personne n'y pousse directement, la fusion exige une revue (et bientôt un pipeline vert, Atelier 04).
-* Un conflit se résout en local (`git rebase`), puis se pousse avec `--force-with-lease`, jamais sur une branche partagée.
 
 Votre code passe désormais par une branche, une Merge Request et une revue. Reste un problème bien connu : l'application « marche sur mon poste » mais s'installe différemment ailleurs (version de Java, de Node, de PostgreSQL). L'Atelier 02 l'emballe dans des **conteneurs**.
 

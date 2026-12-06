@@ -56,7 +56,7 @@ Les **logs** racontent chaque événement ; les **métriques** comptent et mesur
 * Les encadrés **« Indice »** sont repliés : ouvrez-les seulement si vous bloquez.
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
 * Remplacez partout `<prenom>` par votre prénom en minuscules, sans accent (exemple : `lea`) et `<identifiant>` par votre identifiant GitLab.
-* Pour modifier un fichier sur `bootstrap` : `nano fichier`, `Ctrl+O` puis `Entrée` pour enregistrer, `Ctrl+X` pour quitter. Dans CloudShell, collez avec `Ctrl+Maj+V`.
+* Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
 </div>
 
@@ -205,16 +205,16 @@ grep -n -A3 "actuator" api/pom.xml
 **Terminal `bootstrap`**
 
 ```bash
-# Ouvre le pom.xml de l'API dans l'éditeur nano
-nano api/pom.xml
+# Ouvre le pom.xml de l'API dans l'éditeur micro
+micro api/pom.xml
 # Vérifie l'ajout : le bloc doit apparaître juste avant </dependencies>
 grep -n -B2 -A2 "micrometer-registry-prometheus" api/pom.xml
 ```
 
 <details class="tip" markdown>
-<summary><strong>Indice : se déplacer dans nano</strong></summary>
+<summary><strong>Indice : se déplacer dans micro</strong></summary>
 
-`Ctrl+W` puis `</dependencies>` place le curseur sur la ligne ; collez au-dessus avec un clic droit (ou `Ctrl+Maj+V`).
+`Ctrl+F` puis `</dependencies>` et `Entrée` place le curseur sur la ligne ; collez au-dessus avec `Ctrl+Maj+V`.
 
 </details>
 
