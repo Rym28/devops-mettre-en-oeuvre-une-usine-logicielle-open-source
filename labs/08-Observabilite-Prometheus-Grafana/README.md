@@ -677,13 +677,6 @@ Il vous reste du temps ? Ajoutez d'autres panneaux à partir des requêtes de l'
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin : les traces avec OpenTelemetry</strong></summary>
-
-Les métriques disent **qu'**une route est lente ; les **traces** disent **où** le temps est passé (contrôleur, service, requête SQL). Le chart sait ajouter à l'API l'agent Java OpenTelemetry, sans modifier le code : `--set api.otel.enabled=true`. L'agent envoie les traces en OTLP à un **OpenTelemetry Collector** (`otel-collector:4318`), qui les transmet à **Grafana Tempo**. Avec `--set api.demo.latenceClassementMs=2000`, la trace d'un appel à `/api/classement` montre alors où se trouvent les deux secondes. Le collecteur et Tempo ne sont pas installés sur le cluster de la formation : la démonstration est faite par le formateur.
-
-</details>
-
 ### Étape 4 : Arrêter la panne et libérer le cluster
 
 **À faire :** si la charge tourne encore dans le deuxième terminal, arrêtez-la (`Ctrl+C`). Puis, dans le premier, supprimez Padel365 et le tableau de bord du cluster.
@@ -706,7 +699,7 @@ Gardez la pile de supervision si le formateur la réutilise en démonstration ; 
 ## À retenir
 
 * L'application **expose** ses métriques (Micrometer, `/actuator/prometheus`), y compris des métriques **métier** déclarées dans le code ; Prometheus vient les **chercher** à intervalle régulier.
-* Avec l'opérateur Prometheus, la collecte et les alertes se **déclarent** dans Kubernetes (`ServiceMonitor`, `PrometheusRule`), et sont livrées avec le chart de l'application.
+* Avec l'opérateur Prometheus, la collecte et les alertes se **déclarent** dans Kubernetes (`ServiceMonitor`, `PrometheusRule`), à côté de l'application.
 * PromQL transforme des compteurs en indicateurs : débit (`rate`), progression (`increase`), latence au 95e centile (`histogram_quantile`).
 * La méthode **RED** (*Rate*, *Errors*, *Duration*) suffit à juger la santé d'un service ; le tableau de bord est un fichier JSON versionné, importé comme du code.
 * Une alerte attend une **durée** (`for`) avant de se déclencher : `Pending`, puis `Firing`. Elle avertit l'équipe avant les utilisateurs.

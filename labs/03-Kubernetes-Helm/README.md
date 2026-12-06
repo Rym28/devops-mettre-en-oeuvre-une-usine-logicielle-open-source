@@ -295,7 +295,7 @@ helm template padel365 . --show-only templates/api-deployment.yaml --set api.rep
 
 ### Étape 1 : Écrire vos valeurs
 
-`values-dev.yaml` prépare la supervision (Atelier 08) et un Ingress : votre cluster n'a encore ni l'un ni l'autre. Vos valeurs adaptent `dev` à votre cluster :
+`values-dev.yaml` donne les réglages communs à tous les environnements de développement. Vos valeurs y ajoutent ce qui est propre à votre cluster :
 
 **À faire :** créez `~/mes-valeurs.yaml`, hors du chart, qui obtient ceci et **rien de plus** :
 
@@ -303,9 +303,7 @@ helm template padel365 . --show-only templates/api-deployment.yaml --set api.rep
 | :--- | :--- |
 | Accès au registre privé | le secret `gitlab-registry`, que vous créez à l'étape 2 (clé `imagePullSecrets`, en tête du fichier) |
 | API | 2 répliques ; image `<REGISTRE>/padel365/padel365/api` (le tag vient d'ailleurs) |
-| Supervision de l'API | `serviceMonitor` et `prometheusRule` désactivés |
 | Frontend | image `<REGISTRE>/padel365/padel365/web` ; Service `NodePort` sur `30365` |
-| Ingress | désactivé |
 
 <details class="tip" markdown>
 <summary><strong>Indice : où sont les clés ?</strong></summary>
@@ -324,18 +322,12 @@ api:
   replicas: ???
   image:
     repo: ???
-  metrics:
-    ???:
-      enabled: ???
-    ???:
-      enabled: ???
 web:
   image:
-    ???
+    repo: ???
   service:
-    ???
-ingress:
-  ???
+    type: ???
+    nodePort: ???
 ```
 
 </details>
@@ -371,16 +363,16 @@ Résultat attendu : `secret/gitlab-registry created`, puis une ligne `gitlab-reg
 
 ### Étape 3 : Vérifier la fusion des valeurs
 
-**À faire :** **sans rien installer**, générez le chart avec `values-dev.yaml` puis vos valeurs, et contrôlez les répliques, les images, le NodePort et l'absence de `ServiceMonitor` et d'`Ingress`.
+**À faire :** **sans rien installer**, générez le chart avec `values-dev.yaml` puis vos valeurs, et contrôlez les répliques, les images et le NodePort.
 
 <details class="tip" markdown>
 <summary><strong>Indice : générer et filtrer</strong></summary>
 
-`helm template` accepte plusieurs `-f` : le dernier l'emporte. La sortie est longue : `--show-only` n'affiche qu'un template (par exemple `templates/services.yaml`). Pour l'absence d'un objet, cherchez `kind: Ingress` en faisant défiler la sortie complète.
+`helm template` accepte plusieurs `-f` : le dernier l'emporte. La sortie est longue : `--show-only` n'affiche qu'un template (par exemple `templates/services.yaml`).
 
 </details>
 
-Résultat attendu : `replicas: 2` pour l'API, vos deux images avec le tag `1.4.0`, le Service en `NodePort` sur `30365`, et **aucun** `ServiceMonitor` ni `Ingress`.
+Résultat attendu : `replicas: 2` pour l'API, vos deux images avec le tag `1.4.0`, et le Service en `NodePort` sur `30365`.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -613,7 +605,7 @@ Padel365 tourne désormais sur un cluster qui se répare tout seul. Reste un ges
 ## Critères de Validation (Checklist)
 
 - [ ] `grep -c "???" templates/api-deployment.yaml` affiche `0`, et `helm lint .` affiche `0 chart(s) failed`.
-- [ ] `helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml` ne contient ni `ServiceMonitor` ni `Ingress`.
+- [ ] `helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml` montre 2 répliques de l'API et le Service web en `NodePort` sur `30365`.
 - [ ] Avant la désinstallation, `helm list -n padel365-dev` affichait la release `padel365` à l'état `deployed`.
 - [ ] Avant la désinstallation, `kubectl get pods -n padel365-dev` montrait 2 pods `padel365-api`, 1 `padel365-web`, 1 `padel365-db-0`, tous `Running` et `1/1`.
 - [ ] `curl $NOEUD:30365/api/version` renvoie la version `1.4.0`.
