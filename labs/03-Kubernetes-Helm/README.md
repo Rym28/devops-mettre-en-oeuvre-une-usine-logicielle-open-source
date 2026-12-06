@@ -438,14 +438,14 @@ Résultat attendu : `replicas: 2` pour l'API, vos deux images avec le tag `1.4.0
 
 </details>
 
-Attendez que les 4 pods soient `Running` et `READY 1/1` (une à deux minutes : l'API attend la base), puis `Ctrl+C`.
+Attendez que les 4 pods soient `Running` et `READY 1/1` (moins d'une minute en général), puis `Ctrl+C`.
 
 <details class="tip" markdown>
 <summary><strong>Indice : un pod ne démarre pas</strong></summary>
 
 * `ErrImagePull` / `ImagePullBackOff` : `kubectl describe pod -n padel365-dev <pod>` affiche la raison. `not found` : adresse du registre ou tag erronés dans `~/mes-valeurs.yaml`. `unauthorized` ou `access forbidden` : le secret `gitlab-registry` manque, est dans un autre namespace, ou porte un jeton erroné (exercice 3, étape 2) ; corrigez-le, puis supprimez les pods en erreur pour qu'ils retentent.
 * `padel365-db-0` reste `Pending` : `kubectl get pvc -n padel365-dev` ; le volume attend la StorageClass `local-path` de l'Atelier 00 (`kubectl get storageclass`).
-* `padel365-api` redémarre (`RESTARTS` > 0) au début : normal tant que la base n'est pas prête ; sinon, `kubectl logs -n padel365-dev deploy/padel365-api`.
+* `padel365-api` reste en `0/1` au début : normal pendant que Spring Boot démarre (jusqu'à une minute) ; s'il redémarre (`RESTARTS` > 0) ou reste bloqué, `kubectl logs -n padel365-dev deploy/padel365-api` en donne la raison.
 
 </details>
 
