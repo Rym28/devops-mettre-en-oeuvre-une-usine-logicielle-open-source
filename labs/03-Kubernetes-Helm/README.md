@@ -142,8 +142,7 @@ grep -n "kind:" k8s/*.yaml
 
 1. Quels types d'objets (`kind`) Padel365 utilise-t-il ? Lequel garde les données de la base ?
 2. Dans `k8s/api.yaml`, comment le Service `padel365-api` trouve-t-il les pods de l'API ?
-3. Quel est le rôle de chacune des trois sondes `startupProbe`, `readinessProbe` et `livenessProbe` ?
-4. Pour déployer ces manifestes en production avec 3 répliques et un autre mot de passe, que faudrait-il faire ?
+3. Pour déployer ces manifestes en production avec 3 répliques et un autre mot de passe, que faudrait-il faire ?
 
 </div>
 
@@ -221,9 +220,18 @@ Remplacez chaque `???` :
 | `image` | l'image complète de l'API, par la fonction `padel365.image` |
 | port du conteneur | nommé `http`, 8080 |
 | `SPRING_DATASOURCE_USERNAME` | l'utilisateur de la base, lu dans les valeurs, entre guillemets |
-| `readinessProbe` | requête HTTP sur `/actuator/health/readiness`, port `http`, toutes les 5 s |
-| `livenessProbe` | requête HTTP sur `/actuator/health/liveness`, port `http` |
+| `readinessProbe`, `livenessProbe` | **fournies** : remplacez ces deux lignes par le bloc ci-dessous |
 | `resources` | tout le bloc de l'API, recopié depuis les valeurs |
+
+Les deux lignes `readinessProbe: ???` et `livenessProbe: ???` se remplacent par ce bloc, réglé par l'équipe de développement (gardez ses 10 espaces en début de ligne, comme `startupProbe` juste au-dessus) :
+
+```yaml
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+```
 
 <details class="tip" markdown>
 <summary><strong>Indice : trois expressions ont un modèle</strong></summary>
@@ -236,21 +244,6 @@ Cherchez dans `templates/web-deployment.yaml` celles de `replicas`, `image` et `
 <summary><strong>Indice : mettre une valeur entre guillemets</strong></summary>
 
 `{{ .Values.… | quote }}`. Le nom de la clé est dans `values.yaml`, sous `db`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : la forme d'une sonde</strong></summary>
-
-```yaml
-readinessProbe:
-  httpGet:
-    path: ???
-    port: ???
-  periodSeconds: ???
-```
-
-`web-deployment.yaml` en contient une, plus simple ; `kubectl explain deployment.spec.template.spec.containers.readinessProbe` donne les champs.
 
 </details>
 
