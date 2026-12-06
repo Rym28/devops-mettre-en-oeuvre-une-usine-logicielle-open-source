@@ -1536,7 +1536,7 @@
 <li>Les encadrés <strong>« Indice »</strong> donnent une <strong>piste</strong> (une option, une page d'aide, une question à se poser), jamais la réponse. Cherchez d'abord.</li>
 <li>Les encadrés <strong>« Indice »</strong> sont repliés : ouvrez-les seulement si vous bloquez.</li>
 <li>Les encadrés <strong>« Résultat attendu »</strong> montrent ce que votre terminal doit afficher : ouvrez-les <strong>après</strong> avoir lancé les commandes.</li>
-<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>nano fichier</code>, puis <code>Ctrl+O</code> et <code>Entrée</code> pour enregistrer, <code>Ctrl+X</code> pour quitter. Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
+<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, puis <code>Ctrl+S</code> pour enregistrer et <code>Ctrl+Q</code> pour quitter (<code>Ctrl+C</code> / <code>Ctrl+V</code> pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
 </ul>
 </div>
 <hr />
@@ -1563,7 +1563,7 @@
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># Liste le dossier de l'API (fichiers cachés compris)</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>ls<span class="w"> </span>-a<span class="w"> </span>api
 </span></code></pre></div>
-<p>Git demande votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe. Le dossier <code>api</code> ne contient que <code>Dockerfile.simple</code>, <code>pom.xml</code> et <code>src</code> : le Dockerfile multi-stage reste à écrire.</p>
+<p>Git demande votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe. Le dossier <code>api</code> contient <code>Dockerfile.simple</code>, <code>.dockerignore</code>, <code>pom.xml</code> et <code>src</code> : le Dockerfile multi-stage reste à écrire.</p>
 <details class="warning">
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
 <p><strong>À faire :</strong> supprimez les conteneurs, le volume et la copie du dépôt, puis reprenez l'étape 0.2.</p>
@@ -1759,15 +1759,11 @@
 </div>
 <h3 id="etape-1-ecrire-le-dockerfile">Étape 1 : Écrire le Dockerfile<a class="headerlink" href="#etape-1-ecrire-le-dockerfile" title="Permanent link">&para;</a></h3>
 <p>Le multi-stage met <strong>deux</strong> étapes dans un seul Dockerfile : la première construit le JAR (la cuisine), la seconde part d'une image légère et n'y copie que le JAR (le plat).</p>
-<p>Avant de construire, <code>docker build</code> envoie tout le dossier <code>api</code> au moteur Docker : c'est le <strong>contexte de construction</strong>. Le fichier <code>api/.dockerignore</code> dit ce qu'il ne faut pas envoyer, à raison d'un motif par ligne.</p>
-<p><strong>À faire :</strong> créez <code>api/.dockerignore</code> (<code>nano api/.dockerignore</code>) et collez-y ce contenu, fourni prêt.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>target/
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>.git
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>.idea
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>*.iml
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>.vscode
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>.env
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>Dockerfile*
+<p>Avant de construire, <code>docker build</code> envoie tout le dossier <code>api</code> au moteur Docker : c'est le <strong>contexte de construction</strong>. Le fichier <code>api/.dockerignore</code>, déjà présent dans la branche, dit ce qu'il ne faut pas envoyer, à raison d'un motif par ligne.</p>
+<p><strong>À faire :</strong> affichez-le.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Affiche la liste de ce que Docker ne doit pas recevoir</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cat<span class="w"> </span>api/.dockerignore
 </span></code></pre></div>
 <p>Ligne par ligne, il exclut :</p>
 <ul>
@@ -1778,7 +1774,7 @@
 <li><code>Dockerfile*</code> : tous les Dockerfile du dossier.</li>
 </ul>
 <p>Un motif s'écrit comme dans un <code>.gitignore</code> : un nom (<code>.idea</code>), un dossier suivi de <code>/</code>, ou un joker <code>*</code> qui remplace n'importe quelle suite de caractères.</p>
-<p><strong>À faire :</strong> créez <code>api/Dockerfile</code> (<code>nano api/Dockerfile</code>) : collez-y le squelette ci-dessous. Remplacez chaque <code>???</code>, puis remplacez chaque ligne <code># À ÉCRIRE</code> par <strong>une instruction</strong> Docker. Tout ce qui concerne Java est déjà écrit.</p>
+<p><strong>À faire :</strong> créez <code>api/Dockerfile</code> (<code>micro api/Dockerfile</code>) : collez-y le squelette ci-dessous. Remplacez chaque <code>???</code>, puis remplacez chaque ligne <code># À ÉCRIRE</code> par <strong>une instruction</strong> Docker. Tout ce qui concerne Java est déjà écrit.</p>
 <div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c"># --- Étape 1 : construction (la cuisine : Maven + JDK) ---</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">???</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">build</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/src</span>
@@ -1940,7 +1936,7 @@
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Crée le fichier .env (jamais versionné) à partir du modèle</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </span></code></pre></div>
-<p><strong>À faire :</strong> ouvrez <code>compose.yaml</code> (<code>nano compose.yaml</code>) et collez le squelette ci-dessous <strong>entre</strong> le service <code>db</code> et la clé <code>volumes:</code>, en gardant son indentation (deux espaces avant <code>api:</code> et <code>web:</code>). Remplacez ensuite chaque <code>???</code> en suivant les spécifications.</p>
+<p><strong>À faire :</strong> ouvrez <code>compose.yaml</code> (<code>micro compose.yaml</code>) et collez le squelette ci-dessous <strong>entre</strong> le service <code>db</code> et la clé <code>volumes:</code>, en gardant son indentation (deux espaces avant <code>api:</code> et <code>web:</code>). Remplacez ensuite chaque <code>???</code> en suivant les spécifications.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="w">  </span><span class="nt">api</span><span class="p">:</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>

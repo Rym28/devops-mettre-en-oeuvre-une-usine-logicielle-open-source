@@ -1614,7 +1614,7 @@
 <li>Les encadrés <strong>« Indice »</strong> sont repliés : ouvrez-les seulement si vous bloquez.</li>
 <li><strong>C'est vous qui écrivez.</strong> Un tableau vous dit ce qu'il faut obtenir ; les encadrés <strong>« Indice »</strong> vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec <code>--help</code>.</li>
 <li>Remplacez partout <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent (exemple : <code>lea</code>) et <code>&lt;identifiant&gt;</code> par votre identifiant GitLab.</li>
-<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>nano fichier</code>, <code>Ctrl+O</code> puis <code>Entrée</code> pour enregistrer, <code>Ctrl+X</code> pour quitter. Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
+<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, puis <code>Ctrl+S</code> pour enregistrer et <code>Ctrl+Q</code> pour quitter (<code>Ctrl+C</code> / <code>Ctrl+V</code> pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
 </ul>
 </div>
 <hr />
@@ -1735,14 +1735,14 @@
 </span></code></pre></div>
 <p><strong>À faire :</strong> ouvrez <code>api/pom.xml</code>, collez ce bloc juste <strong>avant</strong> la ligne <code>&lt;/dependencies&gt;</code> (vers la fin du fichier), enregistrez et quittez.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Ouvre le pom.xml de l'API dans l'éditeur nano</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>nano<span class="w"> </span>api/pom.xml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Ouvre le pom.xml de l'API dans l'éditeur micro</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>micro<span class="w"> </span>api/pom.xml
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Vérifie l'ajout : le bloc doit apparaître juste avant &lt;/dependencies&gt;</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-B2<span class="w"> </span>-A2<span class="w"> </span><span class="s2">"micrometer-registry-prometheus"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
 <details class="tip">
-<summary><strong>Indice : se déplacer dans nano</strong></summary>
-<p><code>Ctrl+W</code> puis <code>&lt;/dependencies&gt;</code> place le curseur sur la ligne ; collez au-dessus avec un clic droit (ou <code>Ctrl+Maj+V</code>).</p>
+<summary><strong>Indice : se déplacer dans micro</strong></summary>
+<p><code>Ctrl+F</code> puis <code>&lt;/dependencies&gt;</code> et <code>Entrée</code> place le curseur sur la ligne ; collez au-dessus avec <code>Ctrl+Maj+V</code>.</p>
 </details>
 <p>Pas de numéro de version : Spring Boot fixe celle qui lui correspond.</p>
 <h3 id="etape-3-construire-et-publier-limage">Étape 3 : Construire et publier l'image<a class="headerlink" href="#etape-3-construire-et-publier-limage" title="Permanent link">&para;</a></h3>

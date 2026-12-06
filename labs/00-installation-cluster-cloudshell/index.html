@@ -734,6 +734,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#annexe-modifier-les-fichiers-de-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : modifier les fichiers de bootstrap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe : modifier les fichiers de bootstrap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lediteur-des-ateliers-micro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'éditeur des ateliers : micro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facultatif-vs-code-sur-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facultatif : VS Code sur votre poste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1301,6 +1340,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#annexe-modifier-les-fichiers-de-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : modifier les fichiers de bootstrap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe : modifier les fichiers de bootstrap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lediteur-des-ateliers-micro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'éditeur des ateliers : micro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facultatif-vs-code-sur-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facultatif : VS Code sur votre poste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1531,6 +1609,92 @@
 </li>
 </ol>
 </details>
+<hr />
+<h2 id="annexe-modifier-les-fichiers-de-bootstrap">Annexe : modifier les fichiers de <code>bootstrap</code><a class="headerlink" href="#annexe-modifier-les-fichiers-de-bootstrap" title="Permanent link">&para;</a></h2>
+<h3 id="lediteur-des-ateliers-micro">L'éditeur des ateliers : <code>micro</code><a class="headerlink" href="#lediteur-des-ateliers-micro" title="Permanent link">&para;</a></h3>
+<p>Les ateliers modifient des fichiers sur <code>bootstrap</code> avec <strong><code>micro</code></strong>, un éditeur dans le terminal qui reprend les raccourcis de Windows. Il est installé avec votre environnement.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Ouvre (ou crée) un fichier dans micro</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>micro<span class="w"> </span>essai.txt
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Raccourci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Enregistrer</td>
+<td style="text-align: left;"><code>Ctrl+S</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quitter</td>
+<td style="text-align: left;"><code>Ctrl+Q</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Copier, couper, coller (dans micro)</td>
+<td style="text-align: left;"><code>Ctrl+C</code>, <code>Ctrl+X</code>, <code>Ctrl+V</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Coller un texte copié dans le navigateur</td>
+<td style="text-align: left;"><code>Ctrl+Maj+V</code> (ou clic droit → <strong>Coller</strong>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Chercher</td>
+<td style="text-align: left;"><code>Ctrl+F</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Annuler</td>
+<td style="text-align: left;"><code>Ctrl+Z</code></td>
+</tr>
+</tbody>
+</table>
+<p>La souris sélectionne du texte et place le curseur. Si <code>micro</code> est introuvable (environnement créé avant son ajout) : <code>sudo apt-get install -y micro</code>.</p>
+<h3 id="facultatif-vs-code-sur-votre-poste">Facultatif : VS Code sur votre poste<a class="headerlink" href="#facultatif-vs-code-sur-votre-poste" title="Permanent link">&para;</a></h3>
+<p>Si vous pouvez installer <strong>Visual Studio Code</strong> sur votre poste, il peut ouvrir directement les fichiers de <code>bootstrap</code>, avec un terminal intégré. C'est un confort, pas une obligation : tous les ateliers se font avec CloudShell et <code>micro</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Avant de commencer</strong></p>
+<ul>
+<li>Il faut avoir le droit d'installer VS Code et une extension sur votre poste.</li>
+<li>Votre réseau doit laisser sortir le <strong>port 22</strong> (SSH). Beaucoup de réseaux d'entreprise le bloquent : si la connexion de l'étape 5 échoue (<code>Connection timed out</code>), restez sur CloudShell et <code>micro</code>.</li>
+<li>La clé privée créée à l'étape 2 reste sur votre poste : ne la copiez nulle part et ne la versionnez jamais.</li>
+</ul>
+</div>
+<p><strong>Étape 1 : installer l'extension.</strong> Dans VS Code, ouvrez les extensions (<code>Ctrl+Maj+X</code>), cherchez <strong>Remote - SSH</strong> (éditeur : Microsoft), puis cliquez sur <strong>Install</strong>.</p>
+<p><strong>Étape 2 : créer une clé SSH sur votre poste.</strong></p>
+<p><strong>Terminal PowerShell, sur votre poste</strong> (sous macOS ou Linux : le Terminal, avec <code>mkdir -p ~/.ssh</code> en première ligne)</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># Crée le dossier des clés s'il n'existe pas</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">mkdir</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">/.</span><span class="n">ssh</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c"># Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="s2">"$HOME/.ssh/bootstrap_poste"</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c"># Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nb">cat </span><span class="s2">"$HOME/.ssh/bootstrap_poste.pub"</span>
+</span></code></pre></div>
+<p><strong>Étape 3 : autoriser cette clé sur <code>bootstrap</code>.</strong> Remplacez <code>COLLEZ-ICI-LA-CLÉ</code> par la ligne copiée, en gardant les apostrophes.</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Ajoute votre clé publique à la liste des clés autorisées sur bootstrap</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"echo 'COLLEZ-ICI-LA-CLÉ' &gt;&gt; ~/.ssh/authorized_keys"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"^Host bootstrap"</span><span class="w"> </span>~/.ssh/config
+</span></code></pre></div>
+<p><strong>Étape 4 : déclarer <code>bootstrap</code> dans VS Code.</strong> Appuyez sur <code>F1</code>, tapez <strong>Remote-SSH: Open SSH Configuration File</strong>, choisissez le fichier de votre dossier personnel (<code>C:\Users\&lt;vous&gt;\.ssh\config</code> sous Windows), ajoutez ces lignes, puis enregistrez :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Host bootstrap
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  HostName &lt;adresse IP notée à l'étape 3&gt;
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  User ubuntu
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  IdentityFile ~/.ssh/bootstrap_poste
+</span></code></pre></div>
+<p><strong>Étape 5 : se connecter.</strong> <code>F1</code> → <strong>Remote-SSH: Connect to Host</strong> → <code>bootstrap</code> → plateforme <strong>Linux</strong> → <strong>Continue</strong> (empreinte du serveur). VS Code s'installe sur <code>bootstrap</code> à la première connexion (une minute).</p>
+<ul>
+<li><strong>File → Open Folder</strong> → <code>/home/ubuntu/padel365</code> : l'explorateur affiche les fichiers du dépôt ;</li>
+<li><strong>Terminal → New Terminal</strong> : un terminal sur <code>bootstrap</code>, utilisable pour tous les blocs <strong>Terminal <code>bootstrap</code></strong> des ateliers.</li>
+</ul>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>En bas à gauche, VS Code affiche <strong>SSH: bootstrap</strong>, et l'invite du terminal intégré est <code>ubuntu@bootstrap</code>.</p>
+</details>
+<p>L'adresse de <code>bootstrap</code> est fixe : la configuration reste valable toute la formation. Le soir, quand <code>bootstrap</code> est arrêté, VS Code perd la connexion ; le matin, une fois l'environnement redémarré (« Le matin : tout redémarrer »), reconnectez-vous par l'étape 5.</p>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
