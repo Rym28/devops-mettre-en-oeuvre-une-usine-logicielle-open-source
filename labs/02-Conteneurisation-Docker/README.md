@@ -337,7 +337,6 @@ padel365/api   simple   1.13GB
 
 1. Quel rapport de taille entre les deux images ? Qu'est-ce que le multi-stage a laissé dans la « cuisine » ?
 2. Une image plus petite, qu'est-ce que cela change pour le registre, pour le temps de déploiement sur dix serveurs, et pour la facture ?
-3. Pourquoi `.dockerignore` exclut-il `target/` et `.env` ?
 
 </div>
 
