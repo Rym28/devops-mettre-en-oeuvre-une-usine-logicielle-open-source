@@ -494,6 +494,8 @@ cp .env.example .env
 
 </details>
 
+Toujours bloqué après les indices ? Le fichier complet est donné en fin d'atelier : « Annexe : `compose.yaml` complet, en cas de blocage ».
+
 ### Étape 2 : Lancer l'application
 
 **À faire :** lancez l'application complète, vérifiez que les trois services sont en bonne santé, puis interrogez l'API à travers le frontend.
@@ -669,3 +671,54 @@ Padel365 s'installe maintenant partout de la même façon, en une commande. Mais
 - [ ] `curl localhost:8080/api/version` répond, à travers le frontend, avec la version de l'API.
 - [ ] `docker compose exec api id` affiche `uid=10001(app)`.
 - [ ] Un match enregistré survit à `docker compose down` puis `up`, et disparaît après `down -v`.
+
+---
+
+## Annexe : `compose.yaml` complet, en cas de blocage
+
+À n'utiliser que si vous restez bloqué à l'exercice 4, étape 1, après les indices : l'important est de lancer l'application et de voir ses trois services fonctionner ensemble.
+
+**À faire :** ouvrez `compose.yaml` avec `micro compose.yaml`, effacez tout son contenu (`Ctrl+A` puis `Suppr`), collez le fichier ci-dessous, enregistrez (`Ctrl+S`) et quittez (`Ctrl+Q`). Vérifiez-le avec `docker compose config`, puis reprenez à l'exercice 4, étape 2.
+
+```yaml
+# Padel365 en local : docker compose up -d --build   →   http://localhost:8080
+# Prérequis : un fichier .env (non versionné) contenant DB_PASSWORD=…  (cp .env.example .env)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: padel365
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d padel365"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./api
+    image: padel365/api:dev
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/padel365
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8081:8080"
+
+  web:
+    build: ./web
+    image: padel365/web:dev
+    depends_on: [api]
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
+```
+
+Comparez-le avec ce que vous aviez écrit : la ligne qui différait est souvent une indentation (deux espaces par niveau) ou la condition de `depends_on`.
