@@ -456,7 +456,6 @@ cp .env.example .env
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/padel365
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
-      GIT_COMMIT: ${GIT_COMMIT:-local}
     ports:
       - "???:???"
 
@@ -523,7 +522,7 @@ padel365-api-1   padel365/api:dev     api       Up (healthy)
 padel365-db-1    postgres:17-alpine   db        Up (healthy)
 padel365-web-1   padel365/web:dev     web       Up (healthy)
 
-{"application":"padel365-api","version":"1.4.0","commit":"local"}
+{"application":"padel365-api","version":"1.4.0","commit":"inconnu"}
 uid=10001(app) gid=10001(app) groups=10001(app)
 ```
 
