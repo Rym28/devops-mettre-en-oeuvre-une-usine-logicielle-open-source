@@ -2007,7 +2007,7 @@
 <h3 id="etape-2-lancer-lapplication">Étape 2 : Lancer l'application<a class="headerlink" href="#etape-2-lancer-lapplication" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> lancez l'application complète, vérifiez que les trois services sont en bonne santé, puis interrogez l'API à travers le frontend.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Construit les images manquantes et lance db, api et web en arrière-plan (-d)</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Reconstruit les images api et web (le cache Docker rend la reconstruction rapide), puis lance db, api et web en arrière-plan (-d)</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Affiche l'état des services (relancez-la tant que l'API est en « health: starting »)</span>
 </span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
