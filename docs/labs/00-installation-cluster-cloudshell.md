@@ -291,6 +291,8 @@ micro essai.txt
 
 La souris sélectionne du texte et place le curseur. Si `micro` est introuvable (environnement créé avant son ajout) : `sudo apt-get install -y micro`.
 
+**Si l'indentation se décale quand vous collez** (les lignes partent en escalier) : dans `micro`, faites `Ctrl+E`, tapez `set autoindent false`, puis Entrée. Le réglage est enregistré : il vaut pour tous les fichiers suivants. Supprimez le texte mal collé (`Ctrl+A` puis `Suppr`) et collez-le de nouveau.
+
 ### Facultatif : VS Code sur votre poste
 
 Si vous pouvez installer **Visual Studio Code** sur votre poste, il peut ouvrir directement les fichiers de `bootstrap`, avec un terminal intégré. C'est un confort, pas une obligation : tous les ateliers se font avec CloudShell et `micro`.
