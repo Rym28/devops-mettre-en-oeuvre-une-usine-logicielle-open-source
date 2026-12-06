@@ -503,7 +503,7 @@ Toujours bloqué après les indices ? Le fichier complet est donné en fin d'ate
 **Terminal `bootstrap`**
 
 ```bash
-# Construit les images manquantes et lance db, api et web en arrière-plan (-d)
+# Reconstruit les images api et web (le cache Docker rend la reconstruction rapide), puis lance db, api et web en arrière-plan (-d)
 docker compose up -d --build
 # Affiche l'état des services (relancez-la tant que l'API est en « health: starting »)
 docker compose ps
