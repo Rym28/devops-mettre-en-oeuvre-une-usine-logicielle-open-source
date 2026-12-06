@@ -534,10 +534,10 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Dans `compose.yaml`, l'API se connecte à `db:5432`. Comment le nom `db` est-il résolu ?
-2. La requête `/api/version` arrive sur le port 8080, celui du **frontend**. Qui la relaie jusqu'à l'API ?
-3. La valeur `commit` vaut `local` : dans `compose.yaml`, d'où vient cette valeur par défaut ? Quand la chaîne d'intégration y mettra le vrai commit Git, à quoi cela servira-t-il sur un cluster ?
-4. Sous quel utilisateur tourne l'API ? Et l'image `simple`, dont le Dockerfile n'a pas d'instruction `USER` ? Pourquoi est-ce important si l'application est compromise ?
+1. Dans `compose.yaml`, l'API se connecte à `db:5432`. Que désigne `db` ?
+2. Vous avez interrogé le port 8080, celui du frontend. Quel service a fourni la réponse ?
+3. Cherchez `GIT_COMMIT` dans `compose.yaml` : pourquoi `commit` vaut-il `local` ?
+4. Sous quel utilisateur tourne l'API : root ou non ?
 
 </div>
 
