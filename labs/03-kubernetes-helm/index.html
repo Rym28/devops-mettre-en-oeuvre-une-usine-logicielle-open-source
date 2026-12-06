@@ -1828,15 +1828,15 @@
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"???"</span><span class="w"> </span>templates/api-deployment.yaml
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Vérifie la structure et la syntaxe du chart</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>helm<span class="w"> </span>lint<span class="w"> </span>.
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Génère le Deployment de l'API et filtre les répliques, l'image et la mémoire</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>helm<span class="w"> </span>template<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>--show-only<span class="w"> </span>templates/api-deployment.yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"replicas:|image:|memory:"</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Génère le seul Deployment de l'API, sans rien installer</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>helm<span class="w"> </span>template<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>--show-only<span class="w"> </span>templates/api-deployment.yaml
 </span></code></pre></div>
-<p>Résultat attendu : <code>1 chart(s) linted, 0 chart(s) failed</code>, puis <code>replicas: 1</code>, l'image <code>registry.usine.local/padel365/padel365/api:1.4.0</code> (adresse d'exemple du chart) et les mémoires <code>256Mi</code> / <code>512Mi</code>.</p>
+<p>Résultat attendu : <code>1 chart(s) linted, 0 chart(s) failed</code>, puis, dans le manifeste affiché, <code>replicas: 1</code>, l'image <code>registry.usine.local/padel365/padel365/api:1.4.0</code> (adresse d'exemple du chart) et les mémoires <code>256Mi</code> / <code>512Mi</code>.</p>
 <p><code>helm template</code> remplit les templates et affiche les manifestes obtenus, <strong>sans</strong> contacter le cluster. Changez une valeur à la volée :</p>
 <p><strong>À faire :</strong> générez le même manifeste avec 4 répliques, sans rien installer.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Remplace une valeur à la volée avec --set, puis affiche le nombre de répliques</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>helm<span class="w"> </span>template<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>--show-only<span class="w"> </span>templates/api-deployment.yaml<span class="w"> </span>--set<span class="w"> </span>api.replicas<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>replicas:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Remplace une valeur à la volée avec --set : repérez la ligne replicas</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>helm<span class="w"> </span>template<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>--show-only<span class="w"> </span>templates/api-deployment.yaml<span class="w"> </span>--set<span class="w"> </span>api.replicas<span class="o">=</span><span class="m">4</span>
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1927,8 +1927,8 @@
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Crée le namespace de l'application (Helm le réutilisera)</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Lit votre jeton GitLab sans l'afficher (collez-le, puis Entrée)</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Jeton GitLab : "</span><span class="w"> </span>JETON<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Enregistre vos identifiants du registre dans un Secret du namespace</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w">   </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Vérifie que le Secret existe et qu'il est du bon type</span>
@@ -1946,7 +1946,7 @@
 <p><strong>À faire :</strong> <strong>sans rien installer</strong>, générez le chart avec <code>values-dev.yaml</code> puis vos valeurs, et contrôlez les répliques, les images, le NodePort et l'absence de <code>ServiceMonitor</code> et d'<code>Ingress</code>.</p>
 <details class="tip">
 <summary><strong>Indice : générer et filtrer</strong></summary>
-<p><code>helm template</code> accepte plusieurs <code>-f</code> : le dernier l'emporte. Filtrez avec <code>grep -E "mot1|mot2"</code>.</p>
+<p><code>helm template</code> accepte plusieurs <code>-f</code> : le dernier l'emporte. La sortie est longue : <code>--show-only</code> n'affiche qu'un template (par exemple <code>templates/services.yaml</code>). Pour l'absence d'un objet, cherchez <code>kind: Ingress</code> en faisant défiler la sortie complète.</p>
 </details>
 <p>Résultat attendu : <code>replicas: 2</code> pour l'API, vos deux images avec le tag <code>1.4.0</code>, le Service en <code>NodePort</code> sur <code>30365</code>, et <strong>aucun</strong> <code>ServiceMonitor</code> ni <code>Ingress</code>.</p>
 <div class="admonition question">
@@ -1992,31 +1992,33 @@
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>padel365-dev
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Affiche les Services : le frontend est en NodePort 30365</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Ouvre en arrière-plan un tunnel du port 8080 de bootstrap vers le Service du frontend</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>kubectl<span class="w"> </span>port-forward<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>svc/padel365-web<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>sleep<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># Demande la version déployée (le frontend relaie /api vers l'API)</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># Affiche le début du classement : l'API lit bien la base</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/classement<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
 </span></code></pre></div>
-<p>Le <code>port-forward</code> reste actif en arrière-plan : il resservira à l'étape 4.</p>
-<p>Résultat attendu : <code>{"application":"padel365-api","version":"1.4.0","commit":"1.4.0"}</code>, puis le début du classement (8 joueurs de démonstration).</p>
-<p>Pour l'ouvrir dans votre navigateur : <code>http://&lt;IP publique d'un nœud&gt;:30365</code>. Les IP publiques des nœuds s'affichent avec la commande de l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Si le réseau de votre entreprise bloque les NodePorts, utilisez le secours par le port 80 de la même annexe (encadré « Secours ») avec la fin de commande <code>-n padel365-dev svc/padel365-web 80:80</code>.</p>
+<p><strong>À faire :</strong> rangez l'adresse interne d'un nœud dans la variable <code>NOEUD</code>, puis interrogez l'API à travers le NodePort du frontend.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Remplacez 10.0.1.23 par une INTERNAL-IP affichée ci-dessus</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Demande la version déployée au frontend (NodePort 30365), qui relaie /api vers l'API</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>curl<span class="w"> </span><span class="nv">$NOEUD</span>:30365/api/version
+</span></code></pre></div>
+<p>Résultat attendu : <code>{"application":"padel365-api","version":"1.4.0","commit":"1.4.0"}</code>. La variable <code>NOEUD</code> resservira à l'étape 4 ; elle disparaît si vous fermez le terminal (refaites alors <code>NOEUD=…</code>).</p>
+<p>Pour l'ouvrir dans votre navigateur : <code>http://&lt;IP publique d'un nœud&gt;:30365</code>. Les IP publiques des nœuds se lisent dans la console AWS (<strong>EC2</strong> → <strong>Instances</strong>), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Si le réseau de votre entreprise bloque les NodePorts, utilisez le secours par le port 80 de la même annexe (encadré « Secours ») avec la fin de commande <code>-n padel365-dev svc/padel365-web 80:80</code>.</p>
 <h3 id="etape-3-supprimer-un-pod-de-lapi">Étape 3 : Supprimer un pod de l'API<a class="headerlink" href="#etape-3-supprimer-un-pod-de-lapi" title="Permanent link">&para;</a></h3>
 <p>Ouvrez un <strong>deuxième</strong> terminal <code>bootstrap</code> (nouvel onglet CloudShell, puis <code>ssh bootstrap</code>).</p>
 <p><strong>À faire :</strong> dans le deuxième terminal, surveillez les pods de l'API.</p>
 <p><strong>Terminal <code>bootstrap</code></strong> (deuxième terminal)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Suit en continu les pods de l'API et leur nœud (Ctrl+C pour arrêter)</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span>--watch
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Suit en continu les pods de l'API et leur nœud (Ctrl+C pour arrêter)</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span>--watch
 </span></code></pre></div>
-<p><strong>À faire :</strong> dans le premier terminal, supprimez <strong>un</strong> des deux pods de l'API, puis regardez le Deployment et son ReplicaSet.</p>
+<p><strong>À faire :</strong> dans le premier terminal, supprimez <strong>un</strong> des deux pods de l'API (copiez son nom dans la colonne <code>NAME</code>), puis regardez le Deployment et son ReplicaSet.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Supprime le premier pod de l'API, sans attendre la fin de son arrêt</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--wait<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Affiche le Deployment et le ReplicaSet qu'il pilote</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,rs<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Liste les pods de l'API</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Supprime un pod : remplacez &lt;nom-du-pod&gt; par un nom affiché (la commande rend la main quand il est arrêté)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>&lt;nom-du-pod&gt;
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Affiche le Deployment et le ReplicaSet qu'il pilote</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,rs<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2030,16 +2032,15 @@
 <p>Une nouvelle version de l'API est livrée avec une étiquette d'image erronée. <code>--reuse-values</code> garde toutes les valeurs de la révision en cours et n'en change qu'une :</p>
 <p><strong>À faire :</strong> livrez une image qui n'existe pas, puis regardez l'historique de la release, les pods et le service.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Met à jour la release en ne changeant que le tag de l'image de l'API</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="m">1</span>.4.1-introuvable
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Affiche les révisions de la release</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>helm<span class="w"> </span><span class="nb">history</span><span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Affiche les pods de l'API : anciens et nouveau</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Vérifie que Padel365 répond toujours</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Met à jour la release en ne changeant que le tag de l'image de l'API</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>.<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="m">1</span>.4.1-introuvable
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Affiche les révisions de la release</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>helm<span class="w"> </span><span class="nb">history</span><span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Affiche les pods de l'API : anciens et nouveau</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>padel365-api
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1"># Vérifie que Padel365 répond toujours</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>curl<span class="w"> </span><span class="nv">$NOEUD</span>:30365/api/version
 </span></code></pre></div>
-<p>Si la dernière commande ne répond pas, le <code>port-forward</code> de l'étape 2 s'est arrêté : relancez ses lignes <code>kubectl port-forward … &amp;</code> et <code>sleep 2</code>.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2068,8 +2069,8 @@
 <h3 id="etape-6-ce-que-coute-le-deploiement">Étape 6 : Ce que coûte le déploiement<a class="headerlink" href="#etape-6-ce-que-coute-le-deploiement" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> affichez les ressources réservées par chaque pod.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Affiche, pour chaque pod, le CPU et la mémoire réservés (requests)</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'POD:.metadata.name,CPU:.spec.containers[0].resources.requests.cpu,MEMOIRE:.spec.containers[0].resources.requests.memory'</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Affiche, pour chaque pod, le CPU et la mémoire réservés (requests)</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'POD:.metadata.name,CPU:.spec.containers[0].resources.requests.cpu,MEMOIRE:.spec.containers[0].resources.requests.memory'</span>
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2081,16 +2082,14 @@
 </div>
 <h3 id="etape-7-desinstaller-la-release">Étape 7 : Désinstaller la release<a class="headerlink" href="#etape-7-desinstaller-la-release" title="Permanent link">&para;</a></h3>
 <p>À l'Atelier 06, c'est <strong>Argo CD</strong> qui déploiera Padel365 dans <code>padel365-dev</code>. Libérez le namespace :</p>
-<p><strong>À faire :</strong> fermez le tunnel, désinstallez la release, regardez ce qui reste, puis supprimez le namespace.</p>
+<p><strong>À faire :</strong> désinstallez la release, regardez ce qui reste, puis supprimez le namespace.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Ferme le tunnel ouvert à l'étape 2</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">kill</span><span class="w"> </span>%1<span class="w"> </span><span class="m">2</span>&gt;/dev/null
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Désinstalle la release et tous ses objets</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Liste ce qui reste dans le namespace</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>all,pvc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Supprime le namespace et son contenu</span>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Désinstalle la release et tous ses objets</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Liste ce qui reste dans le namespace</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>all,pvc<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Supprime le namespace et son contenu</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2116,7 +2115,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml</code> ne contient ni <code>ServiceMonitor</code> ni <code>Ingress</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avant la désinstallation, <code>helm list -n padel365-dev</code> affichait la release <code>padel365</code> à l'état <code>deployed</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avant la désinstallation, <code>kubectl get pods -n padel365-dev</code> montrait 2 pods <code>padel365-api</code>, 1 <code>padel365-web</code>, 1 <code>padel365-db-0</code>, tous <code>Running</code> et <code>1/1</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl -s localhost:8080/api/version</code> (avec le <code>port-forward</code> de l'étape 2) renvoie la version <code>1.4.0</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl $NOEUD:30365/api/version</code> renvoie la version <code>1.4.0</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après la livraison défectueuse, <code>helm rollback</code> a rétabli l'image <code>1.4.0</code> ; <code>helm history</code> affichait 3 révisions.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La release est désinstallée et le namespace <code>padel365-dev</code> supprimé.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez expliquer qui recrée un pod supprimé, et pourquoi les <code>requests</code> pèsent sur le coût du cluster.</li>

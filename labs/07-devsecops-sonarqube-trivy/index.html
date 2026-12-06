@@ -1490,17 +1490,16 @@
 </span></code></pre></div>
 <p><strong>À faire :</strong> récupérez Padel365 et placez-vous sur la branche de départ.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Clone le dépôt s'il n'est pas déjà là</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>~/padel365<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Clone Padel365 (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Entre dans le dépôt</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">cd</span><span class="w"> </span>~/padel365
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Met de côté d'éventuels restes d'un atelier précédent</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>stash<span class="w"> </span>-u
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Récupère les branches à jour</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Se place sur la branche de départ</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>git<span class="w"> </span>switch<span class="w"> </span>pratique-8.1-depart
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Récupère les branches à jour</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Se place sur la branche de départ</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>git<span class="w"> </span>switch<span class="w"> </span>pratique-8.1-depart
 </span></code></pre></div>
+<p>Si <code>git switch</code> refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (<code>rm -rf ~/padel365</code>), revenez dans votre dossier personnel (<code>cd ~</code>) et recommencez ce bloc.</p>
 <p><strong>À faire :</strong> préparez le nom de votre image et connectez Docker au registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Nom complet de votre image</span>
@@ -1530,13 +1529,15 @@
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Adresse de SonarQube, enregistrée à l'Atelier 00</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SONAR_HOST_URL</span><span class="o">=</span><span class="nv">$SONAR_URL</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Saisie masquée du jeton d'analyse</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Jeton SonarQube : "</span><span class="w"> </span>SONAR_TOKEN<span class="p">;</span><span class="w"> </span>echo<span class="p">;</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>SONAR_TOKEN
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>SONAR_HOST_URL<span class="w"> </span>-e<span class="w"> </span>SONAR_TOKEN<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/api:/src"</span><span class="w"> </span>-v<span class="w"> </span>maven-cache:/root/.m2<span class="w"> </span>-w<span class="w"> </span>/src<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span>maven:3.9-eclipse-temurin-21<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Range le jeton d'analyse dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>SONAR_TOKEN
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Rend le jeton visible pour le conteneur d'analyse</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span>SONAR_TOKEN
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>SONAR_HOST_URL<span class="w"> </span>-e<span class="w"> </span>SONAR_TOKEN<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/api:/src"</span><span class="w"> </span>-v<span class="w"> </span>maven-cache:/root/.m2<span class="w"> </span>-w<span class="w"> </span>/src<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span>maven:3.9-eclipse-temurin-21<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
 <h3 id="etape-2-lire-le-rapport">Étape 2 : Lire le rapport<a class="headerlink" href="#etape-2-lire-le-rapport" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ouvrez SonarQube dans votre navigateur, puis le projet <code>padel365-&lt;prenom&gt;</code>.</p>
@@ -1663,42 +1664,46 @@
 </ul>
 </div>
 <h3 id="etape-1-generer-le-sbom">Étape 1 : Générer le SBOM<a class="headerlink" href="#etape-1-generer-le-sbom" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> produisez l'inventaire de <code>$IMAGE</code> au format CycloneDX dans <code>sbom.cdx.json</code>. Puis, avec <code>jq</code>, répondez : combien de composants ? Contient-il <code>commons-text</code>, et en quelle version ?</p>
+<p><strong>À faire :</strong> produisez l'inventaire de <code>$IMAGE</code> au format CycloneDX dans <code>sbom.cdx.json</code>. Puis ouvrez-le avec <code>micro</code> et répondez : contient-il <code>commons-text</code>, et en quelle version ?</p>
 <details class="tip">
 <summary><strong>Indice : générer</strong></summary>
 <p>Toujours <code>trivy image</code>, avec <code>--format</code> et <code>-o</code>.</p>
 </details>
 <details class="tip">
 <summary><strong>Indice : interroger</strong></summary>
-<p>Les composants sont dans le tableau <code>.components</code>. <code>length</code> compte ; <code>select(.name=="…")</code> filtre ; <code>.version</code> lit la version.</p>
+<p>Dans <code>micro</code>, <code>Ctrl+F</code> puis <code>commons-text</code> : la ligne <code>"version"</code> du même composant suit de près. <code>Ctrl+Q</code> pour quitter.</p>
 </details>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<p>Le nombre de composants peut varier légèrement selon l'image.</p>
 <p><img alt="Terminal bootstrap : SBOM CycloneDX généré, 169 composants, commons-text en version 1.10.0" src="../img/atelier07-sbom.png" /></p>
 </details>
 <h3 id="etape-2-publier-et-signer">Étape 2 : Publier et signer<a class="headerlink" href="#etape-2-publier-et-signer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> publiez l'image et relevez son empreinte.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Publie l'image dans le registre de l'usine</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Référence par empreinte : registre/image@sha256:…</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="k">$(</span>docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{index .RepoDigests 0}}'</span><span class="w"> </span><span class="nv">$IMAGE</span><span class="k">)</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Affiche la référence</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
+</span></code></pre></div>
+<p><strong>À faire :</strong> rangez la référence <strong>par empreinte</strong> de l'image dans la variable <code>REF</code> : l'adresse de l'image, <code>@</code>, puis l'empreinte copiée (sans le tag).</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Remplacez sha256:… par l'empreinte affichée par docker push</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="nv">$REGISTRE</span>/padel365/padel365/api@sha256:…
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Affiche la référence</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> créez votre paire de clés, puis signez l'image et attachez-lui son SBOM.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Saisie masquée du mot de passe de la clé, gardé pour les commandes suivantes</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Mot de passe de la clé : "</span><span class="w"> </span>COSIGN_PASSWORD<span class="p">;</span><span class="w"> </span>echo<span class="p">;</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># Signe l'empreinte de l'image</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="c1"># Signe l'empreinte de l'image</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Pourquoi <code>sans-journal.json</code> ?</strong></p>
@@ -1759,29 +1764,27 @@
 </table>
 <details class="tip">
 <summary><strong>Indice : la forme d'une étape</strong></summary>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">stage</span><span class="o">(</span><span class="s1">'???'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">stage</span><span class="o">(</span><span class="s1">'???'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">sh</span><span class="w"> </span><span class="s1">'???'</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="o">}</span>
 </span></code></pre></div>
 <p>Une commande en échec (code différent de 0) arrête l'étape.</p>
 </details>
 <details class="tip">
 <summary><strong>Indice : deux images, une commande</strong></summary>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s1">  for img in $IMAGE_API $IMAGE_WEB; do</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="s1">    ???</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s1">  done</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s1">'''</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s1">  for img in $IMAGE_API $IMAGE_WEB; do</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s1">    ???</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s1">  done</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s1">'''</span>
 </span></code></pre></div>
 </details>
 <p><strong>À faire :</strong> comparez ensuite votre étape à celle de l'équipe.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Étapes du pipeline de référence</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"stage("</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Son étape Scan</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"/stage('Scan')/,/stage('Publier')/p"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Affiche le Jenkinsfile de référence : repérez les lignes stage(…), puis l'étape Scan</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1793,10 +1796,10 @@
 </div>
 <p><strong>À faire :</strong> nettoyez votre poste : la clé privée ne doit pas y rester.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
@@ -1813,7 +1816,7 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le projet <code>padel365-&lt;prenom&gt;</code> existe dans SonarQube, avec un verdict de Quality Gate.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le premier scan Trivy renvoie <code>1</code> et cite <code>CVE-2022-42889</code> ; après correction, elle a disparu.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>jq</code> affiche la version corrigée de <code>commons-text</code> dans le SBOM.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le SBOM contient <code>commons-text</code> en version corrigée <code>1.10.0</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>cosign verify</code> réussit sur l'empreinte signée et échoue (<code>no signatures found</code>) sur le tag remplacé.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre étape <code>Scan</code> est écrite, au bon endroit du <code>Jenkinsfile</code>.</li>
 </ul>

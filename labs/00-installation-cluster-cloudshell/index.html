@@ -1575,32 +1575,26 @@
 <hr />
 <h2 id="annexe-ouvrir-une-application-du-cluster-dans-votre-navigateur">Annexe : ouvrir une application du cluster dans votre navigateur<a class="headerlink" href="#annexe-ouvrir-une-application-du-cluster-dans-votre-navigateur" title="Permanent link">&para;</a></h2>
 <p>Les ateliers 03, 06 et 08 vous y renvoient. Les NodePorts du cluster (<code>30000-32767</code>) sont ouverts sur Internet. Affichez les IP publiques des nœuds :</p>
-<p><strong>À faire :</strong> relevez les adresses publiques des nœuds.</p>
-<p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Nom et IP publique de chaque nœud en marche, en tableau</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Name,Values<span class="o">=</span>k8s-control,k8s-worker-1,k8s-worker-2<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>running<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,PublicIpAddress]"</span><span class="w"> </span>--output<span class="w"> </span>table
-</span></code></pre></div>
+<p><strong>À faire :</strong> relevez les adresses publiques des nœuds dans la console AWS : <strong>EC2</strong> → <strong>Instances</strong>, colonne <strong>Adresse IPv4 publique</strong> des lignes <code>k8s-control</code>, <code>k8s-worker-1</code> et <code>k8s-worker-2</code>.</p>
 <p>Une application exposée par un NodePort s'ouvre ensuite à l'adresse <code>http://&lt;IP publique d'un nœud&gt;:&lt;NodePort&gt;</code>. Les ateliers indiquent le NodePort à utiliser.</p>
 <details class="tip">
 <summary><strong>Secours : le réseau de l'entreprise bloque les NodePorts</strong></summary>
-<p>Vérifiez d'abord, depuis CloudShell, que l'application répond : <code>curl -s -o /dev/null -w "%{http_code}\n" http://&lt;IP publique d'un nœud&gt;:&lt;NodePort&gt;</code> doit afficher <code>200</code>. Si c'est le cas, c'est votre réseau qui bloque les ports <code>30000-32767</code> : faites passer l'application par le port <strong>80</strong> de <code>bootstrap</code>.</p>
+<p>Vérifiez d'abord, depuis CloudShell, que l'application répond : <code>curl http://&lt;IP publique d'un nœud&gt;:&lt;NodePort&gt;</code> doit afficher une page (du HTML). Si c'est le cas, c'est votre réseau qui bloque les ports <code>30000-32767</code> : faites passer l'application par le port <strong>80</strong> de <code>bootstrap</code>.</p>
 <ol>
 <li>
-<p>Ouvrez le port 80 de <code>bootstrap</code> (une seule fois) et affichez son adresse :</p>
-<p><strong>À faire :</strong> ouvrez le port et relevez l'adresse.</p>
+<p>Ouvrez le port 80 de <code>bootstrap</code> (une seule fois) :</p>
+<p><strong>À faire :</strong> ouvrez le port, puis relevez l'adresse de <code>bootstrap</code> dans la console (<strong>EC2</strong> → <strong>Instances</strong>, colonne <strong>Adresse IPv4 publique</strong>).</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Ouvre le port 80 de bootstrap</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>aws<span class="w"> </span>ec2<span class="w"> </span>authorize-security-group-ingress<span class="w"> </span>--group-name<span class="w"> </span>bootstrap-sg<span class="w"> </span>--protocol<span class="w"> </span>tcp<span class="w"> </span>--port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--cidr<span class="w"> </span><span class="m">0</span>.0.0.0/0
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Adresse publique de bootstrap</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Name,Values<span class="o">=</span>bootstrap<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>running<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[0].Instances[0].PublicIpAddress"</span><span class="w"> </span>--output<span class="w"> </span>text
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Ouvre le port 80 de bootstrap</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>aws<span class="w"> </span>ec2<span class="w"> </span>authorize-security-group-ingress<span class="w"> </span>--group-name<span class="w"> </span>bootstrap-sg<span class="w"> </span>--protocol<span class="w"> </span>tcp<span class="w"> </span>--port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--cidr<span class="w"> </span><span class="m">0</span>.0.0.0/0
 </span></code></pre></div>
-<p>Si la première commande répond <code>InvalidPermission.Duplicate</code>, le port est déjà ouvert : continuez.</p>
+<p>Si la commande répond <code>InvalidPermission.Duplicate</code>, le port est déjà ouvert : continuez.</p>
 </li>
 <li>
 <p>Dans le <strong>Terminal <code>bootstrap</code></strong>, ouvrez un tunnel vers le Service, et laissez le terminal ouvert. Pour le frontend Padel365 :</p>
 <p><strong>À faire :</strong> ouvrez le tunnel.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Relie le port 80 de bootstrap au frontend Padel365</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>/home/ubuntu/.kube/config<span class="w"> </span>port-forward<span class="w"> </span>--address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>svc/padel365-web<span class="w"> </span><span class="m">80</span>:80
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Relie le port 80 de bootstrap au frontend Padel365</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>/home/ubuntu/.kube/config<span class="w"> </span>port-forward<span class="w"> </span>--address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>svc/padel365-web<span class="w"> </span><span class="m">80</span>:80
 </span></code></pre></div>
 <p><code>sudo</code> permet d'écouter sur le port 80 ; <code>--kubeconfig</code> redonne à <code>kubectl</code>, lancé en root, votre configuration ; <code>--address 0.0.0.0</code> accepte les connexions venues d'Internet. Pour un autre service, remplacez la fin (<code>-n &lt;namespace&gt; svc/&lt;service&gt; 80:&lt;port du service&gt;</code>).</p>
 </li>
@@ -1614,8 +1608,8 @@
 <h3 id="lediteur-des-ateliers-micro">L'éditeur des ateliers : <code>micro</code><a class="headerlink" href="#lediteur-des-ateliers-micro" title="Permanent link">&para;</a></h3>
 <p>Les ateliers modifient des fichiers sur <code>bootstrap</code> avec <strong><code>micro</code></strong>, un éditeur dans le terminal qui reprend les raccourcis de Windows. Il est installé avec votre environnement.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Ouvre (ou crée) un fichier dans micro</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>micro<span class="w"> </span>essai.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ouvre (ou crée) un fichier dans micro</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>micro<span class="w"> </span>essai.txt
 </span></code></pre></div>
 <table>
 <thead>
@@ -1665,25 +1659,25 @@
 <p><strong>Étape 1 : installer l'extension.</strong> Dans VS Code, ouvrez les extensions (<code>Ctrl+Maj+X</code>), cherchez <strong>Remote - SSH</strong> (éditeur : Microsoft), puis cliquez sur <strong>Install</strong>.</p>
 <p><strong>Étape 2 : créer une clé SSH sur votre poste.</strong></p>
 <p><strong>Terminal PowerShell, sur votre poste</strong> (sous macOS ou Linux : le Terminal, avec <code>mkdir -p ~/.ssh</code> en première ligne)</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># Crée le dossier des clés s'il n'existe pas</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">mkdir</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">/.</span><span class="n">ssh</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c"># Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="s2">"$HOME/.ssh/bootstrap_poste"</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c"># Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nb">cat </span><span class="s2">"$HOME/.ssh/bootstrap_poste.pub"</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># Crée le dossier des clés s'il n'existe pas</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">mkdir</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">/.</span><span class="n">ssh</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c"># Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="s2">"$HOME/.ssh/bootstrap_poste"</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c"># Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nb">cat </span><span class="s2">"$HOME/.ssh/bootstrap_poste.pub"</span>
 </span></code></pre></div>
 <p><strong>Étape 3 : autoriser cette clé sur <code>bootstrap</code>.</strong> Remplacez <code>COLLEZ-ICI-LA-CLÉ</code> par la ligne copiée, en gardant les apostrophes.</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Ajoute votre clé publique à la liste des clés autorisées sur bootstrap</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"echo 'COLLEZ-ICI-LA-CLÉ' &gt;&gt; ~/.ssh/authorized_keys"</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"^Host bootstrap"</span><span class="w"> </span>~/.ssh/config
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Ajoute votre clé publique à la liste des clés autorisées sur bootstrap</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"echo 'COLLEZ-ICI-LA-CLÉ' &gt;&gt; ~/.ssh/authorized_keys"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"^Host bootstrap"</span><span class="w"> </span>~/.ssh/config
 </span></code></pre></div>
 <p><strong>Étape 4 : déclarer <code>bootstrap</code> dans VS Code.</strong> Appuyez sur <code>F1</code>, tapez <strong>Remote-SSH: Open SSH Configuration File</strong>, choisissez le fichier de votre dossier personnel (<code>C:\Users\&lt;vous&gt;\.ssh\config</code> sous Windows), ajoutez ces lignes, puis enregistrez :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Host bootstrap
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  HostName &lt;adresse IP notée à l'étape 3&gt;
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  User ubuntu
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  IdentityFile ~/.ssh/bootstrap_poste
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Host bootstrap
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  HostName &lt;adresse IP notée à l'étape 3&gt;
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  User ubuntu
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  IdentityFile ~/.ssh/bootstrap_poste
 </span></code></pre></div>
 <p><strong>Étape 5 : se connecter.</strong> <code>F1</code> → <strong>Remote-SSH: Connect to Host</strong> → <code>bootstrap</code> → plateforme <strong>Linux</strong> → <strong>Continue</strong> (empreinte du serveur). VS Code s'installe sur <code>bootstrap</code> à la première connexion (une minute).</p>
 <ul>

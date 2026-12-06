@@ -1021,10 +1021,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-verifier-les-metriques-et-le-temoin-de-version" class="md-nav__link">
+  <a href="#etape-2-verifier-le-temoin-de-version" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Vérifier les métriques et le témoin de version
+        Étape 2 : Vérifier le témoin de version
       
     </span>
   </a>
@@ -1391,10 +1391,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-verifier-les-metriques-et-le-temoin-de-version" class="md-nav__link">
+  <a href="#etape-2-verifier-le-temoin-de-version" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Vérifier les métriques et le témoin de version
+        Étape 2 : Vérifier le témoin de version
       
     </span>
   </a>
@@ -1557,7 +1557,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a>. Le Learner Lab est démarré, AWS CloudShell est ouvert en région <code>us-east-1</code>, <code>ssh bootstrap</code> fonctionne et <code>kubectl get nodes</code> affiche 3 nœuds <code>Ready</code>. Tous les outils (Docker, <code>kubectl</code>, Helm, <code>k6</code>, <code>jq</code>) sont déjà sur <code>bootstrap</code>.</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a>. Le Learner Lab est démarré, AWS CloudShell est ouvert en région <code>us-east-1</code>, <code>ssh bootstrap</code> fonctionne et <code>kubectl get nodes</code> affiche 3 nœuds <code>Ready</code>. Tous les outils (Docker, <code>kubectl</code>, Helm, <code>k6</code>) sont déjà sur <code>bootstrap</code>.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant GitLab.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
@@ -1637,9 +1637,10 @@
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span>--version<span class="w"> </span><span class="m">94</span>.4.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span>--set<span class="w"> </span>alertmanager.enabled<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span>--set<span class="w"> </span>grafana.adminPassword<span class="o">=</span>padel365<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span>--set<span class="w"> </span>grafana.service.type<span class="o">=</span>NodePort<span class="w"> </span>--set<span class="w"> </span>grafana.service.nodePort<span class="o">=</span><span class="m">30300</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span>--set<span class="w"> </span>prometheus.service.type<span class="o">=</span>NodePort<span class="w"> </span>--set<span class="w"> </span>prometheus.service.nodePort<span class="o">=</span><span class="m">30090</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span>--set<span class="w"> </span>prometheus.prometheusSpec.retention<span class="o">=</span>1d
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span>--set<span class="w"> </span>grafana.sidecar.dashboards.provider.allowUiUpdates<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span>--set<span class="w"> </span>grafana.service.type<span class="o">=</span>NodePort<span class="w"> </span>--set<span class="w"> </span>grafana.service.nodePort<span class="o">=</span><span class="m">30300</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span>--set<span class="w"> </span>prometheus.service.type<span class="o">=</span>NodePort<span class="w"> </span>--set<span class="w"> </span>prometheus.service.nodePort<span class="o">=</span><span class="m">30090</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span>--set<span class="w"> </span>prometheus.prometheusSpec.retention<span class="o">=</span>1d
 </span></code></pre></div>
 <table>
 <thead>
@@ -1658,6 +1659,10 @@
 <td style="text-align: left;">Pas d'envoi de notifications dans l'atelier : les alertes restent visibles dans Prometheus</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>allowUiUpdates=true</code></td>
+<td style="text-align: left;">Les tableaux de bord importés depuis Kubernetes restent modifiables dans Grafana (exercice 3)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>grafana.service…</code>, <code>prometheus.service…</code></td>
 <td style="text-align: left;">Grafana sur le port <code>30300</code> et Prometheus sur le port <code>30090</code> de chaque nœud</td>
 </tr>
@@ -1670,31 +1675,31 @@
 <p>Le nom de la release, <code>kube-prometheus-stack</code>, compte : Prometheus ne collecte que les <code>ServiceMonitor</code> qui portent l'étiquette <code>release: kube-prometheus-stack</code>.</p>
 <details class="tip">
 <summary><strong>Indice : <code>provided port is already allocated</code></strong></summary>
-<p>Un autre Service utilise déjà le port <code>30300</code> ou <code>30090</code> sur ce cluster. Retrouvez-le avec <code>kubectl get svc -A | grep -E "30300|30090"</code>, puis supprimez-le, ou relancez la commande avec un autre port (<code>30301</code>, <code>30091</code>) et utilisez ce port dans la suite.</p>
+<p>Un autre Service utilise déjà le port <code>30300</code> ou <code>30090</code> sur ce cluster. Retrouvez-le avec <code>kubectl get svc -A</code> (colonne <code>PORT(S)</code>), puis supprimez-le, ou relancez la commande avec un autre port (<code>30301</code>, <code>30091</code>) et utilisez ce port dans la suite.</p>
 </details>
 <h3 id="02-recuperer-padel365">0.2 Récupérer Padel365<a class="headerlink" href="#02-recuperer-padel365" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> clonez Padel365 depuis l'usine GitLab et placez-vous sur la branche de départ de l'atelier.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Clone Padel365, sauf si vous l'avez déjà fait dans un atelier précédent</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>~/padel365<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Clone Padel365 (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Entre dans le dépôt</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">cd</span><span class="w"> </span>~/padel365
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Met de côté d'éventuels restes d'un atelier précédent</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>git<span class="w"> </span>stash<span class="w"> </span>-u
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Récupère les branches à jour</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># Se place sur la branche de départ de l'atelier</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>git<span class="w"> </span>switch<span class="w"> </span>pratique-9.1-depart
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Récupère les branches à jour</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Se place sur la branche de départ de l'atelier</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>git<span class="w"> </span>switch<span class="w"> </span>pratique-9.1-depart
 </span></code></pre></div>
-<p>Git demande votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe.</p>
+<p>Git demande votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe. Si <code>git switch</code> refuse de changer de branche à cause de fichiers modifiés, suivez « Repartez de zéro » ci-dessous.</p>
 <details class="warning">
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
 <p><strong>À faire :</strong> supprimez le déploiement et le clone de la tentative précédente.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Désinstalle Padel365 du namespace padel365-dev</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Supprime le clone local du dépôt</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/padel365
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Supprime la ConfigMap du tableau de bord (si elle existe)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>delete<span class="w"> </span>configmap<span class="w"> </span>padel365-red
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Supprime le clone local du dépôt</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/padel365
 </span></code></pre></div>
 <p>Puis reprenez l'étape 0.2. La pile de supervision peut rester installée : la commande de l'étape 0.1 est relançable.</p>
 </details>
@@ -1710,12 +1715,12 @@
 <h3 id="etape-1-lire-la-configuration-existante">Étape 1 : Lire la configuration existante<a class="headerlink" href="#etape-1-lire-la-configuration-existante" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> affichez la configuration de l'Actuator, le compteur métier et les dépendances déjà présentes.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Affiche la section management de la configuration Spring Boot</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/^management:/,/^padel365:/p'</span><span class="w"> </span>api/src/main/resources/application.yaml
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Affiche la déclaration du compteur de matchs dans le code</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A4<span class="w"> </span><span class="s2">"Counter.builder"</span><span class="w"> </span>api/src/main/java/fr/padel365/match/MatchService.java
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Affiche la dépendance Actuator du pom.xml</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A3<span class="w"> </span><span class="s2">"actuator"</span><span class="w"> </span>api/pom.xml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Affiche la configuration Spring Boot : lisez la section management</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>cat<span class="w"> </span>api/src/main/resources/application.yaml
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Affiche la ligne qui déclare le compteur de matchs dans le code</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Counter.builder"</span><span class="w"> </span>api/src/main/java/fr/padel365/match/MatchService.java
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Affiche la ligne de la dépendance Actuator du pom.xml</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"actuator"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1737,8 +1742,8 @@
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Ouvre le pom.xml de l'API dans l'éditeur micro</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>micro<span class="w"> </span>api/pom.xml
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Vérifie l'ajout : le bloc doit apparaître juste avant &lt;/dependencies&gt;</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-B2<span class="w"> </span>-A2<span class="w"> </span><span class="s2">"micrometer-registry-prometheus"</span><span class="w"> </span>api/pom.xml
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Vérifie l'ajout : affiche la ligne ajoutée et son numéro</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"micrometer-registry-prometheus"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : se déplacer dans micro</strong></summary>
@@ -1782,25 +1787,24 @@
 </div>
 <h3 id="etape-1-deployer-lapi">Étape 1 : Déployer l'API<a class="headerlink" href="#etape-1-deployer-lapi" title="Permanent link">&para;</a></h3>
 <p>Le cluster doit pouvoir télécharger votre image dans le registre de l'usine, qui demande une authentification. Le secret ci-dessous est attaché au compte de service <code>default</code> du namespace : tous les pods du namespace l'utilisent.</p>
-<p><strong>À faire :</strong> autorisez le namespace <code>padel365-dev</code> à télécharger votre image, puis déployez l'API, jusqu'à obtenir un déploiement prêt.</p>
+<p><strong>À faire :</strong> autorisez le namespace <code>padel365-dev</code> à télécharger votre image, puis déployez Padel365 avec votre image, jusqu'à obtenir un déploiement prêt.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Crée le namespace padel365-dev s'il n'existe pas encore</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--dry-run<span class="o">=</span>client<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Demande votre jeton GitLab sans l'afficher</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Jeton GitLab : "</span><span class="w"> </span>JETON<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Crée (ou met à jour) le secret d'accès au registre de l'usine</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Crée le namespace padel365-dev (s'il existe déjà : AlreadyExists, continuez)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Crée le secret d'accès au registre de l'usine (s'il existe déjà : AlreadyExists, continuez)</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>registre-usine<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;identifiant&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">  </span>--dry-run<span class="o">=</span>client<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Attache ce secret au compte de service default : tous les pods du namespace l'utilisent</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>patch<span class="w"> </span>serviceaccount<span class="w"> </span>default<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"imagePullSecrets":[{"name":"registre-usine"}]}'</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># Déploie Padel365 avec votre image, sans frontend</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>padel365<span class="w"> </span>charts/padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span>--set<span class="w"> </span>db.password<span class="o">=</span>formation<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span>--set<span class="w"> </span>api.image.repo<span class="o">=</span><span class="nv">$IMAGE</span><span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="nv">$TAG</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">  </span>--set<span class="w"> </span>web.replicas<span class="o">=</span><span class="m">0</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="c1"># Attend que le pod de l'API soit prêt (5 minutes au plus)</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/padel365-api<span class="w"> </span>--timeout<span class="o">=</span>300s
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;identifiant&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="c1"># Attache ce secret au compte de service default : tous les pods du namespace l'utilisent</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>patch<span class="w"> </span>serviceaccount<span class="w"> </span>default<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"imagePullSecrets":[{"name":"registre-usine"}]}'</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="c1"># Déploie Padel365 avec votre image ; le frontend est publié sur le port 30365 des nœuds</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>padel365<span class="w"> </span>charts/padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span>--set<span class="w"> </span>db.password<span class="o">=</span>formation<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span>--set<span class="w"> </span>api.image.repo<span class="o">=</span><span class="nv">$IMAGE</span><span class="w"> </span>--set<span class="w"> </span>api.image.tag<span class="o">=</span><span class="nv">$TAG</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span>--set<span class="w"> </span>web.service.type<span class="o">=</span>NodePort<span class="w"> </span>--set<span class="w"> </span>web.service.nodePort<span class="o">=</span><span class="m">30365</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="c1"># Attend que le pod de l'API soit prêt (5 minutes au plus)</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/padel365-api<span class="w"> </span>--timeout<span class="o">=</span>300s
 </span></code></pre></div>
 <table>
 <thead>
@@ -1815,8 +1819,8 @@
 <td style="text-align: left;">Votre image, publiée à l'exercice 1</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>web.replicas=0</code></td>
-<td style="text-align: left;">Le frontend n'est pas utile ici : on observe l'API</td>
+<td style="text-align: left;"><code>web.service…</code></td>
+<td style="text-align: left;">Le frontend, joignable sur le port <code>30365</code> de chaque nœud, relaie <code>/api</code> vers l'API : c'est par lui que passeront vos requêtes</td>
 </tr>
 </tbody>
 </table>
@@ -1825,23 +1829,25 @@
 <summary><strong>Indice : le pod reste en <code>ImagePullBackOff</code></strong></summary>
 <p><code>kubectl -n padel365-dev describe pod -l app=padel365-api</code> affiche la raison en bas, dans <code>Events</code> :</p>
 <ul>
-<li><code>unauthorized</code> : le secret <code>registre-usine</code> est faux (identifiant ou jeton) ; recréez-le avec la commande ci-dessus, puis <code>kubectl -n padel365-dev delete pod -l app=padel365-api</code>.</li>
+<li><code>unauthorized</code> : le secret <code>registre-usine</code> est faux (identifiant ou jeton) ; supprimez-le (<code>kubectl -n padel365-dev delete secret registre-usine</code>), recréez-le avec la commande ci-dessus, puis <code>kubectl -n padel365-dev delete pod -l app=padel365-api</code>.</li>
+<li><code>provided port is already allocated</code> : un autre Service utilise le port <code>30365</code> (Atelier 03 ou 06 encore déployé) ; supprimez-le, puis relancez <code>helm upgrade</code>.</li>
 <li><code>not found</code> : l'image ou le tag n'existe pas ; vérifiez <code>echo $IMAGE:$TAG</code> (variables perdues si vous avez rouvert le terminal) et le <code>docker push</code> de l'exercice 1.</li>
 </ul>
 </details>
-<h3 id="etape-2-verifier-les-metriques-et-le-temoin-de-version">Étape 2 : Vérifier les métriques et le témoin de version<a class="headerlink" href="#etape-2-verifier-les-metriques-et-le-temoin-de-version" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> ouvrez un tunnel vers l'API, vérifiez la version déployée et les premières lignes de <code>/actuator/prometheus</code>.</p>
+<h3 id="etape-2-verifier-le-temoin-de-version">Étape 2 : Vérifier le témoin de version<a class="headerlink" href="#etape-2-verifier-le-temoin-de-version" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> relevez l'adresse interne d'un nœud, puis vérifiez la version déployée à travers le frontend.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ouvre en arrière-plan un tunnel du port 8081 de bootstrap vers le Service de l'API</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>port-forward<span class="w"> </span>svc/padel365-api<span class="w"> </span><span class="m">8081</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>sleep<span class="w"> </span><span class="m">3</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Affiche la version déployée (témoin de déploiement)</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8081/api/version<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Affiche quelques métriques exposées au format Prometheus</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8081/actuator/prometheus<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^padel365_matchs|^http_server_requests_seconds_count"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
 </span></code></pre></div>
-<p>Le premier <code>curl</code> affiche la version déployée, avec votre tag <code>metriques-&lt;prenom&gt;</code> dans le champ <code>commit</code>. Le second affiche des lignes au format Prometheus : <code>nom{étiquettes} valeur</code>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Affiche la version déployée (témoin de déploiement)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>curl<span class="w"> </span><span class="nv">$NOEUD</span>:30365/api/version
+</span></code></pre></div>
+<p>Résultat attendu : la version déployée, avec votre tag <code>metriques-&lt;prenom&gt;</code> dans le champ <code>commit</code>. Notez l'adresse du nœud : elle resservira (la variable <code>NOEUD</code> disparaît si vous fermez le terminal).</p>
+<p>Les métriques elles-mêmes, au format Prometheus (<code>nom{étiquettes} valeur</code>), vous les lirez dans Prometheus à l'étape 4.</p>
 <h3 id="etape-3-ecrire-le-servicemonitor">Étape 3 : Écrire le ServiceMonitor<a class="headerlink" href="#etape-3-ecrire-le-servicemonitor" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> écrivez <code>~/servicemonitor.yaml</code>, appliquez-le dans <code>padel365-dev</code>, puis vérifiez qu'il existe.</p>
 <table>
@@ -1884,20 +1890,20 @@
 </details>
 <details class="tip">
 <summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">      </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">      </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span></code></pre></div>
 </details>
 <div class="admonition question">
@@ -1908,11 +1914,7 @@
 </ol>
 </div>
 <h3 id="etape-4-verifier-la-cible-dans-prometheus">Étape 4 : Vérifier la cible dans Prometheus<a class="headerlink" href="#etape-4-verifier-la-cible-dans-prometheus" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> relevez l'adresse IP publique du nœud <code>k8s-control</code>.</p>
-<p><strong>AWS CloudShell</strong> (ouvrez un second onglet CloudShell, ou quittez <code>bootstrap</code> avec <code>exit</code>)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Affiche l'adresse IP publique du nœud k8s-control</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Name,Values<span class="o">=</span>k8s-control<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>running<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[0].Instances[0].PublicIpAddress"</span><span class="w"> </span>--output<span class="w"> </span>text
-</span></code></pre></div>
+<p><strong>À faire :</strong> relevez l'adresse IP <strong>publique</strong> du nœud <code>k8s-control</code> dans la console AWS : <strong>EC2</strong> → <strong>Instances</strong>, colonne <strong>Adresse IPv4 publique</strong>.</p>
 <p>Ouvrez <code>http://&lt;IP du nœud&gt;:30090/targets</code> dans votre navigateur. Cherchez le groupe de cibles dont le nom contient <code>padel365-dev/padel365-api</code> : il doit afficher <code>1 / 1 up</code>. Comptez jusqu'à une minute après le déploiement.</p>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -1927,17 +1929,20 @@
 </ul>
 </details>
 <h3 id="etape-5-generer-du-trafic-et-interroger-les-metriques">Étape 5 : Générer du trafic et interroger les métriques<a class="headerlink" href="#etape-5-generer-du-trafic-et-interroger-les-metriques" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> lancez la charge d'un samedi soir (20 utilisateurs pendant 4 minutes 30) en arrière-plan, puis enregistrez trois matchs et obtenez trois codes <code>201</code>.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Lance la charge k6 en arrière-plan ; son résultat s'écrit dans /tmp/k6.log</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">BASE_URL</span><span class="o">=</span>http://localhost:8081<span class="w"> </span>k6<span class="w"> </span>run<span class="w"> </span>--quiet<span class="w"> </span>charge/samedi-soir.js<span class="w"> </span>&gt;/tmp/k6.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Enregistre trois matchs par l'API et affiche le code HTTP de chaque réponse</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">for</span><span class="w"> </span>score<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"6-4 6-3"</span><span class="w"> </span><span class="s2">"3-6 6-4 7-5"</span><span class="w"> </span><span class="s2">"6-1 6-2"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>localhost:8081/api/matchs<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span>-d<span class="w"> </span><span class="s2">"{\"joueLe\":\"2026-12-01\",\"lieu\":\"Atelier 08\",\"joueurA1\":1,\"joueurA2\":2,\"joueurB1\":3,\"joueurB2\":4,\"score\":\"</span><span class="nv">$score</span><span class="s2">\"}"</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="k">done</span>
+<p>Ouvrez un <strong>deuxième</strong> terminal <code>bootstrap</code> (nouvel onglet CloudShell, puis <code>ssh bootstrap</code>) : la charge y tournera pendant que vous travaillez dans le premier.</p>
+<p><strong>À faire :</strong> dans le deuxième terminal, lancez la charge d'un samedi soir (20 utilisateurs pendant 4 minutes 30). Laissez-la tourner.</p>
+<p><strong>Terminal <code>bootstrap</code></strong> (deuxième terminal)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Se place dans le dépôt</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Lance la charge k6 sur le frontend : remplacez 10.0.1.23 par l'adresse du nœud notée à l'étape 2</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>k6<span class="w"> </span>run<span class="w"> </span>--quiet<span class="w"> </span>-e<span class="w"> </span><span class="nv">BASE_URL</span><span class="o">=</span>http://10.0.1.23:30365<span class="w"> </span>charge/samedi-soir.js
 </span></code></pre></div>
-<p>Résultat attendu : trois fois <code>201</code>.</p>
+<p><strong>À faire :</strong> dans le premier terminal, enregistrez un match. Lancez la commande <strong>trois fois</strong> : trois matchs.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Enregistre un match (commande fournie prête) : la réponse commence par son numéro, "id"</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$NOEUD</span>:30365/api/matchs<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"joueLe":"2026-12-01","lieu":"Atelier 08","joueurA1":1,"joueurA2":2,"joueurB1":3,"joueurB2":4,"score":"6-4 6-3"}'</span>
+</span></code></pre></div>
+<p>Résultat attendu : trois réponses qui commencent par <code>{"id":</code>. Quand k6 a fini, le deuxième terminal affiche son résumé.</p>
 <p>Ouvrez <code>http://&lt;IP du nœud&gt;:30090/query</code> et exécutez les requêtes suivantes (bouton <strong>Execute</strong>, onglet <strong>Graph</strong> pour les courbes) :</p>
 <p><strong>À faire :</strong> écrivez les requêtes qui répondent à ces questions. Ignorez partout les appels à <code>/actuator</code>.</p>
 <table>
@@ -2002,17 +2007,15 @@
 </div>
 <h3 id="etape-1-importer-le-tableau-de-bord-red">Étape 1 : Importer le tableau de bord RED<a class="headerlink" href="#etape-1-importer-le-tableau-de-bord-red" title="Permanent link">&para;</a></h3>
 <p>Le tableau de bord de l'équipe est dans <code>monitoring/grafana-padel365-red.json</code>.</p>
-<p><strong>À faire :</strong> importez ce tableau de bord dans Grafana par son API, jusqu'à obtenir <code>"status":"success"</code>.</p>
+<p>Grafana surveille les ConfigMaps du namespace <code>monitoring</code> : celles qui portent l'étiquette <code>grafana_dashboard=1</code> sont chargées comme tableaux de bord.</p>
+<p><strong>À faire :</strong> placez le fichier JSON dans une ConfigMap, puis étiquetez-la pour que Grafana la charge.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Ouvre en arrière-plan un tunnel du port 3000 de bootstrap vers Grafana</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>port-forward<span class="w"> </span>svc/kube-prometheus-stack-grafana<span class="w"> </span><span class="m">3000</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>sleep<span class="w"> </span><span class="m">3</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Enveloppe le JSON du tableau de bord pour l'API Grafana, puis l'envoie</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>jq<span class="w"> </span><span class="s1">'{dashboard: (del(.id)), overwrite: true}'</span><span class="w"> </span>monitoring/grafana-padel365-red.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-u<span class="w"> </span>admin:padel365<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>localhost:3000/api/dashboards/db<span class="w"> </span>-d<span class="w"> </span>@-<span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Crée une ConfigMap qui contient le fichier du tableau de bord</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>padel365-red<span class="w"> </span>--from-file<span class="o">=</span>monitoring/grafana-padel365-red.json
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Ajoute l'étiquette que Grafana surveille</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>label<span class="w"> </span>configmap<span class="w"> </span>padel365-red<span class="w"> </span><span class="nv">grafana_dashboard</span><span class="o">=</span><span class="m">1</span>
 </span></code></pre></div>
-<p>Résultat attendu : une réponse contenant <code>"status":"success"</code> et <code>"uid":"padel365-red"</code>.</p>
+<p>Résultat attendu : <code>configmap/padel365-red created</code>, puis <code>configmap/padel365-red labeled</code>. Grafana charge le tableau en moins d'une minute.</p>
 <p>Ouvrez <code>http://&lt;IP du nœud&gt;:30300/d/padel365-red</code> dans votre navigateur, connectez-vous (<code>admin</code> / <code>padel365</code>), puis choisissez <code>padel365-dev</code> dans la liste <strong>Namespace</strong> en haut du tableau.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2071,43 +2074,39 @@
 </details>
 <details class="tip">
 <summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitoring.coreos.com/v1</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PrometheusRule</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="nt">groups</span><span class="p">:</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">      </span><span class="nt">rules</span><span class="p">:</span>
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">          </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">            </span><span class="no">???</span>
-</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">          </span><span class="nt">for</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">          </span><span class="nt">labels</span><span class="p">:</span>
-</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">            </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">          </span><span class="nt">annotations</span><span class="p">:</span>
-</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">            </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="s">"???"</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitoring.coreos.com/v1</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PrometheusRule</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">  </span><span class="nt">groups</span><span class="p">:</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">      </span><span class="nt">rules</span><span class="p">:</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="w">          </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="w">            </span><span class="no">???</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">          </span><span class="nt">for</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">          </span><span class="nt">labels</span><span class="p">:</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">            </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">          </span><span class="nt">annotations</span><span class="p">:</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">            </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="s">"???"</span>
 </span></code></pre></div>
 </details>
 <p>L'API sait simuler des pannes pour les démonstrations : renvoyons 20 % d'erreurs sur <code>/api/classement</code>.</p>
-<p><strong>À faire :</strong> activez la panne simulée, rouvrez le tunnel vers le nouveau pod, puis lancez la charge qui provoque les erreurs.</p>
+<p><strong>À faire :</strong> dans le premier terminal, activez la panne simulée.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Redéploie l'API avec 20 % d'erreurs simulées, en gardant les autres réglages</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>charts/padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.demo.tauxErreurs<span class="o">=</span><span class="m">0</span>.2
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Attend que le nouveau pod de l'API soit prêt</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/padel365-api<span class="w"> </span>--timeout<span class="o">=</span>300s
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Ferme l'ancien tunnel, qui pointait vers le pod remplacé</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>pkill<span class="w"> </span>-f<span class="w"> </span><span class="s2">"port-forward svc/padel365-api"</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Rouvre le tunnel vers le nouveau pod</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>port-forward<span class="w"> </span>svc/padel365-api<span class="w"> </span><span class="m">8081</span>:80<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="c1"># Laisse au tunnel le temps de s'ouvrir</span>
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>sleep<span class="w"> </span><span class="m">3</span>
-</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="c1"># Lance pendant 4 minutes, en arrière-plan, la charge qui appelle /api/classement</span>
-</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="nv">BASE_URL</span><span class="o">=</span>http://localhost:8081<span class="w"> </span>k6<span class="w"> </span>run<span class="w"> </span>--quiet<span class="w"> </span>--duration<span class="w"> </span>4m<span class="w"> </span>charge/erreurs.js<span class="w"> </span>&gt;/tmp/k6-erreurs.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Redéploie l'API avec 20 % d'erreurs simulées, en gardant les autres réglages</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>padel365<span class="w"> </span>charts/padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--reuse-values<span class="w"> </span>--set<span class="w"> </span>api.demo.tauxErreurs<span class="o">=</span><span class="m">0</span>.2
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Attend que le nouveau pod de l'API soit prêt</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/padel365-api<span class="w"> </span>--timeout<span class="o">=</span>300s
 </span></code></pre></div>
-<p>Le changement de configuration a redémarré le pod de l'API : le tunnel <code>port-forward</code> vers l'ancien pod est relancé.</p>
+<p><strong>À faire :</strong> dans le deuxième terminal, lancez pendant 4 minutes la charge qui appelle <code>/api/classement</code>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong> (deuxième terminal)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Remplacez 10.0.1.23 par l'adresse du nœud notée à l'exercice 2</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>k6<span class="w"> </span>run<span class="w"> </span>--quiet<span class="w"> </span>--duration<span class="w"> </span>4m<span class="w"> </span>-e<span class="w"> </span><span class="nv">BASE_URL</span><span class="o">=</span>http://10.0.1.23:30365<span class="w"> </span>charge/erreurs.js
+</span></code></pre></div>
 <p>Dans Grafana, observez le panneau <strong>Errors</strong> dépasser 5 % en une à deux minutes, puis continuer de monter (15 à 17 % à la fin des 4 minutes de charge) : le taux est calculé sur 5 minutes, qui contiennent encore le trafic sans erreur d'avant la panne. Il tendrait vers 20 % si la panne durait. Puis ouvrez <code>http://&lt;IP du nœud&gt;:30090/alerts</code> : l'alerte <code>Padel365TauxErreursEleve</code> passe à l'état <strong>Pending</strong>.</p>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -2165,14 +2164,14 @@
 <p>Les métriques disent <strong>qu'</strong>une route est lente ; les <strong>traces</strong> disent <strong>où</strong> le temps est passé (contrôleur, service, requête SQL). Le chart sait ajouter à l'API l'agent Java OpenTelemetry, sans modifier le code : <code>--set api.otel.enabled=true</code>. L'agent envoie les traces en OTLP à un <strong>OpenTelemetry Collector</strong> (<code>otel-collector:4318</code>), qui les transmet à <strong>Grafana Tempo</strong>. Avec <code>--set api.demo.latenceClassementMs=2000</code>, la trace d'un appel à <code>/api/classement</code> montre alors où se trouvent les deux secondes. Le collecteur et Tempo ne sont pas installés sur le cluster de la formation : la démonstration est faite par le formateur.</p>
 </details>
 <h3 id="etape-4-arreter-la-panne-et-liberer-le-cluster">Étape 4 : Arrêter la panne et libérer le cluster<a class="headerlink" href="#etape-4-arreter-la-panne-et-liberer-le-cluster" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> arrêtez la charge et les tunnels, puis supprimez Padel365 du cluster.</p>
+<p><strong>À faire :</strong> si la charge tourne encore dans le deuxième terminal, arrêtez-la (<code>Ctrl+C</code>). Puis, dans le premier, supprimez Padel365 et le tableau de bord du cluster.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Arrête les charges k6 et les tunnels encore actifs</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>pkill<span class="w"> </span>-f<span class="w"> </span><span class="s2">"k6 run"</span><span class="p">;</span><span class="w"> </span>pkill<span class="w"> </span>-f<span class="w"> </span><span class="s2">"port-forward"</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Désinstalle Padel365</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Supprime le namespace et tout ce qu'il contient</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Supprime la ConfigMap du tableau de bord</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>delete<span class="w"> </span>configmap<span class="w"> </span>padel365-red
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Désinstalle Padel365</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Supprime le namespace et tout ce qu'il contient</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <p>Gardez la pile de supervision si le formateur la réutilise en démonstration ; sinon, supprimez-la avec <code>helm uninstall kube-prometheus-stack -n monitoring</code>.</p>
 <hr />
@@ -2188,8 +2187,8 @@
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl -s localhost:8081/actuator/prometheus</code> (tunnel ouvert) affiche <code>padel365_matchs_enregistres_total</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl -s localhost:8081/api/version</code> affiche votre tag <code>metriques-&lt;prenom&gt;</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Prometheus affiche la métrique <code>padel365_matchs_enregistres_total</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl $NOEUD:30365/api/version</code> affiche votre tag <code>metriques-&lt;prenom&gt;</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans <code>http://&lt;IP du nœud&gt;:30090/targets</code>, le groupe <code>padel365-dev/padel365-api</code> affiche <code>1 / 1 up</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La requête <code>padel365_matchs_enregistres_total</code> renvoie une valeur d'au moins 3.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le tableau <strong>Padel365 · RED</strong> affiche des courbes pour le namespace <code>padel365-dev</code>, dont le panneau <strong>Errors</strong> pendant la panne simulée.</li>
