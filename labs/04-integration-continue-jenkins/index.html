@@ -1546,7 +1546,25 @@
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Pousse la branche et la relie à origin</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/ci-&lt;prenom&gt;
 </span></code></pre></div>
-<p>Ouvrez Jenkins dans votre navigateur, puis le job <strong><code>padel365</code></strong>. En quelques secondes, votre branche <code>feature/ci-&lt;prenom&gt;</code> y apparaît et un premier build démarre. Ouvrez ce build, puis son journal (<strong>Console Output</strong>).</p>
+<p><strong>À faire :</strong> ouvrez Jenkins dans votre navigateur (adresse : <code>echo $JENKINS_URL</code>) et connectez-vous avec votre identifiant Jenkins. Puis suivez votre build, en quatre clics.</p>
+<ol>
+<li>
+<p>Sur le tableau de bord, cliquez sur le job <strong><code>padel365</code></strong>.</p>
+<p><img alt="Écran du stagiaire, tableau de bord Jenkins : le job padel365, encadré en rouge" src="../img/atelier04-jenkins-tableau.png" /></p>
+</li>
+<li>
+<p>En quelques secondes, votre branche <code>feature/ci-&lt;prenom&gt;</code> apparaît dans la liste (les branches barrées sont d'anciennes branches supprimées). Cliquez sur votre branche.</p>
+<p><img alt="Écran du stagiaire, job padel365 : la liste des branches, feature/ci-testeur encadrée en rouge, avec son build #1 réussi" src="../img/atelier04-jenkins-branches.png" /></p>
+</li>
+<li>
+<p>Dans le cadre <strong>Builds</strong>, à gauche, cliquez sur le build <strong>#1</strong> (un rond vert : réussi ; une croix rouge : en échec).</p>
+<p><img alt="Écran du stagiaire, page de la branche feature/ci-testeur : le build #1, encadré en rouge, dans le cadre Builds" src="../img/atelier04-jenkins-build.png" /></p>
+</li>
+<li>
+<p>Cliquez sur <strong>Console Output</strong> : c'est le journal complet du build.</p>
+<p><img alt="Écran du stagiaire, page du build #1 : le lien Console Output, encadré en rouge, dans le menu de gauche" src="../img/atelier04-jenkins-build-console.png" /></p>
+</li>
+</ol>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
 <p><img alt="Console Output du build #1 de feature/ci-adam : le message de l'étape Outils, puis les versions de Java, Maven et Docker, et Finished: SUCCESS" src="../img/atelier04-jenkins-console.png" /></p>
