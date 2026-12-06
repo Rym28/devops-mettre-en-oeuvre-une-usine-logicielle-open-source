@@ -614,35 +614,6 @@ L'image `web` se publie de la même façon, sous `$REGISTRE/padel365/padel365/we
 
 </details>
 
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin : factoriser avec une ancre YAML</strong></summary>
-
-Quand plusieurs services partagent les mêmes réglages (redémarrage automatique, rotation des journaux), une extension `x-…` et une ancre évitent de les répéter :
-
-```yaml
-x-commun: &commun
-  restart: unless-stopped
-  logging:
-    options: { max-size: "10m", max-file: "3" }
-
-services:
-  api:
-    <<: *commun
-    build: ./api
-    # …
-```
-
-**À faire :** affichez le fichier tel que Compose le comprend, ancres développées.
-
-**Terminal `bootstrap`**
-
-```bash
-# Affiche la configuration complète, ancres et variables résolues
-docker compose config
-```
-
-</details>
-
 ### Étape 4 : Nettoyer
 
 **À faire :** arrêtez l'application et supprimez son volume (commande de l'étape 3).
