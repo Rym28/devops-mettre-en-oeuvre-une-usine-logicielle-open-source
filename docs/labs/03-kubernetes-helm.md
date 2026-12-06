@@ -2,7 +2,7 @@
 
 ### Objectifs Pédagogiques :
 * **Identifier** dans des manifestes Kubernetes le rôle d'un Deployment, d'un Service et d'un StatefulSet.
-* **Compléter** un template Helm à partir des valeurs du chart (`.Values`) et d'une fonction d'aide (`include`).
+* **Compléter** un template Helm à partir des valeurs du chart (`.Values`).
 * **Paramétrer** un déploiement par un fichier de valeurs personnel superposé aux valeurs d'environnement.
 * **Déployer** Padel365 sur le cluster en une **release** Helm, **vérifier** la version servie et **constater** que Kubernetes remplace un pod supprimé.
 * **Réagir** à une livraison défectueuse : vérifier que le service continue, puis revenir à la révision saine (`helm rollback`).
@@ -182,7 +182,7 @@ cat values-dev.yaml
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
 * Un template Helm est un manifeste Kubernetes où certaines valeurs sont remplacées par des expressions `{{ … }}`, calculées au déploiement.
-* `.Values.api.replicas` lit une valeur ; `include` appelle une fonction d'aide de `_helpers.tpl` ; `toYaml` recopie tout un bloc.
+* `.Values.api.replicas` lit une valeur ; deux lectures peuvent se coller (`repo:tag`) ; `toYaml` recopie tout un bloc.
 
 </div>
 
@@ -217,7 +217,7 @@ Remplacez chaque `???` :
 | Emplacement | Ce qu'il faut obtenir |
 | :--- | :--- |
 | `replicas` | le nombre de répliques de l'API, lu dans les valeurs |
-| `image` | l'image complète de l'API, par la fonction `padel365.image` |
+| `image` | l'image complète de l'API : `repo`, deux-points, `tag`, lus dans les valeurs, entre guillemets |
 | port du conteneur | nommé `http`, 8080 |
 | `SPRING_DATASOURCE_USERNAME` | l'utilisateur de la base, lu dans les valeurs, entre guillemets |
 | `resources` | tout le bloc de l'API, recopié depuis les valeurs |
