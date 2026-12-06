@@ -1844,7 +1844,7 @@
 </ul>
 </div>
 <h3 id="etape-1-ecrire-vos-valeurs">Étape 1 : Écrire vos valeurs<a class="headerlink" href="#etape-1-ecrire-vos-valeurs" title="Permanent link">&para;</a></h3>
-<p><code>values-dev.yaml</code> prépare la supervision (Atelier 08) et un Ingress : votre cluster n'a encore ni l'un ni l'autre. Vos valeurs adaptent <code>dev</code> à votre cluster :</p>
+<p><code>values-dev.yaml</code> donne les réglages communs à tous les environnements de développement. Vos valeurs y ajoutent ce qui est propre à votre cluster :</p>
 <p><strong>À faire :</strong> créez <code>~/mes-valeurs.yaml</code>, hors du chart, qui obtient ceci et <strong>rien de plus</strong> :</p>
 <table>
 <thead>
@@ -1863,16 +1863,8 @@
 <td style="text-align: left;">2 répliques ; image <code>&lt;REGISTRE&gt;/padel365/padel365/api</code> (le tag vient d'ailleurs)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Supervision de l'API</td>
-<td style="text-align: left;"><code>serviceMonitor</code> et <code>prometheusRule</code> désactivés</td>
-</tr>
-<tr>
 <td style="text-align: left;">Frontend</td>
 <td style="text-align: left;">image <code>&lt;REGISTRE&gt;/padel365/padel365/web</code> ; Service <code>NodePort</code> sur <code>30365</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Ingress</td>
-<td style="text-align: left;">désactivé</td>
 </tr>
 </tbody>
 </table>
@@ -1888,18 +1880,12 @@
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="p p-Indicator">:</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nt">web</span><span class="p">:</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="nt">ingress</span><span class="p">:</span>
-</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="nt">web</span><span class="p">:</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">    </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span></code></pre></div>
 </details>
 <h3 id="etape-2-donner-au-cluster-lacces-au-registre">Étape 2 : Donner au cluster l'accès au registre<a class="headerlink" href="#etape-2-donner-au-cluster-lacces-au-registre" title="Permanent link">&para;</a></h3>
@@ -1924,12 +1910,12 @@
 </ol>
 </div>
 <h3 id="etape-3-verifier-la-fusion-des-valeurs">Étape 3 : Vérifier la fusion des valeurs<a class="headerlink" href="#etape-3-verifier-la-fusion-des-valeurs" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> <strong>sans rien installer</strong>, générez le chart avec <code>values-dev.yaml</code> puis vos valeurs, et contrôlez les répliques, les images, le NodePort et l'absence de <code>ServiceMonitor</code> et d'<code>Ingress</code>.</p>
+<p><strong>À faire :</strong> <strong>sans rien installer</strong>, générez le chart avec <code>values-dev.yaml</code> puis vos valeurs, et contrôlez les répliques, les images et le NodePort.</p>
 <details class="tip">
 <summary><strong>Indice : générer et filtrer</strong></summary>
-<p><code>helm template</code> accepte plusieurs <code>-f</code> : le dernier l'emporte. La sortie est longue : <code>--show-only</code> n'affiche qu'un template (par exemple <code>templates/services.yaml</code>). Pour l'absence d'un objet, cherchez <code>kind: Ingress</code> en faisant défiler la sortie complète.</p>
+<p><code>helm template</code> accepte plusieurs <code>-f</code> : le dernier l'emporte. La sortie est longue : <code>--show-only</code> n'affiche qu'un template (par exemple <code>templates/services.yaml</code>).</p>
 </details>
-<p>Résultat attendu : <code>replicas: 2</code> pour l'API, vos deux images avec le tag <code>1.4.0</code>, le Service en <code>NodePort</code> sur <code>30365</code>, et <strong>aucun</strong> <code>ServiceMonitor</code> ni <code>Ingress</code>.</p>
+<p>Résultat attendu : <code>replicas: 2</code> pour l'API, vos deux images avec le tag <code>1.4.0</code>, et le Service en <code>NodePort</code> sur <code>30365</code>.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2093,7 +2079,7 @@
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>grep -c "???" templates/api-deployment.yaml</code> affiche <code>0</code>, et <code>helm lint .</code> affiche <code>0 chart(s) failed</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml</code> ne contient ni <code>ServiceMonitor</code> ni <code>Ingress</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>helm template padel365 . -f values-dev.yaml -f ~/mes-valeurs.yaml</code> montre 2 répliques de l'API et le Service web en <code>NodePort</code> sur <code>30365</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avant la désinstallation, <code>helm list -n padel365-dev</code> affichait la release <code>padel365</code> à l'état <code>deployed</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avant la désinstallation, <code>kubectl get pods -n padel365-dev</code> montrait 2 pods <code>padel365-api</code>, 1 <code>padel365-web</code>, 1 <code>padel365-db-0</code>, tous <code>Running</code> et <code>1/1</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl $NOEUD:30365/api/version</code> renvoie la version <code>1.4.0</code>.</li>

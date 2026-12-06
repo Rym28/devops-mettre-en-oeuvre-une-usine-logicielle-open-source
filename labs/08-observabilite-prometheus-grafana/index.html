@@ -2165,10 +2165,6 @@
 <li>Le tableau modifié n'existe que dans Grafana. Que faudrait-il faire pour que l'équipe le retrouve après une réinstallation ?</li>
 </ol>
 </div>
-<details class="tip">
-<summary><strong>Pour aller plus loin : les traces avec OpenTelemetry</strong></summary>
-<p>Les métriques disent <strong>qu'</strong>une route est lente ; les <strong>traces</strong> disent <strong>où</strong> le temps est passé (contrôleur, service, requête SQL). Le chart sait ajouter à l'API l'agent Java OpenTelemetry, sans modifier le code : <code>--set api.otel.enabled=true</code>. L'agent envoie les traces en OTLP à un <strong>OpenTelemetry Collector</strong> (<code>otel-collector:4318</code>), qui les transmet à <strong>Grafana Tempo</strong>. Avec <code>--set api.demo.latenceClassementMs=2000</code>, la trace d'un appel à <code>/api/classement</code> montre alors où se trouvent les deux secondes. Le collecteur et Tempo ne sont pas installés sur le cluster de la formation : la démonstration est faite par le formateur.</p>
-</details>
 <h3 id="etape-4-arreter-la-panne-et-liberer-le-cluster">Étape 4 : Arrêter la panne et libérer le cluster<a class="headerlink" href="#etape-4-arreter-la-panne-et-liberer-le-cluster" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> si la charge tourne encore dans le deuxième terminal, arrêtez-la (<code>Ctrl+C</code>). Puis, dans le premier, supprimez Padel365 et le tableau de bord du cluster.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -2184,7 +2180,7 @@
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
 <li>L'application <strong>expose</strong> ses métriques (Micrometer, <code>/actuator/prometheus</code>), y compris des métriques <strong>métier</strong> déclarées dans le code ; Prometheus vient les <strong>chercher</strong> à intervalle régulier.</li>
-<li>Avec l'opérateur Prometheus, la collecte et les alertes se <strong>déclarent</strong> dans Kubernetes (<code>ServiceMonitor</code>, <code>PrometheusRule</code>), et sont livrées avec le chart de l'application.</li>
+<li>Avec l'opérateur Prometheus, la collecte et les alertes se <strong>déclarent</strong> dans Kubernetes (<code>ServiceMonitor</code>, <code>PrometheusRule</code>), à côté de l'application.</li>
 <li>PromQL transforme des compteurs en indicateurs : débit (<code>rate</code>), progression (<code>increase</code>), latence au 95e centile (<code>histogram_quantile</code>).</li>
 <li>La méthode <strong>RED</strong> (<em>Rate</em>, <em>Errors</em>, <em>Duration</em>) suffit à juger la santé d'un service ; le tableau de bord est un fichier JSON versionné, importé comme du code.</li>
 <li>Une alerte attend une <strong>durée</strong> (<code>for</code>) avant de se déclencher : <code>Pending</code>, puis <code>Firing</code>. Elle avertit l'équipe avant les utilisateurs.</li>
