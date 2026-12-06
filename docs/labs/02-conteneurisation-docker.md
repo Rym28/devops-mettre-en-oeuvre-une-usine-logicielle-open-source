@@ -102,14 +102,13 @@ cd ~ && rm -rf ~/padel365
 
 ---
 
-## Exercice 1 : Écrire le Dockerfile de l'API
+## Exercice 1 : Lire et construire une première image
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
 * Un Dockerfile ne s'invente pas : il **traduit** en instructions ce que l'équipe de développement fait pour construire, puis lancer l'application.
-* **Construire** une application et l'**exécuter** demandent des outils différents : une image de production n'embarque que ce qui sert à l'exécution.
-* Le **multi-stage** fait les deux dans un seul Dockerfile : une étape construit, l'étape finale ne garde que le résultat.
+* `docker build` transforme un Dockerfile en **image**.
 
 </div>
 
@@ -164,23 +163,25 @@ L'équipe de développement vous transmet la fiche de son API.
 
 </div>
 
-### Étape 2 : Lire et construire un premier Dockerfile
+### Étape 2 : Construire l'image simple
 
 L'équipe a déjà écrit un premier Dockerfile, `api/Dockerfile.simple`, en **une seule étape** : il construit l'application et la lance dans la même image.
 
-**À faire :** affichez-le, puis lancez sa construction **en arrière-plan** : elle prend plusieurs minutes (Maven télécharge les bibliothèques). Vous lirez le fichier pendant ce temps.
+**À faire :** affichez-le, puis construisez l'image. La construction prend plusieurs minutes : Maven télécharge les bibliothèques.
 
 **Terminal `bootstrap`**
 
 ```bash
 # Affiche le Dockerfile en une seule étape
 cat api/Dockerfile.simple
-# Construit l'image padel365/api:simple en arrière-plan ; le journal va dans /tmp/simple.log
+# Construit l'image padel365/api:simple
 #   -f : le Dockerfile à utiliser ; -t : le nom de l'image ; api : le dossier envoyé à Docker
-docker build -f api/Dockerfile.simple -t padel365/api:simple api > /tmp/simple.log 2>&1 &
+docker build -f api/Dockerfile.simple -t padel365/api:simple api
+# Liste les images du dépôt padel365/api, avec leur taille
+docker images padel365/api
 ```
 
-Chaque ligne du Dockerfile traduit une ligne de la fiche :
+Pendant la construction, lisez comment chaque ligne du Dockerfile traduit une ligne de la fiche :
 
 | Ligne du Dockerfile | Ce qu'elle fait | Ligne de la fiche |
 | :--- | :--- | :--- |
@@ -191,6 +192,16 @@ Chaque ligne du Dockerfile traduit une ligne de la fiche :
 | `EXPOSE 8080` | documente le port d'écoute | « Port d'écoute » |
 | `CMD ["java", "-jar", "target/padel365-api.jar"]` | la commande que lancera **chaque conteneur** au démarrage | « Commande de lancement » |
 
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+```text
+REPOSITORY     TAG      SIZE
+padel365/api   simple   1.13GB
+```
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
@@ -199,7 +210,20 @@ Chaque ligne du Dockerfile traduit une ligne de la fiche :
 
 </div>
 
-### Étape 3 : Écrire le Dockerfile multi-stage
+---
+
+## Exercice 2 : Écrire le Dockerfile multi-stage
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+* **Construire** une application et l'**exécuter** demandent des outils différents : une image de production n'embarque que ce qui sert à l'exécution.
+* Le **multi-stage** fait les deux dans un seul Dockerfile : une étape construit, l'étape finale ne garde que le résultat.
+* Docker réutilise une couche (`CACHED`) tant que ce qui la précède n'a pas changé : l'**ordre** des instructions décide de la vitesse des constructions suivantes.
+
+</div>
+
+### Étape 1 : Écrire le Dockerfile
 
 Le multi-stage met **deux** étapes dans un seul Dockerfile : la première construit le JAR (la cuisine), la seconde part d'une image légère et n'y copie que le JAR (le plat).
 
@@ -274,33 +298,18 @@ L'instruction s'appelle comme l'utilisateur en anglais : `USER`, suivie de l'UID
 <details class="tip" markdown>
 <summary><strong>Indice : à quoi servent les lignes déjà écrites ?</strong></summary>
 
-* `COPY pom.xml .` puis `dependency:go-offline`, **avant** `COPY src` : les bibliothèques sont téléchargées dans une couche à part, gardée en cache tant que `pom.xml` ne change pas. Vous le vérifierez à l'exercice 2.
+* `COPY pom.xml .` puis `dependency:go-offline`, **avant** `COPY src` : les bibliothèques sont téléchargées dans une couche à part, gardée en cache tant que `pom.xml` ne change pas. Vous le vérifierez à l'étape 3.
 * `addgroup … adduser …` crée l'utilisateur `app`, d'UID `10001`.
 * `HEALTHCHECK` demande toutes les 30 secondes à l'API si elle va bien : Docker, puis Compose, affichent alors `healthy`. L'adresse est `127.0.0.1` et non `localhost` : dans une image Alpine, `localhost` peut désigner l'adresse IPv6 `::1`, sur laquelle le serveur n'écoute pas.
 * `-XX:MaxRAMPercentage=75` limite Java à 75 % de la mémoire donnée au conteneur.
 
 </details>
 
-### Étape 4 : Construire et comparer
+### Étape 2 : Construire et comparer
 
-**À faire :** construisez votre Dockerfile sous le nom `padel365/api:dev`, au premier plan cette fois. La commande est celle de l'étape 2, sans `-f` (le fichier s'appelle `Dockerfile`, le nom par défaut), sans redirection ni `&`.
+**À faire :** construisez votre Dockerfile sous le nom `padel365/api:dev`. La commande est celle de l'exercice 1, sans `-f` (le fichier s'appelle `Dockerfile`, le nom par défaut). Puis comparez la taille des deux images et listez les **couches** de l'image `dev`.
 
 Si la construction échoue, le message indique la ligne du Dockerfile en cause : corrigez, puis relancez.
-
-**À faire :** attendez la fin de la construction lancée à l'étape 2, puis comparez les deux images.
-
-**Terminal `bootstrap`**
-
-```bash
-# Attend la fin de la construction lancée en arrière-plan à l'étape 2
-wait; tail -n 2 /tmp/simple.log
-# Liste les images du dépôt padel365/api, avec leur taille
-docker images padel365/api
-# Lance un conteneur jetable (--rm) de l'image simple, en remplaçant sa commande par id (affiche l'utilisateur)
-docker run --rm --entrypoint id padel365/api:simple
-```
-
-**À faire :** affichez de la même façon l'utilisateur de l'image `dev`, puis listez les **couches** de l'image `dev`.
 
 <details class="tip" markdown>
 <summary><strong>Indice : lister les couches</strong></summary>
@@ -316,9 +325,6 @@ docker run --rm --entrypoint id padel365/api:simple
 REPOSITORY     TAG      SIZE
 padel365/api   dev      417MB
 padel365/api   simple   1.13GB
-
-uid=0(root) gid=0(root) groups=0(root)
-uid=10001(app) gid=10001(app) groups=10001(app)
 ```
 
 `docker history` liste les couches de l'image `dev` : ni Maven ni les sources, seulement le JRE, l'utilisateur `app` et `app.jar` (environ 63 Mo).
@@ -329,25 +335,12 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Quel rapport de taille entre les deux images ? Qu'est-ce que le multi-stage a laissé dans la « cuisine » ?
-2. Sous quel utilisateur tourne chaque image ? Pourquoi est-ce important si l'application est compromise ?
-3. Une image plus petite, qu'est-ce que cela change pour le registre, pour le temps de déploiement sur dix serveurs, et pour la facture ?
-4. Pourquoi `.dockerignore` exclut-il `target/` et `.env` ?
+2. Une image plus petite, qu'est-ce que cela change pour le registre, pour le temps de déploiement sur dix serveurs, et pour la facture ?
+3. Pourquoi `.dockerignore` exclut-il `target/` et `.env` ?
 
 </div>
 
----
-
-## Exercice 2 : Construire et tester l'image
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-* Docker réutilise une couche (`CACHED`) tant que ce qui la précède n'a pas changé : l'**ordre** des instructions du Dockerfile décide de la vitesse des constructions suivantes.
-* Une image se teste en la lançant ; une API seule ne suffit pas, elle a besoin de sa base.
-
-</div>
-
-### Étape 1 : Observer le cache
+### Étape 3 : Observer le cache
 
 **À faire :** modifiez une ligne de code Java, sans toucher au `pom.xml`, puis reconstruisez et repérez les étapes reprises du cache.
 
@@ -383,24 +376,45 @@ Les étapes `WORKDIR /src`, `COPY pom.xml .` et `RUN mvn -B -q dependency:go-off
 
 </div>
 
-### Étape 2 : Lancer l'API seule
+---
 
-**À faire :** lancez un conteneur jetable de l'image `padel365/api:dev`, nommé `api-seule`, au premier plan, et lisez son journal jusqu'à ce qu'il s'arrête : il ne trouve pas sa base de données.
+## Exercice 3 : Lancer un conteneur
 
-<details class="tip" markdown>
-<summary><strong>Indice : nommer et lire</strong></summary>
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-La commande est celle de l'étape 4 de l'exercice 1, sans `--entrypoint`, avec l'option `--name`. Le journal est long : `2>&1 | grep -E "Connection refused|run failed"` en extrait la cause.
+* `docker run` tire un **conteneur** d'une image ; `docker ps` et `docker logs` permettent de l'observer.
+* Un conteneur s'arrête quand son programme principal se termine : l'API seule s'arrête, faute de base de données.
 
-</details>
+</div>
+
+**À faire :** lancez un conteneur de l'image `padel365/api:dev`, observez-le, puis lisez son journal.
+
+**Terminal `bootstrap`**
+
+```bash
+# Lance un conteneur nommé api-seule, en arrière-plan (-d), port 8081 de bootstrap relié au port 8080 du conteneur
+docker run -d --name api-seule -p 8081:8080 padel365/api:dev
+# Laisse à l'API le temps de démarrer, puis liste tous les conteneurs, même arrêtés (-a)
+sleep 20; docker ps -a --filter name=api-seule
+# Affiche le journal du conteneur ; grep n'en garde que les lignes qui expliquent l'arrêt
+docker logs api-seule 2>&1 | grep -E "Connection refused|run failed"
+# Supprime le conteneur arrêté
+docker rm api-seule
+```
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
 ```text
+NAMES       STATUS
+api-seule   Exited (1) 5 seconds ago
+
 … ERROR … o.s.boot.SpringApplication : Application run failed
 Caused by: java.net.ConnectException: Connection refused (connect failed)
 ```
+
+(colonnes abrégées)
 
 </details>
 
@@ -408,7 +422,7 @@ L'API démarre, cherche sa base PostgreSQL, ne la trouve pas et s'arrête. Il fa
 
 ---
 
-## Exercice 3 : Lancer l'application avec Docker Compose
+## Exercice 4 : Lancer l'application avec Docker Compose
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -501,6 +515,8 @@ docker compose ps
 curl -s localhost:8080/api/version; echo
 # Affiche le début du classement
 curl -s localhost:8080/api/classement | head -c 200; echo
+# Exécute la commande id DANS le conteneur api qui tourne : affiche l'utilisateur de l'application
+docker compose exec api id
 ```
 
 La première construction du frontend prend une à deux minutes.
@@ -516,6 +532,7 @@ padel365-web-1   padel365/web:dev     web       Up (healthy)
 
 {"application":"padel365-api","version":"1.4.0","commit":"<votre commit>"}
 [{"rang":1,"joueurId":4,"joueur":"Inès Dubois","club":"Smash Arena","matchs":6,…
+uid=10001(app) gid=10001(app) groups=10001(app)
 ```
 
 (colonnes abrégées)
@@ -528,6 +545,7 @@ padel365-web-1   padel365/web:dev     web       Up (healthy)
 1. Dans `compose.yaml`, l'API se connecte à `db:5432`. Comment le nom `db` est-il résolu ?
 2. La requête `/api/version` arrive sur le port 8080, celui du **frontend**. Qui la relaie jusqu'à l'API ?
 3. La valeur `commit` affichée correspond-elle à `git log --oneline -1` ? À quoi cela servira-t-il quand l'application tournera sur un cluster ?
+4. Sous quel utilisateur tourne l'API ? Et l'image `simple`, dont le Dockerfile n'a pas d'instruction `USER` ? Pourquoi est-ce important si l'application est compromise ?
 
 </div>
 
@@ -649,8 +667,9 @@ Padel365 s'installe maintenant partout de la même façon, en une commande. Mais
 ## Critères de Validation (Checklist)
 
 - [ ] `docker images padel365/api` montre l'image `dev` nettement plus petite que l'image `simple`.
-- [ ] `docker run --rm --entrypoint id padel365/api:dev` affiche `uid=10001(app)`.
 - [ ] Une reconstruction après modification du seul code Java montre `dependency:go-offline` en `CACHED`.
+- [ ] `docker ps -a` montre `api-seule` arrêté, et `docker logs` en donne la cause : la base est introuvable.
 - [ ] `docker compose ps` montre `db`, `api` et `web` à l'état `healthy`.
 - [ ] `curl -s localhost:8080/api/version` affiche votre commit Git (`git rev-parse --short HEAD`).
+- [ ] `docker compose exec api id` affiche `uid=10001(app)`.
 - [ ] Un match enregistré survit à `docker compose down` puis `up`, et disparaît après `down -v`.
