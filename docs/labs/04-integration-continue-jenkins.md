@@ -187,37 +187,40 @@ git push -u origin feature/ci-<prenom>
 
 ### Étape 1 : Ajouter les étapes Build et Tests
 
-**À faire :** ajoutez deux étapes après `Outils`.
+**À faire :** ajoutez deux étapes après `Outils`, dans le bloc `stages`, en complétant les trois `???` de ce squelette.
 
-| Étape | Ce qu'il faut obtenir |
+```groovy
+    stage('Build') {
+      steps {
+        dir('api') { sh '???' }
+      }
+    }
+    stage('Tests') {
+      steps {
+        dir('api') { sh '???' }
+      }
+      post {
+        always { junit '???' }
+      }
+    }
+```
+
+| `???` | Ce qu'il faut obtenir |
 | :--- | :--- |
-| `Build` | compiler et empaqueter l'API avec Maven, **sans** lancer les tests |
-| `Tests` | lancer `verify` ; publier les rapports `api/target/surefire-reports/*.xml` dans Jenkins, **même si les tests échouent** |
+| dans `Build` | compiler et empaqueter l'API avec Maven, **sans** lancer les tests |
+| dans `Tests` | lancer les tests avec Maven (`verify`) |
+| dans `junit` | les rapports de tests : `api/target/surefire-reports/*.xml` |
 
-<details class="tip" markdown>
-<summary><strong>Indice : travailler dans le dossier api</strong></summary>
-
-`dir('api') { … }` entoure les commandes d'une étape.
-
-</details>
+| Mot-clé | Rôle |
+| :--- | :--- |
+| `dir('api') { … }` | exécute la commande dans le dossier `api` du dépôt |
+| `post { always { … } }` | s'exécute à la fin de l'étape, **même si les tests échouent** |
+| `junit '…'` | publie les rapports de tests dans Jenkins (page **Tests**) |
 
 <details class="tip" markdown>
 <summary><strong>Indice : les commandes Maven</strong></summary>
 
 `mvn -B package` et `mvn -B verify`. Les tests se sautent avec `-DskipTests`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : publier même en échec</strong></summary>
-
-```groovy
-post {
-  ??? { junit '???' }
-}
-```
-
-`post` se place dans l'étape, après `steps`. La condition « toujours » se dit `always`.
 
 </details>
 
@@ -258,8 +261,15 @@ Vous allez simuler l'erreur d'un développeur : un test qui attend un mauvais r�
 **Terminal `bootstrap`**
 
 ```bash
-# Fait attendre au test « victoire_en_deux_sets » la victoire de l'équipe B au lieu de A
-sed -i '/"6-4 6-3"/s/Equipe.A/Equipe.B/' api/src/test/java/fr/padel365/match/ScoreTest.java
+# Ouvre le fichier de tests du score dans micro
+micro api/src/test/java/fr/padel365/match/ScoreTest.java
+```
+
+Dans `micro` : `Ctrl+F`, tapez `6-4 6-3`, puis Entrée. Sur la ligne trouvée, remplacez `Equipe.A` par `Equipe.B` (une seule lettre change). Enregistrez (`Ctrl+S`) et quittez (`Ctrl+Q`).
+
+```bash
+# Affiche la modification : une seule ligne, une seule lettre
+git diff
 ```
 
 <details class="example" markdown>
@@ -330,40 +340,23 @@ Le build suivant repasse au vert.
 
 ### Étape 1 : Nommer l'image
 
-**À faire :** ajoutez, après la ligne `agent`, un bloc `environment` qui définit :
-
-| Variable | Valeur |
-| :--- | :--- |
-| `REGISTRY_HOST` | la variable d'environnement `PADEL365_REGISTRY_HOST`, réglée dans Jenkins par le formateur |
-| `TAG` | `ci-<prenom>-` suivi des 8 premiers caractères du commit |
-| `IMAGE_API` | le nom complet : registre, `padel365/padel365/api`, puis le tag |
-
-<details class="tip" markdown>
-<summary><strong>Indice : lire une variable de Jenkins</strong></summary>
-
-`env.NOM`, dans une chaîne à guillemets **doubles** : `"${env.NOM}"`. Le commit est `env.GIT_COMMIT`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : les 8 premiers caractères</strong></summary>
-
-`.take(8)` sur une chaîne.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : le squelette</strong></summary>
+**À faire :** ajoutez, juste après la ligne `agent`, le bloc `environment` ci-dessous, en remplaçant `<prenom>` par votre prénom. Il est fourni : il donne à l'image un nom unique.
 
 ```groovy
-environment {
-  REGISTRY_HOST = "???"
-  TAG           = "ci-<prenom>-${???}"
-  IMAGE_API     = "${???}/padel365/padel365/api:${???}"
-}
+  environment {
+    REGISTRY_HOST = "${env.PADEL365_REGISTRY_HOST}"
+    TAG           = "ci-<prenom>-${env.GIT_COMMIT.take(8)}"
+    IMAGE_API     = "${REGISTRY_HOST}/padel365/padel365/api:${TAG}"
+  }
 ```
 
-</details>
+| Variable | Ce qu'elle contient |
+| :--- | :--- |
+| `REGISTRY_HOST` | l'adresse du registre de l'usine, réglée dans Jenkins par le formateur |
+| `TAG` | `ci-`, votre prénom, puis les 8 premiers caractères du commit, par exemple `ci-lea-3f9c2a1b` |
+| `IMAGE_API` | le nom complet de l'image : registre, `padel365/padel365/api`, puis le tag |
+
+Ces trois variables sont utilisables dans toutes les étapes, sous la forme `$IMAGE_API`.
 
 ### Étape 2 : Construire l'image
 
@@ -386,45 +379,42 @@ Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'e
 
 ### Étape 3 : Publier l'image
 
-**À faire :** ajoutez l'étape `Publier`, puis un bloc final.
-
-| Où | Ce qu'il faut obtenir |
-| :--- | :--- |
-| Étape `Publier` | se connecter au registre avec le credential `registry` (type identifiant + mot de passe), puis publier l'image |
-| Fin du pipeline | en cas de **succès**, archiver `api/target/padel365-api.jar` ; **toujours**, se déconnecter du registre |
-
-<details class="tip" markdown>
-<summary><strong>Indice : utiliser un credential</strong></summary>
+**À faire :** ajoutez l'étape `Publier` après `Image`. Le bloc qui donne accès au registre est fourni : écrivez seulement la commande qui publie l'image.
 
 ```groovy
-withCredentials([usernamePassword(credentialsId: '???',
-    usernameVariable: 'U', passwordVariable: 'P')]) {
-  sh '???'
-}
+    stage('Publier') {
+      steps {
+        // Récupère dans Jenkins le credential « registry » : identifiant dans U, mot de passe dans P
+        withCredentials([usernamePassword(credentialsId: 'registry',
+            usernameVariable: 'U', passwordVariable: 'P')]) {
+          // Se connecte au registre ; Jenkins masque le mot de passe dans le journal
+          sh 'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'
+          // À ÉCRIRE : publier l'image $IMAGE_API
+          sh '???'
+        }
+      }
+    }
 ```
 
-</details>
-
 <details class="tip" markdown>
-<summary><strong>Indice : se connecter sans afficher le mot de passe</strong></summary>
+<summary><strong>Indice : publier une image</strong></summary>
 
-`echo $P | docker login <registre> -u <identifiant> --password-stdin`, entre guillemets **simples**.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : le bloc final</strong></summary>
-
-`post`, au même niveau que `stages`, avec `success { … }` et `always { … }`. Pour archiver : `archiveArtifacts '…'`.
+`docker push <nom de l'image>`, comme à l'Atelier 02 (« Pour aller plus loin »).
 
 </details>
 
-<div class="admonition warning" markdown>
-<p class="admonition-title"><strong>Les guillemets simples protègent le secret</strong></p>
+**À faire :** ajoutez enfin, après l'accolade qui ferme `stages`, ce bloc final, fourni.
 
-Écrivez `sh 'echo $P | …'` avec des guillemets **simples** : c'est le shell qui lit `$P`, et Jenkins masque sa valeur dans le journal. Avec des guillemets doubles, Groovy insérerait le mot de passe en clair dans la commande, et Jenkins le signalerait comme une fuite possible.
+```groovy
+  post {
+    // En cas de succès : garde le JAR avec le build
+    success { archiveArtifacts 'api/target/padel365-api.jar' }
+    // Dans tous les cas : se déconnecte du registre
+    always  { sh 'docker logout $REGISTRY_HOST' }
+  }
+```
 
-</div>
+Le mot de passe du registre n'est jamais écrit dans le `Jenkinsfile` : il reste dans Jenkins, qui le remplace par `****` dans le journal.
 
 **À faire :** commitez et poussez le pipeline complet.
 
@@ -527,22 +517,6 @@ tests:
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin : l'image du frontend et les étapes en parallèle</strong></summary>
-
-Ajoutez une variable `IMAGE_WEB` et construisez aussi l'image `web/`. Les deux constructions sont indépendantes : placez-les dans un bloc `parallel` à l'intérieur de l'étape `Image`, comme deux jobs GitHub Actions sans `needs:`.
-
-```groovy
-    stage('Image') {
-      parallel {
-        stage('API') { steps { sh 'docker build -t $IMAGE_API api/' } }
-        stage('Web') { steps { sh 'docker build -t $IMAGE_WEB web/' } }
-      }
-    }
-```
-
-</details>
-
 ---
 
 ## À retenir
@@ -551,7 +525,7 @@ Ajoutez une variable `IMAGE_WEB` et construisez aussi l'image `web/`. Les deux c
 * Un **webhook** GitLab déclenche le pipeline à chaque push : compiler et tester ne dépend plus de la mémoire de chacun.
 * Les étapes (`stage`) s'enchaînent dans l'ordre ; une étape qui échoue **arrête** la chaîne : un test cassé ne produit pas d'image.
 * L'**artefact** publié (image, jar) porte un tag unique qui le relie à son commit.
-* Les secrets restent dans Jenkins (`withCredentials`), jamais dans le `Jenkinsfile`, et passent au shell entre guillemets simples.
+* Les secrets restent dans Jenkins (`withCredentials`), jamais dans le `Jenkinsfile`.
 
 Chaque push produit désormais une image testée et tracée. Reste un geste manuel en amont : les environnements de recette qui accueillent ces images sont encore montés à la main dans la console AWS, et divergent d'une fois sur l'autre. L'Atelier 05 les décrit en **code** avec OpenTofu et Ansible.
 
@@ -565,3 +539,62 @@ Chaque push produit désormais une image testée et tracée. Reste un geste manu
 - [ ] La page du dernier build affiche les résultats de tests et le jar archivé.
 - [ ] `docker pull $REGISTRE/padel365/padel365/api:ci-<prenom>-<commit>` récupère votre image depuis `bootstrap`.
 - [ ] Vous savez situer `agent`, `stage`, `when` et `withCredentials` par rapport à leurs équivalents GitHub Actions et GitLab CI.
+
+---
+
+## Annexe : `Jenkinsfile` complet, en cas de blocage
+
+À n'utiliser que si vous restez bloqué après les indices. Remplacez `<prenom>` par votre prénom (deux endroits).
+
+```groovy
+pipeline {
+  agent { label 'docker' }
+
+  environment {
+    REGISTRY_HOST = "${env.PADEL365_REGISTRY_HOST}"
+    TAG           = "ci-<prenom>-${env.GIT_COMMIT.take(8)}"
+    IMAGE_API     = "${REGISTRY_HOST}/padel365/padel365/api:${TAG}"
+  }
+
+  stages {
+    stage('Outils') {
+      steps {
+        echo "Pipeline de <prenom>, branche ${env.BRANCH_NAME}"
+        sh 'java -version && mvn -v && docker --version'
+      }
+    }
+    stage('Build') {
+      steps {
+        dir('api') { sh 'mvn -B package -DskipTests' }
+      }
+    }
+    stage('Tests') {
+      steps {
+        dir('api') { sh 'mvn -B verify' }
+      }
+      post {
+        always { junit 'api/target/surefire-reports/*.xml' }
+      }
+    }
+    stage('Image') {
+      steps {
+        sh 'docker build -t $IMAGE_API api/'
+      }
+    }
+    stage('Publier') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registry',
+            usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'
+          sh 'docker push $IMAGE_API'
+        }
+      }
+    }
+  }
+
+  post {
+    success { archiveArtifacts 'api/target/padel365-api.jar' }
+    always  { sh 'docker logout $REGISTRY_HOST' }
+  }
+}
+```
