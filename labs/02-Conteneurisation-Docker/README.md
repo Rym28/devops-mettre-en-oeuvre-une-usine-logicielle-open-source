@@ -12,7 +12,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Environnement :** celui de l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md). AWS CloudShell est ouvert en région `us-east-1` et `ssh bootstrap` fonctionne. Docker et `jq` sont déjà installés sur `bootstrap`.
+* **Environnement :** celui de l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md). AWS CloudShell est ouvert en région `us-east-1` et `ssh bootstrap` fonctionne. Docker est déjà installé sur `bootstrap`.
 * **Fournis par le formateur :** votre identifiant GitLab.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
@@ -68,12 +68,10 @@ ssh bootstrap
 **Terminal `bootstrap`**
 
 ```bash
-# Clone Padel365, sauf si vous l'avez déjà fait dans un atelier précédent
-[ -d ~/padel365 ] || git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
+# Clone Padel365 (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)
+git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365
 # Se place dans le dépôt
 cd ~/padel365
-# Met de côté d'éventuels restes d'un atelier précédent
-git stash -u
 # Récupère les branches à jour
 git fetch origin
 # Bascule sur la branche de départ de l'atelier
@@ -84,6 +82,8 @@ ls -a api
 
 Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dossier `api` contient `Dockerfile.simple`, `.dockerignore`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
 
+Si `git switch` refuse de changer de branche à cause de fichiers modifiés, suivez « Repartez de zéro » ci-dessous.
+
 <details class="warning" markdown>
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
 
@@ -92,10 +92,14 @@ Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de
 **Terminal `bootstrap`**
 
 ```bash
+# Se place dans le dépôt
+cd ~/padel365
 # Arrête l'application et supprime ses conteneurs et son volume
-cd ~/padel365 && docker compose down -v
+docker compose down -v
+# Revient dans le dossier personnel
+cd ~
 # Supprime la copie du dépôt
-cd ~ && rm -rf ~/padel365
+rm -rf ~/padel365
 ```
 
 </details>
@@ -344,18 +348,11 @@ padel365/api   simple   1.13GB
 **Terminal `bootstrap`**
 
 ```bash
-# Modifie un commentaire du code Java (le pom.xml ne change pas)
-sed -i 's|quelle version tourne|quelle version de Padel365 tourne|' api/src/main/java/fr/padel365/version/VersionController.java
+# Ajoute une ligne de commentaire à la fin d'un fichier Java (le pom.xml ne change pas)
+echo "// essai du cache" >> api/src/main/java/fr/padel365/version/VersionController.java
 ```
 
-**À faire :** reconstruisez `padel365/api:dev` en affichant le détail de chaque étape, puis repérez celles qui sont reprises du cache (`CACHED`).
-
-<details class="tip" markdown>
-<summary><strong>Indice : le détail des étapes</strong></summary>
-
-Par défaut, `docker build` résume son affichage. Cherchez dans `docker build --help` l'option qui règle le **type d'affichage** de la progression. La sortie est longue : `2>&1 | grep -E "CACHED|\[build"` n'en garde que l'essentiel.
-
-</details>
+**À faire :** reconstruisez `padel365/api:dev` (même commande qu'à l'étape 2), puis repérez dans l'affichage les étapes reprises du cache : elles sont marquées `CACHED`.
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
@@ -385,17 +382,17 @@ Les étapes `WORKDIR /src`, `COPY pom.xml .` et `RUN mvn -B -q dependency:go-off
 
 </div>
 
-**À faire :** lancez un conteneur de l'image `padel365/api:dev`, observez-le, puis lisez son journal.
+**À faire :** lancez un conteneur de l'image `padel365/api:dev`, observez-le, puis lisez son journal. L'API met une vingtaine de secondes à s'arrêter : si `docker ps -a` la montre encore `Up`, attendez un peu et relancez la commande.
 
 **Terminal `bootstrap`**
 
 ```bash
 # Lance un conteneur nommé api-seule, en arrière-plan (-d), port 8081 de bootstrap relié au port 8080 du conteneur
 docker run -d --name api-seule -p 8081:8080 padel365/api:dev
-# Laisse à l'API le temps de démarrer, puis liste tous les conteneurs, même arrêtés (-a)
-sleep 20; docker ps -a --filter name=api-seule
-# Affiche le journal du conteneur ; grep n'en garde que les lignes qui expliquent l'arrêt
-docker logs api-seule 2>&1 | grep -E "Connection refused|run failed"
+# Liste tous les conteneurs, même arrêtés (-a)
+docker ps -a
+# Affiche le journal du conteneur
+docker logs api-seule
 # Supprime le conteneur arrêté
 docker rm api-seule
 ```
@@ -406,12 +403,16 @@ docker rm api-seule
 ```text
 NAMES       STATUS
 api-seule   Exited (1) 5 seconds ago
-
-… ERROR … o.s.boot.SpringApplication : Application run failed
-Caused by: java.net.ConnectException: Connection refused (connect failed)
 ```
 
 (colonnes abrégées)
+
+Le journal est long. Vers la fin, repérez deux lignes :
+
+```text
+… ERROR … o.s.boot.SpringApplication : Application run failed
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+```
 
 </details>
 
@@ -497,21 +498,17 @@ cp .env.example .env
 
 ### Étape 2 : Lancer l'application
 
-Le témoin de version de l'Atelier 01 va servir : l'API recevra le commit Git en cours.
-
 **À faire :** lancez l'application complète, vérifiez que les trois services sont en bonne santé, puis interrogez l'API à travers le frontend.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Construit les images manquantes et lance db, api et web, en passant le commit Git à l'API
-GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build
+# Construit les images manquantes et lance db, api et web en arrière-plan (-d)
+docker compose up -d --build
 # Affiche l'état des services (relancez-la tant que l'API est en « health: starting »)
 docker compose ps
-# Interroge l'API à travers le frontend (port 8080) : version et commit
-curl -s localhost:8080/api/version; echo
-# Affiche le début du classement
-curl -s localhost:8080/api/classement | head -c 200; echo
+# Interroge l'API à travers le frontend (port 8080) : nom, version et commit
+curl localhost:8080/api/version
 # Exécute la commande id DANS le conteneur api qui tourne : affiche l'utilisateur de l'application
 docker compose exec api id
 ```
@@ -527,12 +524,11 @@ padel365-api-1   padel365/api:dev     api       Up (healthy)
 padel365-db-1    postgres:17-alpine   db        Up (healthy)
 padel365-web-1   padel365/web:dev     web       Up (healthy)
 
-{"application":"padel365-api","version":"1.4.0","commit":"<votre commit>"}
-[{"rang":1,"joueurId":4,"joueur":"Inès Dubois","club":"Smash Arena","matchs":6,…
+{"application":"padel365-api","version":"1.4.0","commit":"local"}
 uid=10001(app) gid=10001(app) groups=10001(app)
 ```
 
-(colonnes abrégées)
+(colonnes abrégées ; la réponse de `curl` s'affiche sans retour à la ligne, juste avant l'invite)
 
 </details>
 
@@ -541,32 +537,38 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 
 1. Dans `compose.yaml`, l'API se connecte à `db:5432`. Comment le nom `db` est-il résolu ?
 2. La requête `/api/version` arrive sur le port 8080, celui du **frontend**. Qui la relaie jusqu'à l'API ?
-3. La valeur `commit` affichée correspond-elle à `git log --oneline -1` ? À quoi cela servira-t-il quand l'application tournera sur un cluster ?
+3. La valeur `commit` vaut `local` : dans `compose.yaml`, d'où vient cette valeur par défaut ? Quand la chaîne d'intégration y mettra le vrai commit Git, à quoi cela servira-t-il sur un cluster ?
 4. Sous quel utilisateur tourne l'API ? Et l'image `simple`, dont le Dockerfile n'a pas d'instruction `USER` ? Pourquoi est-ce important si l'application est compromise ?
 
 </div>
 
 ### Étape 3 : Vérifier la persistance des données
 
-**À faire :** enregistrez un match, supprimez puis recréez les conteneurs, et vérifiez que le match est toujours là.
+**À faire :** enregistrez un match et notez son numéro (`"id"` au début de la réponse, `13` en principe).
 
 **Terminal `bootstrap`**
 
 ```bash
-# Enregistre un match
-curl -s -X POST localhost:8080/api/matchs -H 'Content-Type: application/json' \
-  -d '{"joueLe":"2026-12-02","lieu":"Atelier 02","joueurA1":1,"joueurA2":2,"joueurB1":3,"joueurB2":4,"score":"6-4 6-3"}'; echo
-# Compte les matchs enregistrés
-curl -s localhost:8080/api/matchs | jq length
+# Enregistre un match (commande fournie prête) : la réponse commence par son numéro, "id"
+curl -X POST localhost:8080/api/matchs -H 'Content-Type: application/json' -d '{"joueLe":"2026-12-02","lieu":"Atelier 02","joueurA1":1,"joueurA2":2,"joueurB1":3,"joueurB2":4,"score":"6-4 6-3"}'
+# Relit ce match (remplacez 13 par votre numéro s'il est différent)
+curl localhost:8080/api/matchs/13
+```
+
+**À faire :** supprimez les conteneurs, recréez-les, puis relisez le match.
+
+**Terminal `bootstrap`**
+
+```bash
 # Supprime les conteneurs (le volume est conservé)
 docker compose down
 # Recrée les conteneurs
 docker compose up -d
-# Laisse l'API redémarrer, puis recompte les matchs
-sleep 20; curl -s localhost:8080/api/matchs | jq length
 ```
 
-**À faire :** recommencez, mais en supprimant cette fois **aussi le volume** de la base, puis recomptez les matchs. Comparez.
+Attendez que `docker compose ps` montre l'API `healthy`, puis relisez le match avec la même commande `curl` qu'au-dessus.
+
+**À faire :** recommencez, mais en supprimant cette fois **aussi le volume** de la base, puis relisez le match. Comparez.
 
 <details class="tip" markdown>
 <summary><strong>Indice : supprimer le volume</strong></summary>
@@ -578,7 +580,7 @@ sleep 20; curl -s localhost:8080/api/matchs | jq length
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
-`13` matchs après l'enregistrement, toujours `13` après `down` puis `up`, et de nouveau `12` (les données de démonstration) après `down -v` puis `up`.
+Après `down` puis `up`, le match `13` est toujours là. Après `down -v` puis `up`, la relecture répond `"detail":"Match 13 introuvable"` : la base est revenue aux 12 matchs de démonstration.
 
 </details>
 
@@ -667,6 +669,6 @@ Padel365 s'installe maintenant partout de la même façon, en une commande. Mais
 - [ ] Une reconstruction après modification du seul code Java montre `dependency:go-offline` en `CACHED`.
 - [ ] `docker ps -a` montre `api-seule` arrêté, et `docker logs` en donne la cause : la base est introuvable.
 - [ ] `docker compose ps` montre `db`, `api` et `web` à l'état `healthy`.
-- [ ] `curl -s localhost:8080/api/version` affiche votre commit Git (`git rev-parse --short HEAD`).
+- [ ] `curl localhost:8080/api/version` répond, à travers le frontend, avec la version de l'API.
 - [ ] `docker compose exec api id` affiche `uid=10001(app)`.
 - [ ] Un match enregistré survit à `docker compose down` puis `up`, et disparaît après `down -v`.
