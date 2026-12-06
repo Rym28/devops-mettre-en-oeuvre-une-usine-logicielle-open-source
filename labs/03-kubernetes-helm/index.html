@@ -1715,7 +1715,6 @@
 <ol>
 <li>Quels types d'objets (<code>kind</code>) Padel365 utilise-t-il ? Lequel garde les données de la base ?</li>
 <li>Dans <code>k8s/api.yaml</code>, comment le Service <code>padel365-api</code> trouve-t-il les pods de l'API ?</li>
-<li>Quel est le rôle de chacune des trois sondes <code>startupProbe</code>, <code>readinessProbe</code> et <code>livenessProbe</code> ?</li>
 <li>Pour déployer ces manifestes en production avec 3 répliques et un autre mot de passe, que faudrait-il faire ?</li>
 </ol>
 </div>
@@ -1790,12 +1789,8 @@
 <td style="text-align: left;">l'utilisateur de la base, lu dans les valeurs, entre guillemets</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>readinessProbe</code></td>
-<td style="text-align: left;">requête HTTP sur <code>/actuator/health/readiness</code>, port <code>http</code>, toutes les 5 s</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>livenessProbe</code></td>
-<td style="text-align: left;">requête HTTP sur <code>/actuator/health/liveness</code>, port <code>http</code></td>
+<td style="text-align: left;"><code>readinessProbe</code>, <code>livenessProbe</code></td>
+<td style="text-align: left;"><strong>fournies</strong> : remplacez ces deux lignes par le bloc ci-dessous</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>resources</code></td>
@@ -1803,6 +1798,13 @@
 </tr>
 </tbody>
 </table>
+<p>Les deux lignes <code>readinessProbe: ???</code> et <code>livenessProbe: ???</code> se remplacent par ce bloc, réglé par l'équipe de développement (gardez ses 10 espaces en début de ligne, comme <code>startupProbe</code> juste au-dessus) :</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">          </span><span class="nt">readinessProbe</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">            </span><span class="nt">httpGet</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">/actuator/health/readiness</span><span class="p p-Indicator">,</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">http</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">            </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">          </span><span class="nt">livenessProbe</span><span class="p">:</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">            </span><span class="nt">httpGet</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">/actuator/health/liveness</span><span class="p p-Indicator">,</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">http</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : trois expressions ont un modèle</strong></summary>
 <p>Cherchez dans <code>templates/web-deployment.yaml</code> celles de <code>replicas</code>, <code>image</code> et <code>resources</code>, et visez <code>api</code>.</p>
@@ -1810,16 +1812,6 @@
 <details class="tip">
 <summary><strong>Indice : mettre une valeur entre guillemets</strong></summary>
 <p><code>{{ .Values.… | quote }}</code>. Le nom de la clé est dans <code>values.yaml</code>, sous <code>db</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : la forme d'une sonde</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">readinessProbe</span><span class="p">:</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span></code></pre></div>
-<p><code>web-deployment.yaml</code> en contient une, plus simple ; <code>kubectl explain deployment.spec.template.spec.containers.readinessProbe</code> donne les champs.</p>
 </details>
 <h3 id="etape-3-verifier-le-rendu-sans-rien-deployer">Étape 3 : Vérifier le rendu sans rien déployer<a class="headerlink" href="#etape-3-verifier-le-rendu-sans-rien-deployer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> vérifiez qu'il ne reste aucun <code>???</code>, que le chart est valide, et que le Deployment de l'API est bien rendu.</p>
