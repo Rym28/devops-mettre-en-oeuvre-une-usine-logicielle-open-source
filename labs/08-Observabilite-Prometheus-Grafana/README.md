@@ -292,17 +292,20 @@ kubectl -n padel365-dev patch serviceaccount default -p '{"imagePullSecrets":[{"
 helm upgrade --install padel365 charts/padel365 -n padel365-dev \
   --set db.password=formation \
   --set api.image.repo=$IMAGE --set api.image.tag=$TAG \
-  --set web.service.type=NodePort --set web.service.nodePort=30365
+  --set web.image.repo=$REGISTRE/padel365/padel365/web   --set web.service.type=NodePort --set web.service.nodePort=30365
 # Attend que le pod de l'API soit prêt (5 minutes au plus)
 kubectl -n padel365-dev rollout status deploy/padel365-api --timeout=300s
+# Attend que le pod du frontend soit prêt
+kubectl -n padel365-dev rollout status deploy/padel365-web --timeout=300s
 ```
 
 | Option | Rôle |
 | :--- | :--- |
 | `api.image.repo`, `api.image.tag` | Votre image, publiée à l'exercice 1 |
+| `web.image.repo` | L'image du frontend publiée dans le registre de l'usine (tag `1.4.0` du chart) |
 | `web.service…` | Le frontend, joignable sur le port `30365` de chaque nœud, relaie `/api` vers l'API : c'est par lui que passeront vos requêtes |
 
-Résultat attendu : `deployment "padel365-api" successfully rolled out`.
+Résultat attendu : `deployment "padel365-api" successfully rolled out`, puis la même ligne pour `padel365-web`.
 
 <details class="tip" markdown>
 <summary><strong>Indice : le pod reste en <code>ImagePullBackOff</code></strong></summary>
