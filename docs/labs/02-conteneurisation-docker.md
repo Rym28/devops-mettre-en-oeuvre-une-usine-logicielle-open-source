@@ -296,8 +296,8 @@ Si la construction échoue, le message indique la ligne du Dockerfile en cause :
 wait; tail -n 2 /tmp/simple.log
 # Liste les images du dépôt padel365/api, avec leur taille
 docker images padel365/api
-# Affiche l'utilisateur enregistré dans l'image simple (lu dans sa description, sans lancer de conteneur)
-docker image inspect -f 'Utilisateur : {{.Config.User}}' padel365/api:simple
+# Lance un conteneur jetable (--rm) de l'image simple, en remplaçant sa commande par id (affiche l'utilisateur)
+docker run --rm --entrypoint id padel365/api:simple
 ```
 
 **À faire :** affichez de la même façon l'utilisateur de l'image `dev`, puis listez les **couches** de l'image `dev`.
@@ -317,11 +317,9 @@ REPOSITORY     TAG      SIZE
 padel365/api   dev      417MB
 padel365/api   simple   1.13GB
 
-Utilisateur :
-Utilisateur : 10001
+uid=0(root) gid=0(root) groups=0(root)
+uid=10001(app) gid=10001(app) groups=10001(app)
 ```
-
-L'image `simple` n'a pas d'instruction `USER` : le champ est vide, et le conteneur tourne alors en **root**, l'utilisateur par défaut. L'image `dev` tourne sous l'UID `10001`.
 
 `docker history` liste les couches de l'image `dev` : ni Maven ni les sources, seulement le JRE, l'utilisateur `app` et `app.jar` (environ 63 Mo).
 
@@ -389,13 +387,12 @@ Les étapes `WORKDIR /src`, `COPY pom.xml .` et `RUN mvn -B -q dependency:go-off
 
 **À faire :** lancez un conteneur jetable de l'image `padel365/api:dev`, nommé `api-seule`, au premier plan, et lisez son journal jusqu'à ce qu'il s'arrête : il ne trouve pas sa base de données.
 
-**Terminal `bootstrap`**
+<details class="tip" markdown>
+<summary><strong>Indice : nommer et lire</strong></summary>
 
-```bash
-# Lance un conteneur de l'image dev, nommé api-seule, au premier plan ; --rm le supprime dès qu'il s'arrête
-# Le journal est long : grep n'en garde que les lignes qui expliquent l'arrêt
-docker run --rm --name api-seule padel365/api:dev 2>&1 | grep -E "Connection refused|run failed"
-```
+La commande est celle de l'étape 4 de l'exercice 1, sans `--entrypoint`, avec l'option `--name`. Le journal est long : `2>&1 | grep -E "Connection refused|run failed"` en extrait la cause.
+
+</details>
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
@@ -652,7 +649,7 @@ Padel365 s'installe maintenant partout de la même façon, en une commande. Mais
 ## Critères de Validation (Checklist)
 
 - [ ] `docker images padel365/api` montre l'image `dev` nettement plus petite que l'image `simple`.
-- [ ] `docker image inspect -f 'Utilisateur : {{.Config.User}}' padel365/api:dev` affiche `Utilisateur : 10001`.
+- [ ] `docker run --rm --entrypoint id padel365/api:dev` affiche `uid=10001(app)`.
 - [ ] Une reconstruction après modification du seul code Java montre `dependency:go-offline` en `CACHED`.
 - [ ] `docker compose ps` montre `db`, `api` et `web` à l'état `healthy`.
 - [ ] `curl -s localhost:8080/api/version` affiche votre commit Git (`git rev-parse --short HEAD`).
