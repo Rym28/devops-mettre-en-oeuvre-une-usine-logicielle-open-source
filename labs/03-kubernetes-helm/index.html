@@ -1590,7 +1590,7 @@
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Identifier</strong> dans des manifestes Kubernetes le rôle d'un Deployment, d'un Service et d'un StatefulSet.</li>
-<li><strong>Compléter</strong> un template Helm à partir des valeurs du chart (<code>.Values</code>) et d'une fonction d'aide (<code>include</code>).</li>
+<li><strong>Compléter</strong> un template Helm à partir des valeurs du chart (<code>.Values</code>).</li>
 <li><strong>Paramétrer</strong> un déploiement par un fichier de valeurs personnel superposé aux valeurs d'environnement.</li>
 <li><strong>Déployer</strong> Padel365 sur le cluster en une <strong>release</strong> Helm, <strong>vérifier</strong> la version servie et <strong>constater</strong> que Kubernetes remplace un pod supprimé.</li>
 <li><strong>Réagir</strong> à une livraison défectueuse : vérifier que le service continue, puis revenir à la révision saine (<code>helm rollback</code>).</li>
@@ -1745,7 +1745,7 @@
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
 <li>Un template Helm est un manifeste Kubernetes où certaines valeurs sont remplacées par des expressions <code>{{ … }}</code>, calculées au déploiement.</li>
-<li><code>.Values.api.replicas</code> lit une valeur ; <code>include</code> appelle une fonction d'aide de <code>_helpers.tpl</code> ; <code>toYaml</code> recopie tout un bloc.</li>
+<li><code>.Values.api.replicas</code> lit une valeur ; deux lectures peuvent se coller (<code>repo:tag</code>) ; <code>toYaml</code> recopie tout un bloc.</li>
 </ul>
 </div>
 <h3 id="etape-1-reperer-les-trous">Étape 1 : Repérer les trous<a class="headerlink" href="#etape-1-reperer-les-trous" title="Permanent link">&para;</a></h3>
@@ -1778,7 +1778,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>image</code></td>
-<td style="text-align: left;">l'image complète de l'API, par la fonction <code>padel365.image</code></td>
+<td style="text-align: left;">l'image complète de l'API : <code>repo</code>, deux-points, <code>tag</code>, lus dans les valeurs, entre guillemets</td>
 </tr>
 <tr>
 <td style="text-align: left;">port du conteneur</td>
