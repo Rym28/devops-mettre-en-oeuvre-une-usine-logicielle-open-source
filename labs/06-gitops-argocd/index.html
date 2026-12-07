@@ -861,6 +861,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Avant de commencer : ce qui est déjà installé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-commande-2-expliquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La commande 2, expliquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1265,6 +1282,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Avant de commencer : ce qui est déjà installé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-commande-2-expliquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La commande 2, expliquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1574,7 +1608,19 @@
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 4. Attendre que tous ses composants soient prêts</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>deployment<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Available<span class="w"> </span>--timeout<span class="o">=</span>600s
 </span></code></pre></div>
-<p>La commande 2 est la seule longue. Lue morceau par morceau :</p>
+<h4 id="la-commande-2-expliquee">La commande 2, expliquée<a class="headerlink" href="#la-commande-2-expliquee" title="Permanent link">&para;</a></h4>
+<p><strong>Un fichier YAML… qui est sur Internet.</strong> Vous connaissez <code>kubectl apply -f deployment.yaml</code> : <code>-f</code> veut dire « lis ce fichier », et le fichier est sur votre disque. Ici, après <code>-f</code>, on donne une <strong>adresse web</strong> au lieu d'un nom de fichier : <code>kubectl</code> télécharge le fichier, le lit, puis crée tout ce qu'il décrit. C'est exactement comme si vous l'aviez d'abord enregistré sur votre disque.</p>
+<p><strong>Que dit cette adresse ?</strong> C'est l'emplacement du fichier d'installation sur GitHub, publié par les auteurs d'Argo CD :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>https://raw.githubusercontent.com / argoproj / argo-cd / v3.6.1 / manifests/install.yaml
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>        └─ GitHub, fichier brut    └ l'équipe └ le projet └ la version └ le fichier d'installation
+</span></code></pre></div>
+<ul>
+<li><code>argoproj</code> est l'équipe qui développe Argo CD, <code>argo-cd</code> le projet.</li>
+<li><code>v3.6.1</code> est la <strong>version</strong> : on la fixe toujours, pour que tout le monde installe exactement la même chose.</li>
+<li><code>raw</code> (« brut ») : on récupère <strong>le fichier lui-même</strong>, pas la page GitHub qui l'affiche avec des menus. <code>kubectl</code> a besoin du texte seul.</li>
+<li>Curieux ? Collez cette adresse dans votre navigateur : vous verrez un très long fichier YAML (plusieurs milliers de lignes), avec des <code>kind: Deployment</code>, <code>kind: Service</code>… comme ceux de l'Atelier 03.</li>
+</ul>
+<p>Les autres morceaux de la commande :</p>
 <table>
 <thead>
 <tr>
@@ -1592,24 +1638,8 @@
 <td style="text-align: left;">dans le namespace <code>argocd</code>, créé par la commande 1</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>-f https://…/install.yaml</code></td>
-<td style="text-align: left;">les objets sont décrits dans un fichier YAML ; ici, <code>kubectl</code> le télécharge directement depuis Internet</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>raw.githubusercontent.com/argoproj/argo-cd</code></td>
-<td style="text-align: left;">le dépôt officiel d'Argo CD sur GitHub (<code>raw</code> : le fichier brut, pas la page web)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>v3.6.1</code></td>
-<td style="text-align: left;">la <strong>version</strong> : toujours fixée, pour que tout le monde installe exactement la même chose</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>manifests/install.yaml</code></td>
-<td style="text-align: left;">le fichier d'installation fourni par l'équipe Argo CD : plusieurs milliers de lignes, qui décrivent les Deployments, Services, droits (RBAC) et définitions (CRD) d'Argo CD</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>--server-side</code></td>
-<td style="text-align: left;">c'est le cluster qui fait la mise à jour, pas <code>kubectl</code>. Sans cette option, la commande échoue : certaines définitions d'Argo CD sont trop grosses pour la méthode classique (<code>metadata.annotations: Too long</code>)</td>
+<td style="text-align: left;">c'est le cluster qui fait le travail, pas <code>kubectl</code>. Sans cette option, la commande échoue : certains objets du fichier (les CRD, ci-dessous) sont trop gros pour la méthode classique</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\</code> en fin de ligne</td>
@@ -1617,6 +1647,33 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition info">
+<p class="admonition-title"><strong>Un nouveau type d'objet : la CRD</strong></p>
+<p>Vous connaissez les objets <strong>de base</strong> de Kubernetes : <code>Pod</code>, <code>Deployment</code>, <code>Service</code>, <code>Secret</code>… Cette liste est fixe : Kubernetes ne connaît <strong>pas</strong> d'objet « Application ».</p>
+<p>Le fichier d'installation contient donc aussi des <strong>CRD</strong> (<em>Custom Resource Definition</em>, « définition de ressource personnalisée »). Une CRD <strong>apprend un nouveau type d'objet à Kubernetes</strong>. Celle d'Argo CD lui dit : « il existe maintenant un objet <code>Application</code>, avec tels champs : une source, une destination… ».</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Avant l'installation</th>
+<th style="text-align: left;">Après l'installation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kind: Application</code> → refusé : Kubernetes ne connaît pas ce type</td>
+<td style="text-align: left;"><code>kind: Application</code> → accepté, comme un <code>Deployment</code></td>
+</tr>
+</tbody>
+</table>
+<p>C'est grâce à cette CRD qu'à l'exercice 2 vous écrirez un fichier <code>kind: Application</code> et que <code>kubectl apply</code> l'acceptera. Pour voir les types ajoutés par Argo CD :</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Liste les types d'objets ajoutés au cluster : ceux d'Argo CD finissent par argoproj.io</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>crd
+</span></code></pre></div>
+<p>Résultat attendu, parmi d'autres lignes : <code>applications.argoproj.io</code>, <code>applicationsets.argoproj.io</code> et <code>appprojects.argoproj.io</code>.</p>
+<p>Vous en recroiserez une à l'Atelier 08 : <code>ServiceMonitor</code>, ajouté par Prometheus.</p>
+</div>
+<p>Une fois tout créé, Argo CD tourne sous forme de pods, comme une application ordinaire :</p>
 <table>
 <thead>
 <tr>
@@ -1648,23 +1705,23 @@
 <h2 id="etape-0-preparer-lenvironnement">Étape 0 : Préparer l'environnement<a class="headerlink" href="#etape-0-preparer-lenvironnement" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> ouvrez un terminal sur <code>bootstrap</code> depuis CloudShell.</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh<span class="w"> </span>bootstrap
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ssh<span class="w"> </span>bootstrap
 </span></code></pre></div>
 <p><strong>À faire :</strong> repartez d'un namespace vide, pour qu'Argo CD soit seul à gérer l'application.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Recrée le namespace de l'application</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Recrée le namespace de l'application</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <p><strong>À faire :</strong> donnez au cluster le droit de tirer les images du registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-1-se-connecter-a-argo-cd">Exercice 1 : Se connecter à Argo CD<a class="headerlink" href="#exercice-1-se-connecter-a-argo-cd" title="Permanent link">&para;</a></h2>
@@ -1678,10 +1735,10 @@
 <h3 id="etape-1-verifier-quargo-cd-tourne">Étape 1 : Vérifier qu'Argo CD tourne<a class="headerlink" href="#etape-1-verifier-quargo-cd-tourne" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> listez les pods d'Argo CD, puis son Service.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Les composants d'Argo CD : tous doivent être Running, 1/1</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Le Service de l'interface : la colonne PORT(S) contient 443:30443</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Les composants d'Argo CD : tous doivent être Running, 1/1</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Le Service de l'interface : la colonne PORT(S) contient 443:30443</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -1695,10 +1752,10 @@
 <h3 id="etape-2-se-connecter">Étape 2 : Se connecter<a class="headerlink" href="#etape-2-se-connecter" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> connectez le CLI <code>argocd</code> avec le compte <code>admin</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Affiche le mot de passe initial d'admin, généré par Argo CD : copiez-le</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>argocd<span class="w"> </span>admin<span class="w"> </span>initial-password<span class="w"> </span>-n<span class="w"> </span>argocd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Affiche le mot de passe initial d'admin, généré par Argo CD : copiez-le</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>argocd<span class="w"> </span>admin<span class="w"> </span>initial-password<span class="w"> </span>-n<span class="w"> </span>argocd
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title"><strong>Le mot de passe d'Argo CD : d'où vient-il ?</strong></p>
@@ -1712,10 +1769,10 @@
 </ul>
 </div>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -1739,18 +1796,18 @@
 <h3 id="etape-1-decrire-votre-environnement">Étape 1 : Décrire votre environnement<a class="headerlink" href="#etape-1-decrire-votre-environnement" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> clonez le dépôt GitOps et déclarez votre identité Git (inutile si elle l'est déjà).</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Revient dans le dossier personnel</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">cd</span><span class="w"> </span>~
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Clone le dépôt GitOps (identifiant et jeton GitLab)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Entre dans le dépôt</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nb">cd</span><span class="w"> </span>gitops
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>git<span class="w"> </span>config<span class="w"> </span>user.name
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># Crée votre dossier</span>
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="c1"># Ouvre votre fichier de valeurs</span>
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>micro<span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Revient dans le dossier personnel</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Clone le dépôt GitOps (identifiant et jeton GitLab)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Entre dans le dépôt</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nb">cd</span><span class="w"> </span>gitops
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>git<span class="w"> </span>config<span class="w"> </span>user.name
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="c1"># Crée votre dossier</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/&lt;prenom&gt;
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1"># Ouvre votre fichier de valeurs</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>micro<span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
 </span></code></pre></div>
 <p><strong>À faire :</strong> écrivez les valeurs de votre environnement :</p>
 <table>
@@ -1781,31 +1838,31 @@
 </details>
 <details class="tip">
 <summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nt">api</span><span class="p">:</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="s">"???"</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nt">web</span><span class="p">:</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">api</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="s">"???"</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nt">web</span><span class="p">:</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span></code></pre></div>
 </details>
 <p><strong>À faire :</strong> publiez votre environnement dans Git.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Crée le commit</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(&lt;prenom&gt;): padel365 1.4.0"</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Intègre les commits de vos collègues avant de pousser</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Publie</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>git<span class="w"> </span>push
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/&lt;prenom&gt;
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Crée le commit</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(&lt;prenom&gt;): padel365 1.4.0"</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Intègre les commits de vos collègues avant de pousser</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Publie</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>git<span class="w"> </span>push
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -1816,12 +1873,12 @@
 <p>Le dépôt est privé : Argo CD a besoin de vos accès en lecture.</p>
 <p><strong>À faire :</strong> déclarez le dépôt dans Argo CD.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Range le jeton dans JETON, comme à l'étape 0 (inutile si JETON est encore défini)</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Enregistre le dépôt et ses identifiants dans Argo CD</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># La colonne STATUS doit afficher Successful</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Range le jeton dans JETON, comme à l'étape 0 (inutile si JETON est encore défini)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Enregistre le dépôt et ses identifiants dans Argo CD</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># La colonne STATUS doit afficher Successful</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -1829,9 +1886,10 @@
 </details>
 <h3 id="etape-3-creer-lapplication">Étape 3 : Créer l'application<a class="headerlink" href="#etape-3-creer-lapplication" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> écrivez la définition de l'application.</p>
+<p><code>Application</code> n'est pas un objet de base de Kubernetes : c'est le type ajouté par la <strong>CRD</strong> d'Argo CD (« Avant de commencer »). Il s'écrit et s'applique pourtant comme un <code>Deployment</code> : <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, <code>spec</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Ouvre un nouveau fichier, hors du dépôt</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>micro<span class="w"> </span>~/application.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Ouvre un nouveau fichier, hors du dépôt</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>micro<span class="w"> </span>~/application.yaml
 </span></code></pre></div>
 <table>
 <thead>
@@ -1881,31 +1939,31 @@
 </details>
 <details class="tip">
 <summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="nt">repoURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="nt">targetRevision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="nt">helm</span><span class="p">:</span>
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">      </span><span class="nt">valueFiles</span><span class="p">:</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
-</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">    </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">repoURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">targetRevision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">helm</span><span class="p">:</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">      </span><span class="nt">valueFiles</span><span class="p">:</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
 </span></code></pre></div>
 </details>
 <p><strong>À faire :</strong> créez l'application et regardez son état, sans rien synchroniser.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Crée l'objet Application</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Affiche (si l'état est encore vide, attendez dix secondes et relancez) l'état de l'application et de chaque objet</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-&lt;prenom&gt;
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Crée l'objet Application</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Affiche (si l'état est encore vide, attendez dix secondes et relancez) l'état de l'application et de chaque objet</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-&lt;prenom&gt;
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1917,18 +1975,18 @@
 </div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Sync Policy:        Manual
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>Sync Status:        OutOfSync from main (9e7b1ec)
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Health Status:      Missing
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>GROUP  KIND         NAMESPACE     NAME          STATUS     HEALTH   HOOK  MESSAGE
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>       Secret       padel365-dev  padel365-db   OutOfSync  Missing
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>       Service      padel365-dev  padel365-api  OutOfSync  Missing
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>       Service      padel365-dev  padel365-db   OutOfSync  Missing
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>       Service      padel365-dev  padel365-web  OutOfSync  Missing
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>apps   Deployment   padel365-dev  padel365-api  OutOfSync  Missing
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>apps   Deployment   padel365-dev  padel365-web  OutOfSync  Missing
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>apps   StatefulSet  padel365-dev  padel365-db   OutOfSync  Missing
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Sync Policy:        Manual
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>Sync Status:        OutOfSync from main (9e7b1ec)
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>Health Status:      Missing
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>GROUP  KIND         NAMESPACE     NAME          STATUS     HEALTH   HOOK  MESSAGE
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>       Secret       padel365-dev  padel365-db   OutOfSync  Missing
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>       Service      padel365-dev  padel365-api  OutOfSync  Missing
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>       Service      padel365-dev  padel365-db   OutOfSync  Missing
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>       Service      padel365-dev  padel365-web  OutOfSync  Missing
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>apps   Deployment   padel365-dev  padel365-api  OutOfSync  Missing
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>apps   Deployment   padel365-dev  padel365-web  OutOfSync  Missing
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>apps   StatefulSet  padel365-dev  padel365-db   OutOfSync  Missing
 </span></code></pre></div>
 <p>Dans l'interface web, la tuile <code>padel365-&lt;prenom&gt;</code> montre le même état :</p>
 <p><img alt="Application padel365-adam dans Argo CD avant synchronisation : APP HEALTH Missing, SYNC STATUS OutOfSync, 7 objets OutOfSync" src="../img/atelier06-argocd-outofsync.png" /></p>
@@ -2056,10 +2114,10 @@
 <summary><strong>🔄 Repartez de zéro</strong></summary>
 <p><strong>À faire :</strong> supprimez l'application, ses objets et les données de la base.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Supprime l'application et tout ce qu'elle a déployé</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>delete<span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--yes
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Supprime le volume de la base, qu'un StatefulSet ne supprime jamais</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Supprime l'application et tout ce qu'elle a déployé</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>delete<span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--yes
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Supprime le volume de la base, qu'un StatefulSet ne supprime jamais</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 </details>
 <hr />
