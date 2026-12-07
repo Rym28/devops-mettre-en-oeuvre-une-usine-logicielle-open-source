@@ -41,7 +41,8 @@ Vous -> git push -> dépôt gitops  <- Argo CD (dans le cluster) compare et appl
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 
-* Remplacez `<prenom>` par votre prénom en minuscules, sans accent, et, **dans les fichiers YAML**, `<registre>` par l'adresse affichée par `echo $REGISTRE` et l'URL du dépôt par celle qu'affiche `echo $GITLAB_URL/padel365/gitops.git` (un fichier YAML ne remplace pas les variables).
+* Remplacez `<prenom>` par votre prénom en minuscules, sans accent.
+* **Dans les fichiers YAML**, écrivez les adresses **en toutes lettres** : un fichier YAML ne comprend pas `$REGISTRE` ni `$GITLAB_URL`. L'exercice 2 montre comment les afficher pour les recopier.
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
 * Répondez aux encadrés rouges avant d'ouvrir les encadrés « Résultat attendu ».
 * Dans `micro` : `Ctrl+S` pour enregistrer, `Ctrl+Q` pour quitter.
@@ -328,13 +329,24 @@ mkdir -p envs/<prenom>
 micro envs/<prenom>/values.yaml
 ```
 
-**À faire :** écrivez les valeurs de votre environnement :
+**À faire :** affichez l'adresse du registre de l'usine : vous allez la recopier dans le fichier.
+
+**Terminal `bootstrap`**
+
+```bash
+# L'adresse du registre de l'usine, enregistrée à l'Atelier 00
+echo $REGISTRE
+```
+
+Résultat attendu : une adresse comme `registry.3-228-190-10.sslip.io`. Copiez-la : dans le fichier YAML, il faut l'écrire **en toutes lettres** (un fichier YAML ne remplace pas `$REGISTRE` par sa valeur).
+
+**À faire :** écrivez les valeurs de votre environnement. Dans le tableau, l'adresse du registre est celle de l'usine actuelle : si votre `echo $REGISTRE` affiche autre chose, utilisez la vôtre.
 
 | Réglage | Valeur |
 | :--- | :--- |
 | Secret d'accès au registre | `gitlab-registry` |
-| API | 2 répliques, image `<registre>/padel365/padel365/api`, tag `1.4.0` |
-| Frontend | image `<registre>/padel365/padel365/web`, tag `1.4.0`, Service `NodePort` sur `30365` |
+| API | 2 répliques, image `registry.3-228-190-10.sslip.io/padel365/padel365/api`, tag `1.4.0` |
+| Frontend | image `registry.3-228-190-10.sslip.io/padel365/padel365/web`, tag `1.4.0`, Service `NodePort` sur `30365` |
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>« Secret d'accès au registre » : de quoi s'agit-il ?</strong></p>
@@ -449,7 +461,7 @@ micro ~/application.yaml
 | Type d'objet | `Application`, API `argoproj.io/v1alpha1` |
 | Nom et namespace | `padel365-<prenom>`, dans `argocd` |
 | Projet | `default` |
-| Source | le dépôt GitOps, branche `main`, dossier du chart |
+| Source | le dépôt GitOps (adresse affichée par `echo $GITLAB_URL/padel365/gitops.git`, par exemple `https://gitlab.3-228-190-10.sslip.io/padel365/gitops.git`), branche `main`, dossier du chart |
 | Valeurs | votre fichier, par un chemin **relatif au chart** |
 | Destination | le cluster où tourne Argo CD, namespace `padel365-dev` |
 
