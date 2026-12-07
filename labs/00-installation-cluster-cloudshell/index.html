@@ -1646,7 +1646,11 @@
 </tbody>
 </table>
 <p>La souris sélectionne du texte et place le curseur. Si <code>micro</code> est introuvable (environnement créé avant son ajout) : <code>sudo apt-get install -y micro</code>.</p>
-<p><strong>Si l'indentation se décale quand vous collez</strong> (les lignes partent en escalier) : dans <code>micro</code>, faites <code>Ctrl+E</code>, tapez <code>set autoindent false</code>, puis Entrée. Le réglage est enregistré : il vaut pour tous les fichiers suivants. Supprimez le texte mal collé (<code>Ctrl+A</code> puis <code>Suppr</code>) et collez-le de nouveau.</p>
+<p><code>micro</code> est réglé pour la formation à l'installation de votre environnement : un texte collé garde son indentation, <code>micro</code> n'ajoute pas tout seul de guillemets ni de parenthèses, et la touche <code>Tab</code> insère 2 espaces (YAML refuse les tabulations).</p>
+<p><strong>Si l'indentation se décale quand vous collez</strong> (les lignes partent en escalier), votre environnement a été créé avant ce réglage. Relancez le script des outils, qui l'écrit (quelques minutes), puis supprimez le texte mal collé (<code>Ctrl+A</code> puis <code>Suppr</code>) et collez-le de nouveau :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Réinstalle les outils de la formation et réécrit les réglages de micro</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>bash<span class="w"> </span>~/labs/00-Installation-Cluster-CloudShell/scripts/outils-devops.sh
+</span></code></pre></div>
 <h3 id="facultatif-vs-code-sur-votre-poste">Facultatif : VS Code sur votre poste<a class="headerlink" href="#facultatif-vs-code-sur-votre-poste" title="Permanent link">&para;</a></h3>
 <p>Si vous pouvez installer <strong>Visual Studio Code</strong> sur votre poste, il peut ouvrir directement les fichiers de <code>bootstrap</code>, avec un terminal intégré. C'est un confort, pas une obligation : tous les ateliers se font avec CloudShell et <code>micro</code>.</p>
 <div class="admonition warning">
@@ -1660,25 +1664,25 @@
 <p><strong>Étape 1 : installer l'extension.</strong> Dans VS Code, ouvrez les extensions (<code>Ctrl+Maj+X</code>), cherchez <strong>Remote - SSH</strong> (éditeur : Microsoft), puis cliquez sur <strong>Install</strong>.</p>
 <p><strong>Étape 2 : créer une clé SSH sur votre poste.</strong></p>
 <p><strong>Terminal PowerShell, sur votre poste</strong> (sous macOS ou Linux : le Terminal, avec <code>mkdir -p ~/.ssh</code> en première ligne)</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># Crée le dossier des clés s'il n'existe pas</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">mkdir</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">/.</span><span class="n">ssh</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c"># Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="s2">"$HOME/.ssh/bootstrap_poste"</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c"># Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nb">cat </span><span class="s2">"$HOME/.ssh/bootstrap_poste.pub"</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># Crée le dossier des clés s'il n'existe pas</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">mkdir</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">/.</span><span class="n">ssh</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c"># Crée une paire de clés pour bootstrap : appuyez deux fois sur Entrée (pas de phrase de passe)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="s2">"$HOME/.ssh/bootstrap_poste"</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c"># Affiche la clé publique : copiez toute la ligne (elle commence par ssh-ed25519)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nb">cat </span><span class="s2">"$HOME/.ssh/bootstrap_poste.pub"</span>
 </span></code></pre></div>
 <p><strong>Étape 3 : autoriser cette clé sur <code>bootstrap</code>.</strong> Remplacez <code>COLLEZ-ICI-LA-CLÉ</code> par la ligne copiée, en gardant les apostrophes.</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Ajoute votre clé publique à la liste des clés autorisées sur bootstrap</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"echo 'COLLEZ-ICI-LA-CLÉ' &gt;&gt; ~/.ssh/authorized_keys"</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"^Host bootstrap"</span><span class="w"> </span>~/.ssh/config
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Ajoute votre clé publique à la liste des clés autorisées sur bootstrap</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"echo 'COLLEZ-ICI-LA-CLÉ' &gt;&gt; ~/.ssh/authorized_keys"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Affiche l'adresse IP de bootstrap (ligne HostName) : notez-la</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"^Host bootstrap"</span><span class="w"> </span>~/.ssh/config
 </span></code></pre></div>
 <p><strong>Étape 4 : déclarer <code>bootstrap</code> dans VS Code.</strong> Appuyez sur <code>F1</code>, tapez <strong>Remote-SSH: Open SSH Configuration File</strong>, choisissez le fichier de votre dossier personnel (<code>C:\Users\&lt;vous&gt;\.ssh\config</code> sous Windows), ajoutez ces lignes, puis enregistrez :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Host bootstrap
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  HostName &lt;adresse IP notée à l'étape 3&gt;
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  User ubuntu
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  IdentityFile ~/.ssh/bootstrap_poste
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Host bootstrap
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  HostName &lt;adresse IP notée à l'étape 3&gt;
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  User ubuntu
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  IdentityFile ~/.ssh/bootstrap_poste
 </span></code></pre></div>
 <p><strong>Étape 5 : se connecter.</strong> <code>F1</code> → <strong>Remote-SSH: Connect to Host</strong> → <code>bootstrap</code> → plateforme <strong>Linux</strong> → <strong>Continue</strong> (empreinte du serveur). VS Code s'installe sur <code>bootstrap</code> à la première connexion (une minute).</p>
 <ul>
