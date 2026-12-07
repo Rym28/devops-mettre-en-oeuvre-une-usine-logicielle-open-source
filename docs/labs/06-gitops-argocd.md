@@ -336,6 +336,25 @@ micro envs/<prenom>/values.yaml
 | API | 2 répliques, image `<registre>/padel365/padel365/api`, tag `1.4.0` |
 | Frontend | image `<registre>/padel365/padel365/web`, tag `1.4.0`, Service `NodePort` sur `30365` |
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>« Secret d'accès au registre » : de quoi s'agit-il ?</strong></p>
+
+Les images de Padel365 sont dans le **registre de l'usine**, qui est **privé** : pour télécharger une image, il faut un identifiant et un mot de passe, comme vous avec `docker login`.
+
+Mais ici, ce n'est pas vous qui téléchargez l'image : ce sont les **nœuds du cluster**, au moment de démarrer les pods. Il faut donc leur donner ces identifiants. On les range dans un **Secret** Kubernetes, et on indique dans le chart le nom de ce Secret.
+
+1. **Le Secret existe déjà** : vous l'avez créé à l'étape 0, avec votre identifiant GitLab et votre jeton. Son nom est `gitlab-registry` (`kubectl create secret docker-registry gitlab-registry …`).
+2. **Dans votre `values.yaml`**, la clé `imagePullSecrets` (en anglais : « secrets pour tirer les images ») donne simplement **le nom** de ce Secret. Le chart le recopie dans chaque pod.
+
+```yaml
+imagePullSecrets:          # les Secrets à utiliser pour télécharger les images
+  - name: gitlab-registry  # le nom du Secret créé à l'étape 0 (une liste : d'où le tiret)
+```
+
+Le mot de passe n'apparaît donc **jamais** dans Git : seul le **nom** du Secret y est écrit. Sans cette ligne, les pods restent en `ImagePullBackOff` : le registre refuse de donner l'image.
+
+</div>
+
 <details class="tip" markdown>
 <summary><strong>Indice : où trouver le nom des clés ?</strong></summary>
 
@@ -348,7 +367,7 @@ micro envs/<prenom>/values.yaml
 
 ```yaml
 imagePullSecrets:
-  - name: ???
+  - name: ???            # le nom du Secret créé à l'étape 0
 api:
   replicas: ???
   image:
