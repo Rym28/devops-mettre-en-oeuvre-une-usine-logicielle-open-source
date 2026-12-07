@@ -1657,6 +1657,17 @@
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Affiche le mot de passe initial d'admin, généré par Argo CD : copiez-le</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>argocd<span class="w"> </span>admin<span class="w"> </span>initial-password<span class="w"> </span>-n<span class="w"> </span>argocd
 </span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title"><strong>Le mot de passe d'Argo CD : d'où vient-il ?</strong></p>
+<ul>
+<li><strong>Identifiant :</strong> toujours <code>admin</code>.</li>
+<li><strong>Mot de passe :</strong> Argo CD l'a <strong>tiré au hasard</strong> à son installation, puis l'a rangé dans le cluster, dans un Secret nommé <code>argocd-initial-admin-secret</code>. Personne ne l'a choisi : ni vous, ni le formateur.</li>
+<li><strong>Le lire :</strong> la commande ci-dessus. La <strong>première ligne</strong> affichée est le mot de passe ; la phrase en anglais qui suit conseille seulement de le changer.</li>
+<li><strong>Chacun le sien :</strong> Argo CD est installé dans <strong>votre</strong> cluster : votre mot de passe est différent de celui de vos collègues.</li>
+<li><strong>Oublié ?</strong> Relancez simplement <code>argocd admin initial-password -n argocd</code> : il s'affiche à nouveau, autant de fois que nécessaire.</li>
+<li>Il sert deux fois : pour <code>argocd login</code> ci-dessous, et pour l'interface web.</li>
+</ul>
+</div>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
@@ -1668,7 +1679,7 @@
 <p><code>'admin:login' logged in successfully</code>. Le mot de passe est masqué sur la capture ; le vôtre s'affiche en clair.</p>
 <p><img alt="Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie" src="../img/atelier06-argocd-acces.png" /></p>
 </details>
-<p>Ouvrez aussi l'interface dans votre navigateur : <code>https://&lt;IP publique d'un nœud&gt;:30443</code>, identifiant <code>admin</code>, même mot de passe (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (<strong>EC2</strong> → <strong>Instances</strong>), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.</p>
+<p>Ouvrez aussi l'interface dans votre navigateur : <code>https://&lt;IP publique d'un nœud&gt;:30443</code>, identifiant <code>admin</code>, même mot de passe, celui affiché par <code>argocd admin initial-password -n argocd</code> (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (<strong>EC2</strong> → <strong>Instances</strong>), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.</p>
 <details class="warning">
 <summary><strong>Nouveau terminal ?</strong></summary>
 <p>La variable <code>NOEUD</code> disparaît avec le terminal : refaites <code>NOEUD=…</code> avec la même adresse.</p>
