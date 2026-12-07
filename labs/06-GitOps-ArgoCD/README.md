@@ -167,6 +167,18 @@ kubectl get nodes -o wide
 argocd admin initial-password -n argocd
 ```
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Le mot de passe d'Argo CD : d'où vient-il ?</strong></p>
+
+* **Identifiant :** toujours `admin`.
+* **Mot de passe :** Argo CD l'a **tiré au hasard** à son installation, puis l'a rangé dans le cluster, dans un Secret nommé `argocd-initial-admin-secret`. Personne ne l'a choisi : ni vous, ni le formateur.
+* **Le lire :** la commande ci-dessus. La **première ligne** affichée est le mot de passe ; la phrase en anglais qui suit conseille seulement de le changer.
+* **Chacun le sien :** Argo CD est installé dans **votre** cluster : votre mot de passe est différent de celui de vos collègues.
+* **Oublié ?** Relancez simplement `argocd admin initial-password -n argocd` : il s'affiche à nouveau, autant de fois que nécessaire.
+* Il sert deux fois : pour `argocd login` ci-dessous, et pour l'interface web.
+
+</div>
+
 **Terminal `bootstrap`**
 
 ```bash
@@ -185,7 +197,7 @@ argocd login $NOEUD:30443 --username admin --insecure
 
 </details>
 
-Ouvrez aussi l'interface dans votre navigateur : `https://<IP publique d'un nœud>:30443`, identifiant `admin`, même mot de passe (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (**EC2** → **Instances**), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.
+Ouvrez aussi l'interface dans votre navigateur : `https://<IP publique d'un nœud>:30443`, identifiant `admin`, même mot de passe, celui affiché par `argocd admin initial-password -n argocd` (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (**EC2** → **Instances**), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.
 
 <details class="warning" markdown>
 <summary><strong>Nouveau terminal ?</strong></summary>
