@@ -848,6 +848,8 @@ L'infrastructure se crée et se configure désormais en quelques commandes rejou
 
 À n'utiliser que si vous restez bloqué après les indices. Remplacez `<prenom>` par votre prénom.
 
+Ces fichiers s'ajoutent à ceux **fournis** par la branche de départ, que vous n'avez pas modifiés : `versions.tf`, le début de `variables.tf` et le module `modules/vpc/`. C'est là qu'est déclarée la région : la variable `region`, avec la valeur par défaut `us-east-1`. C'est pourquoi `formation.tfvars` ne la répète pas.
+
 **`infra/main.tf`**
 
 ```hcl
