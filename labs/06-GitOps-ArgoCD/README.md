@@ -659,6 +659,13 @@ La même chose s'écrit dans `application.yaml`, sous `spec.syncPolicy.automated
 
 </details>
 
+<details class="tip" markdown>
+<summary><strong>Indice : l'API est encore à 5 répliques</strong></summary>
+
+La réparation n'est pas instantanée : Argo CD vérifie le cluster à intervalles réguliers. Attendez une minute, puis relancez `kubectl get deploy padel365-api -n padel365-dev` : la colonne `READY` revient à `2/2`.
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
