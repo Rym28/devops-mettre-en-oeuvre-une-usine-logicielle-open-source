@@ -374,7 +374,7 @@ Résultat attendu : `secret/gitlab-registry created`, puis une ligne `gitlab-reg
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Pourquoi le secret doit-il être dans le namespace `padel365-dev`, et pas dans `default` ?
-2. Sur votre `bootstrap`, `docker login` suffisait pour télécharger une image. Pourquoi ne suffit-il pas pour les nœuds du cluster ?
+2. Sur `bootstrap`, une simple connexion (`docker login`) suffit pour télécharger une image du registre. Pourquoi ne suffit-elle pas pour les nœuds du cluster ?
 
 </div>
 
