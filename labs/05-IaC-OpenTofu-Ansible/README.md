@@ -58,6 +58,51 @@ AWS CloudShell -> ssh bootstrap -> tofu apply          -> VPC + 2 instances pade
 
 ---
 
+## Avant de commencer : ce qui est déjà en place
+
+Vous allez écrire du code qui crée de vraies machines dans AWS. Avant, voyez ce qui existe déjà et ce qui vous est fourni.
+
+### 1. L'accès à AWS : sans mot de passe
+
+Sur `bootstrap`, les commandes `tofu` et `aws` parlent à AWS **sans que vous tapiez d'identifiant**. La machine `bootstrap` porte un **rôle** AWS (`LabRole`, fourni par le Learner Lab) : AWS reconnaît les appels qui viennent d'elle. C'est la bonne pratique : aucune clé d'accès AWS n'est écrite dans un fichier ni dans le code.
+
+### 2. Les machines qui existent déjà
+
+Votre compte AWS contient déjà `bootstrap` et les trois nœuds du cluster (Atelier 00), et, chez le formateur, les machines de l'usine. OpenTofu **ne les touchera jamais** : il ne gère que les ressources inscrites dans son **état**, c'est-à-dire celles qu'il a créées lui-même.
+
+Vous pouvez les lister à tout moment depuis `bootstrap`, par leur étiquette `Name` :
+
+**Terminal `bootstrap`**
+
+```bash
+# Liste les machines du compte, par leur nom
+aws ec2 describe-tags --region us-east-1 --filters Name=key,Values=Name Name=resource-type,Values=instance --output table
+```
+
+![Terminal bootstrap : les machines du compte avant l'atelier, bootstrap, les trois nœuds k8s et les machines de l'usine](img/atelier05-aws-avant.png)
+
+### 3. Le code fourni dans `infra/`
+
+| Fichier | Ce qu'il contient | Vous le modifiez ? |
+| :--- | :--- | :--- |
+| `versions.tf` | la version d'OpenTofu, le **provider** AWS (le module qui sait parler à AWS), l'endroit où ranger l'état (le **backend** GitLab de l'équipe) et le **chiffrement** de l'état | non |
+| `variables.tf` | les entrées du projet : environnement, région, clé SSH, adresse autorisée, passphrase | oui : vous y ajoutez deux variables |
+| `modules/vpc/` | un **module** complet, écrit par l'équipe plateforme : le réseau, le sous-réseau, l'accès Internet et le pare-feu (6 ressources) | non : vous l'**utilisez** |
+| `main.tf`, `outputs.tf` | presque vides | oui : c'est l'essentiel de votre travail |
+
+En équipe, l'état est rangé dans GitLab, partagé et verrouillé (`backend "http"` de `versions.tf`). Pour l'atelier, vous le garderez sur `bootstrap` (exercice 2, étape 1) : chacun a son propre état, sans risque de gêner les autres.
+
+### 4. Le code fourni dans `ansible/`
+
+| Fichier | Ce qu'il contient |
+| :--- | :--- |
+| `ansible.cfg` | les réglages d'Ansible : le fichier d'inventaire s'appelle `inventaire`, la connexion se fait avec le compte `ubuntu` des machines |
+| `cles/` | le dossier où déposer votre clé publique SSH |
+| `inventaire.example` | un exemple d'inventaire |
+| `socle.yml` | le playbook, que vous écrirez |
+
+---
+
 ## Étape 0 : Préparer le terminal `bootstrap`
 
 ### 0.1 Ouvrir le terminal
@@ -124,6 +169,30 @@ et reprenez l'étape 0.2.
 
 </div>
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Le langage d'OpenTofu en deux minutes</strong></p>
+
+Un fichier `.tf` est une suite de **blocs**. Chaque bloc a un type, souvent un nom, et des **arguments** `nom = valeur` :
+
+```hcl
+resource "aws_key_pair" "formation" {      # type de bloc, type de ressource AWS, nom choisi
+  key_name   = "padel365-dev"              # un texte
+  public_key = var.cle_ssh_publique        # une référence : la variable cle_ssh_publique
+}
+```
+
+| Bloc | Rôle |
+| :--- | :--- |
+| `resource` | une chose à **créer** dans AWS (machine, clé, réseau) |
+| `data` | une chose qui existe déjà, à **lire** (une image Ubuntu) |
+| `variable` | une **entrée** du projet, avec une valeur par défaut ou fournie à l'exécution |
+| `output` | une **sortie** affichée à la fin (les IP des machines) |
+| `module` | un dossier de code réutilisé, auquel on donne des entrées |
+
+Un bloc en **cite** un autre par son type et son nom : `aws_key_pair.formation.key_name`. C'est grâce à ces références qu'OpenTofu sait dans quel ordre créer les choses : vous n'écrivez jamais l'ordre.
+
+</div>
+
 ### Étape 1 : Comprendre ce qui est fourni
 
 **À faire :** lisez ce qui existe déjà. Le module `vpc` est complet ; `main.tf` et `outputs.tf` sont presque vides.
@@ -144,9 +213,23 @@ cat modules/vpc/variables.tf modules/vpc/outputs.tf
 
 1. Quelles **entrées** le module `vpc` attend-il ? Quelles **sorties** rend-il ?
 2. Quelles variables de `variables.tf` n'ont pas de valeur par défaut ?
-3. Que fait le bloc `encryption` de `versions.tf` ?
+3. Que fait le bloc `encryption` de `versions.tf` ? (Lisez le commentaire placé juste au-dessus.)
 
 </div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : où lire les entrées et les sorties d'un module ?</strong></summary>
+
+Un module est un **dossier** de code. Ses **entrées** sont les blocs `variable "…"` de son fichier `variables.tf` : ce qu'il faut lui donner quand on l'appelle. Ses **sorties** sont les blocs `output "…"` de son fichier `outputs.tf` : ce qu'il rend, que l'on lit ensuite avec `module.<nom>.<sortie>`. Ici : `modules/vpc/variables.tf` et `modules/vpc/outputs.tf`, affichés par la deuxième commande `cat`.
+
+</details>
+
+<details class="tip" markdown>
+<summary><strong>Indice : une variable sans valeur par défaut</strong></summary>
+
+Dans `variables.tf`, c'est un bloc `variable "…" { … }` **sans** ligne `default = …`. Sa valeur doit alors être fournie à l'exécution : sinon, OpenTofu la demande, ou s'arrête.
+
+</details>
 
 ### Étape 2 : Étiqueter toutes les ressources
 
@@ -218,17 +301,26 @@ module "???" {
 | Source de données `aws_ami`, nommée `ubuntu` | la plus récente ; propriétaire `099720109477` (Canonical) ; dont le `name` correspond à `ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*` |
 | Ressource `aws_key_pair`, nommée `formation` | nom `padel365-<env>` ; clé publique : la variable `cle_ssh_publique` |
 
+L'image Ubuntu existe déjà chez AWS : on la **lit** avec un bloc `data`. Complétez les `???` de ce squelette avec les valeurs du tableau :
+
+```hcl
+data "aws_ami" "ubuntu" {
+  most_recent = true            # la plus récente
+  owners      = ["???"]         # le compte AWS de Canonical, l'éditeur d'Ubuntu
+
+  filter {                      # garder seulement les images dont…
+    name   = "name"             # … le nom…
+    values = ["???"]            # … correspond à ce motif (* = n'importe quelle suite)
+  }
+}
+```
+
+La paire de clés n'existe pas encore : on la **crée** avec un bloc `resource`.
+
 <details class="tip" markdown>
-<summary><strong>Indice : data ou resource ?</strong></summary>
+<summary><strong>Indice : la paire de clés</strong></summary>
 
-L'image existe déjà : on la **lit** (`data`). La paire de clés n'existe pas : on la **crée** (`resource`).
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : arguments à utiliser</strong></summary>
-
-`aws_ami` : `most_recent`, `owners` (une liste) et un bloc `filter` avec `name` et `values` (une liste). `aws_key_pair` : `key_name`, `public_key`.
+`resource "aws_key_pair" "formation" { … }` avec deux arguments : `key_name` et `public_key`.
 
 </details>
 
@@ -238,13 +330,22 @@ L'image existe déjà : on la **lit** (`data`). La paire de clés n'existe pas :
 
 | Variable | Type | Défaut | Contrainte |
 | :--- | :--- | :--- | :--- |
-| `nb_nodes` | nombre | `1` | entre 1 et 3, sinon un message d'erreur clair |
+| `nb_nodes` | nombre | `1` | entre 1 et 3, sinon un message d'erreur clair (bloc fourni ci-dessous) |
 | `instance_type` | texte | `t3.small` | aucune |
 
-<details class="tip" markdown>
-<summary><strong>Indice : poser une contrainte</strong></summary>
+La contrainte de `nb_nodes` est fournie : placez ce bloc `validation` **à l'intérieur** du bloc `variable "nb_nodes"`.
 
-Un exemple existe déjà dans ce fichier, sur la variable `env` : bloc `validation`. Deux conditions se combinent avec `&&`.
+```hcl
+  validation {
+    condition     = var.nb_nodes >= 1 && var.nb_nodes <= 3   # && : les deux conditions à la fois
+    error_message = "nb_nodes doit être compris entre 1 et 3."
+  }
+```
+
+<details class="tip" markdown>
+<summary><strong>Indice : la forme d'une variable</strong></summary>
+
+La variable `env`, déjà dans le fichier, sert de modèle : `type`, `default`, `description`.
 
 </details>
 
@@ -404,8 +505,8 @@ terraform {
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Combien de ressources le plan crée-t-il ? Combien viennent du module ?
-2. Pourquoi `public_ip` affiche-t-elle `(known after apply)` ?
+1. Combien de ressources le plan crée-t-il (dernière ligne, `Plan: … to add`) ? Combien viennent du module (les lignes qui commencent par `# module.reseau`) ?
+2. Dans le plan, pourquoi `public_ip` affiche-t-elle `(known after apply)` ? Qui choisit cette adresse, et quand ?
 3. Essayez `-var nb_nodes=5`. Que se passe-t-il, et **avant** quel appel à AWS ?
 
 </div>
@@ -443,6 +544,10 @@ Le premier plan ne change rien ; le second n'**ajoute** que `aws_instance.node[2
 
 </details>
 
+**À faire :** listez les machines du compte avec la commande vue dans « Avant de commencer » : vos deux machines `padel365-dev-1` et `padel365-dev-2` sont apparues, à côté de celles qui existaient déjà.
+
+![Terminal bootstrap : la liste des machines du compte après apply, avec padel365-dev-1 et padel365-dev-2 en plus de bootstrap, du cluster et de l'usine](img/atelier05-aws-apres.png)
+
 **À faire :** vérifiez vos étiquettes dans AWS.
 
 **Terminal `bootstrap`**
@@ -476,6 +581,28 @@ aws ec2 describe-tags --region us-east-1 --filters Name=key,Values=centre_cout -
 
 * Un playbook décrit un **état voulu** ; le relancer ne change rien.
 * Un **handler** n'agit que si une tâche a réellement changé quelque chose.
+
+</div>
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Un playbook Ansible en deux minutes</strong></p>
+
+Un playbook est un fichier YAML (l'indentation compte : deux espaces par niveau). Il dit **sur quelles machines** agir et **quel état obtenir**, tâche par tâche :
+
+```yaml
+- name: Socle des machines         # un « play »
+  hosts: nodes                     # sur quelles machines : un groupe de l'inventaire
+  become: true                     # avec les droits administrateur (sudo)
+  vars:
+    admin: lea                     # une variable, réutilisée plus bas par {{ admin }}
+  tasks:
+    - name: Paquets de base        # une tâche = un module + l'état voulu
+      ansible.builtin.apt:         # le module : gérer des paquets
+        name: [curl, chrony]
+        state: present             # « présents », pas « installe-les »
+```
+
+À chaque tâche, Ansible compare l'état voulu à la machine : `ok` (déjà conforme, rien à faire) ou `changed` (il a corrigé). C'est pourquoi relancer un playbook ne change rien.
 
 </div>
 
@@ -723,3 +850,150 @@ L'infrastructure se crée et se configure désormais en quelques commandes rejou
 - [ ] La seconde exécution de `socle.yml` affiche `changed=0`.
 - [ ] Vous vous connectez en SSH avec votre compte, créé par Ansible.
 - [ ] `tofu state list` n'affiche plus rien à la fin.
+
+---
+
+## Annexe : fichiers complets, en cas de blocage
+
+À n'utiliser que si vous restez bloqué après les indices. Remplacez `<prenom>` par votre prénom.
+
+**`infra/main.tf`**
+
+```hcl
+provider "aws" {
+  region = var.region
+
+  default_tags {
+    tags = {
+      projet        = "padel365"
+      environnement = var.env
+      centre_cout   = "CC-1042"
+      gere_par      = "opentofu"
+    }
+  }
+}
+
+module "reseau" {
+  source     = "./modules/vpc"
+  nom        = "padel365-${var.env}"
+  cidr       = "10.20.0.0/16"
+  cidr_admin = var.cidr_admin
+}
+
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"] # Canonical
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  }
+}
+
+resource "aws_key_pair" "formation" {
+  key_name   = "padel365-${var.env}"
+  public_key = var.cle_ssh_publique
+}
+
+resource "aws_instance" "node" {
+  count                  = var.nb_nodes
+  ami                    = data.aws_ami.ubuntu.id
+  instance_type          = var.instance_type
+  subnet_id              = module.reseau.subnet_id
+  vpc_security_group_ids = [module.reseau.security_group_id]
+  key_name               = aws_key_pair.formation.key_name
+
+  root_block_device {
+    volume_size = 20
+    encrypted   = true
+  }
+
+  tags = {
+    Name = "padel365-${var.env}-${count.index + 1}"
+  }
+}
+```
+
+**À ajouter à la fin de `infra/variables.tf`**
+
+```hcl
+variable "nb_nodes" {
+  description = "Nombre de machines (1 à 3)"
+  type        = number
+  default     = 1
+  validation {
+    condition     = var.nb_nodes >= 1 && var.nb_nodes <= 3
+    error_message = "nb_nodes doit être compris entre 1 et 3."
+  }
+}
+
+variable "instance_type" {
+  description = "Type des machines"
+  type        = string
+  default     = "t3.small"
+}
+```
+
+**`infra/outputs.tf`**
+
+```hcl
+output "ips" {
+  description = "IP publiques des machines"
+  value       = aws_instance.node[*].public_ip
+}
+```
+
+**`infra/formation.tfvars`**
+
+```hcl
+env      = "dev"
+nb_nodes = 2
+```
+
+**`ansible/socle.yml`** (sans le paquet `tree` de l'exercice 3, étape 4)
+
+```yaml
+- name: Socle des machines Padel365
+  hosts: nodes
+  become: true
+  vars:
+    admin: <prenom>
+
+  tasks:
+    - name: Paquets de base
+      ansible.builtin.apt:
+        name: [curl, chrony, fail2ban]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 300
+
+    - name: Compte administrateur
+      ansible.builtin.user:
+        name: "{{ admin }}"
+        groups: sudo
+        append: true
+        shell: /bin/bash
+
+    - name: Clé SSH de l'administrateur
+      ansible.posix.authorized_key:
+        user: "{{ admin }}"
+        key: "{{ lookup('file', 'cles/' + admin + '.pub') }}"
+
+    - name: SSH durci
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+        validate: sshd -t -f %s
+      loop:
+        - { regexp: '^#?PasswordAuthentication', line: 'PasswordAuthentication no' }
+        - { regexp: '^#?PermitRootLogin', line: 'PermitRootLogin no' }
+      notify: Redémarrer SSH
+
+  handlers:
+    - name: Redémarrer SSH
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+```
