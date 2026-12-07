@@ -1590,7 +1590,7 @@
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                     </span><span class="c1">// dans le dossier de l'API</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">          </span><span class="n">withSonarQubeEnv</span><span class="o">(</span><span class="s1">'sonar'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">    </span><span class="c1">// adresse et jeton de SonarQube, configurés dans Jenkins</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B sonar:sonar'</span><span class="w">      </span><span class="c1">// envoie l'analyse ; la clé du projet est dans pom.xml</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'</span><span class="w">   </span><span class="c1">// envoie l'analyse</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">          </span><span class="o">}</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="o">}</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">      </span><span class="o">}</span>
@@ -1617,8 +1617,8 @@
 <td style="text-align: left;">fournit l'adresse et le jeton de SonarQube, rangés dans Jenkins : aucun secret dans le <code>Jenkinsfile</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>mvn -B sonar:sonar</code></td>
-<td style="text-align: left;">la même analyse que votre <code>docker run</code> de l'étape 1</td>
+<td style="text-align: left;"><code>mvn -B org.sonarsource…:sonar</code></td>
+<td style="text-align: left;">la même analyse que votre <code>docker run</code> de l'étape 1 ; la clé du projet est dans <code>pom.xml</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>waitForQualityGate abortPipeline: true</code></td>
