@@ -270,37 +270,39 @@ module "???" {
 
 </details>
 
-### Étape 4 : Chercher l'image et déclarer la clé
+### Étape 4 : Lire l'image et déclarer la clé (blocs fournis)
 
-**À faire :** écrivez deux blocs.
-
-| Bloc | Ce qu'il faut obtenir |
-| :--- | :--- |
-| Source de données `aws_ami`, nommée `ubuntu` | la plus récente ; propriétaire `099720109477` (Canonical) ; dont le `name` correspond à `ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*` |
-| Ressource `aws_key_pair`, nommée `formation` | nom `padel365-<env>` ; clé publique : la variable `cle_ssh_publique` |
-
-L'image Ubuntu existe déjà chez AWS : on la **lit** avec un bloc `data`. Complétez les `???` de ce squelette avec les valeurs du tableau :
+**À faire :** recopiez ces deux blocs dans `main.tf`, après le module `reseau`, puis lisez l'explication de chaque ligne.
 
 ```hcl
+# L'image Ubuntu existe déjà chez AWS : on la LIT (data), on ne la crée pas
 data "aws_ami" "ubuntu" {
-  most_recent = true            # la plus récente
-  owners      = ["???"]         # le compte AWS de Canonical, l'éditeur d'Ubuntu
+  most_recent = true                     # s'il y en a plusieurs : la plus récente
+  owners      = ["099720109477"]         # publiée par ce compte AWS : Canonical, l'éditeur d'Ubuntu
 
-  filter {                      # garder seulement les images dont…
-    name   = "name"             # … le nom…
-    values = ["???"]            # … correspond à ce motif (* = n'importe quelle suite)
+  filter {                               # ne garder que les images…
+    name   = "name"                      # … dont le nom…
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]   # … correspond à ce motif
   }
+}
+
+# La paire de clés SSH n'existe pas encore : on la CRÉE (resource)
+resource "aws_key_pair" "formation" {
+  key_name   = "padel365-${var.env}"     # son nom dans AWS : padel365-dev
+  public_key = var.cle_ssh_publique      # la clé publique, fournie à l'exercice 2
 }
 ```
 
-La paire de clés n'existe pas encore : on la **crée** avec un bloc `resource`.
+| Ligne | Ce qu'elle dit |
+| :--- | :--- |
+| `data "aws_ami" "ubuntu"` | lire une **image** de machine (`aws_ami`) déjà publiée, et l'appeler `ubuntu` dans notre code |
+| `owners` | ne faire confiance qu'aux images publiées par Canonical : une image d'un inconnu pourrait contenir n'importe quoi |
+| `filter` et `values` | le motif du nom : Ubuntu 24.04 (« noble »), 64 bits (`amd64`), version serveur. L'étoile `*` remplace la date de publication, qui change à chaque mise à jour |
+| `most_recent = true` | plusieurs images correspondent (une par mise à jour) : on prend la plus récente |
+| `resource "aws_key_pair" "formation"` | **créer** une paire de clés dans AWS, appelée `formation` dans notre code |
+| `public_key` | la clé publique que vous déposerez sur les machines : la clé privée reste sur `bootstrap` |
 
-<details class="tip" markdown>
-<summary><strong>Indice : la paire de clés</strong></summary>
-
-`resource "aws_key_pair" "formation" { … }` avec deux arguments : `key_name` et `public_key`.
-
-</details>
+Pourquoi lire l'image au lieu d'écrire son identifiant (`ami-0abc…`) ? Cet identifiant change à chaque mise à jour d'Ubuntu et d'une région à l'autre : le bloc `data` retrouve toujours la bonne image. À l'étape suivante, la machine s'en servira par une **référence** : `data.aws_ami.ubuntu.id`.
 
 ### Étape 5 : Déclarer les variables et les machines
 
