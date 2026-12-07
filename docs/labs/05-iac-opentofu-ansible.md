@@ -211,34 +211,43 @@ Dans `variables.tf`, c'est un bloc `variable "…" { … }` **sans** ligne `defa
 
 ### Étape 2 : Étiqueter toutes les ressources
 
-**À faire :** dans `main.tf`, complétez le provider pour que **toutes** les ressources portent ces étiquettes, sans les répéter :
+**Pourquoi ?** Dans AWS, une **étiquette** (*tag*) est une paire `nom = valeur` collée sur une ressource : une machine, un disque, un réseau. La facture AWS peut ensuite être triée par étiquette : on saura combien coûte le projet Padel365, et quel centre de coût paie. Il faut donc que **chaque** ressource porte les mêmes étiquettes.
 
-| Étiquette | Valeur |
-| :--- | :--- |
-| `projet` | `padel365` |
-| `environnement` | la variable `env` |
-| `centre_cout` | `CC-1042` |
-| `gere_par` | `opentofu` |
+Plutôt que de les répéter dans chaque bloc, on les écrit **une seule fois**, dans le **provider** : le bloc `default_tags` les pose automatiquement sur toutes les ressources que ce provider crée.
 
-<details class="tip" markdown>
-<summary><strong>Indice : où les écrire ?</strong></summary>
-
-Le provider `aws` accepte un bloc d'étiquettes par défaut : `default_tags`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : la forme du bloc</strong></summary>
+**À faire :** ouvrez `main.tf` (`micro main.tf`). Il contient déjà le provider :
 
 ```hcl
-default_tags {
-  tags = {
-    ??? = "???"
+provider "aws" {
+  region = var.region
+}
+```
+
+Remplacez-le par ce bloc, en complétant les deux `???` avec les valeurs du tableau :
+
+```hcl
+provider "aws" {
+  region = var.region
+
+  default_tags {                       # étiquettes posées sur TOUTES les ressources
+    tags = {
+      projet        = "???"            # le nom du projet
+      environnement = var.env          # la variable env : dev, recette ou prod
+      centre_cout   = "???"            # le centre de coût qui paie
+      gere_par      = "opentofu"       # qui a créé la ressource
+    }
   }
 }
 ```
 
-</details>
+| Étiquette | Valeur |
+| :--- | :--- |
+| `projet` | `padel365` |
+| `environnement` | la variable `env` (déjà écrite : `var.env`, sans guillemets, car c'est une variable) |
+| `centre_cout` | `CC-1042` |
+| `gere_par` | `opentofu` |
+
+Vous verrez le résultat à l'exercice 2 : vos machines, leurs disques et leur réseau porteront ces quatre étiquettes, sans que vous les ayez écrites ailleurs.
 
 ### Étape 3 : Appeler le module réseau
 
