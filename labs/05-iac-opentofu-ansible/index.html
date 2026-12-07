@@ -970,10 +970,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-chercher-limage-et-declarer-la-cle" class="md-nav__link">
+  <a href="#etape-4-lire-limage-et-declarer-la-cle-blocs-fournis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Chercher l'image et déclarer la clé
+        Étape 4 : Lire l'image et déclarer la clé (blocs fournis)
       
     </span>
   </a>
@@ -1518,10 +1518,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-chercher-limage-et-declarer-la-cle" class="md-nav__link">
+  <a href="#etape-4-lire-limage-et-declarer-la-cle-blocs-fournis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Chercher l'image et déclarer la clé
+        Étape 4 : Lire l'image et déclarer la clé (blocs fournis)
       
     </span>
   </a>
@@ -1999,42 +1999,60 @@
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
 </span></code></pre></div>
 </details>
-<h3 id="etape-4-chercher-limage-et-declarer-la-cle">Étape 4 : Chercher l'image et déclarer la clé<a class="headerlink" href="#etape-4-chercher-limage-et-declarer-la-cle" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> écrivez deux blocs.</p>
+<h3 id="etape-4-lire-limage-et-declarer-la-cle-blocs-fournis">Étape 4 : Lire l'image et déclarer la clé (blocs fournis)<a class="headerlink" href="#etape-4-lire-limage-et-declarer-la-cle-blocs-fournis" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> recopiez ces deux blocs dans <code>main.tf</code>, après le module <code>reseau</code>, puis lisez l'explication de chaque ligne.</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># L'image Ubuntu existe déjà chez AWS : on la LIT (data), on ne la crée pas</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kr">data</span><span class="w"> </span><span class="nc">"aws_ami"</span><span class="w"> </span><span class="nv">"ubuntu"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="na">most_recent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1">                     # s'il y en a plusieurs : la plus récente</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="na">owners</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"099720109477"</span><span class="p">]</span><span class="c1">         # publiée par ce compte AWS : Canonical, l'éditeur d'Ubuntu</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nb">filter</span><span class="w"> </span><span class="p">{</span><span class="c1">                               # ne garder que les images…</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="na">name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"name"</span><span class="c1">                      # … dont le nom…</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="na">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"</span><span class="p">]</span><span class="c1">   # … correspond à ce motif</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">}</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="c1"># La paire de clés SSH n'existe pas encore : on la CRÉE (resource)</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_key_pair"</span><span class="w"> </span><span class="nv">"formation"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">  </span><span class="na">key_name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}"</span><span class="c1">     # son nom dans AWS : padel365-dev</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">  </span><span class="na">public_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cle_ssh_publique</span><span class="c1">      # la clé publique, fournie à l'exercice 2</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="p">}</span>
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Bloc</th>
-<th style="text-align: left;">Ce qu'il faut obtenir</th>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">Ce qu'elle dit</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Source de données <code>aws_ami</code>, nommée <code>ubuntu</code></td>
-<td style="text-align: left;">la plus récente ; propriétaire <code>099720109477</code> (Canonical) ; dont le <code>name</code> correspond à <code>ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*</code></td>
+<td style="text-align: left;"><code>data "aws_ami" "ubuntu"</code></td>
+<td style="text-align: left;">lire une <strong>image</strong> de machine (<code>aws_ami</code>) déjà publiée, et l'appeler <code>ubuntu</code> dans notre code</td>
 </tr>
 <tr>
-<td style="text-align: left;">Ressource <code>aws_key_pair</code>, nommée <code>formation</code></td>
-<td style="text-align: left;">nom <code>padel365-&lt;env&gt;</code> ; clé publique : la variable <code>cle_ssh_publique</code></td>
+<td style="text-align: left;"><code>owners</code></td>
+<td style="text-align: left;">ne faire confiance qu'aux images publiées par Canonical : une image d'un inconnu pourrait contenir n'importe quoi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>filter</code> et <code>values</code></td>
+<td style="text-align: left;">le motif du nom : Ubuntu 24.04 (« noble »), 64 bits (<code>amd64</code>), version serveur. L'étoile <code>*</code> remplace la date de publication, qui change à chaque mise à jour</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>most_recent = true</code></td>
+<td style="text-align: left;">plusieurs images correspondent (une par mise à jour) : on prend la plus récente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>resource "aws_key_pair" "formation"</code></td>
+<td style="text-align: left;"><strong>créer</strong> une paire de clés dans AWS, appelée <code>formation</code> dans notre code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>public_key</code></td>
+<td style="text-align: left;">la clé publique que vous déposerez sur les machines : la clé privée reste sur <code>bootstrap</code></td>
 </tr>
 </tbody>
 </table>
-<p>L'image Ubuntu existe déjà chez AWS : on la <strong>lit</strong> avec un bloc <code>data</code>. Complétez les <code>???</code> de ce squelette avec les valeurs du tableau :</p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">data</span><span class="w"> </span><span class="nc">"aws_ami"</span><span class="w"> </span><span class="nv">"ubuntu"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="na">most_recent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1">            # la plus récente</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="na">owners</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"???"</span><span class="p">]</span><span class="c1">         # le compte AWS de Canonical, l'éditeur d'Ubuntu</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nb">filter</span><span class="w"> </span><span class="p">{</span><span class="c1">                      # garder seulement les images dont…</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="na">name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"name"</span><span class="c1">             # … le nom…</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="na">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"???"</span><span class="p">]</span><span class="c1">            # … correspond à ce motif (* = n'importe quelle suite)</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>La paire de clés n'existe pas encore : on la <strong>crée</strong> avec un bloc <code>resource</code>.</p>
-<details class="tip">
-<summary><strong>Indice : la paire de clés</strong></summary>
-<p><code>resource "aws_key_pair" "formation" { … }</code> avec deux arguments : <code>key_name</code> et <code>public_key</code>.</p>
-</details>
+<p>Pourquoi lire l'image au lieu d'écrire son identifiant (<code>ami-0abc…</code>) ? Cet identifiant change à chaque mise à jour d'Ubuntu et d'une région à l'autre : le bloc <code>data</code> retrouve toujours la bonne image. À l'étape suivante, la machine s'en servira par une <strong>référence</strong> : <code>data.aws_ami.ubuntu.id</code>.</p>
 <h3 id="etape-5-declarer-les-variables-et-les-machines">Étape 5 : Déclarer les variables et les machines<a class="headerlink" href="#etape-5-declarer-les-variables-et-les-machines" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> dans <code>variables.tf</code>, déclarez deux variables.</p>
 <table>
