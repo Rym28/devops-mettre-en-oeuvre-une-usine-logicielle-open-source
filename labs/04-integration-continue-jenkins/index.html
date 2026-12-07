@@ -2169,7 +2169,7 @@
 </span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Affiche votre dernier commit : son identifiant complet est sur la ligne « commit »</span>
 </span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>git<span class="w"> </span>log<span class="w"> </span>-1
 </span></code></pre></div>
-<p><code>docker login</code> demande votre identifiant GitLab et votre jeton (portées <code>read_registry</code> et <code>write_registry</code>).</p>
+<p><code>docker login</code> demande votre identifiant GitLab et votre jeton (portées <code>read_registry</code> et <code>write_registry</code>) <strong>une seule fois</strong> : Docker les enregistre dans <code>~/.docker/config.json</code>. Les fois suivantes, il affiche <code>Authenticating with existing credentials... Login Succeeded</code> sans rien demander. Si vous vous êtes déjà connecté au registre dans un atelier précédent, c'est ce que vous verrez dès maintenant.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>

@@ -1764,7 +1764,7 @@
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># Publie l'image dans le registre</span>
 </span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>:<span class="nv">$TAG</span>
 </span></code></pre></div>
-<p><code>docker login</code> demande votre jeton comme mot de passe. La construction (Dockerfile multi-stage de l'Atelier 02) prend trois à quatre minutes : Maven télécharge les dépendances et compile.</p>
+<p><code>docker login</code> ne demande rien si vous vous êtes déjà connecté au registre (identifiants enregistrés dans <code>~/.docker/config.json</code>) ; sinon, il demande votre identifiant GitLab, puis votre jeton comme mot de passe. La construction (Dockerfile multi-stage de l'Atelier 02) prend trois à quatre minutes : Maven télécharge les dépendances et compile.</p>
 <div class="admonition info">
 <p class="admonition-title"><strong>Et le pipeline ?</strong></p>
 <p>En temps normal, c'est le pipeline Jenkins de l'Atelier 04 qui construit et publie l'image après une Merge Request. Ici, vous la construisez à la main, avec un tag personnel, pour rester indépendant des autres stagiaires.</p>
