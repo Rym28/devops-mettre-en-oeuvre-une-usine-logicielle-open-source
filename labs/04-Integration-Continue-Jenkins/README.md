@@ -291,6 +291,25 @@ Vous allez jouer le **développeur qui se trompe**, pour voir ce que fait le pip
 * **La modification** : vous changez une seule lettre pour que le test attende la victoire de l'équipe **B**. Le test devient faux, comme après une erreur d'inattention. Vous ne touchez pas à l'application, seulement à ce que le test attend.
 * **L'objectif** : constater que l'erreur est détectée **toute seule, en quelques minutes**, par le pipeline, sans que personne n'ait relancé les tests à la main ; puis réparer proprement.
 
+<details class="info" markdown>
+<summary><strong>Comment ce test fonctionne (à lire avant de modifier)</strong></summary>
+
+Deux fichiers du dépôt sont en jeu :
+
+* **le code de l'application**, `api/src/main/java/fr/padel365/match/Score.java`, qui calcule le vainqueur : il lit le score set par set, compte les sets gagnés par chaque équipe, et la première à 2 sets gagne. Pour `6-4 6-3`, A gagne le premier set (6 > 4), puis le deuxième (6 > 3) : **A gagne** ;
+* **le test**, `api/src/test/java/fr/padel365/match/ScoreTest.java`, qui appelle ce calcul et compare sa réponse à ce qu'il attend :
+
+```java
+assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.A);
+//          ─── lire le score ───  ─ qui a gagné ? ─  ─ j'attends A ─
+```
+
+Pendant l'étape `Tests` du pipeline, `mvn verify` compile les deux fichiers puis lance **JUnit**, l'outil de tests de Java : il exécute chaque test, qui appelle réellement le calcul de `Score.java`, et range les résultats dans `api/target/surefire-reports/` ; Jenkins les affiche dans **Tests**. L'application n'est **pas démarrée** : ni serveur, ni base de données, seul ce petit calcul est appelé. C'est un **test unitaire**, qui dure quelques millisecondes.
+
+Votre modification change seulement **ce que le test attend** (`Equipe.B`). Le calcul, lui, répond toujours A : « attendu B, obtenu A », le test échoue et le build passe au rouge. Dans la réalité, c'est souvent l'inverse (le code est modifié et le calcul devient faux) ; pour le pipeline, l'effet est le même.
+
+</details>
+
 **À faire :** introduisez la régression, vérifiez-la avec `git diff`, puis committez, poussez et observez le pipeline.
 
 **Terminal `bootstrap`**
