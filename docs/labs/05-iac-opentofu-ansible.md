@@ -171,30 +171,6 @@ et reprenez l'étape 0.2.
 
 </div>
 
-<div class="admonition info" markdown>
-<p class="admonition-title"><strong>Le langage d'OpenTofu en deux minutes</strong></p>
-
-Un fichier `.tf` est une suite de **blocs**. Chaque bloc a un type, souvent un nom, et des **arguments** `nom = valeur` :
-
-```hcl
-resource "aws_key_pair" "formation" {      # type de bloc, type de ressource AWS, nom choisi
-  key_name   = "padel365-dev"              # un texte
-  public_key = var.cle_ssh_publique        # une référence : la variable cle_ssh_publique
-}
-```
-
-| Bloc | Rôle |
-| :--- | :--- |
-| `resource` | une chose à **créer** dans AWS (machine, clé, réseau) |
-| `data` | une chose qui existe déjà, à **lire** (une image Ubuntu) |
-| `variable` | une **entrée** du projet, avec une valeur par défaut ou fournie à l'exécution |
-| `output` | une **sortie** affichée à la fin (les IP des machines) |
-| `module` | un dossier de code réutilisé, auquel on donne des entrées |
-
-Un bloc en **cite** un autre par son type et son nom : `aws_key_pair.formation.key_name`. C'est grâce à ces références qu'OpenTofu sait dans quel ordre créer les choses : vous n'écrivez jamais l'ordre.
-
-</div>
-
 ### Étape 1 : Comprendre ce qui est fourni
 
 **À faire :** lisez ce qui existe déjà. Le module `vpc` est complet ; `main.tf` et `outputs.tf` sont presque vides.
