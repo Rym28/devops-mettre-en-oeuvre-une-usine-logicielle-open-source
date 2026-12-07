@@ -581,9 +581,9 @@ git log -1
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Comment savez-vous, à partir du seul tag de l'image, de quel commit elle vient ?
-2. Le `Jenkinsfile` contient-il le mot de passe du registre ? Où est-il stocké ?
-3. Sur la page du build, quel autre artefact Jenkins a-t-il conservé ? À quoi sert-il ?
+1. Comparez la fin du tag de votre image (dans le journal du build, la ligne `ci-<prenom>-…: digest: sha256:…`) avec le début de l'identifiant affiché par `git log -1` (ligne `commit`). Que constatez-vous ? Si une image pose problème en production, comment retrouver le code exact qui l'a produite ?
+2. Affichez votre pipeline (`cat Jenkinsfile`) : le mot de passe du registre y apparaît-il ? Quel nom le remplace, et où Jenkins garde-t-il le vrai mot de passe (« Avant de commencer », point 2) ?
+3. Sur la page du build, rubrique **Artefacts du build** : quel fichier Jenkins a-t-il conservé ? À quoi peut-il servir ?
 
 </div>
 
