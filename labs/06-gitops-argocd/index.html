@@ -2101,6 +2101,10 @@
 <summary><strong>Indice : le déclarer dans le YAML</strong></summary>
 <p>La même chose s'écrit dans <code>application.yaml</code>, sous <code>spec.syncPolicy.automated</code> : <code>kubectl explain application.spec.syncPolicy.automated</code>.</p>
 </details>
+<details class="tip">
+<summary><strong>Indice : l'API est encore à 5 répliques</strong></summary>
+<p>La réparation n'est pas instantanée : Argo CD vérifie le cluster à intervalles réguliers. Attendez une minute, puis relancez <code>kubectl get deploy padel365-api -n padel365-dev</code> : la colonne <code>READY</code> revient à <code>2/2</code>.</p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
