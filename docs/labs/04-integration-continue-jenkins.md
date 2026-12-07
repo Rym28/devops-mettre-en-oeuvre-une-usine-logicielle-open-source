@@ -209,6 +209,15 @@ L'option `-B` (*batch*) rend le journal lisible dans Jenkins : pas de barre de p
 
 </div>
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Les tests : qui les écrit, à quoi servent-ils ?</strong></p>
+
+Les **tests automatiques** sont de petits programmes écrits par les **développeurs**, en même temps que le code de l'application. Ils sont rangés dans le dépôt, dans `api/src/test/`. Chacun vérifie une règle du métier, par exemple : « avec le score 6-4 6-3, c'est l'équipe A qui gagne le match ». Padel365 en compte 13. Un test **réussit** si l'application respecte la règle, il **échoue** sinon.
+
+Votre rôle de DevOps n'est pas d'écrire ces tests : c'est de les **faire tourner automatiquement à chaque push** et de rendre leur résultat visible à toute l'équipe. Si un test échoue, le pipeline s'arrête : aucune image n'est construite avec un code qui ne respecte plus les règles.
+
+</div>
+
 **À faire :** ajoutez deux étapes après `Outils`, dans le bloc `stages`, en complétant les trois `???` de ce squelette.
 
 ```groovy
@@ -276,7 +285,11 @@ Dans Jenkins, suivez le nouveau build : les étapes `Outils`, `Build` et `Tests`
 
 ### Étape 2 : Casser un test, puis le réparer
 
-Vous allez simuler l'erreur d'un développeur : un test qui attend un mauvais résultat. La modification du code de test est fournie, elle tient en une commande.
+Vous allez jouer le **développeur qui se trompe**, pour voir ce que fait le pipeline.
+
+* **Le test visé** s'appelle `victoire_en_deux_sets`. Il vérifie une règle simple : avec le score `6-4 6-3`, l'équipe A a gagné les deux sets, donc **c'est l'équipe A qui gagne le match**.
+* **La modification** : vous changez une seule lettre pour que le test attende la victoire de l'équipe **B**. Le test devient faux, comme après une erreur d'inattention. Vous ne touchez pas à l'application, seulement à ce que le test attend.
+* **L'objectif** : constater que l'erreur est détectée **toute seule, en quelques minutes**, par le pipeline, sans que personne n'ait relancé les tests à la main ; puis réparer proprement.
 
 **À faire :** introduisez la régression, vérifiez-la avec `git diff`, puis committez, poussez et observez le pipeline.
 
@@ -324,12 +337,18 @@ Le build passe au **rouge** : l'étape `Tests` échoue et la suite du pipeline n
 
 **À faire :** annulez le commit fautif **sans le supprimer de l'historique**, puis poussez.
 
-<details class="tip" markdown>
-<summary><strong>Indice : annuler</strong></summary>
+**Terminal `bootstrap`**
 
-La commande a été vue à l'Atelier 01 ; `HEAD` désigne le dernier commit.
+```bash
+# Crée un nouveau commit qui annule le dernier commit (HEAD), sans ouvrir d'éditeur
+git revert --no-edit HEAD
+# Affiche les 3 derniers commits : le commit fautif, puis son annulation
+git log --oneline -3
+# Pousse l'annulation : le webhook relance le pipeline
+git push
+```
 
-</details>
+`git revert` n'efface rien : il **ajoute** un commit qui fait l'inverse du commit fautif (ici, `Equipe.B` redevient `Equipe.A`). L'historique garde la trace de l'erreur et de sa correction.
 
 Le build suivant repasse au vert.
 
@@ -344,7 +363,7 @@ Le build suivant repasse au vert.
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Qui a prévenu l'équipe de la régression, et combien de temps après le push ?
-2. Pourquoi `git revert` plutôt que `git reset` sur une branche déjà poussée ?
+2. Dans `git log --oneline -3`, le commit fautif a-t-il disparu ? Pourquoi est-ce préférable sur une branche que d'autres ont déjà récupérée ?
 
 </div>
 
