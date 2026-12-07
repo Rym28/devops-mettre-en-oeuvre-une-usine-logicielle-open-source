@@ -853,6 +853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#avant-de-commencer-ce-qui-est-deja-installe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avant de commencer : ce qui est déjà installé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#etape-0-preparer-lenvironnement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -864,22 +875,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-1-installer-argo-cd" class="md-nav__link">
+  <a href="#exercice-1-se-connecter-a-argo-cd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 1 : Installer Argo CD
+        Exercice 1 : Se connecter à Argo CD
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 1 : Installer Argo CD">
+    <nav class="md-nav" aria-label="Exercice 1 : Se connecter à Argo CD">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-installer" class="md-nav__link">
+  <a href="#etape-1-verifier-quargo-cd-tourne" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Installer
+        Étape 1 : Vérifier qu'Argo CD tourne
       
     </span>
   </a>
@@ -887,10 +898,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-ouvrir-lacces" class="md-nav__link">
+  <a href="#etape-2-se-connecter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Ouvrir l'accès
+        Étape 2 : Se connecter
       
     </span>
   </a>
@@ -1246,6 +1257,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#avant-de-commencer-ce-qui-est-deja-installe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avant de commencer : ce qui est déjà installé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#etape-0-preparer-lenvironnement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1257,22 +1279,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-1-installer-argo-cd" class="md-nav__link">
+  <a href="#exercice-1-se-connecter-a-argo-cd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 1 : Installer Argo CD
+        Exercice 1 : Se connecter à Argo CD
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 1 : Installer Argo CD">
+    <nav class="md-nav" aria-label="Exercice 1 : Se connecter à Argo CD">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-installer" class="md-nav__link">
+  <a href="#etape-1-verifier-quargo-cd-tourne" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Installer
+        Étape 1 : Vérifier qu'Argo CD tourne
       
     </span>
   </a>
@@ -1280,10 +1302,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-ouvrir-lacces" class="md-nav__link">
+  <a href="#etape-2-se-connecter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Ouvrir l'accès
+        Étape 2 : Se connecter
       
     </span>
   </a>
@@ -1479,7 +1501,7 @@
 <h1 id="atelier-06-deploiement-continu-gitops-avec-argo-cd">Atelier 06 : Déploiement continu GitOps avec Argo CD<a class="headerlink" href="#atelier-06-deploiement-continu-gitops-avec-argo-cd" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Installer</strong> Argo CD dans le cluster et <strong>connecter</strong> le dépôt GitOps de Padel365.</li>
+<li><strong>Comprendre</strong> comment Argo CD a été installé, s'y <strong>connecter</strong>, puis <strong>relier</strong> le dépôt GitOps de Padel365.</li>
 <li><strong>Déclencher</strong> une synchronisation et <strong>lire</strong> l'état d'une application (<code>Synced</code>, <code>OutOfSync</code>, <code>Healthy</code>).</li>
 <li><strong>Observer</strong> la réconciliation automatique après une modification manuelle du cluster.</li>
 <li><strong>Déployer</strong> une version, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</li>
@@ -1490,7 +1512,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : <code>ssh bootstrap</code> fonctionne, le cluster répond, le CLI <code>argocd</code> est installé.</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : <code>ssh bootstrap</code> fonctionne, le cluster répond, le CLI <code>argocd</code> est installé. <strong>Argo CD est déjà installé dans votre cluster</strong> (voir « Avant de commencer »).</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant GitLab.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
@@ -1539,62 +1561,96 @@
 </ul>
 </div>
 <hr />
+<h2 id="avant-de-commencer-ce-qui-est-deja-installe">Avant de commencer : ce qui est déjà installé<a class="headerlink" href="#avant-de-commencer-ce-qui-est-deja-installe" title="Permanent link">&para;</a></h2>
+<p>Argo CD est une application Kubernetes comme une autre : des pods, des Services, rangés dans leur propre namespace, <code>argocd</code>. Pour gagner du temps, <strong>il a été installé dans votre cluster en même temps que le cluster lui-même</strong>, par le script de l'Atelier 00 (<code>create-cluster.sh</code>, étape « Argo CD »). Vous n'avez rien à installer.</p>
+<p>Voici les quatre commandes que ce script a lancées pour vous. <strong>Ne les tapez pas</strong> : lisez-les, elles sont reprises en cours.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Un namespace dédié à Argo CD</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>argocd
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># 2. Argo CD 3.6.1, depuis le fichier d'installation officiel (une version fixée, jamais « latest »)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">#    --server-side : certaines définitions sont trop grosses pour un apply classique</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># 3. Le Service argocd-server rendu joignable sur le port 30443 de chaque nœud (NodePort)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"type":"NodePort","ports":[{"name":"https","port":443,"nodePort":30443}]}}'</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 4. Attendre que tous ses composants soient prêts</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>deployment<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Available<span class="w"> </span>--timeout<span class="o">=</span>600s
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Composant (pod)</th>
+<th style="text-align: left;">Son rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>argocd-server</code></td>
+<td style="text-align: left;">l'interface web et l'API, utilisées par le CLI <code>argocd</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>argocd-repo-server</code></td>
+<td style="text-align: left;">lit les dépôts Git et fabrique les manifestes (Helm)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>argocd-application-controller</code></td>
+<td style="text-align: left;">compare Git et le cluster, puis applique l'écart</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>argocd-redis</code>, <code>argocd-dex-server</code>, <code>…-applicationset-…</code>, <code>…-notifications-…</code></td>
+<td style="text-align: left;">cache, connexion, génération d'applications, notifications</td>
+</tr>
+</tbody>
+</table>
+<p>À l'installation, Argo CD crée aussi un compte <code>admin</code>, avec un mot de passe <strong>généré au hasard</strong> et rangé dans le cluster : vous le lirez à l'exercice 1.</p>
+<hr />
 <h2 id="etape-0-preparer-lenvironnement">Étape 0 : Préparer l'environnement<a class="headerlink" href="#etape-0-preparer-lenvironnement" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> ouvrez un terminal sur <code>bootstrap</code> depuis CloudShell.</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh<span class="w"> </span>bootstrap
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh<span class="w"> </span>bootstrap
 </span></code></pre></div>
 <p><strong>À faire :</strong> repartez d'un namespace vide, pour qu'Argo CD soit seul à gérer l'application.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Recrée le namespace de l'application</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Recrée le namespace de l'application</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <p><strong>À faire :</strong> donnez au cluster le droit de tirer les images du registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
 </span></code></pre></div>
 <hr />
-<h2 id="exercice-1-installer-argo-cd">Exercice 1 : Installer Argo CD<a class="headerlink" href="#exercice-1-installer-argo-cd" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-1-se-connecter-a-argo-cd">Exercice 1 : Se connecter à Argo CD<a class="headerlink" href="#exercice-1-se-connecter-a-argo-cd" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Argo CD est une application Kubernetes comme une autre, installée dans son namespace <code>argocd</code>.</li>
+<li>Argo CD tourne <strong>dans le cluster</strong>, comme n'importe quelle application.</li>
 <li>C'est lui qui <strong>tire</strong> les changements depuis Git : aucun outil extérieur n'a besoin d'un accès au cluster.</li>
 </ul>
 </div>
-<h3 id="etape-1-installer">Étape 1 : Installer<a class="headerlink" href="#etape-1-installer" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> installez Argo CD en version fixée, puis attendez qu'il soit prêt.</p>
+<h3 id="etape-1-verifier-quargo-cd-tourne">Étape 1 : Vérifier qu'Argo CD tourne<a class="headerlink" href="#etape-1-verifier-quargo-cd-tourne" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> listez les pods d'Argo CD, puis son Service.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Crée le namespace d'Argo CD</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>argocd
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Installe Argo CD 3.6.1 (--server-side : certaines définitions sont trop grosses pour un apply classique)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Attend que tous les Deployments soient disponibles</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>deployment<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Available<span class="w"> </span>--timeout<span class="o">=</span>300s
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Liste les composants</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Les composants d'Argo CD : tous doivent être Running, 1/1</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Le Service de l'interface : la colonne PORT(S) contient 443:30443</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<p>Tous les pods sont <code>Running</code>. Vos noms de pods et vos âges sont différents.</p>
-<p><img alt="Terminal bootstrap : les six Deployments d'Argo CD disponibles, puis ses sept pods Running" src="../img/atelier06-argocd-pods.png" /></p>
+<p>Sept pods <code>Running</code>, et un Service de type <code>NodePort</code> sur <code>443:30443</code>. Vos noms de pods, vos âges et vos adresses sont différents.</p>
+<p><img alt="Terminal bootstrap : les sept pods d'Argo CD Running, puis le Service argocd-server de type NodePort avec 443:30443" src="../img/atelier06-argocd-pods.png" /></p>
 </details>
-<h3 id="etape-2-ouvrir-lacces">Étape 2 : Ouvrir l'accès<a class="headerlink" href="#etape-2-ouvrir-lacces" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> exposez le serveur Argo CD sur le port <code>30443</code> des nœuds.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Transforme le Service en NodePort, HTTPS sur 30443</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"type":"NodePort","ports":[{"name":"https","port":443,"nodePort":30443}]}}'</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Vérifie : la colonne PORT(S) contient 443:30443</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd
-</span></code></pre></div>
-<p><strong>À faire :</strong> connectez le CLI <code>argocd</code> avec le compte <code>admin</code> créé à l'installation.</p>
+<details class="warning">
+<summary><strong>Pas de namespace <code>argocd</code>, ou des pods qui ne sont pas Running ?</strong></summary>
+<p>Le matin, le cluster vient de redémarrer : attendez une minute et relancez. Si <code>kubectl get pods -n argocd</code> répond <code>No resources found</code>, votre cluster a été créé avant l'ajout d'Argo CD au script : tapez <code>cluster-create</code> dans le terminal <code>bootstrap</code> (2 à 3 minutes). Il installe Argo CD sans toucher au reste du cluster. Sinon, appelez le formateur.</p>
+</details>
+<h3 id="etape-2-se-connecter">Étape 2 : Se connecter<a class="headerlink" href="#etape-2-se-connecter" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> connectez le CLI <code>argocd</code> avec le compte <code>admin</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
@@ -1607,10 +1663,10 @@
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
 </span></code></pre></div>
-<p>Résultat attendu : <code>'admin:login' logged in successfully</code>.</p>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<p><img alt="Terminal bootstrap : Service argocd-server en NodePort 443:30443, puis connexion du CLI réussie" src="../img/atelier06-argocd-acces.png" /></p>
+<p><code>'admin:login' logged in successfully</code>. Le mot de passe est masqué sur la capture ; le vôtre s'affiche en clair.</p>
+<p><img alt="Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie" src="../img/atelier06-argocd-acces.png" /></p>
 </details>
 <p>Ouvrez aussi l'interface dans votre navigateur : <code>https://&lt;IP publique d'un nœud&gt;:30443</code>, identifiant <code>admin</code>, même mot de passe (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (<strong>EC2</strong> → <strong>Instances</strong>), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.</p>
 <details class="warning">
