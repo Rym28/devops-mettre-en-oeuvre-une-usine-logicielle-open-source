@@ -2054,80 +2054,46 @@
 </table>
 <p>Pourquoi lire l'image au lieu d'écrire son identifiant (<code>ami-0abc…</code>) ? Cet identifiant change à chaque mise à jour d'Ubuntu et d'une région à l'autre : le bloc <code>data</code> retrouve toujours la bonne image. À l'étape suivante, la machine s'en servira par une <strong>référence</strong> : <code>data.aws_ami.ubuntu.id</code>.</p>
 <h3 id="etape-5-declarer-les-variables-et-les-machines">Étape 5 : Déclarer les variables et les machines<a class="headerlink" href="#etape-5-declarer-les-variables-et-les-machines" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> dans <code>variables.tf</code>, déclarez deux variables.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Défaut</th>
-<th style="text-align: left;">Contrainte</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>nb_nodes</code></td>
-<td style="text-align: left;">nombre</td>
-<td style="text-align: left;"><code>1</code></td>
-<td style="text-align: left;">entre 1 et 3, sinon un message d'erreur clair (bloc fourni ci-dessous)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>instance_type</code></td>
-<td style="text-align: left;">texte</td>
-<td style="text-align: left;"><code>t3.small</code></td>
-<td style="text-align: left;">aucune</td>
-</tr>
-</tbody>
-</table>
-<p>La contrainte de <code>nb_nodes</code> est fournie : placez ce bloc <code>validation</code> <strong>à l'intérieur</strong> du bloc <code>variable "nb_nodes"</code>.</p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&gt;</span><span class="p">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="err">&amp;&amp;</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&lt;</span><span class="p">=</span><span class="w"> </span><span class="m">3</span><span class="c1">   # &amp;&amp; : les deux conditions à la fois</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nb_nodes doit être compris entre 1 et 3."</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="p">}</span>
+<p><strong>À faire :</strong> dans <code>variables.tf</code>, ajoutez ces deux variables à la fin du fichier, en complétant les trois <code>???</code> (le type et la valeur par défaut).</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"nb_nodes"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nombre de machines (1 à 3)"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">              # un nombre</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span><span class="c1">                   # contrainte fournie : refuser moins de 1 ou plus de 3</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&gt;</span><span class="p">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="err">&amp;&amp;</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&lt;</span><span class="p">=</span><span class="w"> </span><span class="m">3</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nb_nodes doit être compris entre 1 et 3."</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">}</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"instance_type"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Type des machines"</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">              # un texte</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"???"</span><span class="c1">            # la taille t3.small</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
 </span></code></pre></div>
 <details class="tip">
-<summary><strong>Indice : la forme d'une variable</strong></summary>
-<p>La variable <code>env</code>, déjà dans le fichier, sert de modèle : <code>type</code>, <code>default</code>, <code>description</code>.</p>
+<summary><strong>Indice : les types</strong></summary>
+<p>Regardez la variable <code>env</code>, déjà dans le fichier : <code>type = string</code> pour un texte. Pour un nombre : <code>number</code>.</p>
 </details>
-<p><strong>À faire :</strong> dans <code>main.tf</code>, déclarez les machines : ressource <code>aws_instance</code> nommée <code>node</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Argument</th>
-<th style="text-align: left;">Ce qu'il faut obtenir</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>count</code></td>
-<td style="text-align: left;">le nombre de machines voulu</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ami</code></td>
-<td style="text-align: left;">l'image trouvée à l'étape 4</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>instance_type</code></td>
-<td style="text-align: left;">la variable</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>subnet_id</code>, <code>vpc_security_group_ids</code></td>
-<td style="text-align: left;">le sous-réseau et le groupe de sécurité du module (le second est une <strong>liste</strong>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>key_name</code></td>
-<td style="text-align: left;">le nom de la paire de clés</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>root_block_device</code></td>
-<td style="text-align: left;">20 Gio, chiffré (<code>volume_size</code>, <code>encrypted</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;">étiquette <code>Name</code></td>
-<td style="text-align: left;"><code>padel365-dev-1</code>, <code>padel365-dev-2</code>…</td>
-</tr>
-</tbody>
-</table>
+<p><strong>À faire :</strong> dans <code>main.tf</code>, après les blocs de l'étape 4, ajoutez la ressource des machines. Les lignes difficiles sont écrites ; complétez les quatre <code>???</code>, qui lisent une variable ou un bloc déjà écrit.</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"node"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # le nombre de machines : la variable nb_nodes</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # l'image de l'étape 4</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # la variable instance_type</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="na">subnet_id</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="nv">module.reseau.subnet_id</span><span class="c1">              # le sous-réseau, sortie du module</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="na">vpc_security_group_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">module.reseau.security_group_id</span><span class="p">]</span><span class="c1">    # le pare-feu du module (une liste : crochets)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # le nom de la paire de clés de l'étape 4</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nb">root_block_device</span><span class="w"> </span><span class="p">{</span><span class="c1">                                           # le disque de la machine</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="na">volume_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="c1">                                            # 20 Go</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="na">encrypted</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1">                                          # chiffré</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="na">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}-${count.index + 1}"</span><span class="c1">             # padel365-dev-1, padel365-dev-2</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="p">}</span>
+</span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : écrire une référence</strong></summary>
 <table>
@@ -2135,51 +2101,36 @@
 <tr>
 <th style="text-align: left;">Pour lire…</th>
 <th style="text-align: left;">On écrit</th>
+<th style="text-align: left;">Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">une variable</td>
 <td style="text-align: left;"><code>var.nom</code></td>
+<td style="text-align: left;"><code>var.env</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">une source de données</td>
 <td style="text-align: left;"><code>data.type.nom.attribut</code></td>
+<td style="text-align: left;"><code>data.aws_ami.ubuntu.id</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">une ressource</td>
 <td style="text-align: left;"><code>type.nom.attribut</code></td>
+<td style="text-align: left;"><code>aws_key_pair.formation.key_name</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">une sortie de module</td>
 <td style="text-align: left;"><code>module.nom.sortie</code></td>
+<td style="text-align: left;"><code>module.reseau.subnet_id</code></td>
 </tr>
 </tbody>
 </table>
 </details>
 <details class="tip">
-<summary><strong>Indice : numéroter les machines</strong></summary>
-<p><code>count.index</code> vaut 0 pour la première. Une opération s'écrit dans <code>${ … }</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : le squelette</strong></summary>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"node"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="p">???</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="p">???</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="p">???</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="na">subnet_id</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="p">???</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="na">vpc_security_group_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[???]</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="p">???</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nb">root_block_device</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="p">???</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">    </span><span class="na">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}-${???}"</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="p">}</span>
-</span></code></pre></div>
+<summary><strong>Pourquoi <code>count.index + 1</code> ?</strong></summary>
+<p><code>count = 2</code> crée deux exemplaires, numérotés à partir de <strong>0</strong> : <code>node[0]</code> et <code>node[1]</code>. On ajoute 1 pour que les noms commencent à 1 : <code>padel365-dev-1</code>, <code>padel365-dev-2</code>.</p>
 </details>
 <h3 id="etape-6-ecrire-la-sortie-et-les-valeurs">Étape 6 : Écrire la sortie et les valeurs<a class="headerlink" href="#etape-6-ecrire-la-sortie-et-les-valeurs" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> écrivez la sortie <code>ips</code> (la liste des IP publiques) dans <code>outputs.tf</code>, et créez <code>formation.tfvars</code> : environnement <code>dev</code>, 2 machines.</p>
