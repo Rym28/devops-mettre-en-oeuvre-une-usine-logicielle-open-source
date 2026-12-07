@@ -62,11 +62,19 @@ if sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null && sudo DEBI
 else
   echec "Ansible/jq" "apt-get install ansible jq a échoué"
 fi
-# micro : pas d'indentation automatique, sinon un texte collé (YAML) part en escalier
+# micro : réglages de la formation (réécrits à chaque passage)
+#   autoindent false : un texte collé (YAML) ne part pas en escalier
+#   autoclose false  : micro n'ajoute pas tout seul ", ', ), ] ou }
+#   tabsize 2 + tabstospaces : la touche Tab insère 2 espaces (YAML refuse les tabulations)
 mkdir -p "$HOME/.config/micro"
-if [ ! -f "$HOME/.config/micro/settings.json" ]; then
-  printf '{\n  "autoindent": false\n}\n' > "$HOME/.config/micro/settings.json"
-fi
+cat > "$HOME/.config/micro/settings.json" <<'MICRO'
+{
+    "autoindent": false,
+    "autoclose": false,
+    "tabsize": 2,
+    "tabstospaces": true
+}
+MICRO
 
 # ------------------------------------------------------------------------------
 etape "2/7 OpenTofu (dépôt APT officiel)"

@@ -291,7 +291,14 @@ micro essai.txt
 
 La souris sélectionne du texte et place le curseur. Si `micro` est introuvable (environnement créé avant son ajout) : `sudo apt-get install -y micro`.
 
-**Si l'indentation se décale quand vous collez** (les lignes partent en escalier) : dans `micro`, faites `Ctrl+E`, tapez `set autoindent false`, puis Entrée. Le réglage est enregistré : il vaut pour tous les fichiers suivants. Supprimez le texte mal collé (`Ctrl+A` puis `Suppr`) et collez-le de nouveau.
+`micro` est réglé pour la formation à l'installation de votre environnement : un texte collé garde son indentation, `micro` n'ajoute pas tout seul de guillemets ni de parenthèses, et la touche `Tab` insère 2 espaces (YAML refuse les tabulations).
+
+**Si l'indentation se décale quand vous collez** (les lignes partent en escalier), votre environnement a été créé avant ce réglage. Relancez le script des outils, qui l'écrit (quelques minutes), puis supprimez le texte mal collé (`Ctrl+A` puis `Suppr`) et collez-le de nouveau :
+
+```bash
+# Réinstalle les outils de la formation et réécrit les réglages de micro
+bash ~/labs/00-Installation-Cluster-CloudShell/scripts/outils-devops.sh
+```
 
 ### Facultatif : VS Code sur votre poste
 
