@@ -187,6 +187,28 @@ git push -u origin feature/ci-<prenom>
 
 ### Étape 1 : Ajouter les étapes Build et Tests
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Maven en deux minutes</strong></p>
+
+**Maven** est l'outil qui construit l'API Java : il lit le fichier `api/pom.xml` (la liste des bibliothèques et des réglages), télécharge les bibliothèques, compile, lance les tests et fabrique le fichier livrable, le **JAR** (`api/target/padel365-api.jar`). Tout ce qu'il produit va dans le dossier `api/target/`.
+
+Maven enchaîne toujours les mêmes **phases**, dans le même ordre. Quand on demande une phase, Maven exécute **toutes celles qui la précèdent**, puis elle :
+
+```text
+compile  ──►  test  ──►  package  ──►  verify
+compiler      lancer      fabriquer     vérifier : tests
+le code       les tests   le JAR        et contrôles finaux
+```
+
+| Commande | Ce que Maven fait | Où on l'utilise |
+| :--- | :--- | :--- |
+| `mvn package -DskipTests` | compile, **saute les tests**, fabrique le JAR | étape `Build` : on sait vite si le code compile |
+| `mvn verify` | compile, **lance les tests**, fabrique le JAR, vérifie | étape `Tests` : les rapports vont dans `api/target/surefire-reports/` |
+
+L'option `-B` (*batch*) rend le journal lisible dans Jenkins : pas de barre de progression ni de couleurs. C'est le même cycle qu'à l'Atelier 02, où le Dockerfile lançait `mvn package` pendant la construction de l'image.
+
+</div>
+
 **À faire :** ajoutez deux étapes après `Outils`, dans le bloc `stages`, en complétant les trois `???` de ce squelette.
 
 ```groovy
