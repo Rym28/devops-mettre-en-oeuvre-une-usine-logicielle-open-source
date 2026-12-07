@@ -2485,6 +2485,7 @@
 <hr />
 <h2 id="annexe-fichiers-complets-en-cas-de-blocage">Annexe : fichiers complets, en cas de blocage<a class="headerlink" href="#annexe-fichiers-complets-en-cas-de-blocage" title="Permanent link">&para;</a></h2>
 <p>À n'utiliser que si vous restez bloqué après les indices. Remplacez <code>&lt;prenom&gt;</code> par votre prénom.</p>
+<p>Ces fichiers s'ajoutent à ceux <strong>fournis</strong> par la branche de départ, que vous n'avez pas modifiés : <code>versions.tf</code>, le début de <code>variables.tf</code> et le module <code>modules/vpc/</code>. C'est là qu'est déclarée la région : la variable <code>region</code>, avec la valeur par défaut <code>us-east-1</code>. C'est pourquoi <code>formation.tfvars</code> ne la répète pas.</p>
 <p><strong><code>infra/main.tf</code></strong></p>
 <div class="language-hcl highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">provider</span><span class="w"> </span><span class="nv">"aws"</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="na">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.region</span>
