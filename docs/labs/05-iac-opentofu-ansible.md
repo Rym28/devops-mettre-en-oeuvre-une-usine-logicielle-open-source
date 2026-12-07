@@ -486,7 +486,7 @@ terraform {
 
 1. Combien de ressources le plan crée-t-il (dernière ligne, `Plan: … to add`) ? Combien viennent du module (les lignes qui commencent par `# module.reseau`) ?
 2. Dans le plan, pourquoi `public_ip` affiche-t-elle `(known after apply)` ? Qui choisit cette adresse, et quand ?
-3. Essayez `-var nb_nodes=5`. Que se passe-t-il, et **avant** quel appel à AWS ?
+3. Relancez le plan en ajoutant `-var nb_nodes=5`. Lisez la fin : quel message apparaît ? Une machine a-t-elle été créée ?
 
 </div>
 
