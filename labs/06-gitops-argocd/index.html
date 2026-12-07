@@ -1574,6 +1574,49 @@
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 4. Attendre que tous ses composants soient prêts</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>deployment<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Available<span class="w"> </span>--timeout<span class="o">=</span>600s
 </span></code></pre></div>
+<p>La commande 2 est la seule longue. Lue morceau par morceau :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Ce qu'il veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kubectl apply</code></td>
+<td style="text-align: left;">« crée ces objets dans le cluster, ou mets-les à jour s'ils existent déjà »</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-n argocd</code></td>
+<td style="text-align: left;">dans le namespace <code>argocd</code>, créé par la commande 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-f https://…/install.yaml</code></td>
+<td style="text-align: left;">les objets sont décrits dans un fichier YAML ; ici, <code>kubectl</code> le télécharge directement depuis Internet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>raw.githubusercontent.com/argoproj/argo-cd</code></td>
+<td style="text-align: left;">le dépôt officiel d'Argo CD sur GitHub (<code>raw</code> : le fichier brut, pas la page web)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>v3.6.1</code></td>
+<td style="text-align: left;">la <strong>version</strong> : toujours fixée, pour que tout le monde installe exactement la même chose</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>manifests/install.yaml</code></td>
+<td style="text-align: left;">le fichier d'installation fourni par l'équipe Argo CD : plusieurs milliers de lignes, qui décrivent les Deployments, Services, droits (RBAC) et définitions (CRD) d'Argo CD</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--server-side</code></td>
+<td style="text-align: left;">c'est le cluster qui fait la mise à jour, pas <code>kubectl</code>. Sans cette option, la commande échoue : certaines définitions d'Argo CD sont trop grosses pour la méthode classique (<code>metadata.annotations: Too long</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\</code> en fin de ligne</td>
+<td style="text-align: left;">la commande continue à la ligne suivante : c'est une seule commande, et l'adresse s'écrit d'un seul tenant</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
