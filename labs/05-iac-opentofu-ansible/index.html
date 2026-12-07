@@ -1823,6 +1823,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Pourquoi plusieurs fichiers ?</strong> OpenTofu lit <strong>tous</strong> les fichiers <code>.tf</code> du dossier comme s'il n'y en avait qu'un. Le découpage est une simple <strong>convention</strong>, la même dans toutes les équipes : <code>versions.tf</code> règle l'<strong>outil</strong> (le mot « versions » désigne la version d'OpenTofu et celle du provider AWS exigées, pas des versions de variables) ; <code>variables.tf</code> liste les <strong>entrées</strong> du projet ; <code>main.tf</code> contient les ressources ; <code>outputs.tf</code> les sorties. Tout écrire dans un seul fichier donnerait exactement le même résultat.</p>
 <p>En équipe, l'état est rangé dans GitLab, partagé et verrouillé (<code>backend "http"</code> de <code>versions.tf</code>). Pour l'atelier, vous le garderez sur <code>bootstrap</code> (exercice 2, étape 1) : chacun a son propre état, sans risque de gêner les autres.</p>
 <h3 id="4-le-code-fourni-dans-ansible">4. Le code fourni dans <code>ansible/</code><a class="headerlink" href="#4-le-code-fourni-dans-ansible" title="Permanent link">&para;</a></h3>
 <table>
@@ -1948,7 +1949,7 @@
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
 <li>Quelles <strong>entrées</strong> le module <code>vpc</code> attend-il ? Quelles <strong>sorties</strong> rend-il ?</li>
-<li>Quelles variables de <code>variables.tf</code> n'ont pas de valeur par défaut ?</li>
+<li>Dans l'affichage de <code>variables.tf</code> (la première commande <code>cat</code>), quels blocs <code>variable</code> n'ont <strong>pas</strong> de ligne <code>default = …</code> ? Que faudra-t-il faire pour ces variables ?</li>
 <li>Que fait le bloc <code>encryption</code> de <code>versions.tf</code> ? (Lisez le commentaire placé juste au-dessus.)</li>
 </ol>
 </div>
@@ -2301,6 +2302,10 @@
 </details>
 <p><strong>À faire :</strong> listez les machines du compte avec la commande vue dans « Avant de commencer » : vos deux machines <code>padel365-dev-1</code> et <code>padel365-dev-2</code> sont apparues, à côté de celles qui existaient déjà.</p>
 <p><img alt="Terminal bootstrap : la liste des machines du compte après apply, avec padel365-dev-1 et padel365-dev-2 en plus de bootstrap, du cluster et de l'usine" src="../img/atelier05-aws-apres.png" /></p>
+<p>Les mêmes machines sont visibles dans la <strong>console web AWS</strong> (bouton <strong>AWS</strong> du Learner Lab, puis service <strong>EC2</strong> → <strong>Instances</strong>, région <code>us-east-1</code>). Tapez <code>padel365</code> dans la zone de filtre :</p>
+<p><img alt="Console AWS, EC2 &gt; Instances, filtre padel365 : padel365-dev-1 et padel365-dev-2, en cours d'exécution, 3/3 vérifications réussies, encadrées en rouge" src="../img/atelier05-console-apres.png" /></p>
+<p>Cochez une machine, puis ouvrez l'onglet <strong>Balises</strong> : on y retrouve les étiquettes posées par <code>default_tags</code>, et le <code>Name</code> posé par votre bloc <code>aws_instance</code>.</p>
+<p><img alt="Console AWS, onglet Balises de padel365-dev-2 : environnement dev, Name padel365-dev-2, projet padel365, centre_cout CC-1042, gere_par opentofu, encadrés en rouge" src="../img/atelier05-console-etiquettes.png" /></p>
 <p><strong>À faire :</strong> vérifiez vos étiquettes dans AWS.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Affiche, sous forme de tableau, l'étiquette centre_cout de vos machines</span>
@@ -2516,6 +2521,8 @@
 <summary><strong>Résultat attendu</strong></summary>
 <p><code>tofu state list</code> n'affiche plus rien : l'état est vide.</p>
 <p><img alt="Terminal bootstrap : destroy, 9 ressources détruites, puis tofu state list qui n'affiche plus rien" src="../img/atelier05-destroy.png" /></p>
+<p>Dans la console AWS, vos machines passent à l'état <strong>Résilié(e)</strong> (actualisez la liste). Elles restent affichées environ une heure, puis disparaissent. Si vous avez fait plusieurs essais, les machines des essais précédents apparaissent aussi.</p>
+<p><img alt="Console AWS, EC2 &gt; Instances, filtre padel365 : les machines padel365-dev à l'état Résilié(e), encadrées en rouge" src="../img/atelier05-console-detruit.png" /></p>
 </details>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
