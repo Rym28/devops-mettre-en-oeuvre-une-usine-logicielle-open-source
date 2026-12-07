@@ -1866,6 +1866,8 @@
 </tbody>
 </table>
 <p>Ces trois variables sont utilisables dans toutes les étapes, sous la forme <code>$IMAGE_API</code>.</p>
+<p><strong>D'où vient <code>PADEL365_REGISTRY_HOST</code> ?</strong> Le formateur l'a réglée une fois pour toutes dans Jenkins : <em>Administrer Jenkins</em> → <em>System</em> → <em>Propriétés globales</em> → <em>Variables d'environnement</em>. Tous les pipelines la reçoivent, sans qu'elle soit écrite dans le <code>Jenkinsfile</code> : si le registre change d'adresse, on la modifie à un seul endroit. Vous pouvez ouvrir cette page pour la lire ; <strong>ne modifiez rien</strong>, elle sert à tout le groupe.</p>
+<p><img alt="Écran du formateur, Jenkins, Administrer Jenkins &gt; System, section Variables d'environnement : la variable PADEL365_REGISTRY_HOST et sa valeur, l'adresse du registre de l'usine, encadrées en rouge" src="../img/atelier04-jenkins-variables.png" /></p>
 <h3 id="etape-2-construire-limage">Étape 2 : Construire l'image<a class="headerlink" href="#etape-2-construire-limage" title="Permanent link">&para;</a></h3>
 <p>Ajoutez une étape <code>Image</code> après <code>Tests</code>. Écrivez vous-même la commande : c'est celle de l'<a href="../02-conteneurisation-docker/">Atelier 02</a>, avec le nom <code>$IMAGE_API</code> et le dossier <code>api/</code>.</p>
 <div class="language-groovy highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -1906,6 +1908,8 @@
 </span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="o">}</span>
 </span></code></pre></div>
 <p>Le mot de passe du registre n'est jamais écrit dans le <code>Jenkinsfile</code> : il reste dans Jenkins, qui le remplace par <code>****</code> dans le journal.</p>
+<p><strong>Où est rangé le credential <code>registry</code> ?</strong> Le formateur l'a créé dans Jenkins : <em>Administrer Jenkins</em> → <em>Credentials</em>. Le <code>Jenkinsfile</code> ne cite que son <strong>identifiant</strong>, <code>registry</code> ; l'identifiant GitLab et le mot de passe restent dans Jenkins, chiffrés, et la page ne les affiche jamais (<code>******</code>). Là aussi : lecture seule, <strong>ne modifiez rien</strong>.</p>
+<p><img alt="Écran du formateur, Jenkins, Administrer Jenkins &gt; Credentials : la ligne du credential registry, encadrée en rouge, avec son mot de passe masqué par des astérisques" src="../img/atelier04-jenkins-credential.png" /></p>
 <p><strong>À faire :</strong> commitez et poussez le pipeline complet.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Commite le Jenkinsfile complet</span>
