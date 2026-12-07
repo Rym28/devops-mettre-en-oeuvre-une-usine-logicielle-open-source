@@ -177,7 +177,7 @@ Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins*
       steps {
         dir('api') {                     // dans le dossier de l'API
           withSonarQubeEnv('sonar') {    // adresse et jeton de SonarQube, configurés dans Jenkins
-            sh 'mvn -B sonar:sonar'      // envoie l'analyse ; la clé du projet est dans pom.xml
+            sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'   // envoie l'analyse
           }
         }
       }
@@ -195,7 +195,7 @@ Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins*
 | Ligne | Ce qu'elle fait |
 | :--- | :--- |
 | `withSonarQubeEnv('sonar')` | fournit l'adresse et le jeton de SonarQube, rangés dans Jenkins : aucun secret dans le `Jenkinsfile` |
-| `mvn -B sonar:sonar` | la même analyse que votre `docker run` de l'étape 1 |
+| `mvn -B org.sonarsource…:sonar` | la même analyse que votre `docker run` de l'étape 1 ; la clé du projet est dans `pom.xml` |
 | `waitForQualityGate abortPipeline: true` | attend le verdict de SonarQube ; s'il est refusé, **le pipeline s'arrête** : l'image n'est ni construite ni publiée |
 
 Enregistrez (`Ctrl+S`), quittez (`Ctrl+Q`), puis vérifiez l'ordre des étapes.
