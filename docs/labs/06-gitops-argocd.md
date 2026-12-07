@@ -1,7 +1,7 @@
 # Atelier 06 : Déploiement continu GitOps avec Argo CD
 
 ### Objectifs Pédagogiques :
-* **Installer** Argo CD dans le cluster et **connecter** le dépôt GitOps de Padel365.
+* **Comprendre** comment Argo CD a été installé, s'y **connecter**, puis **relier** le dépôt GitOps de Padel365.
 * **Déclencher** une synchronisation et **lire** l'état d'une application (`Synced`, `OutOfSync`, `Healthy`).
 * **Observer** la réconciliation automatique après une modification manuelle du cluster.
 * **Déployer** une version, puis **revenir en arrière**, uniquement par des commits Git.
@@ -11,7 +11,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Environnement :** celui de l'[Atelier 00](00-installation-cluster-cloudshell.md) : `ssh bootstrap` fonctionne, le cluster répond, le CLI `argocd` est installé.
+* **Environnement :** celui de l'[Atelier 00](00-installation-cluster-cloudshell.md) : `ssh bootstrap` fonctionne, le cluster répond, le CLI `argocd` est installé. **Argo CD est déjà installé dans votre cluster** (voir « Avant de commencer »).
 * **Fournis par le formateur :** votre identifiant GitLab.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](00-installation-cluster-cloudshell.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
@@ -47,6 +47,35 @@ Vous -> git push -> dépôt gitops  <- Argo CD (dans le cluster) compare et appl
 * Dans `micro` : `Ctrl+S` pour enregistrer, `Ctrl+Q` pour quitter.
 
 </div>
+
+---
+
+## Avant de commencer : ce qui est déjà installé
+
+Argo CD est une application Kubernetes comme une autre : des pods, des Services, rangés dans leur propre namespace, `argocd`. Pour gagner du temps, **il a été installé dans votre cluster en même temps que le cluster lui-même**, par le script de l'Atelier 00 (`create-cluster.sh`, étape « Argo CD »). Vous n'avez rien à installer.
+
+Voici les quatre commandes que ce script a lancées pour vous. **Ne les tapez pas** : lisez-les, elles sont reprises en cours.
+
+```bash
+# 1. Un namespace dédié à Argo CD
+kubectl create namespace argocd
+# 2. Argo CD 3.6.1, depuis le fichier d'installation officiel (une version fixée, jamais « latest »)
+#    --server-side : certaines définitions sont trop grosses pour un apply classique
+kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
+# 3. Le Service argocd-server rendu joignable sur le port 30443 de chaque nœud (NodePort)
+kubectl patch svc argocd-server -n argocd -p '{"spec":{"type":"NodePort","ports":[{"name":"https","port":443,"nodePort":30443}]}}'
+# 4. Attendre que tous ses composants soient prêts
+kubectl wait deployment --all -n argocd --for=condition=Available --timeout=600s
+```
+
+| Composant (pod) | Son rôle |
+| :--- | :--- |
+| `argocd-server` | l'interface web et l'API, utilisées par le CLI `argocd` |
+| `argocd-repo-server` | lit les dépôts Git et fabrique les manifestes (Helm) |
+| `argocd-application-controller` | compare Git et le cluster, puis applique l'écart |
+| `argocd-redis`, `argocd-dex-server`, `…-applicationset-…`, `…-notifications-…` | cache, connexion, génération d'applications, notifications |
+
+À l'installation, Argo CD crée aussi un compte `admin`, avec un mot de passe **généré au hasard** et rangé dans le cluster : vous le lirez à l'exercice 1.
 
 ---
 
@@ -86,56 +115,48 @@ kubectl create secret docker-registry gitlab-registry -n padel365-dev \
 
 ---
 
-## Exercice 1 : Installer Argo CD
+## Exercice 1 : Se connecter à Argo CD
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-* Argo CD est une application Kubernetes comme une autre, installée dans son namespace `argocd`.
+* Argo CD tourne **dans le cluster**, comme n'importe quelle application.
 * C'est lui qui **tire** les changements depuis Git : aucun outil extérieur n'a besoin d'un accès au cluster.
 
 </div>
 
-### Étape 1 : Installer
+### Étape 1 : Vérifier qu'Argo CD tourne
 
-**À faire :** installez Argo CD en version fixée, puis attendez qu'il soit prêt.
+**À faire :** listez les pods d'Argo CD, puis son Service.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Crée le namespace d'Argo CD
-kubectl create namespace argocd
-# Installe Argo CD 3.6.1 (--server-side : certaines définitions sont trop grosses pour un apply classique)
-kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
-# Attend que tous les Deployments soient disponibles
-kubectl wait deployment --all -n argocd --for=condition=Available --timeout=300s
-# Liste les composants
+# Les composants d'Argo CD : tous doivent être Running, 1/1
 kubectl get pods -n argocd
+# Le Service de l'interface : la colonne PORT(S) contient 443:30443
+kubectl get svc argocd-server -n argocd
 ```
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
-Tous les pods sont `Running`. Vos noms de pods et vos âges sont différents.
+Sept pods `Running`, et un Service de type `NodePort` sur `443:30443`. Vos noms de pods, vos âges et vos adresses sont différents.
 
-![Terminal bootstrap : les six Deployments d'Argo CD disponibles, puis ses sept pods Running](img/atelier06-argocd-pods.png)
+![Terminal bootstrap : les sept pods d'Argo CD Running, puis le Service argocd-server de type NodePort avec 443:30443](img/atelier06-argocd-pods.png)
 
 </details>
 
-### Étape 2 : Ouvrir l'accès
+<details class="warning" markdown>
+<summary><strong>Pas de namespace <code>argocd</code>, ou des pods qui ne sont pas Running ?</strong></summary>
 
-**À faire :** exposez le serveur Argo CD sur le port `30443` des nœuds.
+Le matin, le cluster vient de redémarrer : attendez une minute et relancez. Si `kubectl get pods -n argocd` répond `No resources found`, votre cluster a été créé avant l'ajout d'Argo CD au script : tapez `cluster-create` dans le terminal `bootstrap` (2 à 3 minutes). Il installe Argo CD sans toucher au reste du cluster. Sinon, appelez le formateur.
 
-**Terminal `bootstrap`**
+</details>
 
-```bash
-# Transforme le Service en NodePort, HTTPS sur 30443
-kubectl patch svc argocd-server -n argocd -p '{"spec":{"type":"NodePort","ports":[{"name":"https","port":443,"nodePort":30443}]}}'
-# Vérifie : la colonne PORT(S) contient 443:30443
-kubectl get svc argocd-server -n argocd
-```
+### Étape 2 : Se connecter
 
-**À faire :** connectez le CLI `argocd` avec le compte `admin` créé à l'installation.
+**À faire :** connectez le CLI `argocd` avec le compte `admin`.
 
 **Terminal `bootstrap`**
 
@@ -155,12 +176,12 @@ NOEUD=10.0.1.23
 argocd login $NOEUD:30443 --username admin --insecure
 ```
 
-Résultat attendu : `'admin:login' logged in successfully`.
-
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
-![Terminal bootstrap : Service argocd-server en NodePort 443:30443, puis connexion du CLI réussie](img/atelier06-argocd-acces.png)
+`'admin:login' logged in successfully`. Le mot de passe est masqué sur la capture ; le vôtre s'affiche en clair.
+
+![Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie](img/atelier06-argocd-acces.png)
 
 </details>
 

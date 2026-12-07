@@ -4,7 +4,7 @@
 #
 # Une seule commande enchaîne tout : identifiants AWS -> Terraform (3 EC2)
 # -> kubeadm init -> Calico -> kubeadm join -> composants de la formation
-# -> kubeconfig sur votre poste.
+# -> Argo CD (Atelier 06) -> kubeconfig sur votre poste.
 # Prérequis : le bloc « AWS CLI » du Learner Lab collé dans ~/.aws/credentials.
 #
 # Usage (depuis la racine du dépôt) :
@@ -38,7 +38,7 @@ KUBECONFIG_OUT="${TF_DIR}/kubeconfig.yaml"
 EXPRESS_VARS="${TF_DIR}/express.auto.tfvars"
 AUTO_KEY_NAME="k8s-formation-key"
 
-step() { printf '\n\033[36m==> [%s/8] %s\033[0m\n' "$1" "$2"; }
+step() { printf '\n\033[36m==> [%s/9] %s\033[0m\n' "$1" "$2"; }
 die() { printf '\n\033[31mERREUR : %s\033[0m\n' "$1" >&2; exit 1; }
 ok() { printf '   \033[32m%s\033[0m\n' "$1"; }
 
@@ -150,9 +150,9 @@ done
 # ------------------------------------------------------------------------------
 step 6 "Cluster kubeadm : init du control plane, Calico, join des workers"
 # ------------------------------------------------------------------------------
-scp "${SSH_OPTS[@]}" "${SCRIPT_DIR}/init-control-plane.sh" "${SCRIPT_DIR}/setup-addons.sh" "ubuntu@${CTRL_IP}:/tmp/" \
+scp "${SSH_OPTS[@]}" "${SCRIPT_DIR}/init-control-plane.sh" "${SCRIPT_DIR}/setup-addons.sh" "${SCRIPT_DIR}/install-argocd.sh" "ubuntu@${CTRL_IP}:/tmp/" \
   || die "Copie des scripts vers k8s-control impossible."
-node "$CTRL_IP" "sed -i 's/\r$//' /tmp/init-control-plane.sh /tmp/setup-addons.sh"
+node "$CTRL_IP" "sed -i 's/\r$//' /tmp/init-control-plane.sh /tmp/setup-addons.sh /tmp/install-argocd.sh"
 
 node "$CTRL_IP" "test -f /etc/kubernetes/admin.conf && echo '   Control plane deja initialise.' || bash /tmp/init-control-plane.sh" \
   || die "kubeadm init a échoué sur k8s-control (voir la sortie ci-dessus)."
@@ -178,7 +178,14 @@ node "$CTRL_IP" "kubectl get storageclass local-path >/dev/null 2>&1 && echo '  
 ok "Composants installés."
 
 # ------------------------------------------------------------------------------
-step 8 "Kubeconfig sur votre poste"
+step 8 "Argo CD (Atelier 06)"
+# ------------------------------------------------------------------------------
+node "$CTRL_IP" "bash /tmp/install-argocd.sh >/tmp/install-argocd.log 2>&1 && tail -n 1 /tmp/install-argocd.log || { tail -n 30 /tmp/install-argocd.log; exit 1; }" \
+  || die "install-argocd.sh a échoué (journal complet : /tmp/install-argocd.log sur k8s-control)."
+ok "Argo CD installé."
+
+# ------------------------------------------------------------------------------
+step 9 "Kubeconfig sur votre poste"
 # ------------------------------------------------------------------------------
 scp "${SSH_OPTS[@]}" "ubuntu@${CTRL_IP}:.kube/config" "${KUBECONFIG_OUT}.tmp" || die "Copie du kubeconfig impossible."
 sed -E "s#(server: https://)[^:/]+(:6443)#\1${CTRL_IP}\2#" "${KUBECONFIG_OUT}.tmp" >"$KUBECONFIG_OUT"

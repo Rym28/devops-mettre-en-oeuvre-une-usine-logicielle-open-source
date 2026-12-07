@@ -28,7 +28,8 @@ Le parcours d'apprentissage reste l'**Atelier 01** : c'est en tapant `kubeadm in
 | 5 | Attend que `bootstrap.sh` ait installé containerd, kubeadm, kubelet et kubectl sur chaque nœud | 3 à 5 min |
 | 6 | `kubeadm init` + Calico sur `k8s-control`, puis `kubeadm join` sur les deux workers, et attend les 3 nœuds `Ready` | 2 à 3 min |
 | 7 | `setup-addons.sh` : Helm, StorageClass `local-path` (par défaut), Ingress NGINX (NodePort `30080`), alias `k` | 1 à 2 min |
-| 8 | Copie le kubeconfig sur votre poste (`terraform/kubeconfig.yaml`) et affiche les nœuds | 10 s |
+| 8 | `install-argocd.sh` : Argo CD 3.6.1 dans le namespace `argocd`, interface en NodePort `30443` (utilisé à l'Atelier 06) | 1 min |
+| 9 | Copie le kubeconfig sur votre poste (`terraform/kubeconfig.yaml`) et affiche les nœuds | 10 s |
 
 Le script peut être **relancé à volonté** : chaque étape déjà faite est sautée.
 
