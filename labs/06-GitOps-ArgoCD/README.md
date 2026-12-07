@@ -68,6 +68,19 @@ kubectl patch svc argocd-server -n argocd -p '{"spec":{"type":"NodePort","ports"
 kubectl wait deployment --all -n argocd --for=condition=Available --timeout=600s
 ```
 
+La commande 2 est la seule longue. Lue morceau par morceau :
+
+| Morceau | Ce qu'il veut dire |
+| :--- | :--- |
+| `kubectl apply` | « crée ces objets dans le cluster, ou mets-les à jour s'ils existent déjà » |
+| `-n argocd` | dans le namespace `argocd`, créé par la commande 1 |
+| `-f https://…/install.yaml` | les objets sont décrits dans un fichier YAML ; ici, `kubectl` le télécharge directement depuis Internet |
+| `raw.githubusercontent.com/argoproj/argo-cd` | le dépôt officiel d'Argo CD sur GitHub (`raw` : le fichier brut, pas la page web) |
+| `v3.6.1` | la **version** : toujours fixée, pour que tout le monde installe exactement la même chose |
+| `manifests/install.yaml` | le fichier d'installation fourni par l'équipe Argo CD : plusieurs milliers de lignes, qui décrivent les Deployments, Services, droits (RBAC) et définitions (CRD) d'Argo CD |
+| `--server-side` | c'est le cluster qui fait la mise à jour, pas `kubectl`. Sans cette option, la commande échoue : certaines définitions d'Argo CD sont trop grosses pour la méthode classique (`metadata.annotations: Too long`) |
+| `\` en fin de ligne | la commande continue à la ligne suivante : c'est une seule commande, et l'adresse s'écrit d'un seul tenant |
+
 | Composant (pod) | Son rôle |
 | :--- | :--- |
 | `argocd-server` | l'interface web et l'API, utilisées par le CLI `argocd` |
