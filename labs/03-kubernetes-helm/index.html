@@ -1669,7 +1669,7 @@
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Vérifie que les 3 nœuds du cluster sont Ready</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Clone le dépôt Padel365 (identifiant GitLab, puis jeton comme mot de passe)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Clone le dépôt Padel365 (identifiants enregistrés à l'Atelier 01 ; sinon : identifiant GitLab, puis jeton)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/padel365.git"</span><span class="w"> </span>~/padel365-k8s
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Se place dans le dépôt</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">cd</span><span class="w"> </span>~/padel365-k8s
@@ -1678,7 +1678,7 @@
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Liste les manifestes bruts, le chart et ses templates</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>ls<span class="w"> </span>k8s<span class="w"> </span>charts/padel365<span class="w"> </span>charts/padel365/templates
 </span></code></pre></div>
-<p>Git demande votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe. Les 3 nœuds doivent être <code>Ready</code>.</p>
+<p>Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> comme mot de passe. Les 3 nœuds doivent être <code>Ready</code>.</p>
 <details class="warning">
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
 <p><strong>À faire :</strong> supprimez la release, le namespace et le clone de l'atelier précédent.</p>
