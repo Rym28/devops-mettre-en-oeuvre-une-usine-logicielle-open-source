@@ -1768,8 +1768,13 @@
 <li>Il sert deux fois : pour <code>argocd login</code> ci-dessous, et pour l'interface web.</li>
 </ul>
 </div>
+<div class="admonition info">
+<p class="admonition-title"><strong>Quel nœud choisir pour <code>NOEUD</code> ?</strong></p>
+<p><code>NOEUD</code> est l'adresse d'un des <strong>trois nœuds de votre cluster</strong> (<code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code>), où Argo CD a été installé. Prenez <strong>n'importe lequel</strong> : le Service <code>argocd-server</code> est de type <code>NodePort</code>, donc Argo CD répond sur le port <code>30443</code> de <strong>chaque</strong> nœud, même si ses pods tournent sur un autre. Kubernetes fait suivre la demande au bon pod.</p>
+<p>Prenez bien l'adresse de la colonne <strong>INTERNAL-IP</strong> (elle commence par <code>172.31.</code> ou <code>10.</code>) : <code>bootstrap</code> est dans le même réseau AWS que le cluster et la joint directement. L'IP publique (colonne absente ici, visible dans la console AWS) ne sert qu'au navigateur.</p>
+</div>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Range l'adresse d'un nœud du cluster dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée (n'importe lequel des 3)</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
