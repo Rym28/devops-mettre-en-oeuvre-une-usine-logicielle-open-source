@@ -522,6 +522,33 @@ Cochez une machine, puis ouvrez l'onglet **Balises** :
 
 </div>
 
+### Étape 4 : Changer le code, voir le changement
+
+Vous voulez une troisième machine. On ne la crée pas à la main dans la console : on **change le code**, et OpenTofu calcule l'écart.
+
+**À faire :** dans `formation.tfvars` (`micro formation.tfvars`), remplacez `nb_nodes = 2` par `nb_nodes = 3`. Puis calculez le plan et appliquez-le.
+
+**Terminal `bootstrap`**
+
+```bash
+# Le plan avec la nouvelle valeur
+tofu plan -var-file=formation.tfvars -out=plan.tfplan
+# Applique ce plan
+tofu apply plan.tfplan
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Lisez la dernière ligne du plan : combien de ressources à ajouter, à modifier, à détruire ? Quelle machine est ajoutée ?
+2. Les deux premières machines ont-elles été recréées ?
+
+</div>
+
+Dans la console AWS (actualisez la liste), `padel365-dev-3` apparaît à côté des deux autres.
+
+**À faire :** revenez à `nb_nodes = 2` dans `formation.tfvars`, puis relancez les deux mêmes commandes. Lisez la dernière ligne du plan : cette fois, OpenTofu **détruit** une machine, `padel365-dev-3`. Le code dit 2 : il en reste 2.
+
 ---
 
 ## Exercice 3 : Écrire le playbook Ansible
@@ -769,6 +796,7 @@ L'infrastructure se crée et se configure désormais en quelques commandes rejou
 
 - [ ] Vos `main.tf`, `variables.tf`, `outputs.tf` et `formation.tfvars` sont complets : `tofu validate` répond `Success`.
 - [ ] `tofu plan` après l'`apply` affiche `No changes`.
+- [ ] Passer à `nb_nodes = 3` n'a ajouté que `padel365-dev-3`, sans toucher aux deux autres.
 - [ ] `tofu plan -var nb_nodes=5` est refusé.
 - [ ] Vos machines portent `centre_cout` = `CC-1042`.
 - [ ] La seconde exécution de `socle.yml` affiche `changed=0`.
@@ -789,53 +817,55 @@ Les fichiers **fournis** par la branche de départ, que vous n'avez pas modifié
 provider "aws" {
   region = var.region
 
-  default_tags {
+  default_tags { # étiquettes posées sur TOUTES les ressources
     tags = {
-      projet        = "padel365"
-      environnement = var.env
-      centre_cout   = "CC-1042"
-      gere_par      = "opentofu"
+      projet        = "padel365" # le nom du projet
+      environnement = var.env    # la variable env : dev, recette ou prod
+      centre_cout   = "CC-1042"  # le centre de coût qui paie
+      gere_par      = "opentofu" # qui a créé la ressource
     }
   }
 }
 
 module "reseau" {
-  source     = "./modules/vpc"
-  nom        = "padel365-${var.env}"
-  cidr       = "10.20.0.0/16"
-  cidr_admin = var.cidr_admin
+  source     = "./modules/vpc"       # le dossier du module
+  nom        = "padel365-${var.env}" # entrée nom : padel365-dev
+  cidr       = "10.20.0.0/16"        # entrée cidr : la plage d'adresses du réseau
+  cidr_admin = var.cidr_admin        # entrée cidr_admin : la seule adresse autorisée en SSH
 }
 
+# L'image Ubuntu existe déjà chez AWS : on la LIT (data), on ne la crée pas
 data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
+  most_recent = true             # s'il y en a plusieurs : la plus récente
+  owners      = ["099720109477"] # publiée par ce compte AWS : Canonical, l'éditeur d'Ubuntu
 
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  filter {                                                                   # ne garder que les images…
+    name   = "name"                                                          # … dont le nom…
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"] # … correspond à ce motif
   }
 }
 
+# La paire de clés SSH n'existe pas encore : on la CRÉE (resource)
 resource "aws_key_pair" "formation" {
-  key_name   = "padel365-${var.env}"
-  public_key = var.cle_ssh_publique
+  key_name   = "padel365-${var.env}" # son nom dans AWS : padel365-dev
+  public_key = var.cle_ssh_publique  # la clé publique, fournie à l'exercice 2
 }
 
 resource "aws_instance" "node" {
-  count                  = var.nb_nodes
-  ami                    = data.aws_ami.ubuntu.id
-  instance_type          = var.instance_type
-  subnet_id              = module.reseau.subnet_id
-  vpc_security_group_ids = [module.reseau.security_group_id]
-  key_name               = aws_key_pair.formation.key_name
+  count                  = var.nb_nodes                      # le nombre de machines : la variable nb_nodes
+  ami                    = data.aws_ami.ubuntu.id            # l'image de l'étape 3
+  instance_type          = var.instance_type                 # la variable instance_type
+  subnet_id              = module.reseau.subnet_id           # le sous-réseau, sortie du module
+  vpc_security_group_ids = [module.reseau.security_group_id] # le pare-feu du module (une liste : crochets)
+  key_name               = aws_key_pair.formation.key_name   # le nom de la paire de clés de l'étape 3
 
-  root_block_device {
-    volume_size = 20
-    encrypted   = true
+  root_block_device {  # le disque de la machine
+    volume_size = 20   # 20 Go
+    encrypted   = true # chiffré
   }
 
   tags = {
-    Name = "padel365-${var.env}-${count.index + 1}"
+    Name = "padel365-${var.env}-${count.index + 1}" # padel365-dev-1, padel365-dev-2
   }
 }
 ```
@@ -876,9 +906,9 @@ variable "passphrase_etat" {
 
 variable "nb_nodes" {
   description = "Nombre de machines (1 à 3)"
-  type        = number
+  type        = number # un nombre
   default     = 1
-  validation {
+  validation { # contrainte fournie : refuser moins de 1 ou plus de 3
     condition     = var.nb_nodes >= 1 && var.nb_nodes <= 3
     error_message = "nb_nodes doit être compris entre 1 et 3."
   }
@@ -886,8 +916,8 @@ variable "nb_nodes" {
 
 variable "instance_type" {
   description = "Type des machines"
-  type        = string
-  default     = "t3.small"
+  type        = string     # un texte
+  default     = "t3.small" # la taille t3.small
 }
 ```
 
@@ -896,7 +926,7 @@ variable "instance_type" {
 ```hcl
 output "ips" {
   description = "IP publiques des machines"
-  value       = aws_instance.node[*].public_ip
+  value       = aws_instance.node[*].public_ip # [*] : toutes les machines
 }
 ```
 
@@ -911,29 +941,29 @@ nb_nodes = 2
 
 ```yaml
 - name: Socle des machines Padel365
-  hosts: nodes
-  become: true
+  hosts: nodes                     # le groupe de votre inventaire
+  become: true                     # avec les droits administrateur (sudo)
   vars:
-    admin: <prenom>
+    admin: <prenom>                # votre prénom
 
   tasks:
     - name: Paquets de base
       ansible.builtin.apt:
         name: [curl, chrony, fail2ban]
-        state: present
-        update_cache: true
-        cache_valid_time: 3600
-        lock_timeout: 300
+        state: present             # présents
+        update_cache: true         # met à jour la liste des paquets…
+        cache_valid_time: 3600     # … si elle a plus d'une heure
+        lock_timeout: 300          # attend 5 min si apt est déjà occupé
 
     - name: Compte administrateur
       ansible.builtin.user:
-        name: "{{ admin }}"
-        groups: sudo
-        append: true
+        name: "{{ admin }}"        # la variable admin
+        groups: sudo               # le groupe des administrateurs Ubuntu
+        append: true               # sans perdre ses autres groupes
         shell: /bin/bash
 
     - name: Clé SSH de l'administrateur
       ansible.posix.authorized_key:
         user: "{{ admin }}"
-        key: "{{ lookup('file', 'cles/' + admin + '.pub') }}"
+        key: "{{ lookup('file', 'cles/' + admin + '.pub') }}"   # lit votre fichier cles/<prenom>.pub
 ```
