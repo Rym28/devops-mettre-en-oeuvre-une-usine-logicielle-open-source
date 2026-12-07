@@ -282,6 +282,33 @@ La variable `NOEUD` disparaît avec le terminal : refaites `NOEUD=…` avec la m
 
 ### Étape 1 : Décrire votre environnement
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Pourquoi un dossier <code>envs/</code> et un fichier <code>values.yaml</code> ?</strong></p>
+
+Le dépôt GitOps contient deux choses bien séparées :
+
+```text
+gitops/
+├── charts/padel365/          LE CHART : comment déployer Padel365 (templates des Deployments, Services…)
+│                             le même pour tout le monde ; on ne le modifie pas
+└── envs/                     LES ENVIRONNEMENTS : ce qui change d'un déploiement à l'autre
+    ├── lea/values.yaml       l'environnement de Léa
+    ├── hugo/values.yaml      celui de Hugo
+    └── <prenom>/values.yaml  le vôtre, que vous allez créer
+```
+
+* **Le chart** est le *modèle* (vu à l'Atelier 03) : il décrit **comment** déployer Padel365. Il est écrit une fois.
+* **Le `values.yaml` d'un environnement** donne **les réglages propres à ce déploiement** : quelle version d'image (le *tag*), combien de répliques, quel port… Il est court : on n'y écrit que ce qui change.
+* Argo CD **assemble les deux** : le chart, plus votre `values.yaml`, donnent les objets Kubernetes de **votre** Padel365. C'est l'équivalent de `helm install … -f values.yaml` de l'Atelier 03, mais fait par Argo CD à partir de Git.
+
+**Pourquoi un dossier par stagiaire ?** Dans une entreprise, on aurait `envs/dev`, `envs/recette`, `envs/prod` : un dossier par environnement. Ici, chacun a le sien (`envs/<prenom>`) : tout le monde travaille dans le même dépôt sans toucher aux réglages des autres.
+
+**Pourquoi c'est important pour la suite ?** Ce fichier devient **la commande de déploiement** : à l'exercice 4, pour déployer la version 1.4.1, vous changerez simplement le tag dans `envs/<prenom>/values.yaml` et vous pousserez. Argo CD fera le reste.
+
+`mkdir -p envs/<prenom>` crée votre dossier ; `micro envs/<prenom>/values.yaml` crée le fichier (vide) et l'ouvre pour que vous y écriviez vos réglages.
+
+</div>
+
 **À faire :** clonez le dépôt GitOps et déclarez votre identité Git (inutile si elle l'est déjà).
 
 **Terminal `bootstrap`**
