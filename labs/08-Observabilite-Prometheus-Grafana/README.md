@@ -503,7 +503,7 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
 
 2. Dans le volet de droite, cliquez sur **Edit visualization**.
 3. Dans l'éditeur de requête (en bas), passez de **Builder** à **Code**, puis écrivez **votre** requête : l'augmentation du compteur de matchs sur 5 minutes, toutes instances additionnées, pour le namespace choisi (`namespace="$namespace"`).
-4. Cliquez sur **Run queries** : la courbe s'affiche, et le volet de droite propose des **Suggestions** de visualisation.
+4. Cliquez sur **Run queries** : la courbe s'affiche, et le volet de droite propose des **Suggestions** de visualisation (elles apparaissent après quelques secondes).
 
     ![Éditeur de panneau de Grafana : requête en mode Code, courbe affichée après Run queries, suggestions Time series à droite](img/atelier08-grafana-editeur-panneau.png)
 
