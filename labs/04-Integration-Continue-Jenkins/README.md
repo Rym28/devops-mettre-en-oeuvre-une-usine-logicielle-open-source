@@ -137,7 +137,7 @@ git switch -c feature/ci-<prenom>
 ls
 ```
 
-Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe (créé à l'Atelier 00, exercice 1, étape 4). Le dépôt n'a pas de `Jenkinsfile` : c'est vous qui allez l'écrire.
+Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dépôt n'a pas de `Jenkinsfile` : c'est vous qui allez l'écrire.
 
 ---
 

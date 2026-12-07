@@ -78,7 +78,7 @@ ssh bootstrap
 ```bash
 # Vérifie que les 3 nœuds du cluster sont Ready
 kubectl get nodes
-# Clone le dépôt Padel365 (identifiant GitLab, puis jeton comme mot de passe)
+# Clone le dépôt Padel365 (identifiants enregistrés à l'Atelier 01 ; sinon : identifiant GitLab, puis jeton)
 git clone "$GITLAB_URL/padel365/padel365.git" ~/padel365-k8s
 # Se place dans le dépôt
 cd ~/padel365-k8s
@@ -88,7 +88,7 @@ git switch pratique-4.2-depart
 ls k8s charts/padel365 charts/padel365/templates
 ```
 
-Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Les 3 nœuds doivent être `Ready`.
+Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Les 3 nœuds doivent être `Ready`.
 
 <details class="warning" markdown>
 <summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
