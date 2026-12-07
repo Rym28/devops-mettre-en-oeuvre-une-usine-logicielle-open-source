@@ -545,9 +545,25 @@ tofu apply plan.tfplan
 
 </div>
 
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+Les deux machines existantes sont seulement relues (`Refreshing state`) ; une seule est ajoutée. Vos IP et identifiants sont différents.
+
+![Terminal bootstrap : plan avec nb_nodes = 3, seule aws_instance.node[2] (padel365-dev-3) sera créée, Plan: 1 to add, 0 to change, 0 to destroy ; puis apply : 1 added, trois IP en sortie](img/atelier05-trois-machines.png)
+
+</details>
+
 Dans la console AWS (actualisez la liste), `padel365-dev-3` apparaît à côté des deux autres.
 
 **À faire :** revenez à `nb_nodes = 2` dans `formation.tfvars`, puis relancez les deux mêmes commandes. Lisez la dernière ligne du plan : cette fois, OpenTofu **détruit** une machine, `padel365-dev-3`. Le code dit 2 : il en reste 2.
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+![Terminal bootstrap : plan avec nb_nodes = 2, aws_instance.node[2] (padel365-dev-3) sera détruite, Plan: 0 to add, 0 to change, 1 to destroy ; puis apply : 1 destroyed, deux IP en sortie](img/atelier05-retour-deux.png)
+
+</details>
 
 ---
 
