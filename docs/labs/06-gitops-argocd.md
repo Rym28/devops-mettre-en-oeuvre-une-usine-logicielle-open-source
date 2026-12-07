@@ -68,18 +68,58 @@ kubectl patch svc argocd-server -n argocd -p '{"spec":{"type":"NodePort","ports"
 kubectl wait deployment --all -n argocd --for=condition=Available --timeout=600s
 ```
 
-La commande 2 est la seule longue. Lue morceau par morceau :
+#### La commande 2, expliquée
+
+**Un fichier YAML… qui est sur Internet.** Vous connaissez `kubectl apply -f deployment.yaml` : `-f` veut dire « lis ce fichier », et le fichier est sur votre disque. Ici, après `-f`, on donne une **adresse web** au lieu d'un nom de fichier : `kubectl` télécharge le fichier, le lit, puis crée tout ce qu'il décrit. C'est exactement comme si vous l'aviez d'abord enregistré sur votre disque.
+
+**Que dit cette adresse ?** C'est l'emplacement du fichier d'installation sur GitHub, publié par les auteurs d'Argo CD :
+
+```text
+https://raw.githubusercontent.com / argoproj / argo-cd / v3.6.1 / manifests/install.yaml
+        └─ GitHub, fichier brut    └ l'équipe └ le projet └ la version └ le fichier d'installation
+```
+
+* `argoproj` est l'équipe qui développe Argo CD, `argo-cd` le projet.
+* `v3.6.1` est la **version** : on la fixe toujours, pour que tout le monde installe exactement la même chose.
+* `raw` (« brut ») : on récupère **le fichier lui-même**, pas la page GitHub qui l'affiche avec des menus. `kubectl` a besoin du texte seul.
+* Curieux ? Collez cette adresse dans votre navigateur : vous verrez un très long fichier YAML (plusieurs milliers de lignes), avec des `kind: Deployment`, `kind: Service`… comme ceux de l'Atelier 03.
+
+Les autres morceaux de la commande :
 
 | Morceau | Ce qu'il veut dire |
 | :--- | :--- |
 | `kubectl apply` | « crée ces objets dans le cluster, ou mets-les à jour s'ils existent déjà » |
 | `-n argocd` | dans le namespace `argocd`, créé par la commande 1 |
-| `-f https://…/install.yaml` | les objets sont décrits dans un fichier YAML ; ici, `kubectl` le télécharge directement depuis Internet |
-| `raw.githubusercontent.com/argoproj/argo-cd` | le dépôt officiel d'Argo CD sur GitHub (`raw` : le fichier brut, pas la page web) |
-| `v3.6.1` | la **version** : toujours fixée, pour que tout le monde installe exactement la même chose |
-| `manifests/install.yaml` | le fichier d'installation fourni par l'équipe Argo CD : plusieurs milliers de lignes, qui décrivent les Deployments, Services, droits (RBAC) et définitions (CRD) d'Argo CD |
-| `--server-side` | c'est le cluster qui fait la mise à jour, pas `kubectl`. Sans cette option, la commande échoue : certaines définitions d'Argo CD sont trop grosses pour la méthode classique (`metadata.annotations: Too long`) |
+| `--server-side` | c'est le cluster qui fait le travail, pas `kubectl`. Sans cette option, la commande échoue : certains objets du fichier (les CRD, ci-dessous) sont trop gros pour la méthode classique |
 | `\` en fin de ligne | la commande continue à la ligne suivante : c'est une seule commande, et l'adresse s'écrit d'un seul tenant |
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Un nouveau type d'objet : la CRD</strong></p>
+
+Vous connaissez les objets **de base** de Kubernetes : `Pod`, `Deployment`, `Service`, `Secret`… Cette liste est fixe : Kubernetes ne connaît **pas** d'objet « Application ».
+
+Le fichier d'installation contient donc aussi des **CRD** (*Custom Resource Definition*, « définition de ressource personnalisée »). Une CRD **apprend un nouveau type d'objet à Kubernetes**. Celle d'Argo CD lui dit : « il existe maintenant un objet `Application`, avec tels champs : une source, une destination… ».
+
+| Avant l'installation | Après l'installation |
+| :--- | :--- |
+| `kind: Application` → refusé : Kubernetes ne connaît pas ce type | `kind: Application` → accepté, comme un `Deployment` |
+
+C'est grâce à cette CRD qu'à l'exercice 2 vous écrirez un fichier `kind: Application` et que `kubectl apply` l'acceptera. Pour voir les types ajoutés par Argo CD :
+
+**Terminal `bootstrap`**
+
+```bash
+# Liste les types d'objets ajoutés au cluster : ceux d'Argo CD finissent par argoproj.io
+kubectl get crd
+```
+
+Résultat attendu, parmi d'autres lignes : `applications.argoproj.io`, `applicationsets.argoproj.io` et `appprojects.argoproj.io`.
+
+Vous en recroiserez une à l'Atelier 08 : `ServiceMonitor`, ajouté par Prometheus.
+
+</div>
+
+Une fois tout créé, Argo CD tourne sous forme de pods, comme une application ordinaire :
 
 | Composant (pod) | Son rôle |
 | :--- | :--- |
@@ -339,6 +379,8 @@ argocd repo list
 ### Étape 3 : Créer l'application
 
 **À faire :** écrivez la définition de l'application.
+
+`Application` n'est pas un objet de base de Kubernetes : c'est le type ajouté par la **CRD** d'Argo CD (« Avant de commencer »). Il s'écrit et s'applique pourtant comme un `Deployment` : `apiVersion`, `kind`, `metadata`, `spec`.
 
 **Terminal `bootstrap`**
 
