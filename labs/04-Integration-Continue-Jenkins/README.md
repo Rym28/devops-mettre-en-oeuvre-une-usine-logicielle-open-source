@@ -665,17 +665,9 @@ Lecture des deux nouveaux fichiers, ligne par ligne :
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Le pipeline complet de l'équipe (branche `main`) contient cette étape :
-
-    ```groovy
-    stage('Publier') {
-      when { branch 'main' }
-      steps { … }
-    }
-    ```
-
-    Sur votre branche `feature/ci-<prenom>`, cette étape s'exécuterait-elle ? Comment écrit-on la même condition dans GitHub Actions (tableau, ligne **Condition**) ?
-2. Votre équipe héberge déjà son code sur GitLab. Donnez un argument pour passer à GitLab CI, et un argument pour garder Jenkins. Pistes : faut-il installer et maintenir un serveur ? Où s'affichent les résultats des tests ? Que devient le travail déjà fait sur les pipelines Jenkins ?
+1. Dans chacun des trois outils, comment s'appelle la **machine** qui exécute le pipeline ?
+2. Quel **nom de fichier** porte le pipeline dans GitHub Actions ? Et dans GitLab CI ?
+3. Où range-t-on un **secret** (par exemple le mot de passe du registre) dans chacun des trois outils ?
 
 </div>
 
