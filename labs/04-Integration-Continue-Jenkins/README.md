@@ -49,6 +49,26 @@ git push ─► GitLab ─(webhook)─► Jenkins ─► Build ─► Tests ─�
 
 ---
 
+## Avant de commencer : comment un push déclenche Jenkins
+
+Dans cet atelier, vous ne cliquerez jamais sur « lancer un build » : c'est votre `git push` qui le déclenche. Le lien entre GitLab et Jenkins est un **webhook** : à chaque push, GitLab envoie un message à une adresse de Jenkins, qui regarde aussitôt quelles branches ont changé et lance leurs builds.
+
+Le formateur l'a réglé avant la session, des deux côtés. Vous n'avez pas les droits pour modifier ces écrans : lisez-les pour comprendre la chaîne.
+
+**1. Côté Jenkins : le job `padel365` accepte d'être réveillé par un webhook.** Dans la configuration du job, la case **Scan by webhook** est cochée, avec un **jeton** (`padel365`) : seul un appel qui présente ce jeton déclenche le job.
+
+![Écran du formateur, configuration du job Jenkins padel365 : section Scan Pipeline Multibranches Triggers, Scan by webhook coché, Trigger token padel365, encadrée en rouge](img/atelier04-webhook-jenkins.png)
+
+**2. Côté GitLab : le projet appelle cette adresse.** Dans *Settings* → *Webhooks* du projet `padel365/padel365`, un webhook pointe vers Jenkins : l'adresse de Jenkins, suivie de `multibranch-webhook-trigger/invoke?token=padel365`, avec le même jeton.
+
+![Écran du formateur, GitLab, Settings > Webhooks du projet padel365 : l'URL du webhook vers Jenkins, encadrée en rouge, avec l'événement Push events](img/atelier04-webhook-gitlab.png)
+
+**3. Côté GitLab : l'événement qui déclenche l'appel.** Dans le détail du webhook, seule la case **Push events** est cochée : l'appel part à chaque push, sur toutes les branches.
+
+![Écran du formateur, GitLab, détail du webhook : la case Push events (« A commit or branch is pushed »), encadrée en rouge](img/atelier04-webhook-gitlab-push.png)
+
+En résumé : `git push` → GitLab enregistre le commit → GitLab appelle l'adresse de Jenkins avec le jeton → Jenkins scanne les branches → le build de votre branche démarre.
+
 ## Étape 0 : Préparer votre branche
 
 **À faire :** ouvrez le terminal `bootstrap`.
