@@ -1589,7 +1589,7 @@
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 <ul>
 <li>Remplacez <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent.</li>
-<li><strong>Dans les fichiers YAML</strong>, écrivez les adresses <strong>en toutes lettres</strong> : un fichier YAML ne comprend pas <code>$REGISTRE</code> ni <code>$GITLAB_URL</code>. L'exercice 2 montre comment les afficher pour les recopier.</li>
+<li><strong>Dans les fichiers YAML</strong>, remplacez <code>&lt;registre&gt;</code> par la valeur de <code>echo $REGISTRE</code>, et <code>&lt;GITLAB_URL&gt;</code> par la valeur de <code>echo $GITLAB_URL</code> : un fichier YAML ne comprend pas <code>$REGISTRE</code> ni <code>$GITLAB_URL</code>, il faut y écrire l'adresse elle-même.</li>
 <li><strong>C'est vous qui écrivez.</strong> Un tableau vous dit ce qu'il faut obtenir ; les encadrés <strong>« Indice »</strong> vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec <code>--help</code>.</li>
 <li>Répondez aux encadrés rouges avant d'ouvrir les encadrés « Résultat attendu ».</li>
 <li>Dans <code>micro</code> : <code>Ctrl+S</code> pour enregistrer, <code>Ctrl+Q</code> pour quitter.</li>
@@ -1840,8 +1840,8 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># L'adresse du registre de l'usine, enregistrée à l'Atelier 00</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REGISTRE</span>
 </span></code></pre></div>
-<p>Résultat attendu : une adresse comme <code>registry.3-228-190-10.sslip.io</code>. Copiez-la : dans le fichier YAML, il faut l'écrire <strong>en toutes lettres</strong> (un fichier YAML ne remplace pas <code>$REGISTRE</code> par sa valeur).</p>
-<p><strong>À faire :</strong> écrivez les valeurs de votre environnement. Dans le tableau, l'adresse du registre est celle de l'usine actuelle : si votre <code>echo $REGISTRE</code> affiche autre chose, utilisez la vôtre.</p>
+<p>Résultat attendu : une adresse comme <code>registry.3-228-190-10.sslip.io</code>. <strong>C'est la valeur de <code>&lt;registre&gt;</code></strong> : copiez-la.</p>
+<p><strong>À faire :</strong> écrivez les valeurs de votre environnement. <strong>Remplacez <code>&lt;registre&gt;</code> par sa valeur</strong>, celle affichée par <code>echo $REGISTRE</code> : par exemple, <code>&lt;registre&gt;/padel365/padel365/api</code> devient <code>registry.3-228-190-10.sslip.io/padel365/padel365/api</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1856,11 +1856,11 @@
 </tr>
 <tr>
 <td style="text-align: left;">API</td>
-<td style="text-align: left;">2 répliques, image <code>registry.3-228-190-10.sslip.io/padel365/padel365/api</code>, tag <code>1.4.0</code></td>
+<td style="text-align: left;">2 répliques, image <code>&lt;registre&gt;/padel365/padel365/api</code>, tag <code>1.4.0</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">Frontend</td>
-<td style="text-align: left;">image <code>registry.3-228-190-10.sslip.io/padel365/padel365/web</code>, tag <code>1.4.0</code>, Service <code>NodePort</code> sur <code>30365</code></td>
+<td style="text-align: left;">image <code>&lt;registre&gt;/padel365/padel365/web</code>, tag <code>1.4.0</code>, Service <code>NodePort</code> sur <code>30365</code></td>
 </tr>
 </tbody>
 </table>
@@ -1958,7 +1958,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Source</td>
-<td style="text-align: left;">le dépôt GitOps (adresse affichée par <code>echo $GITLAB_URL/padel365/gitops.git</code>, par exemple <code>https://gitlab.3-228-190-10.sslip.io/padel365/gitops.git</code>), branche <code>main</code>, dossier du chart</td>
+<td style="text-align: left;">le dépôt GitOps <code>&lt;GITLAB_URL&gt;/padel365/gitops.git</code>, branche <code>main</code>, dossier du chart</td>
 </tr>
 <tr>
 <td style="text-align: left;">Valeurs</td>
@@ -1970,6 +1970,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Remplacez <code>&lt;GITLAB_URL&gt;</code> par sa valeur</strong>, celle affichée par <code>echo $GITLAB_URL</code> : par exemple, <code>&lt;GITLAB_URL&gt;/padel365/gitops.git</code> devient <code>https://gitlab.3-228-190-10.sslip.io/padel365/gitops.git</code>.</p>
 <details class="tip">
 <summary><strong>Indice : découvrir les champs</strong></summary>
 <p><code>kubectl explain application.spec</code> puis <code>application.spec.source</code> et <code>application.spec.destination</code>. Un exemple proche est dans le cours.</p>
