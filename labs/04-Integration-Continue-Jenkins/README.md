@@ -438,6 +438,10 @@ Le build suivant repasse au vert.
 
 Ces trois variables sont utilisables dans toutes les étapes, sous la forme `$IMAGE_API`.
 
+**D'où vient `PADEL365_REGISTRY_HOST` ?** Le formateur l'a réglée une fois pour toutes dans Jenkins : *Administrer Jenkins* → *System* → *Propriétés globales* → *Variables d'environnement*. Tous les pipelines la reçoivent, sans qu'elle soit écrite dans le `Jenkinsfile` : si le registre change d'adresse, on la modifie à un seul endroit. Vous pouvez ouvrir cette page pour la lire ; **ne modifiez rien**, elle sert à tout le groupe.
+
+![Écran du formateur, Jenkins, Administrer Jenkins > System, section Variables d'environnement : la variable PADEL365_REGISTRY_HOST et sa valeur, l'adresse du registre de l'usine, encadrées en rouge](img/atelier04-jenkins-variables.png)
+
 ### Étape 2 : Construire l'image
 
 Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'est celle de l'[Atelier 02](../02-Conteneurisation-Docker/README.md), avec le nom `$IMAGE_API` et le dossier `api/`.
@@ -495,6 +499,10 @@ Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'e
 ```
 
 Le mot de passe du registre n'est jamais écrit dans le `Jenkinsfile` : il reste dans Jenkins, qui le remplace par `****` dans le journal.
+
+**Où est rangé le credential `registry` ?** Le formateur l'a créé dans Jenkins : *Administrer Jenkins* → *Credentials*. Le `Jenkinsfile` ne cite que son **identifiant**, `registry` ; l'identifiant GitLab et le mot de passe restent dans Jenkins, chiffrés, et la page ne les affiche jamais (`******`). Là aussi : lecture seule, **ne modifiez rien**.
+
+![Écran du formateur, Jenkins, Administrer Jenkins > Credentials : la ligne du credential registry, encadrée en rouge, avec son mot de passe masqué par des astérisques](img/atelier04-jenkins-credential.png)
 
 **À faire :** commitez et poussez le pipeline complet.
 
