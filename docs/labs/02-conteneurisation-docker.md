@@ -80,7 +80,7 @@ git switch pratique-3.1-depart
 ls -a api
 ```
 
-Git demande votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dossier `api` contient `Dockerfile.simple`, `.dockerignore`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
+Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre **jeton d'accès** comme mot de passe. Le dossier `api` contient `Dockerfile.simple`, `.dockerignore`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
 
 Si `git switch` refuse de changer de branche à cause de fichiers modifiés, suivez « Repartez de zéro » ci-dessous.
 

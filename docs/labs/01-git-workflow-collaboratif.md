@@ -95,6 +95,24 @@ Le mot de passe de votre compte fonctionne aussi tant que la double authentifica
 
 </div>
 
+**À faire :** demandez à Git de **retenir** votre identifiant et votre jeton, pour ne les saisir qu'une seule fois, au premier `git clone`.
+
+**Terminal `bootstrap`**
+
+```bash
+# Enregistre l'identifiant et le jeton au premier usage, puis les réutilise pour tous les dépôts
+git config --global credential.helper store
+```
+
+Au premier `git clone` (étape 2), Git demande encore l'identifiant et le jeton, puis les range dans le fichier `~/.git-credentials` : les `git pull`, `git push` et `git clone` suivants, dans tous les ateliers, ne les demandent plus.
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Le jeton est enregistré en clair</strong></p>
+
+`~/.git-credentials` contient votre jeton lisible par qui accède à votre compte sur `bootstrap`. C'est acceptable ici : la machine est à vous seul et le jeton est limité à la formation. Ce fichier ne se copie jamais dans un dépôt. Si vous vous trompez de jeton, ou s'il change : supprimez ce fichier (`rm ~/.git-credentials`) et Git vous le redemandera.
+
+</div>
+
 ### Étape 2 : Cloner le dépôt
 
 **À faire :** clonez le dépôt Padel365 depuis le GitLab de l'usine, puis entrez dans le dossier créé.
