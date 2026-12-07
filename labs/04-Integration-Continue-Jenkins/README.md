@@ -49,25 +49,65 @@ git push ─► GitLab ─(webhook)─► Jenkins ─► Build ─► Tests ─�
 
 ---
 
-## Avant de commencer : comment un push déclenche Jenkins
+## Avant de commencer : ce que le formateur a préparé
 
-Dans cet atelier, vous ne cliquerez jamais sur « lancer un build » : c'est votre `git push` qui le déclenche. Le lien entre GitLab et Jenkins est un **webhook** : à chaque push, GitLab envoie un message à une adresse de Jenkins, qui regarde aussitôt quelles branches ont changé et lance leurs builds.
+Dans cet atelier, vous écrivez le **pipeline** (le `Jenkinsfile`) ; vous ne créez pas le **job** Jenkins qui l'exécute. Le formateur l'a préparé avant la session, avec tout ce qu'il faut autour. Vous n'avez rien à refaire : lisez ces écrans pour comprendre ce qui se passe quand vous poussez. Vous pouvez les ouvrir dans Jenkins, mais **ne modifiez rien** : ils servent à tout le groupe.
 
-Le formateur l'a réglé avant la session, des deux côtés. Vous n'avez pas les droits pour modifier ces écrans : lisez-les pour comprendre la chaîne.
+### 1. Un compte GitLab pour Jenkins, et son jeton
 
-**1. Côté Jenkins : le job `padel365` accepte d'être réveillé par un webhook.** Dans la configuration du job, la case **Scan by webhook** est cochée, avec un **jeton** (`padel365`) : seul un appel qui présente ce jeton déclenche le job.
+Jenkins doit lire le dépôt `padel365/padel365` et publier des images dans le registre. Le formateur a créé dans GitLab un compte technique, `jenkins-registre`, et lui a donné un **jeton d'accès** avec trois portées : `read_repository` (lire le dépôt), `read_registry` et `write_registry` (lire et publier des images). C'est le même type de jeton que le vôtre (Atelier 00).
+
+### 2. Ce jeton rangé dans Jenkins : le credential `registry`
+
+Dans Jenkins (*Administrer Jenkins* → *Credentials*), le formateur a créé un **credential** nommé `registry`, de type « identifiant + mot de passe » : l'identifiant `jenkins-registre` et son jeton. Jenkins le garde chiffré et ne l'affiche jamais (`******`). Les pipelines ne le citent que par son nom, `registry`.
+
+![Écran du formateur, Jenkins, Administrer Jenkins > Credentials : la ligne du credential registry, encadrée en rouge, avec son mot de passe masqué par des astérisques](img/atelier04-jenkins-credential.png)
+
+### 3. Le job : un nom et un type
+
+*Nouveau Item* (en haut à gauche du tableau de bord) : le formateur a saisi le nom **`padel365`** et choisi le type **Pipeline Multibranches**. Ce type de job crée automatiquement **un sous-job par branche** du dépôt qui contient un `Jenkinsfile` : votre branche `feature/ci-<prenom>` aura donc son propre pipeline, sans que personne n'ait à la déclarer.
+
+![Écran du formateur, Jenkins, Nouveau Item : le nom padel365 et le type Pipeline Multibranches, encadrés en rouge (le message rouge apparaît parce que le job existe déjà ; à sa création, il n'y était pas)](img/atelier04-prep-nouveau-job.png)
+
+### 4. La source : le dépôt GitLab, le credential, et quelles branches construire
+
+Dans la configuration du job (*Configure*), section **Branch Sources** : source **Git**, l'adresse du dépôt `padel365/padel365`, et le credential `registry` pour le lire. Deux comportements : **Discover branches** (trouver les branches) et **Filter by name** avec `feature/ci-*` : seules les branches des stagiaires sont construites, pas `main` ni les branches de départ des ateliers.
+
+![Écran du formateur, configuration du job padel365, Branch Sources : l'adresse du dépôt GitLab, le credential jenkins-registre et le filtre feature/ci-*, encadrés en rouge](img/atelier04-prep-source.png)
+
+### 5. Le pipeline à exécuter : le `Jenkinsfile` de la branche
+
+Section **Build Configuration** : mode **by Jenkinsfile**, chemin `Jenkinsfile`. Jenkins ne contient pas le pipeline : il va le lire **dans chaque branche**, à la racine du dépôt. C'est pour cela que vous allez écrire ce fichier et le pousser.
+
+![Écran du formateur, configuration du job padel365, Build Configuration : Mode by Jenkinsfile et Script Path Jenkinsfile, encadré en rouge](img/atelier04-prep-jenkinsfile.png)
+
+### 6. Le déclencheur, côté Jenkins : un webhook avec un jeton
+
+Section **Scan Pipeline Multibranches Triggers** : **Scan by webhook** est coché, avec le jeton `padel365`. Jenkins accepte qu'on le « réveille » par un appel web, à condition de présenter ce jeton.
 
 ![Écran du formateur, configuration du job Jenkins padel365 : section Scan Pipeline Multibranches Triggers, Scan by webhook coché, Trigger token padel365, encadrée en rouge](img/atelier04-webhook-jenkins.png)
 
-**2. Côté GitLab : le projet appelle cette adresse.** Dans *Settings* → *Webhooks* du projet `padel365/padel365`, un webhook pointe vers Jenkins : l'adresse de Jenkins, suivie de `multibranch-webhook-trigger/invoke?token=padel365`, avec le même jeton.
+### 7. Le déclencheur, côté GitLab : le webhook
+
+Dans GitLab, projet `padel365/padel365` → *Settings* → *Webhooks* : un webhook appelle l'adresse de Jenkins, suivie de `multibranch-webhook-trigger/invoke?token=padel365` (le même jeton), à chaque **push**.
 
 ![Écran du formateur, GitLab, Settings > Webhooks du projet padel365 : l'URL du webhook vers Jenkins, encadrée en rouge, avec l'événement Push events](img/atelier04-webhook-gitlab.png)
 
-**3. Côté GitLab : l'événement qui déclenche l'appel.** Dans le détail du webhook, seule la case **Push events** est cochée : l'appel part à chaque push, sur toutes les branches.
-
 ![Écran du formateur, GitLab, détail du webhook : la case Push events (« A commit or branch is pushed »), encadrée en rouge](img/atelier04-webhook-gitlab-push.png)
 
-En résumé : `git push` → GitLab enregistre le commit → GitLab appelle l'adresse de Jenkins avec le jeton → Jenkins scanne les branches → le build de votre branche démarre.
+### 8. L'adresse du registre, et la machine qui exécute
+
+* Une **variable globale** `PADEL365_REGISTRY_HOST` (*Administrer Jenkins* → *System* → *Variables d'environnement*) donne l'adresse du registre à tous les pipelines : si elle change, on la modifie à un seul endroit.
+
+    ![Écran du formateur, Jenkins, Administrer Jenkins > System, section Variables d'environnement : la variable PADEL365_REGISTRY_HOST et sa valeur, l'adresse du registre de l'usine, encadrées en rouge](img/atelier04-jenkins-variables.png)
+
+* La machine qui exécute les pipelines porte l'**étiquette** `docker` (*Administrer Jenkins* → *Nœuds*) : Java 21, Maven et Docker y sont installés. Votre pipeline la demandera par `agent { label 'docker' }`.
+
+    ![Écran du formateur, Jenkins, configuration du nœud contrôleur : le champ Étiquettes, valeur docker, encadré en rouge](img/atelier04-prep-agents.png)
+
+### En résumé
+
+`git push` → GitLab enregistre le commit → le **webhook** appelle Jenkins avec le jeton → le job **padel365** scanne les branches `feature/ci-*` → il lit le **`Jenkinsfile`** de votre branche → il l'exécute sur l'agent **`docker`**, avec le credential **`registry`** et la variable du registre.
 
 ## Étape 0 : Préparer votre branche
 
@@ -438,9 +478,7 @@ Le build suivant repasse au vert.
 
 Ces trois variables sont utilisables dans toutes les étapes, sous la forme `$IMAGE_API`.
 
-**D'où vient `PADEL365_REGISTRY_HOST` ?** Le formateur l'a réglée une fois pour toutes dans Jenkins : *Administrer Jenkins* → *System* → *Propriétés globales* → *Variables d'environnement*. Tous les pipelines la reçoivent, sans qu'elle soit écrite dans le `Jenkinsfile` : si le registre change d'adresse, on la modifie à un seul endroit. Vous pouvez ouvrir cette page pour la lire ; **ne modifiez rien**, elle sert à tout le groupe.
-
-![Écran du formateur, Jenkins, Administrer Jenkins > System, section Variables d'environnement : la variable PADEL365_REGISTRY_HOST et sa valeur, l'adresse du registre de l'usine, encadrées en rouge](img/atelier04-jenkins-variables.png)
+**D'où vient `PADEL365_REGISTRY_HOST` ?** D'une variable globale réglée dans Jenkins par le formateur : voir « Avant de commencer », point 8.
 
 ### Étape 2 : Construire l'image
 
@@ -500,9 +538,7 @@ Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'e
 
 Le mot de passe du registre n'est jamais écrit dans le `Jenkinsfile` : il reste dans Jenkins, qui le remplace par `****` dans le journal.
 
-**Où est rangé le credential `registry` ?** Le formateur l'a créé dans Jenkins : *Administrer Jenkins* → *Credentials*. Le `Jenkinsfile` ne cite que son **identifiant**, `registry` ; l'identifiant GitLab et le mot de passe restent dans Jenkins, chiffrés, et la page ne les affiche jamais (`******`). Là aussi : lecture seule, **ne modifiez rien**.
-
-![Écran du formateur, Jenkins, Administrer Jenkins > Credentials : la ligne du credential registry, encadrée en rouge, avec son mot de passe masqué par des astérisques](img/atelier04-jenkins-credential.png)
+**Où est rangé le credential `registry` ?** Dans Jenkins, créé par le formateur : voir « Avant de commencer », points 1 et 2.
 
 **À faire :** commitez et poussez le pipeline complet.
 
