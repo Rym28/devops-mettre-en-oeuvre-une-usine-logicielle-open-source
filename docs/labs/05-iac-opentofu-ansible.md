@@ -90,6 +90,8 @@ aws ec2 describe-tags --region us-east-1 --filters Name=key,Values=Name Name=res
 | `modules/vpc/` | un **module** complet, écrit par l'équipe plateforme : le réseau, le sous-réseau, l'accès Internet et le pare-feu (6 ressources) | non : vous l'**utilisez** |
 | `main.tf`, `outputs.tf` | presque vides | oui : c'est l'essentiel de votre travail |
 
+**Pourquoi plusieurs fichiers ?** OpenTofu lit **tous** les fichiers `.tf` du dossier comme s'il n'y en avait qu'un. Le découpage est une simple **convention**, la même dans toutes les équipes : `versions.tf` règle l'**outil** (le mot « versions » désigne la version d'OpenTofu et celle du provider AWS exigées, pas des versions de variables) ; `variables.tf` liste les **entrées** du projet ; `main.tf` contient les ressources ; `outputs.tf` les sorties. Tout écrire dans un seul fichier donnerait exactement le même résultat.
+
 En équipe, l'état est rangé dans GitLab, partagé et verrouillé (`backend "http"` de `versions.tf`). Pour l'atelier, vous le garderez sur `bootstrap` (exercice 2, étape 1) : chacun a son propre état, sans risque de gêner les autres.
 
 ### 4. Le code fourni dans `ansible/`
@@ -212,7 +214,7 @@ cat modules/vpc/variables.tf modules/vpc/outputs.tf
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Quelles **entrées** le module `vpc` attend-il ? Quelles **sorties** rend-il ?
-2. Quelles variables de `variables.tf` n'ont pas de valeur par défaut ?
+2. Dans l'affichage de `variables.tf` (la première commande `cat`), quels blocs `variable` n'ont **pas** de ligne `default = …` ? Que faudra-t-il faire pour ces variables ?
 3. Que fait le bloc `encryption` de `versions.tf` ? (Lisez le commentaire placé juste au-dessus.)
 
 </div>
@@ -548,6 +550,14 @@ Le premier plan ne change rien ; le second n'**ajoute** que `aws_instance.node[2
 
 ![Terminal bootstrap : la liste des machines du compte après apply, avec padel365-dev-1 et padel365-dev-2 en plus de bootstrap, du cluster et de l'usine](img/atelier05-aws-apres.png)
 
+Les mêmes machines sont visibles dans la **console web AWS** (bouton **AWS** du Learner Lab, puis service **EC2** → **Instances**, région `us-east-1`). Tapez `padel365` dans la zone de filtre :
+
+![Console AWS, EC2 > Instances, filtre padel365 : padel365-dev-1 et padel365-dev-2, en cours d'exécution, 3/3 vérifications réussies, encadrées en rouge](img/atelier05-console-apres.png)
+
+Cochez une machine, puis ouvrez l'onglet **Balises** : on y retrouve les étiquettes posées par `default_tags`, et le `Name` posé par votre bloc `aws_instance`.
+
+![Console AWS, onglet Balises de padel365-dev-2 : environnement dev, Name padel365-dev-2, projet padel365, centre_cout CC-1042, gere_par opentofu, encadrés en rouge](img/atelier05-console-etiquettes.png)
+
 **À faire :** vérifiez vos étiquettes dans AWS.
 
 **Terminal `bootstrap`**
@@ -824,6 +834,10 @@ Elle prend le même `-var-file` que le plan, et demande `yes`.
 `tofu state list` n'affiche plus rien : l'état est vide.
 
 ![Terminal bootstrap : destroy, 9 ressources détruites, puis tofu state list qui n'affiche plus rien](img/atelier05-destroy.png)
+
+Dans la console AWS, vos machines passent à l'état **Résilié(e)** (actualisez la liste). Elles restent affichées environ une heure, puis disparaissent. Si vous avez fait plusieurs essais, les machines des essais précédents apparaissent aussi.
+
+![Console AWS, EC2 > Instances, filtre padel365 : les machines padel365-dev à l'état Résilié(e), encadrées en rouge](img/atelier05-console-detruit.png)
 
 </details>
 
