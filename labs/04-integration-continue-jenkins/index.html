@@ -2180,7 +2180,15 @@
 </div>
 <hr />
 <h2 id="exercice-4-jenkins-github-actions-gitlab-ci">Exercice 4 : Jenkins, GitHub Actions, GitLab CI<a class="headerlink" href="#exercice-4-jenkins-github-actions-gitlab-ci" title="Permanent link">&para;</a></h2>
-<p>Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils :</p>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Jenkins n'est pas le seul outil d'intégration continue : GitHub Actions et GitLab CI font la même chose, avec un vocabulaire différent.</li>
+<li>Les notions restent les mêmes : un <strong>fichier</strong> dans le dépôt, un <strong>déclencheur</strong>, une <strong>machine</strong> qui exécute, des <strong>étapes</strong>, des <strong>secrets</strong>.</li>
+</ul>
+</div>
+<p>Cet exercice se fait <strong>en lisant</strong> : aucune commande à taper. Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils.</p>
+<p><strong>À faire :</strong> pour chacun des trois fichiers ci-dessous, repérez trois choses : <strong>quand</strong> il se déclenche, <strong>sur quelle machine</strong> il s'exécute, et <strong>quelle commande</strong> il lance. Le tableau qui suit les fichiers vous aide.</p>
 <p><strong>Jenkins (<code>Jenkinsfile</code>)</strong></p>
 <div class="language-groovy highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
@@ -2212,6 +2220,38 @@
 </span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
 </span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api &amp;&amp; mvn -B verify</span>
 </span></code></pre></div>
+<p>Lecture des deux nouveaux fichiers, ligne par ligne :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">GitHub Actions</th>
+<th style="text-align: left;">GitLab CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Quand ?</td>
+<td style="text-align: left;"><code>on: push</code> : à chaque push</td>
+<td style="text-align: left;">rien d'écrit : par défaut, à chaque push</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sur quelle machine ?</td>
+<td style="text-align: left;"><code>runs-on: ubuntu-latest</code> : une machine Linux fournie par GitHub, où <code>setup-java</code> installe Java 21</td>
+<td style="text-align: left;"><code>image: maven:3.9-eclipse-temurin-21</code> : un conteneur Docker qui a déjà Maven et Java 21</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quelle commande ?</td>
+<td style="text-align: left;"><code>run: mvn -B verify</code>, dans le dossier <code>api</code></td>
+<td style="text-align: left;"><code>script: cd api &amp;&amp; mvn -B verify</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Récupérer le code</td>
+<td style="text-align: left;"><code>uses: actions/checkout@v4</code> (à écrire)</td>
+<td style="text-align: left;">automatique</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -2269,8 +2309,16 @@
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>Le <code>Jenkinsfile</code> complet de Padel365 (branche <code>main</code>) contient <code>when { branch 'main' }</code> sur l'étape <code>Publier</code>. Sur votre branche <code>feature/ci-&lt;prenom&gt;</code>, cette étape s'exécuterait-elle ? Quel est l'équivalent dans GitHub Actions ?</li>
-<li>Votre équipe héberge déjà son code sur GitLab. Quel argument pour GitLab CI ? Et pour garder Jenkins ?</li>
+<li>
+<p>Le pipeline complet de l'équipe (branche <code>main</code>) contient cette étape :</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">stage</span><span class="o">(</span><span class="s1">'Publier'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="n">when</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">branch</span><span class="w"> </span><span class="s1">'main'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="o">}</span>
+</span></code></pre></div>
+<p>Sur votre branche <code>feature/ci-&lt;prenom&gt;</code>, cette étape s'exécuterait-elle ? Comment écrit-on la même condition dans GitHub Actions (tableau, ligne <strong>Condition</strong>) ?
+2. Votre équipe héberge déjà son code sur GitLab. Donnez un argument pour passer à GitLab CI, et un argument pour garder Jenkins. Pistes : faut-il installer et maintenir un serveur ? Où s'affichent les résultats des tests ? Que devient le travail déjà fait sur les pipelines Jenkins ?</p>
+</li>
 </ol>
 </div>
 <hr />
@@ -2296,56 +2344,56 @@
 <hr />
 <h2 id="annexe-jenkinsfile-complet-en-cas-de-blocage">Annexe : <code>Jenkinsfile</code> complet, en cas de blocage<a class="headerlink" href="#annexe-jenkinsfile-complet-en-cas-de-blocage" title="Permanent link">&para;</a></h2>
 <p>À n'utiliser que si vous restez bloqué après les indices. Remplacez <code>&lt;prenom&gt;</code> par votre prénom (deux endroits).</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span><span class="n">REGISTRY_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"${env.PADEL365_REGISTRY_HOST}"</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="n">TAG</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"ci-&lt;prenom&gt;-${env.GIT_COMMIT.take(8)}"</span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span><span class="n">IMAGE_API</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"${REGISTRY_HOST}/padel365/padel365/api:${TAG}"</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Outils'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">        </span><span class="n">echo</span><span class="w"> </span><span class="s2">"Pipeline de &lt;prenom&gt;, branche ${env.BRANCH_NAME}"</span>
-</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'java -version &amp;&amp; mvn -v &amp;&amp; docker --version'</span>
-</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Build'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B package -DskipTests'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-23"><a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-24"><a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-25"><a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-26"><a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a><span class="w">      </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-27"><a id="__codelineno-23-27" name="__codelineno-23-27" href="#__codelineno-23-27"></a><span class="w">        </span><span class="n">always</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">junit</span><span class="w"> </span><span class="s1">'api/target/surefire-reports/*.xml'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-28"><a id="__codelineno-23-28" name="__codelineno-23-28" href="#__codelineno-23-28"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-29"><a id="__codelineno-23-29" name="__codelineno-23-29" href="#__codelineno-23-29"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-23-30"><a id="__codelineno-23-30" name="__codelineno-23-30" href="#__codelineno-23-30"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-31"><a id="__codelineno-23-31" name="__codelineno-23-31" href="#__codelineno-23-31"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-32"><a id="__codelineno-23-32" name="__codelineno-23-32" href="#__codelineno-23-32"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $IMAGE_API api/'</span>
-</span><span id="__span-23-33"><a id="__codelineno-23-33" name="__codelineno-23-33" href="#__codelineno-23-33"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-34"><a id="__codelineno-23-34" name="__codelineno-23-34" href="#__codelineno-23-34"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-23-35"><a id="__codelineno-23-35" name="__codelineno-23-35" href="#__codelineno-23-35"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Publier'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-36"><a id="__codelineno-23-36" name="__codelineno-23-36" href="#__codelineno-23-36"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-37"><a id="__codelineno-23-37" name="__codelineno-23-37" href="#__codelineno-23-37"></a><span class="w">        </span><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'registry'</span><span class="o">,</span>
-</span><span id="__span-23-38"><a id="__codelineno-23-38" name="__codelineno-23-38" href="#__codelineno-23-38"></a><span class="w">            </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-39"><a id="__codelineno-23-39" name="__codelineno-23-39" href="#__codelineno-23-39"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'</span>
-</span><span id="__span-23-40"><a id="__codelineno-23-40" name="__codelineno-23-40" href="#__codelineno-23-40"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker push $IMAGE_API'</span>
-</span><span id="__span-23-41"><a id="__codelineno-23-41" name="__codelineno-23-41" href="#__codelineno-23-41"></a><span class="w">        </span><span class="o">}</span>
-</span><span id="__span-23-42"><a id="__codelineno-23-42" name="__codelineno-23-42" href="#__codelineno-23-42"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-23-43"><a id="__codelineno-23-43" name="__codelineno-23-43" href="#__codelineno-23-43"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-23-44"><a id="__codelineno-23-44" name="__codelineno-23-44" href="#__codelineno-23-44"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-23-45"><a id="__codelineno-23-45" name="__codelineno-23-45" href="#__codelineno-23-45"></a>
-</span><span id="__span-23-46"><a id="__codelineno-23-46" name="__codelineno-23-46" href="#__codelineno-23-46"></a><span class="w">  </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-23-47"><a id="__codelineno-23-47" name="__codelineno-23-47" href="#__codelineno-23-47"></a><span class="w">    </span><span class="n">success</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">archiveArtifacts</span><span class="w"> </span><span class="s1">'api/target/padel365-api.jar'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-48"><a id="__codelineno-23-48" name="__codelineno-23-48" href="#__codelineno-23-48"></a><span class="w">    </span><span class="n">always</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker logout $REGISTRY_HOST'</span><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-23-49"><a id="__codelineno-23-49" name="__codelineno-23-49" href="#__codelineno-23-49"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-23-50"><a id="__codelineno-23-50" name="__codelineno-23-50" href="#__codelineno-23-50"></a><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">    </span><span class="n">REGISTRY_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"${env.PADEL365_REGISTRY_HOST}"</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">    </span><span class="n">TAG</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"ci-&lt;prenom&gt;-${env.GIT_COMMIT.take(8)}"</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">    </span><span class="n">IMAGE_API</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"${REGISTRY_HOST}/padel365/padel365/api:${TAG}"</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Outils'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">        </span><span class="n">echo</span><span class="w"> </span><span class="s2">"Pipeline de &lt;prenom&gt;, branche ${env.BRANCH_NAME}"</span>
+</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'java -version &amp;&amp; mvn -v &amp;&amp; docker --version'</span>
+</span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Build'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B package -DskipTests'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-21"><a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-24-22"><a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-23"><a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-24"><a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-25"><a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-26"><a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a><span class="w">      </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-27"><a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a><span class="w">        </span><span class="n">always</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">junit</span><span class="w"> </span><span class="s1">'api/target/surefire-reports/*.xml'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-28"><a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-29"><a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-24-30"><a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-31"><a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-32"><a id="__codelineno-24-32" name="__codelineno-24-32" href="#__codelineno-24-32"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $IMAGE_API api/'</span>
+</span><span id="__span-24-33"><a id="__codelineno-24-33" name="__codelineno-24-33" href="#__codelineno-24-33"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-34"><a id="__codelineno-24-34" name="__codelineno-24-34" href="#__codelineno-24-34"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-24-35"><a id="__codelineno-24-35" name="__codelineno-24-35" href="#__codelineno-24-35"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Publier'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-36"><a id="__codelineno-24-36" name="__codelineno-24-36" href="#__codelineno-24-36"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-37"><a id="__codelineno-24-37" name="__codelineno-24-37" href="#__codelineno-24-37"></a><span class="w">        </span><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'registry'</span><span class="o">,</span>
+</span><span id="__span-24-38"><a id="__codelineno-24-38" name="__codelineno-24-38" href="#__codelineno-24-38"></a><span class="w">            </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-39"><a id="__codelineno-24-39" name="__codelineno-24-39" href="#__codelineno-24-39"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'</span>
+</span><span id="__span-24-40"><a id="__codelineno-24-40" name="__codelineno-24-40" href="#__codelineno-24-40"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker push $IMAGE_API'</span>
+</span><span id="__span-24-41"><a id="__codelineno-24-41" name="__codelineno-24-41" href="#__codelineno-24-41"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-24-42"><a id="__codelineno-24-42" name="__codelineno-24-42" href="#__codelineno-24-42"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-24-43"><a id="__codelineno-24-43" name="__codelineno-24-43" href="#__codelineno-24-43"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-24-44"><a id="__codelineno-24-44" name="__codelineno-24-44" href="#__codelineno-24-44"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-24-45"><a id="__codelineno-24-45" name="__codelineno-24-45" href="#__codelineno-24-45"></a>
+</span><span id="__span-24-46"><a id="__codelineno-24-46" name="__codelineno-24-46" href="#__codelineno-24-46"></a><span class="w">  </span><span class="n">post</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-24-47"><a id="__codelineno-24-47" name="__codelineno-24-47" href="#__codelineno-24-47"></a><span class="w">    </span><span class="n">success</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">archiveArtifacts</span><span class="w"> </span><span class="s1">'api/target/padel365-api.jar'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-48"><a id="__codelineno-24-48" name="__codelineno-24-48" href="#__codelineno-24-48"></a><span class="w">    </span><span class="n">always</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker logout $REGISTRY_HOST'</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-24-49"><a id="__codelineno-24-49" name="__codelineno-24-49" href="#__codelineno-24-49"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-24-50"><a id="__codelineno-24-50" name="__codelineno-24-50" href="#__codelineno-24-50"></a><span class="o">}</span>
 </span></code></pre></div>
 
 
