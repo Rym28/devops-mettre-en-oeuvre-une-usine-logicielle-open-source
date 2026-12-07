@@ -3,9 +3,7 @@
 ### Objectifs Pédagogiques :
 * **Exposer** les métriques de l'API Padel365 au format Prometheus (`/actuator/prometheus`) en ajoutant une dépendance Micrometer.
 * **Configurer** la collecte de ces métriques par Prometheus avec un `ServiceMonitor`, et **vérifier** la cible.
-* **Interroger** les métriques techniques et métier en PromQL (débit, latence p95, matchs enregistrés).
 * **Construire** un tableau de bord Grafana : importer le tableau RED de l'équipe, puis y ajouter un panneau.
-* **Déclencher** une alerte sur le taux d'erreurs et **expliquer** son cycle `Pending` → `Firing`.
 
 > Programme MG7080 : chapitre 9 « Observabilité avec Prometheus, Grafana et OpenTelemetry » · Objectif 8
 
@@ -32,19 +30,16 @@ L'équipe décide de rendre l'API **observable** :
 
 1. l'API **expose** ses métriques (requêtes, erreurs, latence, mémoire, et une métrique métier : le nombre de matchs enregistrés) ;
 2. **Prometheus** les collecte toutes les 15 secondes ;
-3. **Grafana** les affiche selon la méthode **RED** (*Rate*, *Errors*, *Duration*) ;
-4. une **alerte** prévient l'équipe quand plus de 5 % des réponses sont en erreur.
+3. **Grafana** les affiche selon la méthode **RED** (*Rate*, *Errors*, *Duration*).
 
 ```text
 API Padel365 (/actuator/prometheus)  <-- collecte toutes les 15 s --  Prometheus  -->  Grafana (tableau RED)
-                                                                          |
-                                                                          +--> règle d'alerte (> 5 % d'erreurs)
 ```
 
 | Composant | Rôle | Équivalent côté logs (pile ELK) |
 | :--- | :--- | :--- |
 | **API Padel365** + Micrometer | **Mesure** et **expose** ses métriques sur `/actuator/prometheus` | L'application qui écrit ses logs |
-| **Prometheus** | **Collecte** les métriques toutes les 15 s, les **stocke** et évalue les règles d'alerte | Logstash (collecte) + Elasticsearch (stockage) |
+| **Prometheus** | **Collecte** les métriques toutes les 15 s, les **stocke** | Logstash (collecte) + Elasticsearch (stockage) |
 | **Grafana** | **Visualise** les métriques dans des tableaux de bord | Kibana |
 
 Les **logs** racontent chaque événement ; les **métriques** comptent et mesurent dans le temps (combien, à quel rythme, en combien de temps). Les deux se complètent : on repère un problème sur un graphique de métriques, on l'explique dans les logs.
@@ -265,8 +260,7 @@ En temps normal, c'est le pipeline Jenkins de l'Atelier 04 qui construit et publ
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-* Avec l'opérateur Prometheus, on ne modifie pas la configuration de Prometheus : on **déclare** dans Kubernetes ce qu'il faut collecter (`ServiceMonitor`) et ce qu'il faut surveiller (`PrometheusRule`).
-* PromQL calcule des **débits** (`rate`) et des **quantiles** (`histogram_quantile`) à partir des compteurs exposés par l'API.
+* Avec l'opérateur Prometheus, on ne modifie pas la configuration de Prometheus : on **déclare** dans Kubernetes ce qu'il faut collecter, avec un `ServiceMonitor`.
 
 </div>
 
@@ -318,9 +312,9 @@ Résultat attendu : `deployment "padel365-api" successfully rolled out`, puis la
 
 </details>
 
-### Étape 2 : Vérifier le témoin de version
+### Étape 2 : Relever l'adresse d'un nœud
 
-**À faire :** relevez l'adresse interne d'un nœud, puis vérifiez la version déployée à travers le frontend.
+**À faire :** relevez l'adresse interne d'un nœud : elle servira à envoyer du trafic à l'application (étape 5).
 
 **Terminal `bootstrap`**
 
@@ -334,13 +328,9 @@ kubectl get nodes -o wide
 ```bash
 # Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée
 NOEUD=10.0.1.23
-# Affiche la version déployée (témoin de déploiement)
-curl $NOEUD:30365/api/version
 ```
 
-Résultat attendu : la version déployée, avec votre tag `metriques-<prenom>` dans le champ `commit`. Notez l'adresse du nœud : elle resservira (la variable `NOEUD` disparaît si vous fermez le terminal).
-
-Les métriques elles-mêmes, au format Prometheus (`nom{étiquettes} valeur`), vous les lirez dans Prometheus à l'étape 4.
+Notez cette adresse : la variable `NOEUD` disparaît si vous fermez le terminal.
 
 ### Étape 3 : Écrire le ServiceMonitor
 
@@ -420,7 +410,7 @@ Ouvrez `http://<IP du nœud>:30090/targets` dans votre navigateur. Cherchez le g
 
 </details>
 
-### Étape 5 : Générer du trafic et interroger les métriques
+### Étape 5 : Générer du trafic et lire une métrique
 
 Ouvrez un **deuxième** terminal `bootstrap` (nouvel onglet CloudShell, puis `ssh bootstrap`) : la charge y tournera pendant que vous travaillez dans le premier.
 
@@ -446,65 +436,31 @@ curl -X POST $NOEUD:30365/api/matchs -H 'Content-Type: application/json' -d '{"j
 
 Résultat attendu : trois réponses qui commencent par `{"id":`. Quand k6 a fini, le deuxième terminal affiche son résumé.
 
-Ouvrez `http://<IP du nœud>:30090/query` et exécutez les requêtes suivantes (bouton **Execute**, onglet **Graph** pour les courbes) :
+**À faire :** ouvrez `http://<IP du nœud>:30090/query`, tapez le nom de la métrique métier ci-dessous, puis cliquez sur **Execute**.
 
-**À faire :** écrivez les requêtes qui répondent à ces questions. Ignorez partout les appels à `/actuator`.
+```text
+padel365_matchs_enregistres_total
+```
 
-| Question | Métrique à utiliser |
-| :--- | :--- |
-| 1. Combien de matchs enregistrés depuis le démarrage ? | `padel365_matchs_enregistres_total` |
-| 2. Combien de requêtes par seconde, **par route** (`uri`), sur la dernière minute ? | `http_server_requests_seconds_count` |
-| 3. Quelle **part** des réponses est en erreur 5xx, sur 5 minutes ? | la même, étiquette `status` |
-| 4. En combien de temps 95 % des requêtes répondent-elles, par route ? | `http_server_requests_seconds_bucket` |
-
-<details class="tip" markdown>
-<summary><strong>Indice : exclure une route</strong></summary>
-
-`{uri!~"/actuator.*"}` : l'étiquette ne correspond **pas** au motif. `=~` : elle correspond.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : requête 2</strong></summary>
-
-D'abord `rate(…[1m])`, ensuite `sum(…) by (uri)`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : requête 3</strong></summary>
-
-Une division de deux débits ; le motif des erreurs est `5..`.
-
-Prometheus répond `Empty query result` ? Ce n'est pas forcément une erreur : tant que l'API n'a renvoyé **aucune** réponse 5xx, la série du numérateur n'existe pas, et la division ne renvoie rien (au lieu de `0`). Vous verrez la valeur monter à l'exercice 3, avec la panne simulée.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : requête 4</strong></summary>
-
-`histogram_quantile(0.95, sum(rate(…[5m])) by (le, uri))`.
-
-</details>
+Résultat attendu : une valeur d'**au moins 3** : vos trois matchs, plus ceux que la charge `k6` a enregistrés. Prometheus l'a collectée lui-même, toutes les 15 secondes, grâce à votre `ServiceMonitor`.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Pourquoi la métrique `http_server_requests_seconds_count` ne s'affiche-t-elle presque jamais seule, mais dans un `rate(…)` ?
-2. Que signifie le `[1m]` de la deuxième requête ?
-3. Quelle route est la plus lente au 95e centile ? Pourquoi regarder le p95 plutôt que la moyenne ?
+1. Cette métrique est un **compteur** (suffixe `_total`). Que se passe-t-il pour sa valeur à chaque nouveau match ? Peut-elle baisser ?
+2. Qui a créé cette métrique : Spring Boot, ou l'équipe Padel365 dans son code ?
 
 </div>
 
 ---
 
-## Exercice 3 : Construire le tableau de bord Grafana et déclencher l'alerte
+## Exercice 3 : Construire le tableau de bord Grafana
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
 * Un tableau de bord est un **fichier JSON** : l'équipe le versionne dans Git (`monitoring/`) et l'importe, comme du code.
-* Une alerte passe par l'état `Pending` (condition vraie, durée pas encore atteinte) avant `Firing` : cela évite d'alerter pour un pic de quelques secondes.
+* Un panneau, c'est une **requête** sur les métriques, plus une **visualisation** (courbe, chiffre…).
 
 </div>
 
@@ -537,103 +493,7 @@ Ouvrez `http://<IP du nœud>:30300/d/padel365-red` dans votre navigateur, connec
 
 </div>
 
-### Étape 2 : Écrire l'alerte, puis la déclencher
-
-**À faire :** écrivez `~/alerte.yaml` et appliquez-le dans `padel365-dev`. L'alerte doit apparaître sur la page `/alerts` de Prometheus, à l'état `Inactive`.
-
-| Champ | Ce qu'il faut obtenir |
-| :--- | :--- |
-| Type | `PrometheusRule`, API `monitoring.coreos.com/v1`, nom `padel365-api` |
-| Étiquette | la même que le ServiceMonitor |
-| Groupe | `padel365`, avec une règle |
-| Alerte | `Padel365TauxErreursEleve` |
-| Condition | votre requête 3, supérieure à 5 % |
-| Délai | 10 minutes avant de sonner |
-| Gravité et résumé | étiquette `severity: critical`, annotation `summary` |
-
-<details class="tip" markdown>
-<summary><strong>Indice : la structure</strong></summary>
-
-`spec.groups` (liste) → `name` et `rules` (liste) → `alert`, `expr`, `for`, `labels`, `annotations`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : 5 %</strong></summary>
-
-Votre requête donne une part : 5 % s'écrit `0.05`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : le squelette</strong></summary>
-
-```yaml
-apiVersion: monitoring.coreos.com/v1
-kind: PrometheusRule
-metadata:
-  name: ???
-  labels:
-    ???: ???
-spec:
-  groups:
-    - name: ???
-      rules:
-        - alert: ???
-          expr: |
-            ???
-          for: ???
-          labels:
-            ???: ???
-          annotations:
-            summary: "???"
-```
-
-</details>
-
-
-L'API sait simuler des pannes pour les démonstrations : renvoyons 20 % d'erreurs sur `/api/classement`.
-
-**À faire :** dans le premier terminal, activez la panne simulée.
-
-**Terminal `bootstrap`**
-
-```bash
-# Redéploie l'API avec 20 % d'erreurs simulées, en gardant les autres réglages
-helm upgrade padel365 charts/padel365 -n padel365-dev --reuse-values --set api.demo.tauxErreurs=0.2
-# Attend que le nouveau pod de l'API soit prêt
-kubectl -n padel365-dev rollout status deploy/padel365-api --timeout=300s
-```
-
-**À faire :** dans le deuxième terminal, lancez pendant 4 minutes la charge qui appelle `/api/classement`.
-
-**Terminal `bootstrap`** (deuxième terminal)
-
-```bash
-# Remplacez 10.0.1.23 par l'adresse du nœud notée à l'exercice 2
-k6 run --quiet --duration 4m -e BASE_URL=http://10.0.1.23:30365 charge/erreurs.js
-```
-
-Dans Grafana, observez le panneau **Errors** dépasser 5 % en une à deux minutes, puis continuer de monter (15 à 17 % à la fin des 4 minutes de charge) : le taux est calculé sur 5 minutes, qui contiennent encore le trafic sans erreur d'avant la panne. Il tendrait vers 20 % si la panne durait. Puis ouvrez `http://<IP du nœud>:30090/alerts` : l'alerte `Padel365TauxErreursEleve` passe à l'état **Pending**.
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
-
-![Tableau Padel365 · RED pendant la panne simulée : le panneau Errors monte au-dessus de 5 %](img/atelier08-grafana-red-erreurs.png)
-
-![Page Alerts de Prometheus : l'alerte Padel365TauxErreursEleve à l'état Pending](img/atelier08-prometheus-alerte-pending.png)
-
-</details>
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. D'après votre règle, au bout de combien de temps l'alerte passera-t-elle de `Pending` à `Firing` ? Pourquoi ce délai ?
-2. Sans cette alerte, comment l'équipe aurait-elle appris la panne ?
-
-</div>
-
-### Étape 3 : Ajouter votre propre panneau
+### Étape 2 : Ajouter votre propre panneau
 
 Le service commercial veut suivre l'activité : le nombre de matchs enregistrés sur les 5 dernières minutes.
 
@@ -667,7 +527,7 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
 
 </details>
 
-Il vous reste du temps ? Ajoutez d'autres panneaux à partir des requêtes de l'exercice 2, ou d'une métrique repérée dans `/actuator/prometheus` (`jvm_threads_live_threads`, `hikaricp_connections_active`…).
+Il vous reste du temps ? Ajoutez un autre panneau avec une métrique repérée dans `/actuator/prometheus` (`jvm_threads_live_threads`, `hikaricp_connections_active`…).
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -677,7 +537,7 @@ Il vous reste du temps ? Ajoutez d'autres panneaux à partir des requêtes de l'
 
 </div>
 
-### Étape 4 : Arrêter la panne et libérer le cluster
+### Étape 3 : Libérer le cluster
 
 **À faire :** si la charge tourne encore dans le deuxième terminal, arrêtez-la (`Ctrl+C`). Puis, dans le premier, supprimez Padel365 et le tableau de bord du cluster.
 
@@ -699,10 +559,9 @@ Gardez la pile de supervision si le formateur la réutilise en démonstration ; 
 ## À retenir
 
 * L'application **expose** ses métriques (Micrometer, `/actuator/prometheus`), y compris des métriques **métier** déclarées dans le code ; Prometheus vient les **chercher** à intervalle régulier.
-* Avec l'opérateur Prometheus, la collecte et les alertes se **déclarent** dans Kubernetes (`ServiceMonitor`, `PrometheusRule`), à côté de l'application.
-* PromQL transforme des compteurs en indicateurs : débit (`rate`), progression (`increase`), latence au 95e centile (`histogram_quantile`).
+* Avec l'opérateur Prometheus, la collecte se **déclare** dans Kubernetes (`ServiceMonitor`), à côté de l'application.
+* Un compteur ne fait que monter ; PromQL en tire des indicateurs, comme sa progression sur 5 minutes (`increase`).
 * La méthode **RED** (*Rate*, *Errors*, *Duration*) suffit à juger la santé d'un service ; le tableau de bord est un fichier JSON versionné, importé comme du code.
-* Une alerte attend une **durée** (`for`) avant de se déclencher : `Pending`, puis `Firing`. Elle avertit l'équipe avant les utilisateurs.
 
 L'usine logicielle est complète : le code est relu, construit, testé, sécurisé, déployé en GitOps, et désormais **observé**. Le chapitre 10 ouvre la suite : l'**AIOps**, qui exploite ces métriques pour détecter les anomalies et en trouver la cause, et les perspectives du DevOps (assistants de code IA, plateformes internes de développement).
 
@@ -711,9 +570,7 @@ L'usine logicielle est complète : le code est relu, construit, testé, sécuris
 ## Critères de Validation (Checklist)
 
 - [ ] Prometheus affiche la métrique `padel365_matchs_enregistres_total`.
-- [ ] `curl $NOEUD:30365/api/version` affiche votre tag `metriques-<prenom>`.
 - [ ] Dans `http://<IP du nœud>:30090/targets`, le groupe `padel365-dev/padel365-api` affiche `1 / 1 up`.
 - [ ] La requête `padel365_matchs_enregistres_total` renvoie une valeur d'au moins 3.
-- [ ] Le tableau **Padel365 · RED** affiche des courbes pour le namespace `padel365-dev`, dont le panneau **Errors** pendant la panne simulée.
-- [ ] L'alerte `Padel365TauxErreursEleve` a été vue à l'état **Pending**, et vous savez expliquer quand elle passerait à **Firing**.
+- [ ] Le tableau **Padel365 · RED** affiche des courbes pour le namespace `padel365-dev`.
 - [ ] Votre panneau `Matchs enregistrés (5 min) - <prenom>` est enregistré dans le tableau.

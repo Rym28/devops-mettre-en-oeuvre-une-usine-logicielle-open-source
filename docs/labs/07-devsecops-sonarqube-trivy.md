@@ -5,7 +5,7 @@
 * **Détecter** une vulnérabilité critique dans une image avec Trivy, puis la **corriger**.
 * **Générer** l'inventaire logiciel (SBOM) d'une image et l'**interroger**.
 * **Signer** une image avec Cosign, **vérifier** sa signature et **constater** qu'une image remplacée est refusée.
-* **Situer** chacun de ces contrôles dans le pipeline Jenkins.
+* **Ajouter** l'analyse SonarQube et le scan Trivy au pipeline Jenkins.
 
 > Programme MG7080 : chapitre 8 « DevSecOps » · Objectif 7
 
@@ -166,6 +166,54 @@ Les chiffres varient selon la version du code et des règles : seul compte le ve
 
 </details>
 
+### Étape 3 : Ajouter l'analyse au pipeline
+
+Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins** qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du `Jenkinsfile` : vous les remettez.
+
+**À faire :** ouvrez le `Jenkinsfile` (`micro Jenkinsfile`). Repérez l'étape `stage('Tests')`, puis collez ces deux étapes **juste après elle**, avant `stage('Images')`.
+
+```groovy
+    stage('Qualité') {
+      steps {
+        dir('api') {                     // dans le dossier de l'API
+          withSonarQubeEnv('sonar') {    // adresse et jeton de SonarQube, configurés dans Jenkins
+            sh 'mvn -B sonar:sonar'      // envoie l'analyse ; la clé du projet est dans pom.xml
+          }
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {          // n'attend pas plus de 5 minutes
+          waitForQualityGate abortPipeline: true     // verdict refusé : le pipeline s'arrête
+        }
+      }
+    }
+```
+
+| Ligne | Ce qu'elle fait |
+| :--- | :--- |
+| `withSonarQubeEnv('sonar')` | fournit l'adresse et le jeton de SonarQube, rangés dans Jenkins : aucun secret dans le `Jenkinsfile` |
+| `mvn -B sonar:sonar` | la même analyse que votre `docker run` de l'étape 1 |
+| `waitForQualityGate abortPipeline: true` | attend le verdict de SonarQube ; s'il est refusé, **le pipeline s'arrête** : l'image n'est ni construite ni publiée |
+
+Enregistrez (`Ctrl+S`), quittez (`Ctrl+Q`), puis vérifiez l'ordre des étapes.
+
+**Terminal `bootstrap`**
+
+```bash
+# Liste les étapes du Jenkinsfile, dans l'ordre
+grep -n "stage(" Jenkinsfile
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+4. Pourquoi placer l'analyse **avant** la construction des images ?
+
+</div>
+
 ---
 
 ## Exercice 2 : Trouver et corriger une vulnérabilité
@@ -265,30 +313,60 @@ La même commande renvoie maintenant `0` : dans un pipeline, l'étape passerait.
 
 </details>
 
-### Étape 3 : Chercher des secrets oubliés
+### Étape 3 : Ajouter le scan au pipeline
 
-**À faire :** avec Trivy, cherchez cette fois des **secrets** dans tout le dépôt, hors ligne, en échouant si vous en trouvez. Vérifiez que votre commande fonctionne vraiment : créez un fichier contenant une fausse clé, relancez, puis supprimez-le.
+**À faire :** dans le `Jenkinsfile` (`micro Jenkinsfile`), collez cette étape **entre** `stage('Images')` et `stage('Publier')`.
 
-<details class="tip" markdown>
-<summary><strong>Indice : la sous-commande</strong></summary>
+```groovy
+    stage('Scan') {
+      steps {
+        sh '''
+          for img in $IMAGE_API $IMAGE_WEB; do
+            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"
+          done
+        '''
+      }
+    }
+```
 
-`trivy fs` analyse un dossier (`.`). Options : `--scanners secret`, `--offline-scan`, `--exit-code`.
+| Ligne | Ce qu'elle fait |
+| :--- | :--- |
+| `for img in $IMAGE_API $IMAGE_WEB` | la même commande, pour les deux images construites par l'étape `Images` : l'API, puis le site |
+| `trivy image … --exit-code 1` | votre commande de l'étape 1 : une faille élevée ou critique, avec correctif, fait **échouer** la commande |
+| `sh ''' … '''` | une commande en échec arrête l'étape, donc le pipeline : `Publier` n'est jamais atteinte |
 
-</details>
+**À faire :** vérifiez l'ordre des étapes (`grep -n "stage(" Jenkinsfile`), puis comparez votre `Jenkinsfile` à celui de l'équipe.
 
-<details class="tip" markdown>
-<summary><strong>Indice : une fausse clé détectable</strong></summary>
+**Terminal `bootstrap`**
 
-Une clé d'accès AWS : `AKIA` suivi de 16 majuscules ou chiffres (les exemples publics connus sont ignorés par Trivy : inventez-la).
+```bash
+# Le Jenkinsfile de référence de l'équipe : repérez ses étapes Qualité, Quality Gate et Scan
+git show origin/main:Jenkinsfile
+```
 
-</details>
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+4. Pourquoi le scan doit-il précéder la publication ?
+5. Dans l'étape `Scan` de l'équipe, que fait en plus la ligne `trivy fs --scanners secret …` ?
+
+</div>
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
-Trivy masque la valeur de la clé (`****`) : le rapport lui-même ne doit pas diffuser le secret. N'oubliez pas de supprimer le fichier.
+```text
+30:    stage('Build') {
+36:    stage('Tests') {
+45:    stage('Qualité') {
+55:    stage('Quality Gate') {
+63:    stage('Images') {
+70:    stage('Scan') {
+80:    stage('Publier') {
+92:    stage('Déployer (GitOps)') {
+```
 
-![Terminal bootstrap : dépôt sans secret, code 0 ; avec un fichier fuite.txt contenant une fausse clé AWS, Trivy la signale en CRITICAL, code 1](img/atelier07-secrets.png)
+Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualité`, `Quality Gate`, `Images`, `Scan`, `Publier`.
 
 </details>
 
@@ -424,66 +502,9 @@ Le tag `secu-<prenom>` désigne maintenant l'image de l'attaquant (nouvelle empr
 
 </details>
 
----
+### Étape 4 : Nettoyer
 
-## Exercice 4 : Écrire la porte de sécurité du pipeline
-
-**À faire :** dans le `Jenkinsfile`, où les étapes de sécurité ont été retirées, écrivez une étape `Scan` qui :
-
-| Exigence |
-| :--- |
-| se place **après** la construction des images et **avant** la publication |
-| cherche les secrets du dépôt |
-| applique votre commande de l'exercice 2 à `$IMAGE_API` **et** à `$IMAGE_WEB` |
-| arrête le pipeline au premier échec |
-
-<details class="tip" markdown>
-<summary><strong>Indice : la forme d'une étape</strong></summary>
-
-```groovy
-stage('???') {
-  steps {
-    sh '???'
-  }
-}
-```
-
-Une commande en échec (code différent de 0) arrête l'étape.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : deux images, une commande</strong></summary>
-
-```groovy
-sh '''
-  for img in $IMAGE_API $IMAGE_WEB; do
-    ???
-  done
-'''
-```
-
-</details>
-
-**À faire :** comparez ensuite votre étape à celle de l'équipe.
-
-**Terminal `bootstrap`**
-
-```bash
-# Affiche le Jenkinsfile de référence : repérez les lignes stage(…), puis l'étape Scan
-git show origin/main:Jenkinsfile
-```
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Pourquoi le scan précède-t-il la publication ?
-2. Quelles différences voyez-vous avec votre étape ? Lesquelles comptent ?
-3. Quelle instruction, dans le pipeline de référence, arrête tout si le Quality Gate est refusé ?
-
-</div>
-
-**À faire :** nettoyez votre poste : la clé privée ne doit pas y rester.
+**À faire :** la clé privée ne doit pas rester sur `bootstrap`.
 
 **Terminal `bootstrap`**
 
@@ -514,4 +535,4 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Le premier scan Trivy renvoie `1` et cite `CVE-2022-42889` ; après correction, elle a disparu.
 - [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
 - [ ] `cosign verify` réussit sur l'empreinte signée et échoue (`no signatures found`) sur le tag remplacé.
-- [ ] Votre étape `Scan` est écrite, au bon endroit du `Jenkinsfile`.
+- [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
