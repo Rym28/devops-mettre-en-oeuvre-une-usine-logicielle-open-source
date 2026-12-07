@@ -232,10 +232,19 @@ argocd admin initial-password -n argocd
 
 </div>
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Quel nœud choisir pour <code>NOEUD</code> ?</strong></p>
+
+`NOEUD` est l'adresse d'un des **trois nœuds de votre cluster** (`k8s-control`, `k8s-worker-1`, `k8s-worker-2`), où Argo CD a été installé. Prenez **n'importe lequel** : le Service `argocd-server` est de type `NodePort`, donc Argo CD répond sur le port `30443` de **chaque** nœud, même si ses pods tournent sur un autre. Kubernetes fait suivre la demande au bon pod.
+
+Prenez bien l'adresse de la colonne **INTERNAL-IP** (elle commence par `172.31.` ou `10.`) : `bootstrap` est dans le même réseau AWS que le cluster et la joint directement. L'IP publique (colonne absente ici, visible dans la console AWS) ne sert qu'au navigateur.
+
+</div>
+
 **Terminal `bootstrap`**
 
 ```bash
-# Range l'adresse interne d'un nœud dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée
+# Range l'adresse d'un nœud du cluster dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée (n'importe lequel des 3)
 NOEUD=10.0.1.23
 # Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié
 argocd login $NOEUD:30443 --username admin --insecure
