@@ -591,7 +591,17 @@ git log -1
 
 ## Exercice 4 : Jenkins, GitHub Actions, GitLab CI
 
-Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils :
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+* Jenkins n'est pas le seul outil d'intégration continue : GitHub Actions et GitLab CI font la même chose, avec un vocabulaire différent.
+* Les notions restent les mêmes : un **fichier** dans le dépôt, un **déclencheur**, une **machine** qui exécute, des **étapes**, des **secrets**.
+
+</div>
+
+Cet exercice se fait **en lisant** : aucune commande à taper. Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils.
+
+**À faire :** pour chacun des trois fichiers ci-dessous, repérez trois choses : **quand** il se déclenche, **sur quelle machine** il s'exécute, et **quelle commande** il lance. Le tableau qui suit les fichiers vous aide.
 
 **Jenkins (`Jenkinsfile`)**
 
@@ -633,6 +643,15 @@ tests:
     - cd api && mvn -B verify
 ```
 
+Lecture des deux nouveaux fichiers, ligne par ligne :
+
+| Ligne | GitHub Actions | GitLab CI |
+| :--- | :--- | :--- |
+| Quand ? | `on: push` : à chaque push | rien d'écrit : par défaut, à chaque push |
+| Sur quelle machine ? | `runs-on: ubuntu-latest` : une machine Linux fournie par GitHub, où `setup-java` installe Java 21 | `image: maven:3.9-eclipse-temurin-21` : un conteneur Docker qui a déjà Maven et Java 21 |
+| Quelle commande ? | `run: mvn -B verify`, dans le dossier `api` | `script: cd api && mvn -B verify` |
+| Récupérer le code | `uses: actions/checkout@v4` (à écrire) | automatique |
+
 | Notion | Jenkins | GitHub Actions | GitLab CI |
 | :--- | :--- | :--- | :--- |
 | Fichier du pipeline | `Jenkinsfile` (racine) | `.github/workflows/*.yml` | `.gitlab-ci.yml` (racine) |
@@ -646,8 +665,17 @@ tests:
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Le `Jenkinsfile` complet de Padel365 (branche `main`) contient `when { branch 'main' }` sur l'étape `Publier`. Sur votre branche `feature/ci-<prenom>`, cette étape s'exécuterait-elle ? Quel est l'équivalent dans GitHub Actions ?
-2. Votre équipe héberge déjà son code sur GitLab. Quel argument pour GitLab CI ? Et pour garder Jenkins ?
+1. Le pipeline complet de l'équipe (branche `main`) contient cette étape :
+
+    ```groovy
+    stage('Publier') {
+      when { branch 'main' }
+      steps { … }
+    }
+    ```
+
+    Sur votre branche `feature/ci-<prenom>`, cette étape s'exécuterait-elle ? Comment écrit-on la même condition dans GitHub Actions (tableau, ligne **Condition**) ?
+2. Votre équipe héberge déjà son code sur GitLab. Donnez un argument pour passer à GitLab CI, et un argument pour garder Jenkins. Pistes : faut-il installer et maintenir un serveur ? Où s'affichent les résultats des tests ? Que devient le travail déjà fait sur les pipelines Jenkins ?
 
 </div>
 
