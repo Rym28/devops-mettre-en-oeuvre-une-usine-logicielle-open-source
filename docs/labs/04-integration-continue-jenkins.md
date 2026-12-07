@@ -576,7 +576,7 @@ docker pull $REGISTRE/padel365/padel365/api:ci-<prenom>-<8 premiers caractères 
 git log -1
 ```
 
-`docker login` demande votre identifiant GitLab et votre jeton (portées `read_registry` et `write_registry`).
+`docker login` demande votre identifiant GitLab et votre jeton (portées `read_registry` et `write_registry`) **une seule fois** : Docker les enregistre dans `~/.docker/config.json`. Les fois suivantes, il affiche `Authenticating with existing credentials... Login Succeeded` sans rien demander. Si vous vous êtes déjà connecté au registre dans un atelier précédent, c'est ce que vous verrez dès maintenant.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>

@@ -241,7 +241,7 @@ docker build -t $IMAGE:$TAG api
 docker push $IMAGE:$TAG
 ```
 
-`docker login` demande votre jeton comme mot de passe. La construction (Dockerfile multi-stage de l'Atelier 02) prend trois à quatre minutes : Maven télécharge les dépendances et compile.
+`docker login` ne demande rien si vous vous êtes déjà connecté au registre (identifiants enregistrés dans `~/.docker/config.json`) ; sinon, il demande votre identifiant GitLab, puis votre jeton comme mot de passe. La construction (Dockerfile multi-stage de l'Atelier 02) prend trois à quatre minutes : Maven télécharge les dépendances et compile.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Et le pipeline ?</strong></p>
