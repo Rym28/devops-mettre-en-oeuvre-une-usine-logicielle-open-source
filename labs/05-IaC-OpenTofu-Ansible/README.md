@@ -781,7 +781,7 @@ L'infrastructure se crée et se configure désormais en quelques commandes rejou
 
 À n'utiliser que si vous restez bloqué après les indices. Remplacez `<prenom>` par votre prénom.
 
-Ces fichiers s'ajoutent à ceux **fournis** par la branche de départ, que vous n'avez pas modifiés : `versions.tf`, le début de `variables.tf` et le module `modules/vpc/`. C'est là qu'est déclarée la région : la variable `region`, avec la valeur par défaut `us-east-1`. C'est pourquoi `formation.tfvars` ne la répète pas.
+Les fichiers **fournis** par la branche de départ, que vous n'avez pas modifiés (`versions.tf` et le module `modules/vpc/`), ne sont pas répétés. La région est déclarée dans `variables.tf` : la variable `region`, avec la valeur par défaut `us-east-1`. C'est pourquoi `formation.tfvars` ne la répète pas.
 
 **`infra/main.tf`**
 
@@ -840,9 +840,40 @@ resource "aws_instance" "node" {
 }
 ```
 
-**À ajouter à la fin de `infra/variables.tf`**
+**`infra/variables.tf`** (les cinq premières variables sont fournies ; vous avez ajouté `nb_nodes` et `instance_type`)
 
 ```hcl
+variable "region" {
+  description = "Région AWS"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "env" {
+  description = "Environnement : dev, recette ou prod"
+  type        = string
+  validation {
+    condition     = contains(["dev", "recette", "prod"], var.env)
+    error_message = "env doit valoir dev, recette ou prod."
+  }
+}
+
+variable "cle_ssh_publique" {
+  description = "Clé publique SSH déposée sur les machines (utilisateur ubuntu)"
+  type        = string
+}
+
+variable "cidr_admin" {
+  description = "Plage autorisée en SSH"
+  type        = string
+}
+
+variable "passphrase_etat" {
+  description = "Passphrase de chiffrement de l'état (16 caractères minimum)"
+  type        = string
+  sensitive   = true
+}
+
 variable "nb_nodes" {
   description = "Nombre de machines (1 à 3)"
   type        = number
