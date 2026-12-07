@@ -2191,8 +2191,17 @@
 <li>Les deux premières machines ont-elles été recréées ?</li>
 </ol>
 </div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>Les deux machines existantes sont seulement relues (<code>Refreshing state</code>) ; une seule est ajoutée. Vos IP et identifiants sont différents.</p>
+<p><img alt="Terminal bootstrap : plan avec nb_nodes = 3, seule aws_instance.node[2] (padel365-dev-3) sera créée, Plan: 1 to add, 0 to change, 0 to destroy ; puis apply : 1 added, trois IP en sortie" src="../img/atelier05-trois-machines.png" /></p>
+</details>
 <p>Dans la console AWS (actualisez la liste), <code>padel365-dev-3</code> apparaît à côté des deux autres.</p>
 <p><strong>À faire :</strong> revenez à <code>nb_nodes = 2</code> dans <code>formation.tfvars</code>, puis relancez les deux mêmes commandes. Lisez la dernière ligne du plan : cette fois, OpenTofu <strong>détruit</strong> une machine, <code>padel365-dev-3</code>. Le code dit 2 : il en reste 2.</p>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><img alt="Terminal bootstrap : plan avec nb_nodes = 2, aws_instance.node[2] (padel365-dev-3) sera détruite, Plan: 0 to add, 0 to change, 1 to destroy ; puis apply : 1 destroyed, deux IP en sortie" src="../img/atelier05-retour-deux.png" /></p>
+</details>
 <hr />
 <h2 id="exercice-3-ecrire-le-playbook-ansible">Exercice 3 : Écrire le playbook Ansible<a class="headerlink" href="#exercice-3-ecrire-le-playbook-ansible" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
