@@ -306,81 +306,71 @@ Pourquoi lire l'image au lieu d'écrire son identifiant (`ami-0abc…`) ? Cet id
 
 ### Étape 5 : Déclarer les variables et les machines
 
-**À faire :** dans `variables.tf`, déclarez deux variables.
-
-| Variable | Type | Défaut | Contrainte |
-| :--- | :--- | :--- | :--- |
-| `nb_nodes` | nombre | `1` | entre 1 et 3, sinon un message d'erreur clair (bloc fourni ci-dessous) |
-| `instance_type` | texte | `t3.small` | aucune |
-
-La contrainte de `nb_nodes` est fournie : placez ce bloc `validation` **à l'intérieur** du bloc `variable "nb_nodes"`.
+**À faire :** dans `variables.tf`, ajoutez ces deux variables à la fin du fichier, en complétant les trois `???` (le type et la valeur par défaut).
 
 ```hcl
-  validation {
-    condition     = var.nb_nodes >= 1 && var.nb_nodes <= 3   # && : les deux conditions à la fois
+variable "nb_nodes" {
+  description = "Nombre de machines (1 à 3)"
+  type        = ???              # un nombre
+  default     = 1
+  validation {                   # contrainte fournie : refuser moins de 1 ou plus de 3
+    condition     = var.nb_nodes >= 1 && var.nb_nodes <= 3
     error_message = "nb_nodes doit être compris entre 1 et 3."
   }
+}
+
+variable "instance_type" {
+  description = "Type des machines"
+  type        = ???              # un texte
+  default     = "???"            # la taille t3.small
+}
 ```
 
 <details class="tip" markdown>
-<summary><strong>Indice : la forme d'une variable</strong></summary>
+<summary><strong>Indice : les types</strong></summary>
 
-La variable `env`, déjà dans le fichier, sert de modèle : `type`, `default`, `description`.
+Regardez la variable `env`, déjà dans le fichier : `type = string` pour un texte. Pour un nombre : `number`.
 
 </details>
 
-**À faire :** dans `main.tf`, déclarez les machines : ressource `aws_instance` nommée `node`.
+**À faire :** dans `main.tf`, après les blocs de l'étape 4, ajoutez la ressource des machines. Les lignes difficiles sont écrites ; complétez les quatre `???`, qui lisent une variable ou un bloc déjà écrit.
 
-| Argument | Ce qu'il faut obtenir |
-| :--- | :--- |
-| `count` | le nombre de machines voulu |
-| `ami` | l'image trouvée à l'étape 4 |
-| `instance_type` | la variable |
-| `subnet_id`, `vpc_security_group_ids` | le sous-réseau et le groupe de sécurité du module (le second est une **liste**) |
-| `key_name` | le nom de la paire de clés |
-| `root_block_device` | 20 Gio, chiffré (`volume_size`, `encrypted`) |
-| étiquette `Name` | `padel365-dev-1`, `padel365-dev-2`… |
+```hcl
+resource "aws_instance" "node" {
+  count                  = ???                                  # le nombre de machines : la variable nb_nodes
+  ami                    = ???                                  # l'image de l'étape 4
+  instance_type          = ???                                  # la variable instance_type
+  subnet_id              = module.reseau.subnet_id              # le sous-réseau, sortie du module
+  vpc_security_group_ids = [module.reseau.security_group_id]    # le pare-feu du module (une liste : crochets)
+  key_name               = ???                                  # le nom de la paire de clés de l'étape 4
+
+  root_block_device {                                           # le disque de la machine
+    volume_size = 20                                            # 20 Go
+    encrypted   = true                                          # chiffré
+  }
+
+  tags = {
+    Name = "padel365-${var.env}-${count.index + 1}"             # padel365-dev-1, padel365-dev-2
+  }
+}
+```
 
 <details class="tip" markdown>
 <summary><strong>Indice : écrire une référence</strong></summary>
 
-| Pour lire… | On écrit |
-| :--- | :--- |
-| une variable | `var.nom` |
-| une source de données | `data.type.nom.attribut` |
-| une ressource | `type.nom.attribut` |
-| une sortie de module | `module.nom.sortie` |
+| Pour lire… | On écrit | Exemple |
+| :--- | :--- | :--- |
+| une variable | `var.nom` | `var.env` |
+| une source de données | `data.type.nom.attribut` | `data.aws_ami.ubuntu.id` |
+| une ressource | `type.nom.attribut` | `aws_key_pair.formation.key_name` |
+| une sortie de module | `module.nom.sortie` | `module.reseau.subnet_id` |
 
 </details>
 
 <details class="tip" markdown>
-<summary><strong>Indice : numéroter les machines</strong></summary>
+<summary><strong>Pourquoi <code>count.index + 1</code> ?</strong></summary>
 
-`count.index` vaut 0 pour la première. Une opération s'écrit dans `${ … }`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : le squelette</strong></summary>
-
-```hcl
-resource "aws_instance" "node" {
-  count                  = ???
-  ami                    = ???
-  instance_type          = ???
-  subnet_id              = ???
-  vpc_security_group_ids = [???]
-  key_name               = ???
-
-  root_block_device {
-    ???
-  }
-
-  tags = {
-    Name = "padel365-${var.env}-${???}"
-  }
-}
-```
+`count = 2` crée deux exemplaires, numérotés à partir de **0** : `node[0]` et `node[1]`. On ajoute 1 pour que les noms commencent à 1 : `padel365-dev-1`, `padel365-dev-2`.
 
 </details>
 
