@@ -555,6 +555,16 @@ git push
 
 Dans le journal du build, relevez la ligne `docker push` et le tag publié. **À faire :** récupérez l'image publiée depuis `bootstrap`, comme le fera Kubernetes, et comparez son tag à votre dernier commit.
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>D'où vient <code>$REGISTRE</code> ?</strong></p>
+
+Vous changez de machine : jusqu'ici, c'est **Jenkins** qui travaillait ; maintenant, c'est **vous**, dans votre terminal `bootstrap`.
+
+* Dans votre terminal, `$REGISTRE` contient l'adresse du registre de l'usine. Elle est chargée **automatiquement à chaque ouverture du terminal**, depuis le fichier `usine.env` de l'Atelier 00. Vérifiez : `echo $REGISTRE` affiche `registry.…sslip.io`. S'il n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
+* Dans le `Jenkinsfile`, la même adresse s'appelle `$REGISTRY_HOST` : c'est Jenkins qui la fournit (« Avant de commencer », point 8). Votre terminal ne connaît pas les variables de Jenkins, et Jenkins ne connaît pas celles de votre terminal : chacun a la sienne, avec la même valeur.
+
+</div>
+
 **Terminal `bootstrap`**
 
 ```bash
