@@ -2216,7 +2216,7 @@
 <ol>
 <li>Combien de ressources le plan crée-t-il (dernière ligne, <code>Plan: … to add</code>) ? Combien viennent du module (les lignes qui commencent par <code># module.reseau</code>) ?</li>
 <li>Dans le plan, pourquoi <code>public_ip</code> affiche-t-elle <code>(known after apply)</code> ? Qui choisit cette adresse, et quand ?</li>
-<li>Essayez <code>-var nb_nodes=5</code>. Que se passe-t-il, et <strong>avant</strong> quel appel à AWS ?</li>
+<li>Relancez le plan en ajoutant <code>-var nb_nodes=5</code>. Lisez la fin : quel message apparaît ? Une machine a-t-elle été créée ?</li>
 </ol>
 </div>
 <details class="example">
