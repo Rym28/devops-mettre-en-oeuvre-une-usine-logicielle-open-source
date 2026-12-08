@@ -1717,8 +1717,8 @@
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>application<span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--ignore-not-found
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># 2. Supprime le namespace avec tout ce qu'il contient : pods, base de données, volume, secret</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># 3. Retire le dépôt GitOps de la liste d'Argo CD (« permission denied » ou « not logged in » : il n'est pas déclaré, ou vous n'êtes pas connecté ; passez)</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>argocd<span class="w"> </span>repo<span class="w"> </span>rm<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># 3. Retire le dépôt GitOps déclaré dans Argo CD (« No resources found » : il n'y en avait pas, c'est normal)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>argocd.argoproj.io/secret-type<span class="o">=</span>repository
 </span></code></pre></div>
 <p><strong>À faire :</strong> retirez votre dossier du dépôt GitOps, puis supprimez vos fichiers locaux. Si <code>~/gitops</code> n'existe pas, passez directement à la dernière commande.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -1758,8 +1758,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">la connexion au dépôt</td>
-<td style="text-align: left;">Argo CD</td>
-<td style="text-align: left;">vous la refaites à l'exercice 2</td>
+<td style="text-align: left;">Argo CD (un Secret du namespace <code>argocd</code>)</td>
+<td style="text-align: left;">vous la refaites à l'exercice 2 ; passer par <code>kubectl</code> évite d'avoir à se reconnecter à Argo CD</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>envs/&lt;prenom&gt;</code></td>
