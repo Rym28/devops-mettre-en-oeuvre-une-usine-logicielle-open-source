@@ -39,6 +39,8 @@ Code --SonarQube--> Image --Trivy--> Registre --SBOM + signature--> Déploiement
 | **SBOM** | De quoi l'image est-elle faite ? |
 | **Cosign** | Cette image est-elle bien la nôtre, sans modification ? |
 
+**En résumé :** SonarQube juge **notre code**, Trivy **nos bibliothèques**, le SBOM dit **ce que contient** l'image, Cosign prouve qu'elle **vient de nous**.
+
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 
@@ -308,6 +310,8 @@ Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins*
 | `report-task.txt` | la fiche de l'analyse, écrite par Maven : son numéro et le lien direct vers le tableau de bord SonarQube |
 | `archiveArtifacts` | range ces fichiers **avec le build**, dans Jenkins : on les retrouve dans un an, même si SonarQube a été réinstallé |
 
+**En résumé :** `Qualité` envoie le code à SonarQube, `Quality Gate` attend son verdict et arrête tout s'il est refusé, `Rapport qualité` garde le rapport avec le build.
+
 Enregistrez (`Ctrl+S`), quittez (`Ctrl+Q`), puis vérifiez l'ordre des étapes.
 
 **Terminal `bootstrap`**
@@ -358,6 +362,8 @@ echo $?
 | `--ignore-unfixed` | ignorer les failles **sans correctif** : on ne peut rien y faire pour l'instant |
 | `--exit-code 1` | **échouer** (code retour 1) s'il reste une faille : c'est ce qui arrêtera le pipeline |
 | `$IMAGE` | l'image construite à l'étape 0 |
+
+**En résumé :** on ne garde que les failles **graves** et **corrigeables**, et la commande **échoue** s'il en reste une.
 
 **Le code retour**, c'est la réponse « oui / non » d'une commande, invisible à l'écran : `0` veut dire « tout va bien », un autre nombre veut dire « problème ». `echo $?` l'affiche ; tapez-le **juste après** la commande. Jenkins, lui, le lit tout seul : `1` = étape en échec, le pipeline s'arrête. Sans `--exit-code 1`, Trivy afficherait les failles… et renverrait `0` : le pipeline continuerait comme si de rien n'était.
 
@@ -436,6 +442,8 @@ Le problème n'est donc pas dans le système, mais dans une **bibliothèque Java
 | `trivy image … --exit-code 1` | votre commande de l'étape 1 : une faille élevée ou critique, avec correctif, fait **échouer** la commande |
 | `sh ''' … '''` | une commande en échec arrête l'étape, donc le pipeline : `Publier` n'est jamais atteinte |
 
+**En résumé :** la même commande Trivy, pour les deux images ; une faille trouvée arrête le pipeline **avant** la publication.
+
 **À faire :** vérifiez l'ordre des étapes (`grep -n "stage(" Jenkinsfile`), puis comparez votre `Jenkinsfile` à celui de l'équipe.
 
 **Terminal `bootstrap`**
@@ -509,6 +517,8 @@ Une **croix rouge** à côté de **#1**. Dans le journal :
 | `ERROR: script returned exit code 1` | Trivy a répondu « échec » (`--exit-code 1`) : l'étape `Scan` est **rouge** |
 | `Stage "Publier" skipped due to earlier failure(s)` | l'image vulnérable n'est **pas publiée** : c'est exactement le but |
 | `Finished: FAILURE` | le build est refusé |
+
+**En résumé :** le code est bon, mais une bibliothèque est vulnérable : le pipeline s'arrête au scan, et l'image n'est **pas publiée**.
 
 </details>
 
@@ -590,6 +600,8 @@ git push
 | `Stage "Publier" skipped due to when conditional` | normal : sur une branche `feature/…`, l'équipe ne publie pas ; seule `main` publie |
 | `Finished: SUCCESS` | toutes vos étapes sont passées |
 
+**En résumé :** plus aucune faille : toutes les étapes passent. `Publier` est sautée par règle : seule la branche `main` publie.
+
 </details>
 
 **À faire :** retrouvez le **rapport SonarQube** que votre étape `Rapport qualité` a rangé avec le build.
@@ -609,6 +621,8 @@ git push
 | `sonar-mesures.json` | les chiffres : `coverage` (couverture, en %), `bugs`, `vulnerabilities`, `code_smells` (mauvaises pratiques), `security_hotspots` (points sensibles), `ncloc` (lignes de code) |
 | `sonar-problemes.json` | la liste des problèmes ouverts : `"total": 0` s'il n'y en a aucun |
 | `sonar-analyse.txt` | la fiche de l'analyse : son numéro et l'adresse de son tableau de bord. Cette adresse (`http://sonarqube:9000/…`) est celle que Jenkins utilise en interne : dans votre navigateur, ouvrez plutôt `echo $SONAR_URL` |
+
+**En résumé :** le verdict, les chiffres et la liste des problèmes de SonarQube sont **gardés avec le build**, dans Jenkins.
 
 Le build de la capture est un build d'essai ; sur votre branche, ces fichiers sont dans le build **#2**, et aussi dans le **#1** : le rapport est rangé avant l'étape `Scan`, donc même quand le build échoue ensuite.
 
@@ -658,6 +672,8 @@ grep -A1 '"name": "commons-text"' sbom.cdx.json
 | `ls -lh` | affiche le fichier et sa taille (`-h` : en Ko, Mo, lisible par un humain) |
 | `grep -c '"type": "library"'` | **compte** (`-c`) les lignes qui décrivent un composant : c'est le nombre d'ingrédients |
 | `grep -A1 '"name": "commons-text"'` | trouve la ligne du composant `commons-text` et affiche aussi **la ligne d'après** (`-A1`), celle de sa version |
+
+**En résumé :** on fabrique la **liste des ingrédients** de l'image, puis on y cherche une bibliothèque et sa version.
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
@@ -755,6 +771,8 @@ echo $?
 | `--insecure-ignore-tlog=true` | ne pas chercher la signature dans le journal public de Sigstore : nous ne l'y avons pas mise (`sans-journal.json`). Le mot *insecure* fait peur, mais c'est normal ici |
 | `$REF` | l'image désignée par son **empreinte** (`…@sha256:…`), celle que vous avez signée |
 
+**En résumé :** avec la clé **publique**, on vérifie que l'image, désignée par son **empreinte**, porte bien notre signature.
+
 Résultat attendu : `The following checks were performed on each of these signatures`, suivi des détails de la signature, puis `0`.
 
 <div class="admonition question" markdown>
@@ -851,6 +869,8 @@ C'est le `Jenkinsfile` de la branche de départ, avec les **quatre étapes que v
 | `Scan` | Trivy sur les deux images ; faille grave = arrêt | **vous** |
 | `Publier` | pousse les images dans le registre (branche `main` seulement) | fournie |
 | `Déployer (GitOps)` | écrit le nouveau tag dans le dépôt GitOps, Argo CD déploie (branche `main` seulement) | fournie |
+
+**En résumé :** vous avez ajouté les **quatre contrôles** (`Qualité`, `Quality Gate`, `Rapport qualité`, `Scan`) ; le reste du pipeline était fourni.
 
 ```groovy
 // Pipeline complet de Padel365 (chapitres 5, 7 et 8)

@@ -42,6 +42,8 @@ API Padel365 (/actuator/prometheus)  <-- collecte toutes les 15 s --  Prometheus
 | **Prometheus** | **Collecte** les métriques toutes les 15 s, les **stocke** | Logstash (collecte) + Elasticsearch (stockage) |
 | **Grafana** | **Visualise** les métriques dans des tableaux de bord | Kibana |
 
+**En résumé :** l'API **mesure**, Prometheus **collecte** et garde les mesures, Grafana les **affiche** : la même chaîne que la pile ELK, mais pour les chiffres au lieu des logs.
+
 Les **logs** racontent chaque événement ; les **métriques** comptent et mesurent dans le temps (combien, à quel rythme, en combien de temps). Les deux se complètent : on repère un problème sur un graphique de métriques, on l'explique dans les logs.
 
 <div class="admonition tip" markdown>
@@ -99,6 +101,8 @@ helm upgrade --install kube-prometheus-stack prometheus-community/kube-prometheu
 | `allowUiUpdates=true` | Les tableaux de bord importés depuis Kubernetes restent modifiables dans Grafana (exercice 3) |
 | `grafana.service…`, `prometheus.service…` | Grafana sur le port `30300` et Prometheus sur le port `30090` de chaque nœud |
 | `retention=1d` | Les métriques sont gardées un jour : économise le disque des nœuds |
+
+**En résumé :** une version figée pour tous, un mot de passe pour Grafana, des tableaux modifiables, deux portes d'entrée (Grafana sur `30300`, Prometheus sur `30090`) et des mesures gardées un jour.
 
 Le nom de la release, `kube-prometheus-stack`, compte : Prometheus ne collecte que les `ServiceMonitor` qui portent l'étiquette `release: kube-prometheus-stack`.
 
@@ -346,6 +350,8 @@ kubectl -n padel365-dev rollout status deploy/padel365-web --timeout=300s
 | `web.image.repo` | L'image du frontend publiée dans le registre de l'usine (tag `1.4.0` du chart) |
 | `web.service…` | Le frontend, joignable sur le port `30365` de chaque nœud, relaie `/api` vers l'API : c'est par lui que passeront vos requêtes |
 
+**En résumé :** on déploie Padel365 avec **votre** image d'API, l'image du site fournie par l'usine, et un site joignable sur le port `30365`.
+
 Résultat attendu : `deployment "padel365-api" successfully rolled out`, puis la même ligne pour `padel365-web`.
 
 <details class="tip" markdown>
@@ -367,6 +373,8 @@ Dans la suite, vous allez joindre le cluster de **deux endroits différents**, a
 | :--- | :--- | :--- |
 | le **terminal `bootstrap`** (commandes `curl`, `k6`) | l'adresse **interne** de `k8s-control`, rangée dans `NOEUD` | `bootstrap` est dans le même réseau AWS que le cluster : il passe par l'intérieur |
 | votre **navigateur** (pages Prometheus et Grafana) | l'adresse **publique** de `k8s-control` | votre poste est sur Internet, hors d'AWS : il doit passer par l'adresse publique |
+
+**En résumé :** le terminal utilise l'adresse **interne** (`$NOEUD`), le navigateur l'adresse **publique** : c'est le même nœud, `k8s-control`.
 
 Le **port** dit ensuite **quel service** vous joignez sur ce nœud : `30365` le site Padel365, `30090` Prometheus, `30300` Grafana.
 
@@ -525,6 +533,8 @@ Lisez la ligne obtenue :
 | `UP` (en vert) | Prometheus lit bien `/actuator/prometheus` |
 | `Last scrape` | il y a combien de secondes a eu lieu la dernière lecture (moins de 15 s) |
 
+**En résumé :** une ligne `serviceMonitor/padel365-dev/padel365-api` en `UP`, `1 / 1` : Prometheus lit bien les métriques de votre API.
+
 La cible apparaît dans la minute qui suit la création du `ServiceMonitor` : si elle n'est pas là, attendez un peu et rechargez la page.
 
 <details class="example" markdown>
@@ -555,6 +565,8 @@ Pourquoi ? Une API que personne n'utilise n'a rien à mesurer : ses compteurs re
 | les joueurs qui **enregistrent** leur match | **vous** | 3 matchs enregistrés, à la main | 1er terminal |
 | l'**observateur** | **Prometheus** | relève les compteurs de l'API toutes les 15 secondes | il tourne seul dans le cluster |
 | le **contrôle** | **vous** | lisez le compteur des matchs dans Prometheus | navigateur |
+
+**En résumé :** k6 joue la foule, vous enregistrez les matchs, Prometheus compte, et vous vérifiez le compte.
 
 Le déroulé, dans le temps :
 
@@ -605,6 +617,8 @@ curl -X POST $NOEUD:30365/api/matchs -H 'Content-Type: application/json' -d '{"j
 | `$NOEUD:30365/api/matchs` | l'adresse interne de `k8s-control`, port du site, page des matchs |
 | `-H 'Content-Type: application/json'` | prévient l'API que les données sont au format JSON |
 | `-d '{…}'` | le match lui-même : date, lieu, les quatre joueurs, le score |
+
+**En résumé :** cette commande enregistre un match dans l'API, comme le ferait l'application d'un joueur.
 
 Résultat attendu : trois réponses qui commencent par `{"id":`, avec un numéro différent à chaque fois.
 
@@ -658,6 +672,8 @@ Une valeur plus petite que 3 ? Attendez 15 secondes (la prochaine relève), puis
 | **R** | *Rate* (débit) | Combien de **requêtes** l'API reçoit-elle par seconde ? | le samedi soir, le débit monte | « Rate : requêtes par seconde » |
 | **E** | *Errors* (erreurs) | Quelle **part** de ces requêtes échoue ? | une erreur = un joueur qui voit une page d'erreur | « Errors : taux de réponses 5xx » |
 | **D** | *Duration* (durée) | En combien de **temps** l'API répond-elle ? | au-delà de quelques secondes, le joueur abandonne | « Duration : latence p95 » |
+
+**En résumé :** **R** = combien de requêtes, **E** = combien échouent, **D** = en combien de temps.
 
 * **5xx** : les codes de réponse qui veulent dire « l'API a eu un problème » (500, 503…).
 * **p95** : le temps dans lequel répondent **95 %** des requêtes. On ne prend pas la moyenne : elle cache les quelques joueurs qui attendent très longtemps.
@@ -805,6 +821,8 @@ spec:
 | `selector.matchLabels` | désigne le Service de l'API par son étiquette `app: padel365-api` |
 | `port: http` | le **nom** du port dans le Service (`kubectl -n padel365-dev get svc padel365-api -o yaml`, rubrique `ports`) |
 | `path` et `interval` | quelle page lire, et à quel rythme |
+
+**En résumé :** le `ServiceMonitor` dit à Prometheus **quel Service** lire, sur **quel port**, **quelle page** et **à quel rythme** ; sans l'étiquette `release`, il est ignoré.
 
 **Terminal `bootstrap`**
 
