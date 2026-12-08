@@ -735,6 +735,8 @@ L'âge du Deployment `padel365-web` (15 s) montre qu'il vient d'être recréé p
 
 </details>
 
+Pour recommencer l'atelier depuis le début, suivez l'encadré « 🔄 Repartez de zéro » de l'étape 0.
+
 ---
 
 ## Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
@@ -811,8 +813,6 @@ Le retour arrière est un **nouveau** déploiement (ID 2) : l'historique garde l
 
 </details>
 
-
-Pour recommencer l'atelier depuis le début, suivez l'encadré « 🔄 Repartez de zéro » de l'étape 0.
 
 ---
 
