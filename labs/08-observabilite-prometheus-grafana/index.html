@@ -1679,6 +1679,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> l'API <strong>mesure</strong>, Prometheus <strong>collecte</strong> et garde les mesures, Grafana les <strong>affiche</strong> : la même chaîne que la pile ELK, mais pour les chiffres au lieu des logs.</p>
 <p>Les <strong>logs</strong> racontent chaque événement ; les <strong>métriques</strong> comptent et mesurent dans le temps (combien, à quel rythme, en combien de temps). Les deux se complètent : on repère un problème sur un graphique de métriques, on l'explique dans les logs.</p>
 <div class="admonition tip">
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
@@ -1745,6 +1746,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> une version figée pour tous, un mot de passe pour Grafana, des tableaux modifiables, deux portes d'entrée (Grafana sur <code>30300</code>, Prometheus sur <code>30090</code>) et des mesures gardées un jour.</p>
 <p>Le nom de la release, <code>kube-prometheus-stack</code>, compte : Prometheus ne collecte que les <code>ServiceMonitor</code> qui portent l'étiquette <code>release: kube-prometheus-stack</code>.</p>
 <details class="tip">
 <summary><strong>Indice : <code>provided port is already allocated</code></strong></summary>
@@ -1941,6 +1943,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> on déploie Padel365 avec <strong>votre</strong> image d'API, l'image du site fournie par l'usine, et un site joignable sur le port <code>30365</code>.</p>
 <p>Résultat attendu : <code>deployment "padel365-api" successfully rolled out</code>, puis la même ligne pour <code>padel365-web</code>.</p>
 <details class="tip">
 <summary><strong>Indice : le pod reste en <code>ImagePullBackOff</code></strong></summary>
@@ -1974,6 +1977,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> le terminal utilise l'adresse <strong>interne</strong> (<code>$NOEUD</code>), le navigateur l'adresse <strong>publique</strong> : c'est le même nœud, <code>k8s-control</code>.</p>
 <p>Le <strong>port</strong> dit ensuite <strong>quel service</strong> vous joignez sur ce nœud : <code>30365</code> le site Padel365, <code>30090</code> Prometheus, <code>30300</code> Grafana.</p>
 <p><strong>À faire :</strong> relevez l'adresse <strong>interne</strong> de <code>k8s-control</code>, et rangez-la dans <code>NOEUD</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -2124,6 +2128,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> une ligne <code>serviceMonitor/padel365-dev/padel365-api</code> en <code>UP</code>, <code>1 / 1</code> : Prometheus lit bien les métriques de votre API.</p>
 <p>La cible apparaît dans la minute qui suit la création du <code>ServiceMonitor</code> : si elle n'est pas là, attendez un peu et rechargez la page.</p>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -2176,6 +2181,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> k6 joue la foule, vous enregistrez les matchs, Prometheus compte, et vous vérifiez le compte.</p>
 <p>Le déroulé, dans le temps :</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>minute 0      lancez k6 (2e terminal)          -&gt;  la foule arrive : 20 joueurs qui consultent
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>minute 1 à 2  enregistrez 3 matchs (1er terminal) -&gt;  le compteur des matchs passe de 0 à 3
@@ -2228,6 +2234,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> cette commande enregistre un match dans l'API, comme le ferait l'application d'un joueur.</p>
 <p>Résultat attendu : trois réponses qui commencent par <code>{"id":</code>, avec un numéro différent à chaque fois.</p>
 <h4 id="53-lire-le-compteur-dans-prometheus-dans-le-navigateur">5.3 Lire le compteur dans Prometheus, dans le navigateur<a class="headerlink" href="#53-lire-le-compteur-dans-prometheus-dans-le-navigateur" title="Permanent link">&para;</a></h4>
 <p><strong>À faire :</strong> dans votre <strong>navigateur</strong>, ouvrez la page des requêtes de Prometheus, avec l'adresse <strong>publique</strong> de <code>k8s-control</code> :</p>
@@ -2292,6 +2299,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> <strong>R</strong> = combien de requêtes, <strong>E</strong> = combien échouent, <strong>D</strong> = en combien de temps.</p>
 <ul>
 <li><strong>5xx</strong> : les codes de réponse qui veulent dire « l'API a eu un problème » (500, 503…).</li>
 <li><strong>p95</strong> : le temps dans lequel répondent <strong>95 %</strong> des requêtes. On ne prend pas la moyenne : elle cache les quelques joueurs qui attendent très longtemps.</li>
@@ -2432,6 +2440,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>En résumé :</strong> le <code>ServiceMonitor</code> dit à Prometheus <strong>quel Service</strong> lire, sur <strong>quel port</strong>, <strong>quelle page</strong> et <strong>à quel rythme</strong> ; sans l'étiquette <code>release</code>, il est ignoré.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># Crée l'objet dans le namespace de l'application</span>
 </span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-f<span class="w"> </span>~/servicemonitor.yaml
