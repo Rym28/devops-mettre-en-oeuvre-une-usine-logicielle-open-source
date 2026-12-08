@@ -1897,14 +1897,16 @@
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Entre dans le dépôt</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nb">cd</span><span class="w"> </span>gitops
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Vérifie la branche : doit afficher main</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>git<span class="w"> </span>config<span class="w"> </span>user.name
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># Crée votre dossier</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="c1"># Ouvre votre fichier de valeurs</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>micro<span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Se place sur la branche main (après un clone, c'est déjà le cas : Git répond « Already on 'main' »)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># Vérifie la branche : doit afficher main</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>git<span class="w"> </span>config<span class="w"> </span>user.name
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="c1"># Crée votre dossier</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/&lt;prenom&gt;
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="c1"># Ouvre votre fichier de valeurs</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>micro<span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
 </span></code></pre></div>
 <p><strong>À faire :</strong> affichez l'adresse du registre de l'usine : vous allez la recopier dans le fichier.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
@@ -1982,12 +1984,12 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>sur <code>bootstrap</code></strong> (votre copie)</td>
-<td style="text-align: left;"><code>main</code> : celle que <code>git clone</code> a sortie, vérifiée ci-dessus avec <code>git branch --show-current</code></td>
+<td style="text-align: left;"><code>main</code> : <code>git switch main</code> vous y place, <code>git branch --show-current</code> le vérifie</td>
 <td style="text-align: left;">pas besoin d'en créer une autre</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>sur GitLab</strong> (où vous poussez)</td>
-<td style="text-align: left;"><code>main</code> du dépôt <code>padel365/gitops</code></td>
+<td style="text-align: left;"><code>main</code> du dépôt <code>padel365/gitops</code> : <code>git push origin main</code> l'écrit en toutes lettres (<code>origin</code> = le dépôt sur GitLab)</td>
 <td style="text-align: left;">c'est la branche qu'Argo CD lit (<code>targetRevision: main</code>, exercice 2, étape 3)</td>
 </tr>
 </tbody>
@@ -2001,10 +2003,12 @@
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/&lt;prenom&gt;
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Crée le commit, sur votre branche locale main</span>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(&lt;prenom&gt;): padel365 1.4.0"</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Intègre les commits de vos collègues (branche main de GitLab) avant de pousser</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1"># Publie sur la branche main du dépôt gitops, sur GitLab</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>git<span class="w"> </span>push
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Vérifie que vous êtes bien sur main avant de publier</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1"># Intègre les commits de vos collègues, depuis la branche main de GitLab (origin)</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="c1"># Publie votre branche main vers la branche main du dépôt gitops, sur GitLab</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
