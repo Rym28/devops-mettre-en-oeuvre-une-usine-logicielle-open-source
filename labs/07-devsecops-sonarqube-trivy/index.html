@@ -1730,45 +1730,12 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title"><strong>« Attendre le verdict » : qu'est-ce que cela veut dire ?</strong></p>
-<p>Quand SonarQube reçoit le code, il ne répond pas tout de suite : il l'<strong>analyse</strong> pendant quelques secondes, puis le <strong>juge</strong>.</p>
 <ul>
-<li><strong>Le juge, c'est le Quality Gate</strong> (« porte de qualité ») : une liste de conditions, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ». Qui fait quoi, voir le tableau ci-dessous.</li>
-<li><strong>Le verdict</strong> est l'une de deux réponses : <strong>Passed</strong> (toutes les règles sont respectées : le code peut continuer) ou <strong>Failed</strong> (au moins une règle est violée : le code est refusé).</li>
-<li><strong>Attendre le verdict</strong> (<code>-Dsonar.qualitygate.wait=true</code>) : la commande ne rend la main <strong>qu'une fois le verdict connu</strong>. S'il est <strong>Failed</strong>, la commande <strong>échoue</strong>.</li>
+<li>SonarQube analyse le code, puis le <strong>juge</strong> avec son <strong>Quality Gate</strong> : une liste de conditions (aucun nouveau bug, aucune faille, code nouveau assez testé…), choisies par l'équipe.</li>
+<li>Le <strong>verdict</strong> : <strong>Passed</strong> (le code peut continuer) ou <strong>Failed</strong> (le code est refusé).</li>
+<li><code>-Dsonar.qualitygate.wait=true</code> : la commande <strong>attend</strong> ce verdict, et <strong>échoue</strong> s'il est Failed. Dans le pipeline, cet échec arrête tout : un code refusé n'est jamais publié.</li>
+<li>SonarQube <strong>n'exécute pas</strong> les tests : ce sont les développeurs qui les écrivent, et Maven qui les lance. SonarQube lit le code, reprend la couverture mesurée par Maven, et juge.</li>
 </ul>
-<p>Pourquoi c'est important : dans le pipeline, une commande qui échoue <strong>arrête tout</strong>. Un code refusé par SonarQube n'est donc jamais construit en image, ni publié, ni déployé. Sans cette attente, la commande réussirait dès l'envoi, même avec un code refusé : le contrôle ne servirait à rien.</p>
-<p><strong>Qui fait quoi ?</strong> SonarQube <strong>n'exécute aucun test</strong> : il lit, il mesure, il juge.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Qui</th>
-<th style="text-align: left;">Fait quoi</th>
-<th style="text-align: left;">Dans Padel365</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Les développeurs</strong></td>
-<td style="text-align: left;"><strong>écrivent</strong> le code et les <strong>tests</strong> (des petits programmes qui vérifient que le code donne le bon résultat)</td>
-<td style="text-align: left;">13 tests, dans <code>api/src/test</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Maven</strong> (dans la boîte)</td>
-<td style="text-align: left;"><strong>exécute</strong> les tests (<code>verify</code>) ; un outil, JaCoCo, mesure au passage la <strong>couverture</strong> : la part du code réellement exercée par les tests</td>
-<td style="text-align: left;">« 13 tests, tous passés ; couverture 54 % »</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>SonarQube</strong></td>
-<td style="text-align: left;"><strong>lit</strong> le code pour y chercher des défauts (bugs, failles, code confus), à l'aide de <strong>milliers de règles</strong> fournies avec l'outil ; <strong>reprend</strong> la couverture mesurée par Maven</td>
-<td style="text-align: left;">« 0 bug, 0 faille »</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>L'équipe</strong> (responsable qualité, tech lead)</td>
-<td style="text-align: left;"><strong>choisit les conditions</strong> du Quality Gate dans SonarQube : quels seuils sont acceptables</td>
-<td style="text-align: left;">Padel365 utilise le Quality Gate par défaut, <em>Sonar way</em></td>
-</tr>
-</tbody>
-</table>
 <p>Vous verrez le verdict de votre projet à l'étape 2.</p>
 </div>
 <p><strong>Résultat attendu :</strong> la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes <code>WARNING</code>, sans importance, puis vous rend la main <strong>sans ligne <code>ERROR</code></strong> : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.</p>
@@ -1806,8 +1773,8 @@
 <p>Les chiffres varient selon la version du code et des règles : seul compte le verdict du Quality Gate.</p>
 </details>
 <h3 id="etape-3-ajouter-lanalyse-au-pipeline">Étape 3 : Ajouter l'analyse au pipeline<a class="headerlink" href="#etape-3-ajouter-lanalyse-au-pipeline" title="Permanent link">&para;</a></h3>
-<p>Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du <code>Jenkinsfile</code> : vous les remettez.</p>
-<p><strong>À faire :</strong> ouvrez le <code>Jenkinsfile</code> (<code>micro Jenkinsfile</code>). Repérez l'étape <code>stage('Tests')</code>, puis collez ces deux étapes <strong>juste après elle</strong>, avant <code>stage('Images')</code>.</p>
+<p>Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du <code>Jenkinsfile</code> : vous les remettez, et vous en ajoutez une troisième, qui <strong>garde le rapport de SonarQube</strong> avec chaque build.</p>
+<p><strong>À faire :</strong> ouvrez le <code>Jenkinsfile</code> (<code>micro Jenkinsfile</code>). Repérez l'étape <code>stage('Tests')</code>, puis collez ces trois étapes <strong>juste après elle</strong>, avant <code>stage('Images')</code>.</p>
 <div class="language-groovy highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Qualité'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                     </span><span class="c1">// dans le dossier de l'API</span>
@@ -1825,6 +1792,21 @@
 </span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">        </span><span class="o">}</span>
 </span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">      </span><span class="o">}</span>
 </span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Rapport qualité'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="w">        </span><span class="n">withSonarQubeEnv</span><span class="o">(</span><span class="s1">'sonar'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">      </span><span class="c1">// mêmes adresse et jeton que l'étape Qualité</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="s1">            mkdir -p rapports</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="s1">            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/qualitygates/project_status?projectKey=padel365-api" -o rapports/sonar-verdict.json</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="s1">            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/measures/component?component=padel365-api&amp;metricKeys=coverage,bugs,vulnerabilities,code_smells,security_hotspots,ncloc" -o rapports/sonar-mesures.json</span>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="s1">            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/issues/search?componentKeys=padel365-api&amp;resolved=false&amp;ps=500" -o rapports/sonar-problemes.json</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="s1">            cp api/target/sonar/report-task.txt rapports/sonar-analyse.txt</span>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="s1">          '''</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="w">        </span><span class="n">archiveArtifacts</span><span class="w"> </span><span class="nl">artifacts:</span><span class="w"> </span><span class="s1">'rapports/*'</span><span class="o">,</span><span class="w"> </span><span class="nl">fingerprint:</span><span class="w"> </span><span class="kc">true</span><span class="w">   </span><span class="c1">// range les fichiers avec le build</span>
+</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1845,6 +1827,30 @@
 <tr>
 <td style="text-align: left;"><code>waitForQualityGate abortPipeline: true</code></td>
 <td style="text-align: left;">attend le verdict de SonarQube ; s'il est refusé, <strong>le pipeline s'arrête</strong> : l'image n'est ni construite ni publiée</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stage('Rapport qualité')</code></td>
+<td style="text-align: left;"><strong>garde une trace</strong> de l'analyse avec le build : sans elle, le résultat n'existe que dans SonarQube, et il est remplacé à chaque nouvelle analyse</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl … api/qualitygates/project_status</code></td>
+<td style="text-align: left;">demande à SonarQube son <strong>verdict</strong> (Passed ou Failed, condition par condition) et l'écrit dans <code>sonar-verdict.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl … api/measures/component</code></td>
+<td style="text-align: left;">les <strong>chiffres</strong> : couverture, bugs, vulnérabilités, mauvaises pratiques, points sensibles, lignes de code → <code>sonar-mesures.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl … api/issues/search</code></td>
+<td style="text-align: left;">la <strong>liste des problèmes</strong> encore ouverts, fichier par fichier → <code>sonar-problemes.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>report-task.txt</code></td>
+<td style="text-align: left;">la fiche de l'analyse, écrite par Maven : son numéro et le lien direct vers le tableau de bord SonarQube</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>archiveArtifacts</code></td>
+<td style="text-align: left;">range ces fichiers <strong>avec le build</strong>, dans Jenkins : on les retrouve dans un an, même si SonarQube a été réinstallé</td>
 </tr>
 </tbody>
 </table>
@@ -2053,12 +2059,13 @@
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>36:    stage('Tests') {
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>45:    stage('Qualité') {
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>55:    stage('Quality Gate') {
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>63:    stage('Images') {
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>70:    stage('Scan') {
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>80:    stage('Publier') {
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>92:    stage('Déployer (GitOps)') {
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>63:    stage('Rapport qualité') {
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>78:    stage('Images') {
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>85:    stage('Scan') {
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>95:    stage('Publier') {
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>107:    stage('Déployer (GitOps)') {
 </span></code></pre></div>
-<p>Vos numéros de ligne peuvent différer ; seul compte l'ordre : <code>Tests</code>, <code>Qualité</code>, <code>Quality Gate</code>, <code>Images</code>, <code>Scan</code>, <code>Publier</code>.</p>
+<p>Vos numéros de ligne peuvent différer ; seul compte l'ordre : <code>Tests</code>, <code>Qualité</code>, <code>Quality Gate</code>, <code>Rapport qualité</code>, <code>Images</code>, <code>Scan</code>, <code>Publier</code>.</p>
 </details>
 <h3 id="etape-3-pousser-le-pipeline-doit-echouer">Étape 3 : Pousser : le pipeline doit échouer<a class="headerlink" href="#etape-3-pousser-le-pipeline-doit-echouer" title="Permanent link">&para;</a></h3>
 <p>Vos étapes <code>Qualité</code>, <code>Quality Gate</code> et <code>Scan</code> sont écrites, mais elles n'ont encore jamais tourné : un <code>Jenkinsfile</code> ne s'exécute que lorsqu'il est <strong>poussé</strong>. Comme à l'Atelier 04, le job Jenkins <code>padel365</code> construit automatiquement toute branche dont le nom commence par <code>feature/ci-</code>.</p>
@@ -2180,6 +2187,45 @@
 </tbody>
 </table>
 </details>
+<p><strong>À faire :</strong> retrouvez le <strong>rapport SonarQube</strong> que votre étape <code>Rapport qualité</code> a rangé avec le build.</p>
+<ol>
+<li>Sur la page de votre branche, cliquez sur le build <strong>#2</strong>.</li>
+<li>
+<p>Dans le cadre <strong>Artefacts du build</strong>, vous trouvez les quatre fichiers du rapport.</p>
+<p><img alt="Jenkins, page du build #1 de feature/ci-secu-rapport : le cadre Artefacts du build, avec sonar-analyse.txt, sonar-mesures.json, sonar-problemes.json et sonar-verdict.json, encadré en rouge" src="../img/atelier07-jenkins-artefacts.png" /></p>
+</li>
+<li>
+<p>Cliquez sur <strong><code>sonar-mesures.json</code></strong>, puis cochez <strong>Pretty-print</strong> (en haut à gauche) pour le lire plus facilement.</p>
+<p><img alt="Contenu de sonar-mesures.json, mis en forme : coverage 54.1, bugs 0, vulnerabilities 0 encadrés en rouge, ainsi que code_smells, ncloc 644 et security_hotspots" src="../img/atelier07-jenkins-rapport-mesures.png" /></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichier</th>
+<th style="text-align: left;">Ce qu'il contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sonar-verdict.json</code></td>
+<td style="text-align: left;">le verdict du Quality Gate : <code>"status": "OK"</code> (passé) ou <code>"ERROR"</code> (refusé), puis chaque condition avec sa valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sonar-mesures.json</code></td>
+<td style="text-align: left;">les chiffres : <code>coverage</code> (couverture, en %), <code>bugs</code>, <code>vulnerabilities</code>, <code>code_smells</code> (mauvaises pratiques), <code>security_hotspots</code> (points sensibles), <code>ncloc</code> (lignes de code)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sonar-problemes.json</code></td>
+<td style="text-align: left;">la liste des problèmes ouverts : <code>"total": 0</code> s'il n'y en a aucun</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sonar-analyse.txt</code></td>
+<td style="text-align: left;">la fiche de l'analyse : son numéro et l'adresse de son tableau de bord. Cette adresse (<code>http://sonarqube:9000/…</code>) est celle que Jenkins utilise en interne : dans votre navigateur, ouvrez plutôt <code>echo $SONAR_URL</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le build de la capture est un build d'essai ; sur votre branche, ces fichiers sont dans le build <strong>#2</strong>, et aussi dans le <strong>#1</strong> : le rapport est rangé avant l'étape <code>Scan</code>, donc même quand le build échoue ensuite.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2198,7 +2244,6 @@
 </div>
 <h3 id="etape-1-generer-le-sbom">Étape 1 : Générer le SBOM<a class="headerlink" href="#etape-1-generer-le-sbom" title="Permanent link">&para;</a></h3>
 <p><strong>Le SBOM, c'est quoi ?</strong> <em>Software Bill of Materials</em> : la <strong>liste des ingrédients</strong> de votre image. Chaque bibliothèque et chaque paquet qu'elle contient, avec sa version exacte. Comme l'étiquette d'un produit alimentaire.</p>
-<p><strong>À quoi ça sert ?</strong> Le jour où une nouvelle faille est annoncée, on ne se demande plus « sommes-nous touchés ? » pendant deux jours : on cherche le nom de la bibliothèque dans le SBOM, et on a la réponse en une minute.</p>
 <p><strong>À faire :</strong> générez le SBOM de votre image, puis interrogez-le.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Génère l'inventaire de l'image au format CycloneDX, dans le fichier sbom.cdx.json</span>
@@ -2379,7 +2424,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le premier scan Trivy renvoie <code>1</code> et cite <code>CVE-2022-42889</code> ; après correction, elle a disparu.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le SBOM contient <code>commons-text</code> en version corrigée <code>1.10.0</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>cosign verify</code> réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : <code>no signatures found</code>).</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre <code>Jenkinsfile</code> contient les étapes <code>Qualité</code>, <code>Quality Gate</code> (après <code>Tests</code>) et <code>Scan</code> (entre <code>Images</code> et <code>Publier</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre <code>Jenkinsfile</code> contient les étapes <code>Qualité</code>, <code>Quality Gate</code>, <code>Rapport qualité</code> (après <code>Tests</code>) et <code>Scan</code> (entre <code>Images</code> et <code>Publier</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Les quatre fichiers <code>sonar-…</code> du rapport sont dans les <strong>artefacts</strong> de votre build Jenkins.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans Jenkins, votre branche <code>feature/ci-secu-&lt;prenom&gt;</code> montre un build <strong>#1 rouge</strong> (arrêté à <code>Scan</code>, faille <code>commons-text</code> 1.9), puis un build <strong>#2 vert</strong> après la correction.</li>
 </ul>
 
