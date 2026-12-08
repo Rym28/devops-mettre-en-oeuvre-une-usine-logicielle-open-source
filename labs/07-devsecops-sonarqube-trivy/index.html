@@ -1657,101 +1657,60 @@
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span>SONAR_TOKEN
 </span></code></pre></div>
 <h4 id="13-lancer-lanalyse">1.3 Lancer l'analyse<a class="headerlink" href="#13-lancer-lanalyse" title="Permanent link">&para;</a></h4>
-<p><strong>Pourquoi un conteneur ?</strong> L'analyse a besoin de Java et de Maven (l'outil qui compile l'API, vu à l'Atelier 04). Ils ne sont pas installés sur <code>bootstrap</code> : on <strong>emprunte</strong> un conteneur Maven officiel, qui travaille sur votre dossier <code>api/</code>, puis disparaît. Rien à installer.</p>
+<p><strong>L'idée, sans jargon.</strong> Pour être analysé, le code de l'API doit d'abord être <strong>compilé</strong> (transformé en programme) et <strong>testé</strong>. Cela demande deux outils de développeur, <strong>Java</strong> et <strong>Maven</strong>, qui ne sont pas installés sur <code>bootstrap</code>. Plutôt que de les installer, on <strong>emprunte une boîte toute prête</strong> (un conteneur Docker) qui les contient :</p>
+<ol>
+<li>Docker démarre la boîte, avec Java et Maven dedans.</li>
+<li>On lui <strong>prête votre dossier <code>api/</code></strong>, et on lui donne l'adresse de SonarQube et votre jeton.</li>
+<li>Dans la boîte, Maven <strong>compile</strong> l'API, lance ses <strong>tests</strong>, puis <strong>envoie</strong> le tout à SonarQube.</li>
+<li>SonarQube rend son <strong>verdict</strong> (le Quality Gate). La boîte <strong>disparaît</strong> : rien ne reste installé.</li>
+</ol>
+<p>C'est exactement ce que fera Jenkins à chaque push, à l'étape 3.</p>
+<p><strong>À faire :</strong> copiez la commande ci-dessous dans le terminal, après avoir remplacé <code>&lt;prenom&gt;</code> par votre prénom (<strong>2 fois</strong>, sur la dernière ligne). Rien d'autre à modifier.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict : une seule commande, sur 4 lignes</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Une seule commande, écrite sur 4 lignes : copiez les 4 lignes d'un coup</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>SONAR_HOST_URL<span class="w"> </span>-e<span class="w"> </span>SONAR_TOKEN<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/api:/src"</span><span class="w"> </span>-v<span class="w"> </span>maven-cache:/root/.m2<span class="w"> </span>-w<span class="w"> </span>/src<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>maven:3.9-eclipse-temurin-21<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
-<p>Ne recopiez que <code>&lt;prenom&gt;</code> (deux fois). La commande se lit en trois parties :</p>
-<p><strong>Ligne 1 : lancer un conteneur et lui donner ce qu'il faut</strong></p>
+<p>Les 4 lignes correspondent aux 4 temps ci-dessus :</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Morceau</th>
-<th style="text-align: left;">Ce qu'il fait</th>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">En clair</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>docker run --rm</code></td>
-<td style="text-align: left;">lance un conteneur, et le supprime (<code>--rm</code>) dès qu'il a fini</td>
+<td style="text-align: left;">1. <code>docker run … -w /src</code></td>
+<td style="text-align: left;"><strong>démarre la boîte</strong> (<code>--rm</code> : elle sera supprimée à la fin), lui <strong>donne</strong> l'adresse de SonarQube et votre jeton (<code>-e</code>), et lui <strong>prête votre dossier <code>api/</code></strong> (<code>-v "$PWD/api:/src"</code>). <code>maven-cache</code> garde ce que Maven télécharge : la 2ᵉ fois, c'est plus rapide</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>-e SONAR_HOST_URL -e SONAR_TOKEN</code></td>
-<td style="text-align: left;">transmet au conteneur l'adresse de SonarQube et votre jeton (les variables de 1.2)</td>
+<td style="text-align: left;">2. <code>maven:3.9-eclipse-temurin-21</code></td>
+<td style="text-align: left;"><strong>le nom de la boîte</strong> : Maven 3.9 avec Java 21, l'image officielle</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>-v "$PWD/api:/src"</code></td>
-<td style="text-align: left;">partage votre dossier <code>api/</code> avec le conteneur, qui le voit sous le nom <code>/src</code></td>
+<td style="text-align: left;">3. <code>mvn … verify …:sonar</code></td>
+<td style="text-align: left;"><strong>le travail</strong> : <code>verify</code> compile et lance les tests ; <code>…:sonar</code> envoie le résultat à SonarQube</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>-v maven-cache:/root/.m2</code></td>
-<td style="text-align: left;">garde les bibliothèques téléchargées par Maven dans un volume : la deuxième analyse est bien plus rapide</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-w /src</code></td>
-<td style="text-align: left;">le conteneur travaille dans <code>/src</code>, c'est-à-dire votre dossier <code>api/</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>\</code> en fin de ligne</td>
-<td style="text-align: left;">la commande continue à la ligne suivante</td>
+<td style="text-align: left;">4. <code>-Dsonar.…</code></td>
+<td style="text-align: left;"><strong>les réglages</strong> : le nom de <strong>votre</strong> projet dans SonarQube (<code>padel365-&lt;prenom&gt;</code>, pour ne pas mélanger avec vos collègues), et <code>qualitygate.wait=true</code> : attendre le verdict</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Ligne 2 : quelle image</strong></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Morceau</th>
-<th style="text-align: left;">Ce qu'il fait</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>maven:3.9-eclipse-temurin-21</code></td>
-<td style="text-align: left;">l'image officielle Maven 3.9, avec Java 21 : la même que dans le <code>Dockerfile</code> de l'API</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Lignes 3 et 4 : ce que Maven exécute dans le conteneur</strong></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Morceau</th>
-<th style="text-align: left;">Ce qu'il fait</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>mvn -B -q</code></td>
-<td style="text-align: left;">lance Maven, sans questions (<code>-B</code>) et en n'affichant que l'essentiel (<code>-q</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>verify</code></td>
-<td style="text-align: left;">compile l'API et lance ses <strong>tests</strong> ; JaCoCo mesure au passage la <strong>couverture</strong> (le pourcentage de code exécuté par les tests)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>org.sonarsource…:sonar</code></td>
-<td style="text-align: left;">envoie le code et le rapport de tests à SonarQube, pour analyse</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-Dsonar.projectKey=padel365-&lt;prenom&gt;</code></td>
-<td style="text-align: left;">le <strong>nom unique</strong> de votre projet dans SonarQube : chacun le sien</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-Dsonar.projectName=…</code></td>
-<td style="text-align: left;">le nom affiché dans l'interface (le même)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-Dsonar.qualitygate.wait=true</code></td>
-<td style="text-align: left;">attend le <strong>verdict</strong> du Quality Gate ; s'il est refusé, la commande <strong>échoue</strong>, comme le ferait le pipeline</td>
-</tr>
-</tbody>
-</table>
-<p>Résultat attendu : en une à deux minutes, quelques lignes d'avertissement (<code>WARNING</code>, sans importance), puis la commande rend la main <strong>sans ligne <code>ERROR</code></strong>. Le verdict se lit dans SonarQube, à l'étape 2.</p>
+<p>Vous n'avez pas à retenir cette commande : dans l'usine, c'est <strong>Jenkins</strong> qui la lance (étape 3). Retenez seulement l'idée : <strong>compiler, tester, envoyer à SonarQube, attendre le verdict</strong>.</p>
+<p><strong>Résultat attendu :</strong> la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes <code>WARNING</code>, sans importance, puis vous rend la main <strong>sans ligne <code>ERROR</code></strong> : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.</p>
+<details class="tip">
+<summary><strong>Indice : la commande échoue</strong></summary>
+<ul>
+<li><code>401</code> ou <code>Not authorized</code> : le jeton est faux ou absent. Refaites <code>read -s SONAR_TOKEN</code> puis <code>export SONAR_TOKEN</code> (étape 1.2), avec le jeton copié.</li>
+<li><code>429 Too Many Requests</code> : trop de téléchargements en même temps dans la salle ; attendez quelques minutes et relancez. Passez à l'exercice 2 en attendant.</li>
+<li><code>no such file or directory</code> ou rien n'est analysé : vous n'êtes pas dans le dossier du dépôt ; faites <code>cd ~/padel365</code>, puis relancez.</li>
+<li><code>permission denied … docker.sock</code> : fermez le terminal et rouvrez <code>ssh bootstrap</code>.</li>
+</ul>
+</details>
 <h3 id="etape-2-lire-le-rapport">Étape 2 : Lire le rapport<a class="headerlink" href="#etape-2-lire-le-rapport" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ouvrez SonarQube dans votre navigateur, puis le projet <code>padel365-&lt;prenom&gt;</code>.</p>
 <div class="admonition question">
@@ -1766,13 +1725,6 @@
 <summary><strong>Résultat attendu</strong></summary>
 <p><img alt="Projet padel365-adam dans SonarQube, onglet Overall Code : Quality Gate Passed, aucun problème ouvert, couverture 54,1 %" src="../img/atelier07-sonarqube-projet.png" /></p>
 <p>Les chiffres varient selon la version du code et des règles : seul compte le verdict du Quality Gate.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : l'analyse échoue</strong></summary>
-<ul>
-<li><code>401</code> / <code>Not authorized</code> : jeton erroné ou expiré.</li>
-<li><code>429 Too Many Requests</code> : Maven Central limite le réseau ; patientez quelques minutes et relancez. Passez à l'exercice 2 en attendant.</li>
-</ul>
 </details>
 <h3 id="etape-3-ajouter-lanalyse-au-pipeline">Étape 3 : Ajouter l'analyse au pipeline<a class="headerlink" href="#etape-3-ajouter-lanalyse-au-pipeline" title="Permanent link">&para;</a></h3>
 <p>Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du <code>Jenkinsfile</code> : vous les remettez.</p>
