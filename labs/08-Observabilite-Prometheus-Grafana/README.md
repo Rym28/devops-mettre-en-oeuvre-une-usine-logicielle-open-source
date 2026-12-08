@@ -772,7 +772,32 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
 
 </details>
 
-Il vous reste du temps ? Ajoutez un autre panneau avec une métrique repérée dans `/actuator/prometheus` (`jvm_threads_live_threads`, `hikaricp_connections_active`…).
+<details class="tip" markdown>
+<summary><strong>Il vous reste du temps ? Ajoutez un deuxième panneau</strong></summary>
+
+L'API expose bien d'autres mesures que les matchs. En voici deux, prêtes à l'emploi. Refaites les points 1 à 6 ci-dessus, avec l'une de ces requêtes et le titre proposé.
+
+**Panneau « Connexions à la base - `<prenom>` »**
+
+```text
+sum(hikaricp_connections_active{namespace="$namespace"})
+```
+
+**Panneau « Fils d'exécution de l'API - `<prenom>` »**
+
+```text
+sum(jvm_threads_live_threads{namespace="$namespace"})
+```
+
+| Métrique | Ce qu'elle mesure | Ce qu'on y lit |
+| :--- | :--- | :--- |
+| `hikaricp_connections_active` | le nombre de **connexions à la base de données** en cours d'utilisation par l'API (HikariCP est la réserve de connexions de Spring Boot) | elle monte quand beaucoup de joueurs consultent en même temps : relancez la charge k6 pour la voir bouger |
+| `jvm_threads_live_threads` | le nombre de **fils d'exécution** (*threads*) vivants dans l'API : chacun traite une tâche, par exemple une requête | il augmente un peu sous charge, puis se stabilise |
+| `{namespace="$namespace"}` et `sum(…)` | comme pour le panneau des matchs : le namespace choisi en haut du tableau, et un total pour tous les pods | |
+
+**En résumé :** ce sont des métriques **techniques**, fournies par Spring Boot sans rien écrire, à côté de la métrique **métier** des matchs ; elles montrent comment l'API tient la charge.
+
+</details>
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
