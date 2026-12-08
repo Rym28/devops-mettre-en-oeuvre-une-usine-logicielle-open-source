@@ -1767,7 +1767,7 @@
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># La version déployée, à travers le site</span>
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>curl<span class="w"> </span>http://<span class="nv">$NOEUD</span>:30365/api/version
 </span></code></pre></div>
-<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Dans l'interface web, sur la même page (<code>…/applications/argocd/padel365-&lt;prenom&gt;</code>), tout passe au <strong>vert</strong> : <strong>Healthy</strong> et <strong>Synced</strong>, et l'arbre relie maintenant chaque Deployment à ses pods.</p>
+<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Un pod de l'API peut afficher <code>RESTARTS 1</code> : il a démarré avant la base de données, puis a redémarré tout seul ; c'est normal. Dans l'interface web, sur la même page (<code>…/applications/argocd/padel365-&lt;prenom&gt;</code>), tout passe au <strong>vert</strong> : <strong>Healthy</strong> et <strong>Synced</strong>, et l'arbre relie maintenant chaque Deployment à ses pods.</p>
 <p><img alt="Application dans Argo CD après synchronisation : Healthy, Synced ; chaque Deployment relié à son ReplicaSet puis à ses pods" src="../img/atelier06-argocd-synced-healthy.png" /></p>
 <details class="tip">
 <summary><strong>Indice : l'application reste Progressing ou Degraded</strong></summary>
