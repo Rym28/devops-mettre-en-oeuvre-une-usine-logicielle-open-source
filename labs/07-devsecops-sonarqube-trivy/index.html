@@ -1629,13 +1629,27 @@
 <p>SonarQube refuse une analyse anonyme : il faut un <strong>jeton</strong> (<em>token</em>), une sorte de mot de passe réservé aux outils. Deux possibilités :</p>
 <ul>
 <li><strong>Le formateur vous l'a donné</strong> (jeton d'analyse commun à la session) : passez directement à 1.2.</li>
-<li><strong>Sinon, créez le vôtre</strong>, en une minute :<ol>
-<li>Ouvrez SonarQube dans votre navigateur : l'adresse s'affiche avec <code>echo $SONAR_URL</code> sur <code>bootstrap</code>.</li>
-<li>Connectez-vous avec <strong>votre</strong> compte SonarQube (identifiant et mot de passe fournis par le formateur).</li>
-<li>Cliquez sur votre <strong>avatar</strong> (en haut à droite), puis <strong>My Account</strong>, onglet <strong>Security</strong>.</li>
-<li>Dans <strong>Generate Tokens</strong> : nom <code>atelier07</code>, type <strong>Global Analysis Token</strong> (ou <em>User Token</em> si c'est le seul proposé), expiration <strong>30 days</strong>, puis <strong>Generate</strong>.</li>
-<li><strong>Copiez le jeton tout de suite</strong> (il commence par <code>sqa_</code> ou <code>squ_</code>) : SonarQube ne l'affiche <strong>qu'une seule fois</strong>. Perdu ? Révoquez-le et recommencez.</li>
-</ol>
+<li>
+<p><strong>Sinon, créez le vôtre</strong>, en une minute :</p>
+</li>
+<li>
+<p>Ouvrez SonarQube dans votre navigateur (l'adresse s'affiche avec <code>echo $SONAR_URL</code> sur <code>bootstrap</code>) et connectez-vous avec <strong>votre</strong> compte SonarQube (identifiant et mot de passe fournis par le formateur).</p>
+</li>
+<li>
+<p>Cliquez sur votre <strong>avatar</strong> (la lettre en haut à droite), puis sur <strong>My account</strong>.</p>
+<p><img alt="SonarQube, menu du compte ouvert en haut à droite : My account encadré en rouge" src="../img/atelier07-sonar-jeton-1-menu.png" /></p>
+</li>
+<li>
+<p>Dans le menu de gauche, cliquez sur <strong>Security</strong>.</p>
+<p><img alt="SonarQube, page My account : l'entrée Security du menu de gauche encadrée en rouge" src="../img/atelier07-sonar-jeton-2-security.png" /></p>
+</li>
+<li>
+<p>Dans <strong>Generate Tokens</strong> : <strong>Name</strong> <code>atelier07</code>, <strong>Type</strong> <code>Global Analysis Token</code>, <strong>Expires in</strong> <code>30 days</code>, puis cliquez sur <strong>Generate</strong>.</p>
+<p><img alt="SonarQube, page Security, bloc Generate Tokens rempli : nom atelier07, type Global Analysis Token, expiration 30 days, bouton Generate, encadrés en rouge" src="../img/atelier07-sonar-jeton-3-formulaire.png" /></p>
+</li>
+<li>
+<p><strong>Copiez le jeton tout de suite</strong>, avec le bouton à sa droite : il commence par <code>sqa_</code>, et SonarQube ne l'affiche <strong>qu'une seule fois</strong>. Perdu ? Cliquez sur <strong>Revoke</strong> dans la liste, puis recommencez.</p>
+<p><img alt="SonarQube : message New token atelier07 has been created, le jeton sqa_ (masqué sur la capture) et son bouton de copie encadrés en rouge ; le jeton apparaît dans la liste, type Global, expiration dans 30 jours" src="../img/atelier07-sonar-jeton-4-jeton.png" /></p>
 </li>
 </ul>
 <p>Le jeton ne s'écrit jamais dans un fichier ni dans Git : vous allez le ranger dans une variable du terminal.</p>
