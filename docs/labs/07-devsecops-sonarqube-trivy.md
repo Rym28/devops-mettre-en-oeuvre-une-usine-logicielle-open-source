@@ -833,3 +833,159 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate`, `Rapport qualité` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
 - [ ] Les quatre fichiers `sonar-…` du rapport sont dans les **artefacts** de votre build Jenkins.
 - [ ] Dans Jenkins, votre branche `feature/ci-secu-<prenom>` montre un build **#1 rouge** (arrêté à `Scan`, faille `commons-text` 1.9), puis un build **#2 vert** après la correction.
+
+---
+
+## Annexe : le `Jenkinsfile` complet, en fin d'atelier
+
+C'est le `Jenkinsfile` de la branche de départ, avec les **quatre étapes que vous avez ajoutées** : `Qualité`, `Quality Gate` et `Rapport qualité` (exercice 1, étape 3), puis `Scan` (exercice 2, étape 2). À utiliser seulement si vous êtes bloqué, ou pour vérifier le vôtre.
+
+| Étape | Ce qu'elle fait | Qui l'a écrite |
+| :--- | :--- | :--- |
+| `Build` | compile l'API | fournie |
+| `Tests` | lance les tests, publie leurs résultats dans Jenkins | fournie |
+| `Qualité` | envoie le code à SonarQube | **vous** |
+| `Quality Gate` | attend le verdict ; refusé = arrêt | **vous** |
+| `Rapport qualité` | range le rapport SonarQube dans les artefacts du build | **vous** |
+| `Images` | construit les images `api` et `web` | fournie |
+| `Scan` | Trivy sur les deux images ; faille grave = arrêt | **vous** |
+| `Publier` | pousse les images dans le registre (branche `main` seulement) | fournie |
+| `Déployer (GitOps)` | écrit le nouveau tag dans le dépôt GitOps, Argo CD déploie (branche `main` seulement) | fournie |
+
+```groovy
+// Pipeline complet de Padel365 (chapitres 5, 7 et 8)
+// Credentials Jenkins attendus :
+//   registry     (utilisateur + mot de passe)  registre GitLab
+//   gitops       (utilisateur + jeton)         écriture sur le dépôt padel365-gitops
+//   cosign-key   (fichier secret)              clé privée Cosign
+//   cosign-pass  (texte secret)                mot de passe de la clé Cosign
+// Serveur SonarQube déclaré dans Jenkins sous le nom « sonar ».
+// Adresses de l'usine : variables globales Jenkins PADEL365_REGISTRY_HOST et PADEL365_GITLAB_HOST
+// (Administrer Jenkins → System → Propriétés globales) ; à défaut, registry.local et gitlab.local.
+pipeline {
+  agent { label 'docker' }
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    REGISTRY_HOST = "${env.PADEL365_REGISTRY_HOST ?: 'registry.local'}"
+    GITLAB_HOST   = "${env.PADEL365_GITLAB_HOST ?: 'gitlab.local'}"
+    // registre GitLab : les images se rangent sous le projet (groupe/projet/image)
+    REGISTRY  = "${REGISTRY_HOST}/padel365/padel365"
+    TAG       = "${env.GIT_COMMIT.take(8)}"
+    IMAGE_API = "${REGISTRY}/api:${TAG}"
+    IMAGE_WEB = "${REGISTRY}/web:${TAG}"
+  }
+
+  stages {
+    stage('Build') {
+      steps {
+        dir('api') { sh 'mvn -B -DskipTests package' }
+      }
+    }
+
+    stage('Tests') {
+      steps {
+        dir('api') { sh 'mvn -B verify' }
+      }
+      post {
+        always { junit 'api/target/surefire-reports/*.xml' }
+      }
+    }
+
+    stage('Qualité') {
+      steps {
+        dir('api') {                     // dans le dossier de l'API
+          withSonarQubeEnv('sonar') {    // adresse et jeton de SonarQube, configurés dans Jenkins
+            sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'   // envoie l'analyse
+          }
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {          // n'attend pas plus de 5 minutes
+          waitForQualityGate abortPipeline: true     // verdict refusé : le pipeline s'arrête
+        }
+      }
+    }
+
+    stage('Rapport qualité') {
+      steps {
+        withSonarQubeEnv('sonar') {      // mêmes adresse et jeton que l'étape Qualité
+          sh '''
+            mkdir -p rapports
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/qualitygates/project_status?projectKey=padel365-api" -o rapports/sonar-verdict.json
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/measures/component?component=padel365-api&metricKeys=coverage,bugs,vulnerabilities,code_smells,security_hotspots,ncloc" -o rapports/sonar-mesures.json
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/issues/search?componentKeys=padel365-api&resolved=false&ps=500" -o rapports/sonar-problemes.json
+            cp api/target/sonar/report-task.txt rapports/sonar-analyse.txt
+          '''
+        }
+        archiveArtifacts artifacts: 'rapports/*', fingerprint: true   // range les fichiers avec le build
+      }
+    }
+
+    stage('Images') {
+      steps {
+        sh 'docker build -t $IMAGE_API api/'
+        sh 'docker build -t $IMAGE_WEB web/'
+      }
+    }
+
+    stage('Scan') {
+      steps {
+        sh '''
+          for img in $IMAGE_API $IMAGE_WEB; do
+            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"
+          done
+        '''
+      }
+    }
+
+    stage('Publier') {
+      when { branch 'main' }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registry',
+            usernameVariable: 'U', passwordVariable: 'P')]) {
+          // guillemets simples : le secret n'est jamais interpolé par Groovy
+          sh 'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'
+          sh 'docker push $IMAGE_API && docker push $IMAGE_WEB'
+        }
+      }
+    }
+
+    stage('Déployer (GitOps)') {
+      when { branch 'main' }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'gitops',
+            usernameVariable: 'U', passwordVariable: 'T')]) {
+          sh '''
+            rm -rf gitops
+            git clone https://$U:$T@$GITLAB_HOST/padel365/gitops.git
+            cd gitops
+            git config user.name jenkins
+            git config user.email ci@padel365.local
+            yq -i '.api.image.tag = strenv(TAG) | .web.image.tag = strenv(TAG)' \
+              charts/padel365/values-dev.yaml
+            git commit -am "deploy: padel365 $TAG"
+            git push
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    always  { sh 'docker logout $REGISTRY_HOST || true' }
+    failure { echo "Échec du build ${env.BUILD_NUMBER} : voir les étapes en rouge" }
+  }
+}
+```
+
+Ce fichier a tourné tel quel dans le Jenkins de l'usine le 8 décembre 2026 : build réussi, rapport SonarQube dans les artefacts.
+
