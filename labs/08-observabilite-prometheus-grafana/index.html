@@ -2004,6 +2004,7 @@
 </ul>
 </details>
 <h3 id="etape-5-generer-du-trafic-et-lire-une-metrique">Étape 5 : Générer du trafic et lire une métrique<a class="headerlink" href="#etape-5-generer-du-trafic-et-lire-une-metrique" title="Permanent link">&para;</a></h3>
+<p><strong>La charge k6, c'est quoi ?</strong> <strong>k6</strong> est un outil qui <strong>simule des utilisateurs</strong> : il envoie des requêtes à l'API, comme le feraient de vrais joueurs depuis leur téléphone. Le scénario <code>charge/samedi-soir.js</code> imite un samedi soir : il monte à <strong>20 utilisateurs</strong> en une minute, les garde 3 minutes, puis redescend. Chacun consulte en boucle le classement, les matchs et les joueurs (lecture seule : il n'enregistre aucun match). Sans ce trafic, l'API ne ferait rien, et vos graphiques resteraient vides.</p>
 <p>Ouvrez un <strong>deuxième</strong> terminal <code>bootstrap</code> (nouvel onglet CloudShell, puis <code>ssh bootstrap</code>) : la charge y tournera pendant que vous travaillez dans le premier.</p>
 <p><strong>À faire :</strong> dans le deuxième terminal, lancez la charge d'un samedi soir (20 utilisateurs pendant 4 minutes 30). Laissez-la tourner.</p>
 <p><strong>Terminal <code>bootstrap</code></strong> (deuxième terminal)</p>
