@@ -373,6 +373,8 @@ cd ~
 git clone "$GITLAB_URL/padel365/gitops.git"
 # Entre dans le dépôt
 cd gitops
+# Se place sur la branche main (après un clone, c'est déjà le cas : Git répond « Already on 'main' »)
+git switch main
 # Vérifie la branche : doit afficher main
 git branch --show-current
 # Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01
@@ -454,8 +456,8 @@ web:
 
 | | Branche | Pourquoi |
 | :--- | :--- | :--- |
-| **sur `bootstrap`** (votre copie) | `main` : celle que `git clone` a sortie, vérifiée ci-dessus avec `git branch --show-current` | pas besoin d'en créer une autre |
-| **sur GitLab** (où vous poussez) | `main` du dépôt `padel365/gitops` | c'est la branche qu'Argo CD lit (`targetRevision: main`, exercice 2, étape 3) |
+| **sur `bootstrap`** (votre copie) | `main` : `git switch main` vous y place, `git branch --show-current` le vérifie | pas besoin d'en créer une autre |
+| **sur GitLab** (où vous poussez) | `main` du dépôt `padel365/gitops` : `git push origin main` l'écrit en toutes lettres (`origin` = le dépôt sur GitLab) | c'est la branche qu'Argo CD lit (`targetRevision: main`, exercice 2, étape 3) |
 
 Contrairement aux Ateliers 01 et 04, on ne crée **pas** de branche `feature/…` ni de Merge Request : chacun n'écrit que dans **son** dossier `envs/<prenom>`, donc personne ne touche aux fichiers des autres. Le formateur a autorisé les stagiaires à pousser directement sur `main` de **ce** dépôt uniquement. Comme tout le monde pousse sur la même branche, on récupère d'abord les commits des collègues (`git pull --rebase`) avant de publier.
 
@@ -472,10 +474,12 @@ Contrairement aux Ateliers 01 et 04, on ne crée **pas** de branche `feature/…
 git add envs/<prenom>
 # Crée le commit, sur votre branche locale main
 git commit -m "env(<prenom>): padel365 1.4.0"
-# Intègre les commits de vos collègues (branche main de GitLab) avant de pousser
-git pull --rebase
-# Publie sur la branche main du dépôt gitops, sur GitLab
-git push
+# Vérifie que vous êtes bien sur main avant de publier
+git branch --show-current
+# Intègre les commits de vos collègues, depuis la branche main de GitLab (origin)
+git pull --rebase origin main
+# Publie votre branche main vers la branche main du dépôt gitops, sur GitLab
+git push origin main
 ```
 
 <details class="example" markdown>
