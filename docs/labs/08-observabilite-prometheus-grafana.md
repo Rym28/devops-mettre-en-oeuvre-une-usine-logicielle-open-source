@@ -719,7 +719,24 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
     ![Tableau Padel365 · RED en mode édition : le + bleu de la barre de droite ouvre le volet Add et sa vignette Panel](img/atelier08-grafana-volet-add.png)
 
 2. Dans le volet de droite, cliquez sur **Edit visualization**.
-3. Dans l'éditeur de requête (en bas), passez de **Builder** à **Code**, puis écrivez **votre** requête : l'augmentation du compteur de matchs sur 5 minutes, toutes instances additionnées, pour le namespace choisi (`namespace="$namespace"`).
+3. Dans l'éditeur de requête (en bas), passez de **Builder** à **Code**, puis copiez cette requête dans la zone de saisie :
+
+    ```text
+    sum(increase(padel365_matchs_enregistres_total{namespace="$namespace"}[5m]))
+    ```
+
+    Elle se lit **de l'intérieur vers l'extérieur** :
+
+    | Morceau | Ce qu'il veut dire |
+    | :--- | :--- |
+    | `padel365_matchs_enregistres_total` | le compteur des matchs, vu à l'exercice 1 : il ne fait que monter depuis le démarrage de l'API |
+    | `{namespace="$namespace"}` | ne garder que le namespace choisi en haut du tableau (`$namespace` : la liste **Namespace**, réglée sur `padel365-dev`) |
+    | `[5m]` | regarder les **5 dernières minutes** |
+    | `increase(…)` | de combien le compteur a **augmenté** pendant ces 5 minutes : le nombre de matchs enregistrés récemment, et non le total depuis le démarrage |
+    | `sum(…)` | **additionner** : si l'API tourne en plusieurs exemplaires (pods), on obtient un seul total |
+
+    **En résumé :** « combien de matchs ont été enregistrés ces 5 dernières minutes, dans mon namespace ». Juste après vos 3 matchs, la courbe monte à environ 3, puis redescend à 0 cinq minutes plus tard.
+
 4. Cliquez sur **Run queries** : la courbe s'affiche, et le volet de droite propose des **Suggestions** de visualisation (elles apparaissent après quelques secondes).
 
     ![Éditeur de panneau de Grafana : requête en mode Code, courbe affichée après Run queries, suggestions Time series à droite](img/atelier08-grafana-editeur-panneau.png)
@@ -734,13 +751,6 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
 <summary><strong>Résultat attendu</strong></summary>
 
 ![Votre panneau Matchs enregistrés (5 min) - <prenom> en bas du tableau Padel365 · RED](img/atelier08-grafana-panneau-ajoute.png)
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : la requête du panneau</strong></summary>
-
-`increase` donne l'augmentation d'un compteur sur une fenêtre ; `sum` additionne.
 
 </details>
 
