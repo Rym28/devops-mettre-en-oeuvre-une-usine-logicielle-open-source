@@ -196,6 +196,21 @@ Les 4 lignes correspondent aux 4 temps ci-dessus :
 
 </div>
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>« Attendre le verdict » : qu'est-ce que cela veut dire ?</strong></p>
+
+Quand SonarQube reçoit le code, il ne répond pas tout de suite : il l'**analyse** pendant quelques secondes, puis le **juge**.
+
+* **Le juge, c'est le Quality Gate** (« porte de qualité ») : une liste de règles fixée par l'équipe, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ».
+* **Le verdict** est l'une de deux réponses : **Passed** (toutes les règles sont respectées : le code peut continuer) ou **Failed** (au moins une règle est violée : le code est refusé).
+* **Attendre le verdict** (`-Dsonar.qualitygate.wait=true`) : la commande ne rend la main **qu'une fois le verdict connu**. S'il est **Failed**, la commande **échoue**.
+
+Pourquoi c'est important : dans le pipeline, une commande qui échoue **arrête tout**. Un code refusé par SonarQube n'est donc jamais construit en image, ni publié, ni déployé. Sans cette attente, la commande réussirait dès l'envoi, même avec un code refusé : le contrôle ne servirait à rien.
+
+Vous verrez le verdict de votre projet à l'étape 2.
+
+</div>
+
 **Résultat attendu :** la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes `WARNING`, sans importance, puis vous rend la main **sans ligne `ERROR`** : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.
 
 <details class="tip" markdown>
