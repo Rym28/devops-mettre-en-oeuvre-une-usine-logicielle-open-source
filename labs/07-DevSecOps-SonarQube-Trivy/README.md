@@ -614,7 +614,7 @@ Dans l'usine, c'est pareil, en automatique : la clé et son mot de passe sont ra
 **Terminal `bootstrap`**
 
 ```bash
-# Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)
+# Choisissez VOUS-MÊME un mot de passe pour votre clé (ex. Padel365-<prenom>!), écrivez-le, puis Entrée (rien ne s'affiche) ; retenez-le
 read -s COSIGN_PASSWORD
 # Le rend visible pour cosign, qui ne le redemandera pas
 export COSIGN_PASSWORD
