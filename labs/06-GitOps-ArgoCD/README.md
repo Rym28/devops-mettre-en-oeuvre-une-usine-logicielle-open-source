@@ -373,6 +373,8 @@ cd ~
 git clone "$GITLAB_URL/padel365/gitops.git"
 # Entre dans le dépôt
 cd gitops
+# Vérifie la branche : doit afficher main
+git branch --show-current
 # Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01
 git config user.name
 # Crée votre dossier
@@ -447,18 +449,32 @@ web:
 
 </details>
 
-**À faire :** publiez votre environnement dans Git.
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Sur quelle branche travaillez-vous ?</strong></p>
+
+| | Branche | Pourquoi |
+| :--- | :--- | :--- |
+| **sur `bootstrap`** (votre copie) | `main` : celle que `git clone` a sortie, vérifiée ci-dessus avec `git branch --show-current` | pas besoin d'en créer une autre |
+| **sur GitLab** (où vous poussez) | `main` du dépôt `padel365/gitops` | c'est la branche qu'Argo CD lit (`targetRevision: main`, exercice 2, étape 3) |
+
+Contrairement aux Ateliers 01 et 04, on ne crée **pas** de branche `feature/…` ni de Merge Request : chacun n'écrit que dans **son** dossier `envs/<prenom>`, donc personne ne touche aux fichiers des autres. Le formateur a autorisé les stagiaires à pousser directement sur `main` de **ce** dépôt uniquement. Comme tout le monde pousse sur la même branche, on récupère d'abord les commits des collègues (`git pull --rebase`) avant de publier.
+
+**En résumé :** vous travaillez sur `main`, et vous poussez sur `main` du dépôt `gitops` ; votre dossier `envs/<prenom>` vous évite les conflits.
+
+</div>
+
+**À faire :** publiez votre environnement dans Git, sur la branche `main`.
 
 **Terminal `bootstrap`**
 
 ```bash
 # Prépare uniquement votre dossier
 git add envs/<prenom>
-# Crée le commit
+# Crée le commit, sur votre branche locale main
 git commit -m "env(<prenom>): padel365 1.4.0"
-# Intègre les commits de vos collègues avant de pousser
+# Intègre les commits de vos collègues (branche main de GitLab) avant de pousser
 git pull --rebase
-# Publie
+# Publie sur la branche main du dépôt gitops, sur GitLab
 git push
 ```
 
