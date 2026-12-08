@@ -332,28 +332,28 @@ grep -n "stage(" Jenkinsfile
 
 ### Étape 1 : Scanner l'image
 
-**À faire :** construisez la commande `trivy image` qui analyse `$IMAGE` et respecte ces exigences, puis affichez son code retour.
+Trivy compare tout ce que contient votre image (le système, et les bibliothèques Java comme `commons-text`) à des listes publiques de failles connues.
 
-| Exigence |
-| :--- |
-| ne chercher que les vulnérabilités (pas les secrets) |
-| ne garder que les niveaux élevé et critique |
-| ignorer celles qui n'ont pas de correctif |
-| **échouer** (code 1) si une vulnérabilité reste |
+**À faire :** scannez votre image, puis affichez le **code retour** de la commande.
 
-<details class="tip" markdown>
-<summary><strong>Indice : les options</strong></summary>
+**Terminal `bootstrap`**
 
-`trivy image --help` : cherchez `--scanners`, `--severity`, `--ignore-unfixed`, `--exit-code`.
+```bash
+# Scanne l'image : failles graves, avec correctif ; échoue (code 1) s'il en reste
+trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE
+# Affiche le code retour de la commande précédente : 0 = rien trouvé, 1 = faille trouvée
+echo $?
+```
 
-</details>
+| Option | Ce qu'elle demande à Trivy |
+| :--- | :--- |
+| `--scanners vuln` | chercher seulement les **vulnérabilités** (pas les secrets ni les mauvaises configurations) |
+| `--severity HIGH,CRITICAL` | ne garder que les failles **graves** : élevées et critiques |
+| `--ignore-unfixed` | ignorer les failles **sans correctif** : on ne peut rien y faire pour l'instant |
+| `--exit-code 1` | **échouer** (code retour 1) s'il reste une faille : c'est ce qui arrêtera le pipeline |
+| `$IMAGE` | l'image construite à l'étape 0 |
 
-<details class="tip" markdown>
-<summary><strong>Indice : le code retour</strong></summary>
-
-`echo $?`, immédiatement après la commande.
-
-</details>
+**Le code retour**, c'est la réponse « oui / non » d'une commande, invisible à l'écran : `0` veut dire « tout va bien », un autre nombre veut dire « problème ». `echo $?` l'affiche ; tapez-le **juste après** la commande. Jenkins, lui, le lit tout seul : `1` = étape en échec, le pipeline s'arrête. Sans `--exit-code 1`, Trivy afficherait les failles… et renverrait `0` : le pipeline continuerait comme si de rien n'était.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -392,14 +392,18 @@ sed -i 's#<version>1.9</version>#<version>1.10.0</version>#' api/pom.xml
 grep -n -A1 "commons-text" api/pom.xml
 ```
 
-**À faire :** reconstruisez l'image sous le même nom, relancez votre commande de l'étape 1 et prouvez qu'elle renvoie maintenant `0`.
+**À faire :** reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer `0`.
 
-<details class="tip" markdown>
-<summary><strong>Indice : reconstruire</strong></summary>
+**Terminal `bootstrap`**
 
-La commande `docker build` du début de l'atelier (étape 0), avec le même `$IMAGE` : Docker remplace l'ancienne image.
-
-</details>
+```bash
+# Reconstruit l'image sous le même nom : Docker remplace l'ancienne
+docker build -t $IMAGE api/
+# Le même scan qu'à l'étape 1
+trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE
+# Le code retour : il doit valoir 0
+echo $?
+```
 
 <details class="tip" markdown>
 <summary><strong>Indice : d'autres vulnérabilités restent</strong></summary>
