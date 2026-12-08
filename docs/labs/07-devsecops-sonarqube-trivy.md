@@ -74,7 +74,13 @@ cd ~/padel365
 git fetch origin
 # Se place sur la branche de départ
 git switch pratique-8.1-depart
+# Vérifie la branche : doit afficher pratique-8.1-depart
+git branch --show-current
+# Vérifie la bibliothèque piégée de l'atelier : doit afficher commons-text, puis la version 1.9
+grep -n -A1 "commons-text" api/pom.xml
 ```
+
+Résultat attendu : `pratique-8.1-depart`, puis `68:      <artifactId>commons-text</artifactId>` et `69-      <version>1.9</version>`. Rien ne s'affiche pour `commons-text` ? Vous êtes encore sur `main` : le `git switch` n'a pas fonctionné, relancez-le et lisez son message.
 
 Si `git switch` refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (`rm -rf ~/padel365`), revenez dans votre dossier personnel (`cd ~`) et recommencez ce bloc.
 
