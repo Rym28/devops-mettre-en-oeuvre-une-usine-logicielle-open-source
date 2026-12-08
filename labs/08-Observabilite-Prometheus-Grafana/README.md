@@ -545,13 +545,27 @@ La cible apparaît dans la minute qui suit la création du `ServiceMonitor` : si
 
 ### Étape 5 : Générer du trafic et lire une métrique
 
-**Pourquoi cette étape ?** Une API que personne n'utilise n'a rien à mesurer : les compteurs restent à zéro et les graphiques vides. On va donc lui envoyer de l'activité de deux façons, puis aller lire le résultat dans Prometheus.
+**Le scénario.** On rejoue un **samedi soir** chez Padel365 : beaucoup de joueurs ouvrent l'application pour consulter le classement, et quelques-uns enregistrent le match qu'ils viennent de jouer. Pendant ce temps, Prometheus observe. À la fin, vous vérifiez qu'il a bien **compté** les matchs enregistrés.
 
-| Qui | Fait quoi | Où |
-| :--- | :--- | :--- |
-| **k6** | simule des joueurs qui **consultent** le site pendant 4 min 30 | 2ᵉ terminal |
-| **vous** | **enregistrez** 3 matchs, à la main | 1er terminal |
-| **Prometheus** | relève les compteurs toutes les 15 s ; vous lisez le résultat | navigateur |
+Pourquoi ? Une API que personne n'utilise n'a rien à mesurer : ses compteurs restent à zéro et les graphiques vides. Il faut donc d'abord lui donner de l'activité.
+
+| Rôle dans le scénario | Qui le joue | Ce qu'il fait | Où |
+| :--- | :--- | :--- | :--- |
+| la **foule** du samedi soir | **k6** | 20 joueurs simulés **consultent** le classement, les matchs, les joueurs ; ils ne créent rien | 2ᵉ terminal |
+| les joueurs qui **enregistrent** leur match | **vous** | 3 matchs enregistrés, à la main | 1er terminal |
+| l'**observateur** | **Prometheus** | relève les compteurs de l'API toutes les 15 secondes | il tourne seul dans le cluster |
+| le **contrôle** | **vous** | lisez le compteur des matchs dans Prometheus | navigateur |
+
+Le déroulé, dans le temps :
+
+```text
+minute 0      lancez k6 (2e terminal)          ->  la foule arrive : 20 joueurs qui consultent
+minute 1 à 2  enregistrez 3 matchs (1er terminal) ->  le compteur des matchs passe de 0 à 3
+minute 2 à 3  ouvrez Prometheus (navigateur)   ->  vous lisez : padel365_matchs_enregistres_total = 3
+minute 4:30   k6 s'arrête et affiche son résumé ->  la foule repart
+```
+
+Le trafic de k6 servira surtout à l'**exercice 3** : c'est lui qui dessinera les courbes du tableau de bord (requêtes par seconde, temps de réponse).
 
 #### 5.1 Lancer la charge k6, dans un deuxième terminal
 
