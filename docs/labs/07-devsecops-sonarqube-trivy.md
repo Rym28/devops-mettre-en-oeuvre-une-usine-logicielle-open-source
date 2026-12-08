@@ -13,7 +13,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
 * **Environnement :** celui de l'[Atelier 00](00-installation-cluster-cloudshell.md). Trivy, Cosign et Docker sont prêts sur `bootstrap`.
-* **Fournis par le formateur :** un **jeton d'analyse** SonarQube ; votre identifiant GitLab.
+* **Fournis par le formateur :** votre identifiant GitLab ; votre compte SonarQube, ou directement un **jeton d'analyse** SonarQube (exercice 1, étape 1.1, pour créer le vôtre).
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](00-installation-cluster-cloudshell.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
 * **Branche de départ :** `pratique-8.1-depart`. Elle contient une dépendance **volontairement vulnérable**.
@@ -118,23 +118,78 @@ Refaites `cd ~/padel365` et l'`export IMAGE=…`.
 
 ### Étape 1 : Lancer l'analyse
 
-**À faire :** lancez les tests et l'analyse dans un conteneur Maven, sous votre propre clé de projet.
+#### 1.1 Obtenir votre jeton SonarQube
+
+SonarQube refuse une analyse anonyme : il faut un **jeton** (*token*), une sorte de mot de passe réservé aux outils. Deux possibilités :
+
+* **Le formateur vous l'a donné** (jeton d'analyse commun à la session) : passez directement à 1.2.
+* **Sinon, créez le vôtre**, en une minute :
+    1. Ouvrez SonarQube dans votre navigateur : l'adresse s'affiche avec `echo $SONAR_URL` sur `bootstrap`.
+    2. Connectez-vous avec **votre** compte SonarQube (identifiant et mot de passe fournis par le formateur).
+    3. Cliquez sur votre **avatar** (en haut à droite), puis **My Account**, onglet **Security**.
+    4. Dans **Generate Tokens** : nom `atelier07`, type **Global Analysis Token** (ou *User Token* si c'est le seul proposé), expiration **30 days**, puis **Generate**.
+    5. **Copiez le jeton tout de suite** (il commence par `sqa_` ou `squ_`) : SonarQube ne l'affiche **qu'une seule fois**. Perdu ? Révoquez-le et recommencez.
+
+Le jeton ne s'écrit jamais dans un fichier ni dans Git : vous allez le ranger dans une variable du terminal.
+
+#### 1.2 Préparer le terminal
 
 **Terminal `bootstrap`**
 
 ```bash
 # Adresse de SonarQube, enregistrée à l'Atelier 00
 export SONAR_HOST_URL=$SONAR_URL
-# Range le jeton d'analyse dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)
+# Range le jeton dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)
 read -s SONAR_TOKEN
 # Rend le jeton visible pour le conteneur d'analyse
 export SONAR_TOKEN
-# Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict
+```
+
+#### 1.3 Lancer l'analyse
+
+**Pourquoi un conteneur ?** L'analyse a besoin de Java et de Maven (l'outil qui compile l'API, vu à l'Atelier 04). Ils ne sont pas installés sur `bootstrap` : on **emprunte** un conteneur Maven officiel, qui travaille sur votre dossier `api/`, puis disparaît. Rien à installer.
+
+**Terminal `bootstrap`**
+
+```bash
+# Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict : une seule commande, sur 4 lignes
 docker run --rm -e SONAR_HOST_URL -e SONAR_TOKEN -v "$PWD/api:/src" -v maven-cache:/root/.m2 -w /src \
   maven:3.9-eclipse-temurin-21 \
   mvn -B -q verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
   -Dsonar.projectKey=padel365-<prenom> -Dsonar.projectName=padel365-<prenom> -Dsonar.qualitygate.wait=true
 ```
+
+Ne recopiez que `<prenom>` (deux fois). La commande se lit en trois parties :
+
+**Ligne 1 : lancer un conteneur et lui donner ce qu'il faut**
+
+| Morceau | Ce qu'il fait |
+| :--- | :--- |
+| `docker run --rm` | lance un conteneur, et le supprime (`--rm`) dès qu'il a fini |
+| `-e SONAR_HOST_URL -e SONAR_TOKEN` | transmet au conteneur l'adresse de SonarQube et votre jeton (les variables de 1.2) |
+| `-v "$PWD/api:/src"` | partage votre dossier `api/` avec le conteneur, qui le voit sous le nom `/src` |
+| `-v maven-cache:/root/.m2` | garde les bibliothèques téléchargées par Maven dans un volume : la deuxième analyse est bien plus rapide |
+| `-w /src` | le conteneur travaille dans `/src`, c'est-à-dire votre dossier `api/` |
+| `\` en fin de ligne | la commande continue à la ligne suivante |
+
+**Ligne 2 : quelle image**
+
+| Morceau | Ce qu'il fait |
+| :--- | :--- |
+| `maven:3.9-eclipse-temurin-21` | l'image officielle Maven 3.9, avec Java 21 : la même que dans le `Dockerfile` de l'API |
+
+**Lignes 3 et 4 : ce que Maven exécute dans le conteneur**
+
+| Morceau | Ce qu'il fait |
+| :--- | :--- |
+| `mvn -B -q` | lance Maven, sans questions (`-B`) et en n'affichant que l'essentiel (`-q`) |
+| `verify` | compile l'API et lance ses **tests** ; JaCoCo mesure au passage la **couverture** (le pourcentage de code exécuté par les tests) |
+| `org.sonarsource…:sonar` | envoie le code et le rapport de tests à SonarQube, pour analyse |
+| `-Dsonar.projectKey=padel365-<prenom>` | le **nom unique** de votre projet dans SonarQube : chacun le sien |
+| `-Dsonar.projectName=…` | le nom affiché dans l'interface (le même) |
+| `-Dsonar.qualitygate.wait=true` | attend le **verdict** du Quality Gate ; s'il est refusé, la commande **échoue**, comme le ferait le pipeline |
+
+Résultat attendu : en une à deux minutes, quelques lignes d'avertissement (`WARNING`, sans importance), puis la commande rend la main **sans ligne `ERROR`**. Le verdict se lit dans SonarQube, à l'étape 2.
 
 ### Étape 2 : Lire le rapport
 
