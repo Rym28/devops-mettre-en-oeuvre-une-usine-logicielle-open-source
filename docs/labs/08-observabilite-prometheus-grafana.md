@@ -621,3 +621,44 @@ L'usine logicielle est complète : le code est relu, construit, testé, sécuris
 - [ ] La requête `padel365_matchs_enregistres_total` renvoie une valeur d'au moins 3.
 - [ ] Le tableau **Padel365 · RED** affiche des courbes pour le namespace `padel365-dev`.
 - [ ] Votre panneau `Matchs enregistrés (5 min) - <prenom>` est enregistré dans le tableau.
+
+---
+
+## Annexe : le fichier `servicemonitor.yaml`
+
+À utiliser seulement si vous restez bloqué à l'exercice 2, étape 3, ou pour vérifier le vôtre. Il est identique pour tous les stagiaires : rien à remplacer.
+
+```yaml
+apiVersion: monitoring.coreos.com/v1   # l'API de l'opérateur Prometheus
+kind: ServiceMonitor                   # « Prometheus, viens lire ce Service »
+metadata:
+  name: padel365-api
+  labels:
+    release: kube-prometheus-stack     # sans cette étiquette, Prometheus l'ignore
+spec:
+  selector:
+    matchLabels:
+      app: padel365-api                # le Service à lire : celui qui porte app=padel365-api
+  endpoints:
+    - port: http                       # le NOM du port du Service, pas son numéro
+      path: /actuator/prometheus       # la page des métriques de l'API
+      interval: 15s                    # lire toutes les 15 secondes
+```
+
+| Ligne | Ce qu'elle veut dire |
+| :--- | :--- |
+| `kind: ServiceMonitor` | un objet ajouté à Kubernetes par l'opérateur Prometheus (comme `Application` pour Argo CD) : il décrit **quoi collecter** |
+| `release: kube-prometheus-stack` | Prometheus ne lit que les `ServiceMonitor` qui portent l'étiquette de **sa** release, celle de l'étape 0.1 |
+| `selector.matchLabels` | désigne le Service de l'API par son étiquette `app: padel365-api` |
+| `port: http` | le **nom** du port dans le Service (`kubectl -n padel365-dev get svc padel365-api -o yaml`, rubrique `ports`) |
+| `path` et `interval` | quelle page lire, et à quel rythme |
+
+**Terminal `bootstrap`**
+
+```bash
+# Crée l'objet dans le namespace de l'application
+kubectl apply -n padel365-dev -f ~/servicemonitor.yaml
+# Vérifie qu'il existe
+kubectl -n padel365-dev get servicemonitor
+```
+
