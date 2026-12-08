@@ -162,15 +162,6 @@ export SONAR_TOKEN
 
 #### 1.3 Lancer l'analyse
 
-**L'idée, sans jargon.** Pour être analysé, le code de l'API doit d'abord être **compilé** (transformé en programme) et **testé**. Cela demande deux outils de développeur, **Java** et **Maven**, qui ne sont pas installés sur `bootstrap`. Plutôt que de les installer, on **emprunte une boîte toute prête** (un conteneur Docker) qui les contient :
-
-1. Docker démarre la boîte, avec Java et Maven dedans.
-2. On lui **prête votre dossier `api/`**, et on lui donne l'adresse de SonarQube et votre jeton.
-3. Dans la boîte, Maven **compile** l'API, lance ses **tests**, puis **envoie** le tout à SonarQube.
-4. SonarQube rend son **verdict** (le Quality Gate). La boîte **disparaît** : rien ne reste installé.
-
-C'est exactement ce que fera Jenkins à chaque push, à l'étape 3.
-
 **À faire :** copiez la commande ci-dessous dans le terminal, après avoir remplacé `<prenom>` par votre prénom (**2 fois**, sur la dernière ligne). Rien d'autre à modifier.
 
 **Terminal `bootstrap`**
@@ -183,7 +174,7 @@ docker run --rm -e SONAR_HOST_URL -e SONAR_TOKEN -v "$PWD/api:/src" -v maven-cac
   -Dsonar.projectKey=padel365-<prenom> -Dsonar.projectName=padel365-<prenom> -Dsonar.qualitygate.wait=true
 ```
 
-Les 4 lignes correspondent aux 4 temps ci-dessus :
+Les 4 lignes, en clair :
 
 | Ligne | En clair |
 | :--- | :--- |
@@ -414,49 +405,7 @@ Le problème n'est donc pas dans le système, mais dans une **bibliothèque Java
 
 </details>
 
-### Étape 2 : Corriger
-
-La correction revient à l'équipe de développement : passer `commons-text` de la version `1.9` à la version `1.10.0`, celle que donne la colonne *Fixed Version* du rapport. Elle est fournie, en une commande.
-
-**Terminal `bootstrap`**
-
-```bash
-# Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API
-sed -i 's#<version>1.9</version>#<version>1.10.0</version>#' api/pom.xml
-# Vérifie : la ligne sous commons-text doit indiquer 1.10.0
-grep -n -A1 "commons-text" api/pom.xml
-```
-
-**À faire :** reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer `0`.
-
-**Terminal `bootstrap`**
-
-```bash
-# Reconstruit l'image sous le même nom : Docker remplace l'ancienne
-docker build -t $IMAGE api/
-# Le même scan qu'à l'étape 1
-trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE
-# Le code retour : il doit valoir 0
-echo $?
-```
-
-<details class="tip" markdown>
-<summary><strong>Indice : d'autres vulnérabilités restent</strong></summary>
-
-Si elles ne concernent pas `commons-text`, elles ont été publiées depuis la préparation de l'atelier : demandez au formateur. Une exception assumée se consigne dans `.trivyignore`, avec une justification, un responsable et une date de revue.
-
-</details>
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
-
-La même commande renvoie maintenant `0` : dans un pipeline, l'étape passerait.
-
-![Terminal bootstrap : pom.xml passé en 1.10.0, image reconstruite, trivy ne trouve plus rien dans app.jar ; echo $? affiche 0](img/atelier07-scan-apres.png)
-
-</details>
-
-### Étape 3 : Ajouter le scan au pipeline
+### Étape 2 : Ajouter le scan au pipeline
 
 **À faire :** dans le `Jenkinsfile` (`micro Jenkinsfile`), collez cette étape **entre** `stage('Images')` et `stage('Publier')`.
 
@@ -513,44 +462,122 @@ Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualit
 
 </details>
 
-### Étape 4 : Lancer le pipeline et le regarder travailler
+### Étape 3 : Pousser : le pipeline doit échouer
 
 Vos étapes `Qualité`, `Quality Gate` et `Scan` sont écrites, mais elles n'ont encore jamais tourné : un `Jenkinsfile` ne s'exécute que lorsqu'il est **poussé**. Comme à l'Atelier 04, le job Jenkins `padel365` construit automatiquement toute branche dont le nom commence par `feature/ci-`.
 
-**À faire :** enregistrez vos deux modifications (le `Jenkinsfile` et la correction de `pom.xml`) sur une branche à votre nom, puis poussez-la.
+Vous n'avez **pas encore corrigé** `commons-text` : il est toujours en version `1.9`. C'est voulu : vous allez voir le pipeline **refuser** votre code.
+
+**À faire :** créez votre branche, enregistrez le `Jenkinsfile`, puis poussez.
 
 **Terminal `bootstrap`**
 
 ```bash
 # Crée votre branche ; son nom commence par feature/ci- : Jenkins la construira
 git switch -c feature/ci-secu-<prenom>
-# Prépare les deux fichiers modifiés
-git add Jenkinsfile api/pom.xml
+# Prépare le Jenkinsfile modifié
+git add Jenkinsfile
 # Crée le commit
 git commit -m "ci(<prenom>): étapes Qualité, Quality Gate et Scan"
 # Publie la branche sur GitLab : le webhook prévient Jenkins
 git push -u origin feature/ci-secu-<prenom>
 ```
 
-**À faire :** ouvrez Jenkins (adresse : `echo $JENKINS_URL`), connectez-vous avec votre identifiant Jenkins, cliquez sur le job **`padel365`**, puis sur votre branche **`feature/ci-secu-<prenom>`**. Attendez la fin du build (2 à 4 minutes) : un rond **vert** à côté de **#1**.
-
-![Jenkins, page de la branche feature/ci-secu-testeur : le bloc SonarQube Quality Gate (Padel365 API, Passed) et le build #1 réussi, encadrés en rouge](img/atelier07-jenkins-branche.png)
-
-La page de la branche affiche directement le verdict de SonarQube : **Quality Gate Passed**. Pour voir le travail de chaque étape, cliquez sur **#1**, puis sur **Console Output**.
+**À faire :** ouvrez Jenkins (adresse : `echo $JENKINS_URL`), connectez-vous avec votre identifiant Jenkins, cliquez sur le job **`padel365`**, puis sur votre branche **`feature/ci-secu-<prenom>`**. Attendez la fin du build **#1** (2 à 4 minutes), puis ouvrez-le et cliquez sur **Console Output**.
 
 <details class="example" markdown>
-<summary><strong>Résultat attendu : le journal (Console Output)</strong></summary>
+<summary><strong>Résultat attendu : le build #1 échoue</strong></summary>
 
-Les extraits importants, dans l'ordre du pipeline. Vos identifiants et numéros sont différents.
+Une **croix rouge** à côté de **#1**. Dans le journal :
 
-![Console Output du build #1 : étape Qualité (ANALYSIS SUCCESSFUL), étape Quality Gate (Quality gate is OK), étape Scan (0 vulnérabilité dans les images api et web), étape Publier sautée, Finished: SUCCESS](img/atelier07-jenkins-console.png)
+![Console Output du build #1 : Quality gate is OK, puis l'étape Scan trouve CVE-2022-42889 (CRITICAL, commons-text 1.9, corrigée en 1.10.0), Publier sautée à cause de l'échec, ERROR: script returned exit code 1, Finished: FAILURE](img/atelier07-jenkins-console-echec.png)
 
 | Ce que vous lisez | Ce que cela veut dire |
 | :--- | :--- |
-| `(Qualité)` puis `ANALYSIS SUCCESSFUL` | Jenkins a lancé **votre** étape : la même analyse qu'à l'exercice 1, envoyée à SonarQube |
-| `(Quality Gate)` puis `Quality gate is 'OK'` | Jenkins a **attendu le verdict** : passé, le pipeline continue |
-| `(Scan)` puis `trivy image …` et des `0` | **votre** étape de scan, sur les deux images (API et site) : aucune faille grave, grâce à votre correction |
-| `Stage "Publier" skipped` | normal : sur une branche `feature/…`, l'équipe ne publie pas ; seule `main` publie |
+| `(Qualité)`, puis `Quality gate is 'OK'` | le code lui-même est jugé correct par SonarQube : le pipeline continue |
+| `(Scan)`, puis `CVE-2022-42889 │ CRITICAL │ … │ 1.9 │ 1.10.0` | **votre** étape de scan a trouvé la faille, la même qu'à l'étape 1 |
+| `ERROR: script returned exit code 1` | Trivy a répondu « échec » (`--exit-code 1`) : l'étape `Scan` est **rouge** |
+| `Stage "Publier" skipped due to earlier failure(s)` | l'image vulnérable n'est **pas publiée** : c'est exactement le but |
+| `Finished: FAILURE` | le build est refusé |
+
+</details>
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+6. À quelle étape le pipeline s'est-il arrêté ? Pourquoi celle-là, et pas `Quality Gate` ?
+7. L'image vulnérable a-t-elle été publiée dans le registre ? Quelle ligne du journal le prouve ?
+
+</div>
+
+### Étape 4 : Corriger, puis voir le pipeline réussir
+
+La correction revient à l'équipe de développement : passer `commons-text` de la version `1.9` à la version `1.10.0`, celle que donne la colonne *Fixed Version* du rapport. Elle est fournie, en une commande.
+
+**Terminal `bootstrap`**
+
+```bash
+# Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API
+sed -i 's#<version>1.9</version>#<version>1.10.0</version>#' api/pom.xml
+# Vérifie : la ligne sous commons-text doit indiquer 1.10.0
+grep -n -A1 "commons-text" api/pom.xml
+```
+
+**À faire :** reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer `0`.
+
+**Terminal `bootstrap`**
+
+```bash
+# Reconstruit l'image sous le même nom : Docker remplace l'ancienne
+docker build -t $IMAGE api/
+# Le même scan qu'à l'étape 1
+trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE
+# Le code retour : il doit valoir 0
+echo $?
+```
+
+<details class="tip" markdown>
+<summary><strong>Indice : d'autres vulnérabilités restent</strong></summary>
+
+Si elles ne concernent pas `commons-text`, elles ont été publiées depuis la préparation de l'atelier : demandez au formateur. Une exception assumée se consigne dans `.trivyignore`, avec une justification, un responsable et une date de revue.
+
+</details>
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+La même commande renvoie maintenant `0` : vous allez le vérifier dans le pipeline.
+
+![Terminal bootstrap : pom.xml passé en 1.10.0, image reconstruite, trivy ne trouve plus rien dans app.jar ; echo $? affiche 0](img/atelier07-scan-apres.png)
+
+</details>
+
+**À faire :** enregistrez la correction et poussez-la sur **la même branche** : Jenkins relance le pipeline tout seul.
+
+**Terminal `bootstrap`**
+
+```bash
+# Prépare le pom.xml corrigé
+git add api/pom.xml
+# Crée le commit
+git commit -m "fix(<prenom>): commons-text 1.10.0 (CVE-2022-42889)"
+# Publie : Jenkins lance le build #2
+git push
+```
+
+**À faire :** dans Jenkins, sur votre branche, attendez la fin du build **#2** : un **rond vert**. La page de la branche affiche aussi le verdict de SonarQube : **Quality Gate Passed**.
+
+![Jenkins, page de la branche feature/ci-secu-demo : le bloc SonarQube Quality Gate (Padel365 API, Passed) et la liste des builds, #2 réussi (rond vert) au-dessus de #1 en échec (croix rouge), encadrés en rouge](img/atelier07-jenkins-branche.png)
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu : le journal du build #2</strong></summary>
+
+![Console Output du build #2 : Quality gate is OK, étape Scan sans faille (0) pour les images api et web, Publier sautée (branche feature), Finished: SUCCESS](img/atelier07-jenkins-console.png)
+
+| Ce que vous lisez | Ce que cela veut dire |
+| :--- | :--- |
+| `(Scan)`, puis des `0` pour les images `api` et `web` | plus aucune faille grave : votre correction est bien dans l'image |
+| `Stage "Publier" skipped due to when conditional` | normal : sur une branche `feature/…`, l'équipe ne publie pas ; seule `main` publie |
 | `Finished: SUCCESS` | toutes vos étapes sont passées |
 
 </details>
@@ -558,8 +585,8 @@ Les extraits importants, dans l'ordre du pipeline. Vos identifiants et numéros 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-6. Vous n'avez lancé ni SonarQube ni Trivy à la main cette fois. Qui l'a fait, et qu'est-ce qui l'a déclenché ?
-7. Si vous aviez poussé **avant** de corriger `commons-text` (version `1.9`), à quelle étape le pipeline se serait-il arrêté, et avec quel résultat ?
+8. Vous n'avez lancé ni SonarQube ni Trivy à la main pour ces deux builds. Qui l'a fait, et qu'est-ce qui l'a déclenché ?
+9. Comparez les lignes `Publier` des builds #1 et #2 : pourquoi l'étape est-elle sautée dans les deux cas, mais pas pour la même raison ?
 
 </div>
 
@@ -776,4 +803,4 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
 - [ ] `cosign verify` réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : `no signatures found`).
 - [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
-- [ ] Le build de votre branche `feature/ci-secu-<prenom>` est **vert** dans Jenkins, avec le Quality Gate `Passed`.
+- [ ] Dans Jenkins, votre branche `feature/ci-secu-<prenom>` montre un build **#1 rouge** (arrêté à `Scan`, faille `commons-text` 1.9), puis un build **#2 vert** après la correction.
