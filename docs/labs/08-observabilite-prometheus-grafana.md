@@ -381,6 +381,40 @@ Notez cette adresse : la variable `NOEUD` disparaît si vous fermez le terminal.
 
 ### Étape 3 : Écrire le ServiceMonitor
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Service et ServiceMonitor : qui pointe vers qui ?</strong></p>
+
+Ce sont deux objets différents, qui se suivent comme une chaîne :
+
+```text
+ServiceMonitor  --(étiquette app: padel365-api)-->  Service padel365-api  --(étiquette app: padel365-api)-->  pods de l'API
+ « Prometheus,                                       « l'adresse stable                                     « l'API, qui affiche
+   lis ce Service,                                     devant les pods ;                                      ses métriques sur
+   port http, page                                     son port s'appelle http »                              /actuator/prometheus »
+   /actuator/prometheus »
+```
+
+* Le **Service** existe déjà : le chart Helm l'a créé à l'étape 1. C'est l'**adresse stable** de l'API dans le cluster : les pods vont et viennent, le Service reste. Il retrouve les pods par leur étiquette `app: padel365-api`, et il donne un **nom** à son port : `http`.
+* Le **ServiceMonitor**, c'est vous qui l'écrivez. Il ne contient aucune adresse : il dit seulement à Prometheus **quel Service lire** (celui qui porte l'étiquette `app: padel365-api`), **sur quel port** (celui qui s'appelle `http`), **quelle page** (`/actuator/prometheus`) et **à quel rythme**.
+* Prometheus suit la chaîne : ServiceMonitor → Service → pods, puis il lit **chaque pod** de l'API. Avec 2 répliques, vous verriez 2 cibles.
+
+D'où les deux informations à aller chercher dans le Service avant d'écrire le ServiceMonitor : son **étiquette** et le **nom de son port**. Voici le Service, tel que le chart le crée :
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: padel365-api
+  labels:
+    app: padel365-api           # <- le ServiceMonitor le choisit par cette étiquette
+spec:
+  selector: { app: padel365-api }   # le Service, lui, choisit les pods par la même étiquette
+  ports:
+    - { name: http, port: 80, targetPort: http }   # <- le ServiceMonitor désigne ce port par son NOM : http
+```
+
+</div>
+
 **À faire :** écrivez `~/servicemonitor.yaml`, appliquez-le dans `padel365-dev`, puis vérifiez qu'il existe. Bloqué après les indices ? La solution commentée est en annexe, en fin d'atelier.
 
 | Champ | Ce qu'il faut obtenir |
