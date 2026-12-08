@@ -162,27 +162,74 @@ Puis reprenez l'étape 0.2. La pile de supervision peut rester installée : la c
 
 ### Étape 1 : Lire la configuration existante
 
-**À faire :** affichez la configuration de l'Actuator, le compteur métier et les dépendances déjà présentes.
+Pas besoin d'être développeur : l'équipe a déjà préparé presque tout. Voici les **trois passages** à connaître, déjà extraits pour vous, puis expliqués. Si vous voulez les voir dans les vrais fichiers, les commandes sont en fin d'étape.
+
+**1. La configuration de l'API** (`api/src/main/resources/application.yaml`, section `management`)
+
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus        # les pages de surveillance rendues visibles
+  metrics:
+    tags:
+      application: ${spring.application.name} # une étiquette ajoutée à TOUTES les métriques : application=padel365-api
+```
+
+* L'**Actuator** est un module de Spring Boot qui ajoute à l'API des **pages de surveillance**, sous l'adresse `/actuator/…`. La ligne `include` choisit lesquelles sont visibles : `/actuator/health` (l'API va-t-elle bien ?), `/actuator/info` (des informations sur l'API), et `/actuator/prometheus` (**les métriques**, au format que Prometheus sait lire).
+* La ligne `application:` colle une **étiquette** sur chaque métrique : `application="padel365-api"`. Plus tard, dans Prometheus et Grafana, elle permettra de ne garder que les métriques de Padel365, si plusieurs applications sont surveillées.
+
+**2. Le compteur des matchs** (`api/src/main/java/fr/padel365/match/MatchService.java`, ligne 28)
+
+```java
+this.matchsEnregistres = Counter.builder("padel365.matchs.enregistres")
+        .description("Nombre de matchs enregistrés depuis le démarrage")
+        .register(registry);
+```
+
+* Ce sont des lignes de **code** écrites par l'équipe : elles créent un **compteur** nommé `padel365.matchs.enregistres`. À chaque match enregistré, l'API lui ajoute 1.
+* C'est une **métrique métier** : elle ne mesure pas la machine (mémoire, processeur), mais l'**activité** de l'application, ce qui intéresse le service commercial.
+* Dans Prometheus, son nom change un peu : les points deviennent des `_`, et un compteur reçoit le suffixe `_total`. Vous le chercherez donc sous le nom **`padel365_matchs_enregistres_total`**.
+
+**3. La liste des bibliothèques** (`api/pom.xml`)
+
+```xml
+<!-- Observabilité : /actuator/health et /actuator/prometheus (pratique 9.1) -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+
+* L'Actuator est bien là : c'est lui qui **mesure** l'application. Mais il manque la bibliothèque qui **écrit** ces mesures au format de Prometheus : sans elle, la page `/actuator/prometheus` est annoncée dans la configuration, mais n'existe pas. Vous l'ajouterez à l'étape 2.
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong> (les réponses sont dans les trois passages ci-dessus)</p>
+
+1. Quelle page de surveillance donnera les métriques à Prometheus ?
+2. Quelle étiquette est collée sur toutes les métriques ?
+3. Sous quel nom chercherez-vous le compteur des matchs dans Prometheus ?
+4. Ce compteur mesure-t-il la machine, ou l'activité de l'application ?
+5. Que manque-t-il dans `pom.xml` pour que la page des métriques existe ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Pour voir ces passages dans les vrais fichiers</strong></summary>
 
 **Terminal `bootstrap`**
 
 ```bash
-# Affiche la configuration Spring Boot : lisez la section management
+# La configuration de l'API : cherchez la section management
 cat api/src/main/resources/application.yaml
-# Affiche la ligne qui déclare le compteur de matchs dans le code
+# La ligne qui crée le compteur des matchs
 grep -n "Counter.builder" api/src/main/java/fr/padel365/match/MatchService.java
-# Affiche la ligne de la dépendance Actuator du pom.xml
+# La bibliothèque Actuator dans la liste des bibliothèques
 grep -n "actuator" api/pom.xml
 ```
 
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Quels points d'accès `/actuator/…` la configuration rend-elle visibles ?
-2. Quelle étiquette est ajoutée à **toutes** les métriques ? À quoi servira-t-elle dans les requêtes ?
-3. Le code déclare un compteur métier : quel est son nom (le texte entre guillemets après `Counter.builder`) ? C'est ce nom que vous chercherez dans Prometheus.
-
-</div>
+</details>
 
 ### Étape 2 : Ajouter le format Prometheus
 
