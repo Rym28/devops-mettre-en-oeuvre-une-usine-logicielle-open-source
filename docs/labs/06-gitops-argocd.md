@@ -144,6 +144,55 @@ Une fois tout créé, Argo CD tourne sous forme de pods, comme une application o
 ssh bootstrap
 ```
 
+<details class="warning" markdown>
+<summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
+
+À faire **seulement** si vous recommencez l'atelier : il retire tout ce que vous aviez créé, dans le cluster, dans Argo CD et dans le dépôt GitOps. Ensuite, reprenez l'étape 0 normalement.
+
+**Terminal `bootstrap`**
+
+```bash
+# 1. Supprime votre application dans Argo CD (sans effet si elle n'existe pas)
+kubectl -n argocd delete application padel365-<prenom> --ignore-not-found
+# 2. Supprime le namespace avec tout ce qu'il contient : pods, base de données, volume, secret
+kubectl delete namespace padel365-dev --ignore-not-found
+# 3. Retire le dépôt GitOps de la liste d'Argo CD (« permission denied » ou « not logged in » : il n'est pas déclaré, ou vous n'êtes pas connecté ; passez)
+argocd repo rm "$GITLAB_URL/padel365/gitops.git"
+```
+
+**À faire :** retirez votre dossier du dépôt GitOps, puis supprimez vos fichiers locaux. Si `~/gitops` n'existe pas, passez directement à la dernière commande.
+
+**Terminal `bootstrap`**
+
+```bash
+# Entre dans votre copie du dépôt GitOps
+cd ~/gitops
+# Récupère les commits de vos collègues
+git pull --rebase
+# Retire votre dossier (si Git répond « did not match any files », il n'existe pas : passez au cd)
+git rm -r envs/<prenom>
+# Enregistre la suppression
+git commit -m "env(<prenom>): remise à zéro"
+# Publie
+git push
+# Revient dans le dossier personnel
+cd ~
+# Supprime la copie locale du dépôt et votre fichier d'application
+rm -rf ~/gitops ~/application.yaml
+```
+
+| Ce qui est retiré | Où | Pourquoi |
+| :--- | :--- | :--- |
+| l'objet `Application` | Argo CD (namespace `argocd`) | sinon Argo CD continuerait de redéployer l'ancienne version |
+| le namespace `padel365-dev` | cluster | les pods, la base et son volume repartent de zéro (un volume de base n'est jamais supprimé tout seul) |
+| la connexion au dépôt | Argo CD | vous la refaites à l'exercice 2 |
+| `envs/<prenom>` | dépôt GitOps, sur GitLab | votre environnement sera réécrit à l'exercice 2 |
+| `~/gitops`, `~/application.yaml` | `bootstrap` | vous les recréez pendant l'atelier |
+
+**En résumé :** on efface l'application, ses données et son dossier Git, pour retrouver la situation du tout premier passage. Argo CD lui-même n'est pas touché : il reste installé.
+
+</details>
+
 **À faire :** repartez d'un namespace vide, pour qu'Argo CD soit seul à gérer l'application.
 
 **Terminal `bootstrap`**
@@ -752,21 +801,7 @@ Le retour arrière est un **nouveau** déploiement (ID 2) : l'historique garde l
 
 </details>
 
-<details class="warning" markdown>
-<summary><strong>🔄 Repartez de zéro</strong></summary>
-
-**À faire :** supprimez l'application, ses objets et les données de la base.
-
-**Terminal `bootstrap`**
-
-```bash
-# Supprime l'application et tout ce qu'elle a déployé
-argocd app delete padel365-<prenom> --yes
-# Supprime le volume de la base, qu'un StatefulSet ne supprime jamais
-kubectl delete pvc --all -n padel365-dev
-```
-
-</details>
+Pour recommencer l'atelier depuis le début, suivez l'encadré « 🔄 Repartez de zéro » de l'étape 0.
 
 ---
 
