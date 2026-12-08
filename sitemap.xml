@@ -2,54 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/evaluation/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/support-cours/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/00-installation-cluster-cloudshell/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/01-git-workflow-collaboratif/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/02-conteneurisation-docker/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/03-kubernetes-helm/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/04-integration-continue-jenkins/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/05-iac-opentofu-ansible/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/06-gitops-argocd/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/07-devsecops-sonarqube-trivy/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/08-observabilite-prometheus-grafana/</loc>
-         <lastmod>2026-12-07</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>

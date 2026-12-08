@@ -912,6 +912,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Étape 1 : Lancer l&#39;analyse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-obtenir-votre-jeton-sonarqube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Obtenir votre jeton SonarQube
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-preparer-le-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Préparer le terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-lancer-lanalyse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Lancer l'analyse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1260,6 +1299,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Étape 1 : Lancer l&#39;analyse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-obtenir-votre-jeton-sonarqube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Obtenir votre jeton SonarQube
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-preparer-le-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Préparer le terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-lancer-lanalyse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Lancer l'analyse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1458,7 +1536,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a>. Trivy, Cosign et Docker sont prêts sur <code>bootstrap</code>.</li>
-<li><strong>Fournis par le formateur :</strong> un <strong>jeton d'analyse</strong> SonarQube ; votre identifiant GitLab.</li>
+<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab ; votre compte SonarQube, ou directement un <strong>jeton d'analyse</strong> SonarQube (exercice 1, étape 1.1, pour créer le vôtre).</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-8.1-depart</code>. Elle contient une dépendance <strong>volontairement vulnérable</strong>.</li>
@@ -1547,20 +1625,125 @@
 </ul>
 </div>
 <h3 id="etape-1-lancer-lanalyse">Étape 1 : Lancer l'analyse<a class="headerlink" href="#etape-1-lancer-lanalyse" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> lancez les tests et l'analyse dans un conteneur Maven, sous votre propre clé de projet.</p>
+<h4 id="11-obtenir-votre-jeton-sonarqube">1.1 Obtenir votre jeton SonarQube<a class="headerlink" href="#11-obtenir-votre-jeton-sonarqube" title="Permanent link">&para;</a></h4>
+<p>SonarQube refuse une analyse anonyme : il faut un <strong>jeton</strong> (<em>token</em>), une sorte de mot de passe réservé aux outils. Deux possibilités :</p>
+<ul>
+<li><strong>Le formateur vous l'a donné</strong> (jeton d'analyse commun à la session) : passez directement à 1.2.</li>
+<li><strong>Sinon, créez le vôtre</strong>, en une minute :<ol>
+<li>Ouvrez SonarQube dans votre navigateur : l'adresse s'affiche avec <code>echo $SONAR_URL</code> sur <code>bootstrap</code>.</li>
+<li>Connectez-vous avec <strong>votre</strong> compte SonarQube (identifiant et mot de passe fournis par le formateur).</li>
+<li>Cliquez sur votre <strong>avatar</strong> (en haut à droite), puis <strong>My Account</strong>, onglet <strong>Security</strong>.</li>
+<li>Dans <strong>Generate Tokens</strong> : nom <code>atelier07</code>, type <strong>Global Analysis Token</strong> (ou <em>User Token</em> si c'est le seul proposé), expiration <strong>30 days</strong>, puis <strong>Generate</strong>.</li>
+<li><strong>Copiez le jeton tout de suite</strong> (il commence par <code>sqa_</code> ou <code>squ_</code>) : SonarQube ne l'affiche <strong>qu'une seule fois</strong>. Perdu ? Révoquez-le et recommencez.</li>
+</ol>
+</li>
+</ul>
+<p>Le jeton ne s'écrit jamais dans un fichier ni dans Git : vous allez le ranger dans une variable du terminal.</p>
+<h4 id="12-preparer-le-terminal">1.2 Préparer le terminal<a class="headerlink" href="#12-preparer-le-terminal" title="Permanent link">&para;</a></h4>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Adresse de SonarQube, enregistrée à l'Atelier 00</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SONAR_HOST_URL</span><span class="o">=</span><span class="nv">$SONAR_URL</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Range le jeton d'analyse dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Range le jeton dans SONAR_TOKEN : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>SONAR_TOKEN
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Rend le jeton visible pour le conteneur d'analyse</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span>SONAR_TOKEN
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>SONAR_HOST_URL<span class="w"> </span>-e<span class="w"> </span>SONAR_TOKEN<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/api:/src"</span><span class="w"> </span>-v<span class="w"> </span>maven-cache:/root/.m2<span class="w"> </span>-w<span class="w"> </span>/src<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span>maven:3.9-eclipse-temurin-21<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
+<h4 id="13-lancer-lanalyse">1.3 Lancer l'analyse<a class="headerlink" href="#13-lancer-lanalyse" title="Permanent link">&para;</a></h4>
+<p><strong>Pourquoi un conteneur ?</strong> L'analyse a besoin de Java et de Maven (l'outil qui compile l'API, vu à l'Atelier 04). Ils ne sont pas installés sur <code>bootstrap</code> : on <strong>emprunte</strong> un conteneur Maven officiel, qui travaille sur votre dossier <code>api/</code>, puis disparaît. Rien à installer.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Compile, teste (couverture JaCoCo), envoie l'analyse et attend le verdict : une seule commande, sur 4 lignes</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>SONAR_HOST_URL<span class="w"> </span>-e<span class="w"> </span>SONAR_TOKEN<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/api:/src"</span><span class="w"> </span>-v<span class="w"> </span>maven-cache:/root/.m2<span class="w"> </span>-w<span class="w"> </span>/src<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>maven:3.9-eclipse-temurin-21<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
+</span></code></pre></div>
+<p>Ne recopiez que <code>&lt;prenom&gt;</code> (deux fois). La commande se lit en trois parties :</p>
+<p><strong>Ligne 1 : lancer un conteneur et lui donner ce qu'il faut</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>docker run --rm</code></td>
+<td style="text-align: left;">lance un conteneur, et le supprime (<code>--rm</code>) dès qu'il a fini</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-e SONAR_HOST_URL -e SONAR_TOKEN</code></td>
+<td style="text-align: left;">transmet au conteneur l'adresse de SonarQube et votre jeton (les variables de 1.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v "$PWD/api:/src"</code></td>
+<td style="text-align: left;">partage votre dossier <code>api/</code> avec le conteneur, qui le voit sous le nom <code>/src</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v maven-cache:/root/.m2</code></td>
+<td style="text-align: left;">garde les bibliothèques téléchargées par Maven dans un volume : la deuxième analyse est bien plus rapide</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-w /src</code></td>
+<td style="text-align: left;">le conteneur travaille dans <code>/src</code>, c'est-à-dire votre dossier <code>api/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\</code> en fin de ligne</td>
+<td style="text-align: left;">la commande continue à la ligne suivante</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ligne 2 : quelle image</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>maven:3.9-eclipse-temurin-21</code></td>
+<td style="text-align: left;">l'image officielle Maven 3.9, avec Java 21 : la même que dans le <code>Dockerfile</code> de l'API</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lignes 3 et 4 : ce que Maven exécute dans le conteneur</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>mvn -B -q</code></td>
+<td style="text-align: left;">lance Maven, sans questions (<code>-B</code>) et en n'affichant que l'essentiel (<code>-q</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>verify</code></td>
+<td style="text-align: left;">compile l'API et lance ses <strong>tests</strong> ; JaCoCo mesure au passage la <strong>couverture</strong> (le pourcentage de code exécuté par les tests)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>org.sonarsource…:sonar</code></td>
+<td style="text-align: left;">envoie le code et le rapport de tests à SonarQube, pour analyse</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-Dsonar.projectKey=padel365-&lt;prenom&gt;</code></td>
+<td style="text-align: left;">le <strong>nom unique</strong> de votre projet dans SonarQube : chacun le sien</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-Dsonar.projectName=…</code></td>
+<td style="text-align: left;">le nom affiché dans l'interface (le même)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-Dsonar.qualitygate.wait=true</code></td>
+<td style="text-align: left;">attend le <strong>verdict</strong> du Quality Gate ; s'il est refusé, la commande <strong>échoue</strong>, comme le ferait le pipeline</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat attendu : en une à deux minutes, quelques lignes d'avertissement (<code>WARNING</code>, sans importance), puis la commande rend la main <strong>sans ligne <code>ERROR</code></strong>. Le verdict se lit dans SonarQube, à l'étape 2.</p>
 <h3 id="etape-2-lire-le-rapport">Étape 2 : Lire le rapport<a class="headerlink" href="#etape-2-lire-le-rapport" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ouvrez SonarQube dans votre navigateur, puis le projet <code>padel365-&lt;prenom&gt;</code>.</p>
 <div class="admonition question">
@@ -1586,23 +1769,23 @@
 <h3 id="etape-3-ajouter-lanalyse-au-pipeline">Étape 3 : Ajouter l'analyse au pipeline<a class="headerlink" href="#etape-3-ajouter-lanalyse-au-pipeline" title="Permanent link">&para;</a></h3>
 <p>Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du <code>Jenkinsfile</code> : vous les remettez.</p>
 <p><strong>À faire :</strong> ouvrez le <code>Jenkinsfile</code> (<code>micro Jenkinsfile</code>). Repérez l'étape <code>stage('Tests')</code>, puis collez ces deux étapes <strong>juste après elle</strong>, avant <code>stage('Images')</code>.</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Qualité'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                     </span><span class="c1">// dans le dossier de l'API</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">          </span><span class="n">withSonarQubeEnv</span><span class="o">(</span><span class="s1">'sonar'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">    </span><span class="c1">// adresse et jeton de SonarQube, configurés dans Jenkins</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'</span><span class="w">   </span><span class="c1">// envoie l'analyse</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">          </span><span class="o">}</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="o">}</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="o">}</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Quality Gate'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">        </span><span class="n">timeout</span><span class="o">(</span><span class="nl">time:</span><span class="w"> </span><span class="mi">5</span><span class="o">,</span><span class="w"> </span><span class="nl">unit:</span><span class="w"> </span><span class="s1">'MINUTES'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">          </span><span class="c1">// n'attend pas plus de 5 minutes</span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">          </span><span class="n">waitForQualityGate</span><span class="w"> </span><span class="nl">abortPipeline:</span><span class="w"> </span><span class="kc">true</span><span class="w">     </span><span class="c1">// verdict refusé : le pipeline s'arrête</span>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">        </span><span class="o">}</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Qualité'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                     </span><span class="c1">// dans le dossier de l'API</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">          </span><span class="n">withSonarQubeEnv</span><span class="o">(</span><span class="s1">'sonar'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">    </span><span class="c1">// adresse et jeton de SonarQube, configurés dans Jenkins</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">            </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'</span><span class="w">   </span><span class="c1">// envoie l'analyse</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">          </span><span class="o">}</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Quality Gate'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="n">timeout</span><span class="o">(</span><span class="nl">time:</span><span class="w"> </span><span class="mi">5</span><span class="o">,</span><span class="w"> </span><span class="nl">unit:</span><span class="w"> </span><span class="s1">'MINUTES'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">          </span><span class="c1">// n'attend pas plus de 5 minutes</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">          </span><span class="n">waitForQualityGate</span><span class="w"> </span><span class="nl">abortPipeline:</span><span class="w"> </span><span class="kc">true</span><span class="w">     </span><span class="c1">// verdict refusé : le pipeline s'arrête</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1628,8 +1811,8 @@
 </table>
 <p>Enregistrez (<code>Ctrl+S</code>), quittez (<code>Ctrl+Q</code>), puis vérifiez l'ordre des étapes.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Liste les étapes du Jenkinsfile, dans l'ordre</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"stage("</span><span class="w"> </span>Jenkinsfile
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Liste les étapes du Jenkinsfile, dans l'ordre</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"stage("</span><span class="w"> </span>Jenkinsfile
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1687,7 +1870,7 @@
 </div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>org.apache.commons:commons-text (app.jar)   CVE-2022-42889   CRITICAL   fixed   1.9   1.10.0
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>org.apache.commons:commons-text (app.jar)   CVE-2022-42889   CRITICAL   fixed   1.9   1.10.0
 </span></code></pre></div>
 <p>La liste peut contenir d'autres failles : la base de Trivy s'enrichit chaque jour.</p>
 <p>Dans le terminal, le rapport complet et le code retour :</p>
@@ -1696,10 +1879,10 @@
 <h3 id="etape-2-corriger">Étape 2 : Corriger<a class="headerlink" href="#etape-2-corriger" title="Permanent link">&para;</a></h3>
 <p>La correction revient à l'équipe de développement : passer <code>commons-text</code> de la version <code>1.9</code> à la version <code>1.10.0</code>, celle que donne la colonne <em>Fixed Version</em> du rapport. Elle est fournie, en une commande.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s#&lt;version&gt;1.9&lt;/version&gt;#&lt;version&gt;1.10.0&lt;/version&gt;#'</span><span class="w"> </span>api/pom.xml
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Vérifie : la ligne sous commons-text doit indiquer 1.10.0</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s#&lt;version&gt;1.9&lt;/version&gt;#&lt;version&gt;1.10.0&lt;/version&gt;#'</span><span class="w"> </span>api/pom.xml
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Vérifie : la ligne sous commons-text doit indiquer 1.10.0</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
 <p><strong>À faire :</strong> reconstruisez l'image sous le même nom, relancez votre commande de l'étape 1 et prouvez qu'elle renvoie maintenant <code>0</code>.</p>
 <details class="tip">
@@ -1717,15 +1900,15 @@
 </details>
 <h3 id="etape-3-ajouter-le-scan-au-pipeline">Étape 3 : Ajouter le scan au pipeline<a class="headerlink" href="#etape-3-ajouter-le-scan-au-pipeline" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> dans le <code>Jenkinsfile</code> (<code>micro Jenkinsfile</code>), collez cette étape <strong>entre</strong> <code>stage('Images')</code> et <code>stage('Publier')</code>.</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Scan'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s1">          for img in $IMAGE_API $IMAGE_WEB; do</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s1">            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s1">          done</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s1">        '''</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Scan'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s1">          for img in $IMAGE_API $IMAGE_WEB; do</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s1">            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="s1">          done</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="s1">        '''</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1751,8 +1934,8 @@
 </table>
 <p><strong>À faire :</strong> vérifiez l'ordre des étapes (<code>grep -n "stage(" Jenkinsfile</code>), puis comparez votre <code>Jenkinsfile</code> à celui de l'équipe.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Le Jenkinsfile de référence de l'équipe : repérez ses étapes Qualité, Quality Gate et Scan</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Le Jenkinsfile de référence de l'équipe : repérez ses étapes Qualité, Quality Gate et Scan</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1763,14 +1946,14 @@
 </div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>30:    stage('Build') {
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>36:    stage('Tests') {
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>45:    stage('Qualité') {
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>55:    stage('Quality Gate') {
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>63:    stage('Images') {
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>70:    stage('Scan') {
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>80:    stage('Publier') {
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>92:    stage('Déployer (GitOps)') {
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>30:    stage('Build') {
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>36:    stage('Tests') {
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>45:    stage('Qualité') {
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>55:    stage('Quality Gate') {
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>63:    stage('Images') {
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>70:    stage('Scan') {
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>80:    stage('Publier') {
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>92:    stage('Déployer (GitOps)') {
 </span></code></pre></div>
 <p>Vos numéros de ligne peuvent différer ; seul compte l'ordre : <code>Tests</code>, <code>Qualité</code>, <code>Quality Gate</code>, <code>Images</code>, <code>Scan</code>, <code>Publier</code>.</p>
 </details>
@@ -1800,30 +1983,30 @@
 <h3 id="etape-2-publier-et-signer">Étape 2 : Publier et signer<a class="headerlink" href="#etape-2-publier-et-signer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> publiez l'image et relevez son empreinte.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> rangez la référence <strong>par empreinte</strong> de l'image dans la variable <code>REF</code> : l'adresse de l'image, <code>@</code>, puis l'empreinte copiée (sans le tag).</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Remplacez sha256:… par l'empreinte affichée par docker push</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="nv">$REGISTRE</span>/padel365/padel365/api@sha256:…
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Affiche la référence</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Remplacez sha256:… par l'empreinte affichée par docker push</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="nv">$REGISTRE</span>/padel365/padel365/api@sha256:…
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Affiche la référence</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> créez votre paire de clés, puis signez l'image et attachez-lui son SBOM.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># Signe l'empreinte de l'image</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="c1"># Signe l'empreinte de l'image</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Pourquoi <code>sans-journal.json</code> ?</strong></p>
@@ -1861,10 +2044,10 @@
 <h3 id="etape-4-nettoyer">Étape 4 : Nettoyer<a class="headerlink" href="#etape-4-nettoyer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> la clé privée ne doit pas rester sur <code>bootstrap</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
