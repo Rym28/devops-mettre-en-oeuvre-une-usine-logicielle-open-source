@@ -101,6 +101,7 @@ nav:
       - "Jour 2":
           - "Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible": labs/05-iac-opentofu-ansible.md
           - "Atelier 06 : Déploiement continu GitOps avec Argo CD": labs/06-gitops-argocd.md
+          - "Atelier 06 bis : GitOps avec Argo CD, version guidée": labs/06-bis-gitops-argocd-guide.md
           - "Atelier 07 : DevSecOps, qualité et sécurité": labs/07-devsecops-sonarqube-trivy.md
           - "Atelier 08 : Observabilité avec Prometheus et Grafana": labs/08-observabilite-prometheus-grafana.md
   - Support de Cours: support-cours.md
