@@ -381,7 +381,7 @@ Notez cette adresse : la variable `NOEUD` disparaît si vous fermez le terminal.
 
 ### Étape 3 : Écrire le ServiceMonitor
 
-**À faire :** écrivez `~/servicemonitor.yaml`, appliquez-le dans `padel365-dev`, puis vérifiez qu'il existe.
+**À faire :** écrivez `~/servicemonitor.yaml`, appliquez-le dans `padel365-dev`, puis vérifiez qu'il existe. Bloqué après les indices ? La solution commentée est en annexe, en fin d'atelier.
 
 | Champ | Ce qu'il faut obtenir |
 | :--- | :--- |
