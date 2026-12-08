@@ -515,6 +515,8 @@ Ouvrez `http://<IP du nœud>:30090/targets` dans votre navigateur. Cherchez le g
 
 ### Étape 5 : Générer du trafic et lire une métrique
 
+**La charge k6, c'est quoi ?** **k6** est un outil qui **simule des utilisateurs** : il envoie des requêtes à l'API, comme le feraient de vrais joueurs depuis leur téléphone. Le scénario `charge/samedi-soir.js` imite un samedi soir : il monte à **20 utilisateurs** en une minute, les garde 3 minutes, puis redescend. Chacun consulte en boucle le classement, les matchs et les joueurs (lecture seule : il n'enregistre aucun match). Sans ce trafic, l'API ne ferait rien, et vos graphiques resteraient vides.
+
 Ouvrez un **deuxième** terminal `bootstrap` (nouvel onglet CloudShell, puis `ssh bootstrap`) : la charge y tournera pendant que vous travaillez dans le premier.
 
 **À faire :** dans le deuxième terminal, lancez la charge d'un samedi soir (20 utilisateurs pendant 4 minutes 30). Laissez-la tourner.
