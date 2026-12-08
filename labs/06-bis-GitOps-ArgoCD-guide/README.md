@@ -128,7 +128,26 @@ Résultat attendu : `'admin:login' logged in successfully`.
 
 ![Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie](img/atelier06-argocd-acces.png)
 
-Ouvrez aussi l'interface web : `https://<IP publique de k8s-control>:30443` (console AWS, **EC2** → **Instances**, ligne `k8s-control`, colonne **Adresse IPv4 publique**), identifiant `admin`, même mot de passe ; acceptez l'avertissement de certificat. Gardez la page ouverte.
+**À faire :** ouvrez aussi l'**interface web** d'Argo CD, dans votre navigateur. Vous la garderez ouverte pendant tout l'atelier.
+
+1. Relevez l'adresse **publique** de `k8s-control` : console AWS, **EC2** → **Instances**, ligne **`k8s-control`**, colonne **Adresse IPv4 publique**. (Le terminal utilise l'adresse **interne**, `NOEUD` ; votre navigateur, qui est sur Internet, utilise l'adresse **publique**.)
+2. Ouvrez cette adresse, en **https**, sur le port **30443** :
+
+    ```text
+    https://<IP publique de k8s-control>:30443
+    ```
+
+3. Le navigateur affiche « Votre connexion n'est pas privée » : c'est normal, Argo CD utilise un certificat qu'il a fabriqué lui-même. Cliquez sur **Paramètres avancés** (*Advanced*), puis sur **Continuer vers … (non sécurisé)** (*Continue to … (unsafe)*).
+
+    ![Avertissement de certificat du navigateur : le lien Continue to 184.195.150.247 (unsafe), encadré en rouge](img/atelier06bis-argocd-1-certificat.png)
+
+4. Sur la page de connexion, saisissez **Username** `admin`, et dans **Password** le mot de passe copié avec `argocd admin initial-password`. Cliquez sur **SIGN IN**.
+
+    ![Page de connexion d'Argo CD : Username admin, Password, et le bouton SIGN IN, encadrés en rouge](img/atelier06bis-argocd-2-connexion.png)
+
+Vous arrivez sur la page **Applications**. Elle est vide pour l'instant : votre application apparaîtra à l'exercice 2.
+
+**En résumé :** `https://<IP publique de k8s-control>:30443`, accepter le certificat, `admin` et le mot de passe initial.
 
 <details class="warning" markdown>
 <summary><strong>Nouveau terminal ?</strong></summary>
@@ -300,9 +319,35 @@ kubectl apply -f ~/application.yaml
 argocd app get padel365-$PRENOM
 ```
 
-Résultat attendu : `Sync Status: OutOfSync`, `Health Status: Missing`, et 7 objets `OutOfSync`. Dans l'interface web, la tuile `padel365-<prenom>` est orange :
+Résultat attendu, dans le terminal : `Sync Status: OutOfSync`, `Health Status: Missing`, et 7 objets `OutOfSync`.
 
-![Application dans Argo CD avant synchronisation : APP HEALTH Missing, SYNC STATUS OutOfSync, 7 objets OutOfSync](img/atelier06-argocd-outofsync.png)
+**À faire :** voyez la même chose dans l'**interface web**.
+
+1. Ouvrez la page des applications (ou rechargez-la) :
+
+    ```text
+    https://<IP publique de k8s-control>:30443/applications
+    ```
+
+    Votre application apparaît sous forme de **tuile**, `padel365-<prenom>`, avec la bordure **jaune** et l'état **Missing** et **OutOfSync**.
+
+    ![Page Applications d'Argo CD : la tuile padel365-testeur, Status Missing et OutOfSync, encadrés en rouge](img/atelier06bis-argocd-3-tuile-outofsync.png)
+
+2. Cliquez sur le **nom** de la tuile. Vous arrivez sur la page de l'application ; son adresse directe est :
+
+    ```text
+    https://<IP publique de k8s-control>:30443/applications/argocd/padel365-<prenom>
+    ```
+
+    ![Page de l'application padel365-testeur : SYNC STATUS OutOfSync en haut, la colonne des 7 objets à droite, et le filtre OutOfSync 7 à gauche, encadrés en rouge](img/atelier06bis-argocd-4-objets-outofsync.png)
+
+| Où regarder | Ce que vous voyez | Ce que cela veut dire |
+| :--- | :--- | :--- |
+| en haut, **APP HEALTH** et **SYNC STATUS** | `Missing` et `OutOfSync` | l'application n'existe pas encore, et le cluster n'est pas conforme à Git |
+| à droite, **l'arbre** | les 7 objets que Git décrit : `padel365-db` (`secret`), trois `svc` (Services), deux `deploy` (Deployments), et la base (`sts`, plus bas) | chaque objet porte deux petites icônes jaunes : le fantôme = `Missing`, la flèche = `OutOfSync` |
+| à gauche, **SYNC STATUS** | `OutOfSync 7` | 7 objets ne sont pas encore dans le cluster |
+
+**En résumé :** Argo CD a lu Git et connaît les 7 objets à créer, mais aucun n'existe encore : tout est jaune, en attente de votre ordre.
 
 **Pourquoi ?** Git décrit 7 objets (Services, Deployments, base de données…) qui **n'existent pas encore** dans le cluster : Argo CD voit l'écart (`OutOfSync`) et les objets manquants (`Missing`). Mais il ne fait rien tout seul : il attend votre ordre.
 
@@ -323,7 +368,7 @@ kubectl get pods -n padel365-dev
 curl http://$NOEUD:30365/api/version
 ```
 
-Résultat attendu : `Synced` et `Healthy`, 4 pods `Running`, et `"commit":"1.4.0"`. Dans l'interface web, la tuile devient verte ; cliquez dessus : l'arbre relie chaque Deployment à ses pods.
+Résultat attendu : `Synced` et `Healthy`, 4 pods `Running`, et `"commit":"1.4.0"`. Dans l'interface web, sur la même page (`…/applications/argocd/padel365-<prenom>`), tout passe au **vert** : **Healthy** et **Synced**, et l'arbre relie maintenant chaque Deployment à ses pods.
 
 ![Application dans Argo CD après synchronisation : Healthy, Synced ; chaque Deployment relié à son ReplicaSet puis à ses pods](img/atelier06-argocd-synced-healthy.png)
 
