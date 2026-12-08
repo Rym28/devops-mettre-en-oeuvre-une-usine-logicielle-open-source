@@ -652,7 +652,18 @@ echo $?
 
 Résultat attendu : `The following checks were performed on each of these signatures`, suivi des détails de la signature, puis `0`.
 
-**À faire :** jouez l'attaquant. Fabriquez une **autre** image, publiez-la **sous le même tag** que la vôtre, puis vérifiez à nouveau : une fois par le **tag**, une fois par l'**empreinte d'origine**.
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. La signature garantit-elle que l'image est sans faille ?
+2. Une nouvelle faille touche une bibliothèque. Comment savoir en une minute quelles images de l'entreprise sont concernées ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Pour aller plus loin : jouez l'attaquant</strong></summary>
+
+Que se passe-t-il si quelqu'un remplace votre image ? Fabriquez une **autre** image, publiez-la **sous le même tag** que la vôtre, puis vérifiez à nouveau : une fois par le **tag**, une fois par l'**empreinte d'origine**.
 
 **Terminal `bootstrap`**
 
@@ -673,19 +684,9 @@ echo $?
 
 **Ce qui se passe :** un **tag** (`secu-<prenom>`) n'est qu'une étiquette : l'attaquant l'a décollée de votre image pour la recoller sur la sienne. L'**empreinte** (`sha256:…`), elle, est calculée sur le contenu : elle désigne toujours votre image, et rien d'autre.
 
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
+**À vous de répondre :** que répond Cosign pour le tag ? Pour l'empreinte d'origine ? Pourquoi ?
 
-1. Que répond Cosign pour le tag ? Pour l'empreinte d'origine ? Expliquez.
-2. La signature garantit-elle que l'image est sans faille ?
-3. Une nouvelle faille touche une bibliothèque. Comment savoir en une minute quelles images de l'entreprise sont concernées ?
-
-</div>
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
-
-Le tag `secu-<prenom>` désigne maintenant l'image de l'attaquant (nouvelle empreinte, non signée) : Cosign la refuse. L'empreinte d'origine reste signée et vérifiable.
+**Résultat attendu :** le tag `secu-<prenom>` désigne maintenant l'image de l'attaquant (nouvelle empreinte, non signée) : Cosign la refuse. L'empreinte d'origine reste signée et vérifiable.
 
 ![Terminal bootstrap : signature vérifiée par l'empreinte ; après remplacement de l'image derrière le même tag, la vérification par le tag échoue (no signatures found, code 10) et celle par l'empreinte d'origine réussit (code 0)](img/atelier07-verifier-attaque.png)
 
@@ -723,5 +724,5 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Le projet `padel365-<prenom>` existe dans SonarQube, avec un verdict de Quality Gate.
 - [ ] Le premier scan Trivy renvoie `1` et cite `CVE-2022-42889` ; après correction, elle a disparu.
 - [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
-- [ ] `cosign verify` réussit sur l'empreinte signée et échoue (`no signatures found`) sur le tag remplacé.
+- [ ] `cosign verify` réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : `no signatures found`).
 - [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
