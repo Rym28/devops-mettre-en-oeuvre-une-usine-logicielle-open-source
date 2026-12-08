@@ -2152,17 +2152,6 @@
 </span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> créez votre paire de clés, puis signez l'image et attachez-lui son SBOM.</p>
-<div class="admonition info">
-<p class="admonition-title"><strong>Le mot de passe Cosign : où le trouver ?</strong></p>
-<p><strong>Nulle part : c'est vous qui l'inventez</strong>, maintenant. Personne ne vous le donne.</p>
-<ul>
-<li>Cosign va créer <strong>votre</strong> paire de clés. La clé <strong>privée</strong> (<code>cosign.key</code>) est celle qui signe : si quelqu'un la volait, il pourrait signer des images à votre place. Cosign la range donc <strong>chiffrée</strong>, protégée par un mot de passe.</li>
-<li>Ce mot de passe, vous le choisissez : par exemple <code>Padel365-&lt;prenom&gt;!</code>. Tapez-le après <code>read -s COSIGN_PASSWORD</code>, puis <code>Entrée</code> (rien ne s'affiche, c'est voulu).</li>
-<li><code>export COSIGN_PASSWORD</code> le met à disposition de Cosign : <code>generate-key-pair</code> l'utilise pour <strong>chiffrer</strong> la clé, puis <code>sign</code> et <code>attest</code> l'utilisent pour la <strong>déchiffrer</strong> au moment de signer. Cosign ne vous le redemandera donc pas.</li>
-<li><strong>Retenez-le</strong> jusqu'à la fin de l'atelier : si vous ouvrez un nouveau terminal, refaites <code>read -s COSIGN_PASSWORD</code> et <code>export COSIGN_PASSWORD</code> avec <strong>le même</strong> mot de passe. Oublié ? Supprimez <code>cosign.key</code> et <code>cosign.pub</code>, et recommencez ce bloc avec un nouveau mot de passe.</li>
-</ul>
-<p>Dans l'usine, c'est pareil, en automatique : la clé et son mot de passe sont rangés dans les <strong>credentials de Jenkins</strong> (<code>cosign-key</code> et <code>cosign-pass</code>), et le pipeline les utilise sans que personne ne les voie.</p>
-</div>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Choisissez VOUS-MÊME un mot de passe pour votre clé (ex. Padel365-&lt;prenom&gt;!), écrivez-le, puis Entrée (rien ne s'affiche) ; retenez-le</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
