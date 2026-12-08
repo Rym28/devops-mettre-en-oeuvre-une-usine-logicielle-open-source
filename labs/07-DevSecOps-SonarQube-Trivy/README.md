@@ -377,6 +377,35 @@ Dans le terminal, le rapport complet et le code retour :
 
 ![Terminal bootstrap : trivy image trouve CVE-2022-42889, CRITICAL, commons-text 1.9 corrigée en 1.10.0 ; echo $? affiche 1](img/atelier07-scan-avant.png)
 
+**Lire ce résultat, de haut en bas.** Les lignes `...` remplacent des messages techniques de Trivy, sans importance (téléchargement de sa base de failles, détection du système).
+
+**1. Le résumé (`Report Summary`) : qu'est-ce qui a été scanné ?** Trivy a regardé deux choses dans l'image :
+
+| Target (cible) | Type | Ce que c'est | Failles |
+| :--- | :--- | :--- | :--- |
+| `…/api:secu-<prenom> (alpine 3.24.4)` | `alpine` | le **système** de l'image : une petite distribution Linux, Alpine, et ses paquets | `0` |
+| `app/app.jar` | `jar` | le **programme de l'API**, avec toutes les bibliothèques Java qu'il embarque | `1` |
+
+Le problème n'est donc pas dans le système, mais dans une **bibliothèque Java** de l'API.
+
+**2. Le compteur : `Total: 1 (HIGH: 0, CRITICAL: 1)`.** Une seule faille, de niveau **critique**, aucune de niveau élevé. Seuls ces deux niveaux sont comptés : c'est ce que demandait `--severity HIGH,CRITICAL`.
+
+**3. Le détail : une ligne par faille.**
+
+| Colonne | Valeur | Ce qu'elle veut dire |
+| :--- | :--- | :--- |
+| `Library` | `org.apache.commons:commons-text (app.jar)` | la bibliothèque en cause, `commons-text`, et l'endroit où elle a été trouvée : dans `app.jar` |
+| `Vulnerability` | `CVE-2022-42889` | le **numéro mondial** de la faille : on peut le chercher sur Internet pour tout savoir d'elle |
+| `Severity` | `CRITICAL` | la **gravité** : critique, le niveau le plus haut (note 9,8 sur 10) |
+| `Status` | `fixed` | un **correctif existe** : on peut corriger (c'est pour cela que `--ignore-unfixed` l'a gardée) |
+| `Installed Version` | `1.9` | la version **présente** dans l'image : la mauvaise |
+| `Fixed Version` | `1.10.0` | la **première version corrigée** : celle à installer à l'étape 2 |
+| `Title` | `variable interpolation RCE` | le résumé de la faille. *RCE* (*Remote Code Execution*) : un attaquant pourrait faire **exécuter ses propres commandes** au serveur, à distance. C'est le pire cas |
+
+**4. Le code retour : `echo $?` affiche `1`.** Trivy a trouvé une faille, et `--exit-code 1` lui fait répondre « échec ». Dans un pipeline, l'étape serait rouge : l'image ne serait **jamais publiée**.
+
+**En une phrase :** l'image contient une bibliothèque Java, `commons-text` en version 1.9, touchée par une faille critique ; il faut passer en 1.10.0, et tant que ce n'est pas fait, le pipeline refuse d'aller plus loin.
+
 </details>
 
 ### Étape 2 : Corriger
