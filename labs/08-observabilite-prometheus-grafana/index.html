@@ -2255,6 +2255,49 @@
 </ul>
 </div>
 <h3 id="etape-1-importer-le-tableau-de-bord-red">Étape 1 : Importer le tableau de bord RED<a class="headerlink" href="#etape-1-importer-le-tableau-de-bord-red" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title"><strong>RED : trois questions pour savoir si un service va bien</strong></p>
+<p><strong>RED</strong> est une méthode simple : pour juger la santé d'un service vu par ses utilisateurs, on regarde <strong>trois</strong> chiffres, et seulement trois. Chaque lettre est l'initiale d'un mot anglais :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Lettre</th>
+<th style="text-align: left;">Mot</th>
+<th style="text-align: left;">La question</th>
+<th style="text-align: left;">Dans Padel365</th>
+<th style="text-align: left;">Le panneau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>R</strong></td>
+<td style="text-align: left;"><em>Rate</em> (débit)</td>
+<td style="text-align: left;">Combien de <strong>requêtes</strong> l'API reçoit-elle par seconde ?</td>
+<td style="text-align: left;">le samedi soir, le débit monte</td>
+<td style="text-align: left;">« Rate : requêtes par seconde »</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E</strong></td>
+<td style="text-align: left;"><em>Errors</em> (erreurs)</td>
+<td style="text-align: left;">Quelle <strong>part</strong> de ces requêtes échoue ?</td>
+<td style="text-align: left;">une erreur = un joueur qui voit une page d'erreur</td>
+<td style="text-align: left;">« Errors : taux de réponses 5xx »</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D</strong></td>
+<td style="text-align: left;"><em>Duration</em> (durée)</td>
+<td style="text-align: left;">En combien de <strong>temps</strong> l'API répond-elle ?</td>
+<td style="text-align: left;">au-delà de quelques secondes, le joueur abandonne</td>
+<td style="text-align: left;">« Duration : latence p95 »</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>5xx</strong> : les codes de réponse qui veulent dire « l'API a eu un problème » (500, 503…).</li>
+<li><strong>p95</strong> : le temps dans lequel répondent <strong>95 %</strong> des requêtes. On ne prend pas la moyenne : elle cache les quelques joueurs qui attendent très longtemps.</li>
+</ul>
+<p>Si les trois vont bien, les utilisateurs sont contents. Si l'un se dégrade, on sait <strong>où</strong> chercher : trop de monde (R), des pannes (E), ou de la lenteur (D). Le tableau contient aussi trois autres panneaux : les <strong>matchs enregistrés</strong> (la métrique métier de l'exercice 1), la <strong>mémoire</strong> et le <strong>processeur</strong> de l'API.</p>
+</div>
 <p>Le tableau de bord de l'équipe est dans <code>monitoring/grafana-padel365-red.json</code>.</p>
 <p>Grafana surveille les ConfigMaps du namespace <code>monitoring</code> : celles qui portent l'étiquette <code>grafana_dashboard=1</code> sont chargées comme tableaux de bord.</p>
 <p><strong>À faire :</strong> placez le fichier JSON dans une ConfigMap, puis étiquetez-la pour que Grafana la charge.</p>
