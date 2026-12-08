@@ -1700,7 +1700,15 @@
 </tr>
 </tbody>
 </table>
-<p>Vous n'avez pas à retenir cette commande : dans l'usine, c'est <strong>Jenkins</strong> qui la lance (étape 3). Retenez seulement l'idée : <strong>compiler, tester, envoyer à SonarQube, attendre le verdict</strong>.</p>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>En résumé</strong></p>
+<ul>
+<li>Cette commande <strong>emprunte une boîte</strong> (un conteneur) qui contient Java et Maven, pour ne rien installer sur <code>bootstrap</code>.</li>
+<li>Dans la boîte, quatre temps : <strong>compiler</strong> l'API, lancer ses <strong>tests</strong>, <strong>envoyer</strong> le résultat à SonarQube, <strong>attendre le verdict</strong> (le Quality Gate).</li>
+<li>Vous ne modifiez que <code>&lt;prenom&gt;</code> : c'est le nom de <strong>votre</strong> projet dans SonarQube.</li>
+<li>Vous n'avez pas à retenir la commande : dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push (étape 3).</li>
+</ul>
+</div>
 <p><strong>Résultat attendu :</strong> la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes <code>WARNING</code>, sans importance, puis vous rend la main <strong>sans ligne <code>ERROR</code></strong> : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.</p>
 <details class="tip">
 <summary><strong>Indice : la commande échoue</strong></summary>
