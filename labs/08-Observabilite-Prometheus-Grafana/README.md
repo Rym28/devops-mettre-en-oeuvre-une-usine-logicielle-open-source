@@ -648,6 +648,24 @@ Une valeur plus petite que 3 ? Attendez 15 secondes (la prochaine relève), puis
 
 ### Étape 1 : Importer le tableau de bord RED
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>RED : trois questions pour savoir si un service va bien</strong></p>
+
+**RED** est une méthode simple : pour juger la santé d'un service vu par ses utilisateurs, on regarde **trois** chiffres, et seulement trois. Chaque lettre est l'initiale d'un mot anglais :
+
+| Lettre | Mot | La question | Dans Padel365 | Le panneau |
+| :--- | :--- | :--- | :--- | :--- |
+| **R** | *Rate* (débit) | Combien de **requêtes** l'API reçoit-elle par seconde ? | le samedi soir, le débit monte | « Rate : requêtes par seconde » |
+| **E** | *Errors* (erreurs) | Quelle **part** de ces requêtes échoue ? | une erreur = un joueur qui voit une page d'erreur | « Errors : taux de réponses 5xx » |
+| **D** | *Duration* (durée) | En combien de **temps** l'API répond-elle ? | au-delà de quelques secondes, le joueur abandonne | « Duration : latence p95 » |
+
+* **5xx** : les codes de réponse qui veulent dire « l'API a eu un problème » (500, 503…).
+* **p95** : le temps dans lequel répondent **95 %** des requêtes. On ne prend pas la moyenne : elle cache les quelques joueurs qui attendent très longtemps.
+
+Si les trois vont bien, les utilisateurs sont contents. Si l'un se dégrade, on sait **où** chercher : trop de monde (R), des pannes (E), ou de la lenteur (D). Le tableau contient aussi trois autres panneaux : les **matchs enregistrés** (la métrique métier de l'exercice 1), la **mémoire** et le **processeur** de l'API.
+
+</div>
+
 Le tableau de bord de l'équipe est dans `monitoring/grafana-padel365-red.json`.
 
 Grafana surveille les ConfigMaps du namespace `monitoring` : celles qui portent l'étiquette `grafana_dashboard=1` sont chargées comme tableaux de bord.
