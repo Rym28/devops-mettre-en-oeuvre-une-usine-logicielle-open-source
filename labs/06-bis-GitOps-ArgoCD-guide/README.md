@@ -368,7 +368,7 @@ kubectl get pods -n padel365-dev
 curl http://$NOEUD:30365/api/version
 ```
 
-Résultat attendu : `Synced` et `Healthy`, 4 pods `Running`, et `"commit":"1.4.0"`. Dans l'interface web, sur la même page (`…/applications/argocd/padel365-<prenom>`), tout passe au **vert** : **Healthy** et **Synced**, et l'arbre relie maintenant chaque Deployment à ses pods.
+Résultat attendu : `Synced` et `Healthy`, 4 pods `Running`, et `"commit":"1.4.0"`. Un pod de l'API peut afficher `RESTARTS 1` : il a démarré avant la base de données, puis a redémarré tout seul ; c'est normal. Dans l'interface web, sur la même page (`…/applications/argocd/padel365-<prenom>`), tout passe au **vert** : **Healthy** et **Synced**, et l'arbre relie maintenant chaque Deployment à ses pods.
 
 ![Application dans Argo CD après synchronisation : Healthy, Synced ; chaque Deployment relié à son ReplicaSet puis à ses pods](img/atelier06-argocd-synced-healthy.png)
 
