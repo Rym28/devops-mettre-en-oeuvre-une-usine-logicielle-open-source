@@ -156,8 +156,8 @@ ssh bootstrap
 kubectl -n argocd delete application padel365-<prenom> --ignore-not-found
 # 2. Supprime le namespace avec tout ce qu'il contient : pods, base de données, volume, secret
 kubectl delete namespace padel365-dev --ignore-not-found
-# 3. Retire le dépôt GitOps de la liste d'Argo CD (« permission denied » ou « not logged in » : il n'est pas déclaré, ou vous n'êtes pas connecté ; passez)
-argocd repo rm "$GITLAB_URL/padel365/gitops.git"
+# 3. Retire le dépôt GitOps déclaré dans Argo CD (« No resources found » : il n'y en avait pas, c'est normal)
+kubectl -n argocd delete secret -l argocd.argoproj.io/secret-type=repository
 ```
 
 **À faire :** retirez votre dossier du dépôt GitOps, puis supprimez vos fichiers locaux. Si `~/gitops` n'existe pas, passez directement à la dernière commande.
@@ -185,7 +185,7 @@ rm -rf ~/gitops ~/application.yaml
 | :--- | :--- | :--- |
 | l'objet `Application` | Argo CD (namespace `argocd`) | sinon Argo CD continuerait de redéployer l'ancienne version |
 | le namespace `padel365-dev` | cluster | les pods, la base et son volume repartent de zéro (un volume de base n'est jamais supprimé tout seul) |
-| la connexion au dépôt | Argo CD | vous la refaites à l'exercice 2 |
+| la connexion au dépôt | Argo CD (un Secret du namespace `argocd`) | vous la refaites à l'exercice 2 ; passer par `kubectl` évite d'avoir à se reconnecter à Argo CD |
 | `envs/<prenom>` | dépôt GitOps, sur GitLab | votre environnement sera réécrit à l'exercice 2 |
 | `~/gitops`, `~/application.yaml` | `bootstrap` | vous les recréez pendant l'atelier |
 
