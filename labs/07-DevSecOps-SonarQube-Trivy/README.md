@@ -241,9 +241,25 @@ Vous verrez le verdict de votre projet à l'étape 2.
 
 1. Le Quality Gate est-il passé ? Quelle est la couverture de tests ?
 2. Combien de problèmes l'onglet **Issues** affiche-t-il ? S'il y en a, choisissez-en un : dans quel fichier, à quelle ligne, et pourquoi est-ce un problème ? S'il n'y en a aucun, le Quality Gate garantit-il pour autant que l'application est sûre ?
-3. SonarQube a-t-il signalé la dépendance vulnérable ? Pourquoi ?
+3. La branche de départ contient une bibliothèque **volontairement vulnérable**, `commons-text` en version `1.9`. SonarQube l'a-t-il signalée ? Pourquoi ?
 
 </div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : où est déclarée cette bibliothèque ?</strong></summary>
+
+Les bibliothèques de l'API sont listées dans `api/pom.xml`. Pour voir celle-ci et sa version :
+
+**Terminal `bootstrap`**
+
+```bash
+# Affiche la ligne commons-text et la ligne suivante (sa version)
+grep -n -A1 "commons-text" api/pom.xml
+```
+
+Résultat attendu : `68:      <artifactId>commons-text</artifactId>` puis `69-      <version>1.9</version>`. Cherchez ensuite `commons-text` dans SonarQube : le trouvez-vous parmi les problèmes signalés ?
+
+</details>
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
