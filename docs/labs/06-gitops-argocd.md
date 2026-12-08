@@ -43,7 +43,7 @@ Vous -> git push -> dépôt gitops  <- Argo CD (dans le cluster) compare et appl
 
 * Remplacez `<prenom>` par votre prénom en minuscules, sans accent.
 * **Dans les fichiers YAML**, remplacez `<registre>` par la valeur de `echo $REGISTRE`, et `<GITLAB_URL>` par la valeur de `echo $GITLAB_URL` : un fichier YAML ne comprend pas `$REGISTRE` ni `$GITLAB_URL`, il faut y écrire l'adresse elle-même.
-* **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
+* **Vous complétez deux fichiers** (`values.yaml` et `application.yaml`) à partir d'un tableau ; les encadrés **« Indice »** vous aident. **Les commandes, elles, sont données** et commentées.
 * Répondez aux encadrés rouges avant d'ouvrir les encadrés « Résultat attendu ».
 * Dans `micro` : `Ctrl+S` pour enregistrer, `Ctrl+Q` pour quitter.
 
@@ -486,6 +486,17 @@ Contrairement aux Ateliers 01 et 04, on ne crée **pas** de branche `feature/…
 
 </div>
 
+**À faire :** avant de publier, vérifiez que vous avez bien remplacé `<registre>` par la vraie adresse : c'est l'erreur la plus fréquente.
+
+**Terminal `bootstrap`**
+
+```bash
+# Affiche les lignes des images : elles doivent commencer par l'adresse du registre (comme echo $REGISTRE), jamais par <registre>
+grep -n "repo:" envs/<prenom>/values.yaml
+```
+
+Résultat attendu : deux lignes, `repo: registry.…/padel365/padel365/api` et `repo: registry.…/padel365/padel365/web`. Si vous lisez encore `<registre>`, rouvrez le fichier (`micro envs/<prenom>/values.yaml`) et corrigez : sinon, les pods ne pourront pas télécharger leurs images (`ImagePullBackOff`).
+
 **À faire :** publiez votre environnement dans Git, sur la branche `main`.
 
 **Terminal `bootstrap`**
@@ -652,14 +663,31 @@ Dans l'interface web, la tuile `padel365-<prenom>` montre le même état :
 
 ### Étape 4 : Synchroniser
 
-**À faire :** trouvez les commandes `argocd app` qui synchronisent l'application, puis **attendent** qu'elle soit saine (240 s au plus). Vérifiez ensuite les pods, et interrogez `/api/version` à travers le frontend (`http://$NOEUD:30365`).
+**À faire :** donnez l'ordre de synchroniser, attendez que l'application soit saine, puis vérifiez.
 
-<details class="tip" markdown>
-<summary><strong>Indice : chercher la sous-commande</strong></summary>
+**Terminal `bootstrap`**
 
-`argocd app --help` ; puis `argocd app wait --help` pour l'option de santé et celle de délai.
+```bash
+# Ordre de synchronisation : Argo CD crée dans le cluster ce que Git décrit
+argocd app sync padel365-<prenom>
+# Attend que l'application soit saine (240 secondes au plus)
+argocd app wait padel365-<prenom> --health --timeout 240
+# Les pods : 2 API, 1 site, 1 base, tous Running
+kubectl get pods -n padel365-dev
+# La version déployée, à travers le site (port 30365)
+curl http://$NOEUD:30365/api/version
+```
 
-</details>
+| Commande | Ce qu'elle fait |
+| :--- | :--- |
+| `argocd app sync` | applique Git au cluster, **une fois**, maintenant |
+| `argocd app wait --health --timeout 240` | rend la main quand les pods sont prêts (`Healthy`), ou échoue au bout de 4 minutes |
+| `kubectl get pods` | vérifie que les 4 pods tournent |
+| `curl …/api/version` | interroge l'API à travers le site : la version déployée |
+
+**En résumé :** on ordonne la synchronisation, on attend qu'elle aboutisse, puis on vérifie que l'application répond.
+
+Résultat attendu : `Synced` et `Healthy`, 4 pods `Running`, et `"commit":"1.4.0"`. Un pod de l'API peut afficher `RESTARTS 1` : il a démarré avant la base de données ; c'est normal.
 
 Dans l'interface web, ouvrez la tuile `padel365-<prenom>` : l'arbre relie chaque Deployment à ses pods.
 
@@ -701,21 +729,26 @@ Le même résultat dans le terminal :
 
 ### Étape 1 : Provoquer une dérive
 
-**À faire :** passez l'API à 5 répliques **sans passer par Git**, puis montrez, avec `argocd`, que l'application n'est plus conforme et **quelle ligne** diffère.
+**À faire :** passez l'API à 5 répliques **sans passer par Git**, puis demandez à Argo CD ce qu'il en pense.
 
-<details class="tip" markdown>
-<summary><strong>Indice : modifier le cluster</strong></summary>
+**Terminal `bootstrap`**
 
-Une sous-commande de `kubectl` change le nombre de répliques d'un Deployment.
+```bash
+# Modification à la main : 5 exemplaires de l'API au lieu de 2
+kubectl scale deploy/padel365-api -n padel365-dev --replicas=5
+# L'état de l'application : elle n'est plus conforme
+argocd app get padel365-<prenom>
+# L'écart, ligne par ligne, entre le cluster et Git
+argocd app diff padel365-<prenom>
+```
 
-</details>
+| Commande | Ce qu'elle fait |
+| :--- | :--- |
+| `kubectl scale … --replicas=5` | change le nombre d'exemplaires **directement dans le cluster**, sans toucher à Git : c'est une **dérive** |
+| `argocd app get` | l'état de l'application : elle passe à `OutOfSync` |
+| `argocd app diff` | les lignes qui diffèrent : `<` ce qu'il y a dans le **cluster**, `>` ce que dit **Git** |
 
-<details class="tip" markdown>
-<summary><strong>Indice : voir l'écart</strong></summary>
-
-`argocd app --help` : une sous-commande affiche les différences entre Git et le cluster.
-
-</details>
+**En résumé :** Argo CD **voit** l'écart, mais ne le corrige pas encore : la synchronisation est manuelle.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -736,14 +769,35 @@ Dans le `diff`, la ligne `<` est le cluster, la ligne `>` est Git.
 
 ### Étape 2 : Activer l'automatisation
 
-**À faire :** activez la synchronisation automatique, **avec** réparation des dérives et suppression de ce qui disparaît de Git. Observez le nombre de répliques, puis supprimez le Deployment du frontend et regardez-le revenir.
+**À faire :** activez la synchronisation automatique, **avec** réparation des dérives et suppression de ce qui disparaît de Git.
 
-<details class="tip" markdown>
-<summary><strong>Indice : trois options</strong></summary>
+**Terminal `bootstrap`**
 
-`argocd app set <application>` accepte `--sync-policy`, `--self-heal` et `--auto-prune`. Cherchez la valeur de la première dans `--help`.
+```bash
+# Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git
+argocd app set padel365-<prenom> --sync-policy automated --self-heal --auto-prune
+```
 
-</details>
+| Option | Ce qu'elle fait |
+| :--- | :--- |
+| `--sync-policy automated` | Argo CD applique Git **tout seul**, sans attendre votre ordre |
+| `--self-heal` | il **annule** les modifications faites à la main (les dérives) |
+| `--auto-prune` | il **supprime** du cluster ce qui a disparu de Git |
+
+**En résumé :** désormais, le cluster suit Git automatiquement, et toute modification à la main est défaite.
+
+**À faire :** observez l'API revenir à 2 exemplaires, puis supprimez le site à la main et regardez-le revenir.
+
+**Terminal `bootstrap`**
+
+```bash
+# L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)
+kubectl get deploy padel365-api -n padel365-dev
+# Supprime le site à la main
+kubectl delete deploy padel365-web -n padel365-dev
+# Le site : il est déjà revenu (colonne AGE : quelques secondes)
+kubectl get deploy -n padel365-dev
+```
 
 <details class="tip" markdown>
 <summary><strong>Indice : le déclarer dans le YAML</strong></summary>
@@ -803,7 +857,7 @@ Cette partie n'est pas obligatoire : faites-la si vous avez terminé les exercic
 <details class="tip" markdown>
 <summary><strong>Indice : pousser sans écraser les autres</strong></summary>
 
-`git pull --rebase` avant `git push`.
+`git pull --rebase origin main` avant `git push origin main` : vous intégrez d'abord les commits de vos collègues.
 
 </details>
 
