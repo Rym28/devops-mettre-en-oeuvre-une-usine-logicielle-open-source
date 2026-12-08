@@ -435,6 +435,28 @@ spec:
 
 </div>
 
+<details class="tip" markdown>
+<summary><strong>Indice : la preuve, dans la configuration de Prometheus</strong></summary>
+
+Prometheus lui-même est décrit par un objet Kubernetes, créé à l'étape 0.1. Demandez-lui quels `ServiceMonitor` il accepte de lire :
+
+**Terminal `bootstrap`**
+
+```bash
+# Affiche la règle de choix des ServiceMonitor de Prometheus
+kubectl -n monitoring get prometheus kube-prometheus-stack-prometheus -o jsonpath='{.spec.serviceMonitorSelector}'
+```
+
+Résultat attendu :
+
+```text
+{"matchLabels":{"release":"kube-prometheus-stack"}}
+```
+
+Autrement dit : « je ne lis que les `ServiceMonitor` qui portent l'étiquette `release: kube-prometheus-stack` ». Un `ServiceMonitor` sans cette étiquette est créé sans aucune erreur, mais Prometheus ne le regarde jamais.
+
+</details>
+
 ### Étape 4 : Vérifier la cible dans Prometheus
 
 **À faire :** relevez l'adresse IP **publique** du nœud `k8s-control` dans la console AWS : **EC2** → **Instances**, colonne **Adresse IPv4 publique**.
@@ -648,7 +670,7 @@ spec:
 | Ligne | Ce qu'elle veut dire |
 | :--- | :--- |
 | `kind: ServiceMonitor` | un objet ajouté à Kubernetes par l'opérateur Prometheus (comme `Application` pour Argo CD) : il décrit **quoi collecter** |
-| `release: kube-prometheus-stack` | Prometheus ne lit que les `ServiceMonitor` qui portent l'étiquette de **sa** release, celle de l'étape 0.1 |
+| `release: kube-prometheus-stack` | Prometheus ne lit que les `ServiceMonitor` qui portent l'étiquette de **sa** release, celle de l'étape 0.1. Preuve : `kubectl -n monitoring get prometheus kube-prometheus-stack-prometheus -o jsonpath='{.spec.serviceMonitorSelector}'` affiche `{"matchLabels":{"release":"kube-prometheus-stack"}}` |
 | `selector.matchLabels` | désigne le Service de l'API par son étiquette `app: padel365-api` |
 | `port: http` | le **nom** du port dans le Service (`kubectl -n padel365-dev get svc padel365-api -o yaml`, rubrique `ports`) |
 | `path` et `interval` | quelle page lire, et à quel rythme |
