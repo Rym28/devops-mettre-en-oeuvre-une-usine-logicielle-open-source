@@ -4,7 +4,7 @@
 * **Comprendre** comment Argo CD a été installé, s'y **connecter**, puis **relier** le dépôt GitOps de Padel365.
 * **Déclencher** une synchronisation et **lire** l'état d'une application (`Synced`, `OutOfSync`, `Healthy`).
 * **Observer** la réconciliation automatique après une modification manuelle du cluster.
-* **Déployer** une version, puis **revenir en arrière**, uniquement par des commits Git.
+* *(Pour aller plus loin, facultatif)* **Déployer** une version, puis **revenir en arrière**, uniquement par des commits Git.
 
 > Programme MG7080 : chapitre 7 « Déploiement continu GitOps avec Argo CD » · Objectif 6
 
@@ -353,7 +353,7 @@ gitops/
 
 **Pourquoi un dossier par stagiaire ?** Dans une entreprise, on aurait `envs/dev`, `envs/recette`, `envs/prod` : un dossier par environnement. Ici, chacun a le sien (`envs/<prenom>`) : tout le monde travaille dans le même dépôt sans toucher aux réglages des autres.
 
-**Pourquoi c'est important pour la suite ?** Ce fichier devient **la commande de déploiement** : à l'exercice 4, pour déployer la version 1.4.1, vous changerez simplement le tag dans `envs/<prenom>/values.yaml` et vous pousserez. Argo CD fera le reste.
+**Pourquoi c'est important pour la suite ?** Ce fichier devient **la commande de déploiement** : dans la partie « Pour aller plus loin », pour déployer la version 1.4.1, vous changerez simplement le tag dans `envs/<prenom>/values.yaml` et vous pousserez. Argo CD fera le reste.
 
 `mkdir -p envs/<prenom>` crée votre dossier ; `micro envs/<prenom>/values.yaml` crée le fichier (vide) et l'ouvre pour que vous y écriviez vos réglages.
 
@@ -734,7 +734,14 @@ L'âge du Deployment `padel365-web` (15 s) montre qu'il vient d'être recréé p
 
 ---
 
-## Exercice 4 : Déployer et revenir en arrière par Git
+## Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
+
+<div class="admonition tip" markdown>
+<p class="admonition-title"><strong>Facultatif</strong></p>
+
+Cette partie n'est pas obligatoire : faites-la si vous avez terminé les exercices 1 à 3 en avance. Elle montre la suite logique du GitOps : **déployer une nouvelle version**, puis **revenir en arrière**, uniquement par des commits Git.
+
+</div>
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -821,5 +828,5 @@ Déployer ne prend plus qu'un commit. Mais on livre désormais aussi vite… les
 - [ ] `argocd repo list` affiche `Successful` pour le dépôt `gitops`.
 - [ ] `argocd app get padel365-<prenom>` affiche `Synced` et `Healthy`.
 - [ ] Un Deployment supprimé à la main réapparaît seul.
-- [ ] `/api/version` a changé après votre commit, puis est revenu à sa valeur après `git revert`.
-- [ ] `argocd app history padel365-<prenom>` montre au moins 3 déploiements.
+- [ ] *(Facultatif, « Pour aller plus loin »)* `/api/version` a changé après votre commit, puis est revenu à sa valeur après `git revert`.
+- [ ] *(Facultatif)* `argocd app history padel365-<prenom>` montre au moins 3 déploiements.
