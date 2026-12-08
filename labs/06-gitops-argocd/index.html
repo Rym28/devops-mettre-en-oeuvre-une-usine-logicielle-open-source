@@ -1031,15 +1031,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-4-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
+  <a href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 4 : Déployer et revenir en arrière par Git
+        Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 4 : Déployer et revenir en arrière par Git">
+    <nav class="md-nav" aria-label="Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1452,15 +1452,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-4-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
+  <a href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 4 : Déployer et revenir en arrière par Git
+        Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 4 : Déployer et revenir en arrière par Git">
+    <nav class="md-nav" aria-label="Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1538,7 +1538,7 @@
 <li><strong>Comprendre</strong> comment Argo CD a été installé, s'y <strong>connecter</strong>, puis <strong>relier</strong> le dépôt GitOps de Padel365.</li>
 <li><strong>Déclencher</strong> une synchronisation et <strong>lire</strong> l'état d'une application (<code>Synced</code>, <code>OutOfSync</code>, <code>Healthy</code>).</li>
 <li><strong>Observer</strong> la réconciliation automatique après une modification manuelle du cluster.</li>
-<li><strong>Déployer</strong> une version, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</li>
+<li><em>(Pour aller plus loin, facultatif)</em> <strong>Déployer</strong> une version, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</li>
 </ul>
 <blockquote>
 <p>Programme MG7080 : chapitre 7 « Déploiement continu GitOps avec Argo CD » · Objectif 6</p>
@@ -1883,7 +1883,7 @@
 <li>Argo CD <strong>assemble les deux</strong> : le chart, plus votre <code>values.yaml</code>, donnent les objets Kubernetes de <strong>votre</strong> Padel365. C'est l'équivalent de <code>helm install … -f values.yaml</code> de l'Atelier 03, mais fait par Argo CD à partir de Git.</li>
 </ul>
 <p><strong>Pourquoi un dossier par stagiaire ?</strong> Dans une entreprise, on aurait <code>envs/dev</code>, <code>envs/recette</code>, <code>envs/prod</code> : un dossier par environnement. Ici, chacun a le sien (<code>envs/&lt;prenom&gt;</code>) : tout le monde travaille dans le même dépôt sans toucher aux réglages des autres.</p>
-<p><strong>Pourquoi c'est important pour la suite ?</strong> Ce fichier devient <strong>la commande de déploiement</strong> : à l'exercice 4, pour déployer la version 1.4.1, vous changerez simplement le tag dans <code>envs/&lt;prenom&gt;/values.yaml</code> et vous pousserez. Argo CD fera le reste.</p>
+<p><strong>Pourquoi c'est important pour la suite ?</strong> Ce fichier devient <strong>la commande de déploiement</strong> : dans la partie « Pour aller plus loin », pour déployer la version 1.4.1, vous changerez simplement le tag dans <code>envs/&lt;prenom&gt;/values.yaml</code> et vous pousserez. Argo CD fera le reste.</p>
 <p><code>mkdir -p envs/&lt;prenom&gt;</code> crée votre dossier ; <code>micro envs/&lt;prenom&gt;/values.yaml</code> crée le fichier (vide) et l'ouvre pour que vous y écriviez vos réglages.</p>
 </div>
 <p><strong>À faire :</strong> clonez le dépôt GitOps et déclarez votre identité Git (inutile si elle l'est déjà).</p>
@@ -2184,7 +2184,11 @@
 <p><img alt="Terminal bootstrap : automatisation activée, l'API revient à 2 répliques, le frontend supprimé est recréé en quelques secondes" src="../img/atelier06-self-heal.png" /></p>
 </details>
 <hr />
-<h2 id="exercice-4-deployer-et-revenir-en-arriere-par-git">Exercice 4 : Déployer et revenir en arrière par Git<a class="headerlink" href="#exercice-4-deployer-et-revenir-en-arriere-par-git" title="Permanent link">&para;</a></h2>
+<h2 id="pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git">Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git<a class="headerlink" href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Facultatif</strong></p>
+<p>Cette partie n'est pas obligatoire : faites-la si vous avez terminé les exercices 1 à 3 en avance. Elle montre la suite logique du GitOps : <strong>déployer une nouvelle version</strong>, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</p>
+</div>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
@@ -2242,8 +2246,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>argocd repo list</code> affiche <code>Successful</code> pour le dépôt <code>gitops</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>argocd app get padel365-&lt;prenom&gt;</code> affiche <code>Synced</code> et <code>Healthy</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un Deployment supprimé à la main réapparaît seul.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>/api/version</code> a changé après votre commit, puis est revenu à sa valeur après <code>git revert</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>argocd app history padel365-&lt;prenom&gt;</code> montre au moins 3 déploiements.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <em>(Facultatif, « Pour aller plus loin »)</em> <code>/api/version</code> a changé après votre commit, puis est revenu à sa valeur après <code>git revert</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <em>(Facultatif)</em> <code>argocd app history padel365-&lt;prenom&gt;</code> montre au moins 3 déploiements.</li>
 </ul>
 
 
