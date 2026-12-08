@@ -2164,7 +2164,7 @@
 <p>Dans l'usine, c'est pareil, en automatique : la clé et son mot de passe sont rangés dans les <strong>credentials de Jenkins</strong> (<code>cosign-key</code> et <code>cosign-pass</code>), et le pipeline les utilise sans que personne ne les voie.</p>
 </div>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Range le mot de passe de la clé dans COSIGN_PASSWORD : tapez-le, puis Entrée (rien ne s'affiche)</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Choisissez VOUS-MÊME un mot de passe pour votre clé (ex. Padel365-&lt;prenom&gt;!), écrivez-le, puis Entrée (rien ne s'affiche) ; retenez-le</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
 </span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
