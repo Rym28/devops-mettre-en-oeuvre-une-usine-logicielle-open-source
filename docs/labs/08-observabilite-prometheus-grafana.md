@@ -745,7 +745,25 @@ Le service commercial veut suivre l'activité : le nombre de matchs enregistrés
 
     ![Volet Panel options : le champ Title contient le titre du panneau](img/atelier08-grafana-titre-panneau.png)
 
-6. Cliquez sur **Save** (en haut), puis sur **Save** dans le volet *Save dashboard*. Cliquez sur **Back**, puis sur **Exit edit** pour quitter le mode édition.
+6. Enregistrez le tableau, en quatre clics :
+
+    a. Cliquez sur **Save**, en haut à droite.
+
+    ![Grafana, éditeur de panneau : le bouton Save de la barre du haut, encadré en rouge](img/atelier08-grafana-enregistrer-1-save.png)
+
+    b. Le volet **Save dashboard** s'ouvre à droite. Le champ **Message** est facultatif (une note sur votre modification). Cliquez sur **Save**, en bas du volet.
+
+    ![Volet Save dashboard : le champ Message facultatif et le bouton Save, encadré en rouge](img/atelier08-grafana-enregistrer-2-volet.png)
+
+    c. Le tableau est enregistré, mais vous êtes encore dans l'éditeur du panneau. Cliquez sur **Back**, en haut à droite, pour revenir au tableau.
+
+    ![Grafana, éditeur de panneau : le bouton Back, en haut à droite, encadré en rouge](img/atelier08-grafana-enregistrer-3-back.png)
+
+    d. Le tableau est encore en mode édition. Cliquez sur **Exit edit**, en haut à droite, pour revenir à l'affichage normal.
+
+    ![Grafana, tableau en mode édition : le bouton Exit edit, en haut à droite, encadré en rouge](img/atelier08-grafana-enregistrer-4-exit.png)
+
+    **En résumé :** **Save**, **Save**, **Back**, **Exit edit**. Sans le deuxième **Save**, rien n'est enregistré ; sans **Exit edit**, vous restez en mode édition.
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
