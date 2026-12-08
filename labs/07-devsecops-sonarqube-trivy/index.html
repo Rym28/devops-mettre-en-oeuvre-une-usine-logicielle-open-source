@@ -1904,6 +1904,83 @@
 <p>La liste peut contenir d'autres failles : la base de Trivy s'enrichit chaque jour.</p>
 <p>Dans le terminal, le rapport complet et le code retour :</p>
 <p><img alt="Terminal bootstrap : trivy image trouve CVE-2022-42889, CRITICAL, commons-text 1.9 corrigée en 1.10.0 ; echo $? affiche 1" src="../img/atelier07-scan-avant.png" /></p>
+<p><strong>Lire ce résultat, de haut en bas.</strong> Les lignes <code>...</code> remplacent des messages techniques de Trivy, sans importance (téléchargement de sa base de failles, détection du système).</p>
+<p><strong>1. Le résumé (<code>Report Summary</code>) : qu'est-ce qui a été scanné ?</strong> Trivy a regardé deux choses dans l'image :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Target (cible)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Ce que c'est</th>
+<th style="text-align: left;">Failles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>…/api:secu-&lt;prenom&gt; (alpine 3.24.4)</code></td>
+<td style="text-align: left;"><code>alpine</code></td>
+<td style="text-align: left;">le <strong>système</strong> de l'image : une petite distribution Linux, Alpine, et ses paquets</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/app.jar</code></td>
+<td style="text-align: left;"><code>jar</code></td>
+<td style="text-align: left;">le <strong>programme de l'API</strong>, avec toutes les bibliothèques Java qu'il embarque</td>
+<td style="text-align: left;"><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le problème n'est donc pas dans le système, mais dans une <strong>bibliothèque Java</strong> de l'API.</p>
+<p><strong>2. Le compteur : <code>Total: 1 (HIGH: 0, CRITICAL: 1)</code>.</strong> Une seule faille, de niveau <strong>critique</strong>, aucune de niveau élevé. Seuls ces deux niveaux sont comptés : c'est ce que demandait <code>--severity HIGH,CRITICAL</code>.</p>
+<p><strong>3. Le détail : une ligne par faille.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Colonne</th>
+<th style="text-align: left;">Valeur</th>
+<th style="text-align: left;">Ce qu'elle veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Library</code></td>
+<td style="text-align: left;"><code>org.apache.commons:commons-text (app.jar)</code></td>
+<td style="text-align: left;">la bibliothèque en cause, <code>commons-text</code>, et l'endroit où elle a été trouvée : dans <code>app.jar</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Vulnerability</code></td>
+<td style="text-align: left;"><code>CVE-2022-42889</code></td>
+<td style="text-align: left;">le <strong>numéro mondial</strong> de la faille : on peut le chercher sur Internet pour tout savoir d'elle</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Severity</code></td>
+<td style="text-align: left;"><code>CRITICAL</code></td>
+<td style="text-align: left;">la <strong>gravité</strong> : critique, le niveau le plus haut (note 9,8 sur 10)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Status</code></td>
+<td style="text-align: left;"><code>fixed</code></td>
+<td style="text-align: left;">un <strong>correctif existe</strong> : on peut corriger (c'est pour cela que <code>--ignore-unfixed</code> l'a gardée)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Installed Version</code></td>
+<td style="text-align: left;"><code>1.9</code></td>
+<td style="text-align: left;">la version <strong>présente</strong> dans l'image : la mauvaise</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Fixed Version</code></td>
+<td style="text-align: left;"><code>1.10.0</code></td>
+<td style="text-align: left;">la <strong>première version corrigée</strong> : celle à installer à l'étape 2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Title</code></td>
+<td style="text-align: left;"><code>variable interpolation RCE</code></td>
+<td style="text-align: left;">le résumé de la faille. <em>RCE</em> (<em>Remote Code Execution</em>) : un attaquant pourrait faire <strong>exécuter ses propres commandes</strong> au serveur, à distance. C'est le pire cas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. Le code retour : <code>echo $?</code> affiche <code>1</code>.</strong> Trivy a trouvé une faille, et <code>--exit-code 1</code> lui fait répondre « échec ». Dans un pipeline, l'étape serait rouge : l'image ne serait <strong>jamais publiée</strong>.</p>
+<p><strong>En une phrase :</strong> l'image contient une bibliothèque Java, <code>commons-text</code> en version 1.9, touchée par une faille critique ; il faut passer en 1.10.0, et tant que ce n'est pas fait, le pipeline refuse d'aller plus loin.</p>
 </details>
 <h3 id="etape-2-corriger">Étape 2 : Corriger<a class="headerlink" href="#etape-2-corriger" title="Permanent link">&para;</a></h3>
 <p>La correction revient à l'équipe de développement : passer <code>commons-text</code> de la version <code>1.9</code> à la version <code>1.10.0</code>, celle que donne la colonne <em>Fixed Version</em> du rapport. Elle est fournie, en une commande.</p>
