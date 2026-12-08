@@ -1141,6 +1141,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#annexe-le-fichier-servicemonitoryaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : le fichier servicemonitor.yaml
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1494,6 +1505,17 @@
     <span class="md-ellipsis">
       
         Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-le-fichier-servicemonitoryaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : le fichier servicemonitor.yaml
       
     </span>
   </a>
@@ -1863,7 +1885,7 @@
 </span></code></pre></div>
 <p>Notez cette adresse : la variable <code>NOEUD</code> disparaît si vous fermez le terminal.</p>
 <h3 id="etape-3-ecrire-le-servicemonitor">Étape 3 : Écrire le ServiceMonitor<a class="headerlink" href="#etape-3-ecrire-le-servicemonitor" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> écrivez <code>~/servicemonitor.yaml</code>, appliquez-le dans <code>padel365-dev</code>, puis vérifiez qu'il existe.</p>
+<p><strong>À faire :</strong> écrivez <code>~/servicemonitor.yaml</code>, appliquez-le dans <code>padel365-dev</code>, puis vérifiez qu'il existe. Bloqué après les indices ? La solution commentée est en annexe, en fin d'atelier.</p>
 <table>
 <thead>
 <tr>
@@ -2064,6 +2086,60 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le tableau <strong>Padel365 · RED</strong> affiche des courbes pour le namespace <code>padel365-dev</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre panneau <code>Matchs enregistrés (5 min) - &lt;prenom&gt;</code> est enregistré dans le tableau.</li>
 </ul>
+<hr />
+<h2 id="annexe-le-fichier-servicemonitoryaml">Annexe : le fichier <code>servicemonitor.yaml</code><a class="headerlink" href="#annexe-le-fichier-servicemonitoryaml" title="Permanent link">&para;</a></h2>
+<p>À utiliser seulement si vous restez bloqué à l'exercice 2, étape 3, ou pour vérifier le vôtre. Il est identique pour tous les stagiaires : rien à remplacer.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitoring.coreos.com/v1</span><span class="w">   </span><span class="c1"># l'API de l'opérateur Prometheus</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ServiceMonitor</span><span class="w">                   </span><span class="c1"># « Prometheus, viens lire ce Service »</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">padel365-api</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="nt">release</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-prometheus-stack</span><span class="w">     </span><span class="c1"># sans cette étiquette, Prometheus l'ignore</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">padel365-api</span><span class="w">                </span><span class="c1"># le Service à lire : celui qui porte app=padel365-api</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http</span><span class="w">                       </span><span class="c1"># le NOM du port du Service, pas son numéro</span>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">      </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/actuator/prometheus</span><span class="w">       </span><span class="c1"># la page des métriques de l'API</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15s</span><span class="w">                    </span><span class="c1"># lire toutes les 15 secondes</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">Ce qu'elle veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kind: ServiceMonitor</code></td>
+<td style="text-align: left;">un objet ajouté à Kubernetes par l'opérateur Prometheus (comme <code>Application</code> pour Argo CD) : il décrit <strong>quoi collecter</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>release: kube-prometheus-stack</code></td>
+<td style="text-align: left;">Prometheus ne lit que les <code>ServiceMonitor</code> qui portent l'étiquette de <strong>sa</strong> release, celle de l'étape 0.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>selector.matchLabels</code></td>
+<td style="text-align: left;">désigne le Service de l'API par son étiquette <code>app: padel365-api</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>port: http</code></td>
+<td style="text-align: left;">le <strong>nom</strong> du port dans le Service (<code>kubectl -n padel365-dev get svc padel365-api -o yaml</code>, rubrique <code>ports</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>path</code> et <code>interval</code></td>
+<td style="text-align: left;">quelle page lire, et à quel rythme</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Crée l'objet dans le namespace de l'application</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>-f<span class="w"> </span>~/servicemonitor.yaml
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Vérifie qu'il existe</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>get<span class="w"> </span>servicemonitor
+</span></code></pre></div>
 
 
 
