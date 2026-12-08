@@ -15,7 +15,7 @@
 * **Fournis par le formateur :** votre identifiant GitLab.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](00-installation-cluster-cloudshell.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
-* **Dépôt de départ :** `gitops`, branche `main`. Il contient le chart (`charts/padel365`) et **un dossier par stagiaire** (`envs/<prenom>`) : vous ne modifiez que le vôtre.
+* **Branche de départ :** `main`, dans le dépôt **`padel365/gitops`** (et non `padel365/padel365` comme dans les autres ateliers). Il n'y a pas de branche `pratique-…` : c'est la branche `main` elle-même qu'Argo CD lit, et sur laquelle vous poussez. Le dépôt contient le chart (`charts/padel365`) et **un dossier par stagiaire** (`envs/<prenom>`) : vous ne modifiez que le vôtre.
 
 </div>
 
