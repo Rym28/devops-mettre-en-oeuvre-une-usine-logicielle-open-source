@@ -513,6 +513,56 @@ Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualit
 
 </details>
 
+### Étape 4 : Lancer le pipeline et le regarder travailler
+
+Vos étapes `Qualité`, `Quality Gate` et `Scan` sont écrites, mais elles n'ont encore jamais tourné : un `Jenkinsfile` ne s'exécute que lorsqu'il est **poussé**. Comme à l'Atelier 04, le job Jenkins `padel365` construit automatiquement toute branche dont le nom commence par `feature/ci-`.
+
+**À faire :** enregistrez vos deux modifications (le `Jenkinsfile` et la correction de `pom.xml`) sur une branche à votre nom, puis poussez-la.
+
+**Terminal `bootstrap`**
+
+```bash
+# Crée votre branche ; son nom commence par feature/ci- : Jenkins la construira
+git switch -c feature/ci-secu-<prenom>
+# Prépare les deux fichiers modifiés
+git add Jenkinsfile api/pom.xml
+# Crée le commit
+git commit -m "ci(<prenom>): étapes Qualité, Quality Gate et Scan"
+# Publie la branche sur GitLab : le webhook prévient Jenkins
+git push -u origin feature/ci-secu-<prenom>
+```
+
+**À faire :** ouvrez Jenkins (adresse : `echo $JENKINS_URL`), connectez-vous avec votre identifiant Jenkins, cliquez sur le job **`padel365`**, puis sur votre branche **`feature/ci-secu-<prenom>`**. Attendez la fin du build (2 à 4 minutes) : un rond **vert** à côté de **#1**.
+
+![Jenkins, page de la branche feature/ci-secu-testeur : le bloc SonarQube Quality Gate (Padel365 API, Passed) et le build #1 réussi, encadrés en rouge](img/atelier07-jenkins-branche.png)
+
+La page de la branche affiche directement le verdict de SonarQube : **Quality Gate Passed**. Pour voir le travail de chaque étape, cliquez sur **#1**, puis sur **Console Output**.
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu : le journal (Console Output)</strong></summary>
+
+Les extraits importants, dans l'ordre du pipeline. Vos identifiants et numéros sont différents.
+
+![Console Output du build #1 : étape Qualité (ANALYSIS SUCCESSFUL), étape Quality Gate (Quality gate is OK), étape Scan (0 vulnérabilité dans les images api et web), étape Publier sautée, Finished: SUCCESS](img/atelier07-jenkins-console.png)
+
+| Ce que vous lisez | Ce que cela veut dire |
+| :--- | :--- |
+| `(Qualité)` puis `ANALYSIS SUCCESSFUL` | Jenkins a lancé **votre** étape : la même analyse qu'à l'exercice 1, envoyée à SonarQube |
+| `(Quality Gate)` puis `Quality gate is 'OK'` | Jenkins a **attendu le verdict** : passé, le pipeline continue |
+| `(Scan)` puis `trivy image …` et des `0` | **votre** étape de scan, sur les deux images (API et site) : aucune faille grave, grâce à votre correction |
+| `Stage "Publier" skipped` | normal : sur une branche `feature/…`, l'équipe ne publie pas ; seule `main` publie |
+| `Finished: SUCCESS` | toutes vos étapes sont passées |
+
+</details>
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+6. Vous n'avez lancé ni SonarQube ni Trivy à la main cette fois. Qui l'a fait, et qu'est-ce qui l'a déclenché ?
+7. Si vous aviez poussé **avant** de corriger `commons-text` (version `1.9`), à quelle étape le pipeline se serait-il arrêté, et avec quel résultat ?
+
+</div>
+
 ---
 
 ## Exercice 3 : Inventorier et signer l'image
@@ -726,3 +776,4 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
 - [ ] `cosign verify` réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : `no signatures found`).
 - [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
+- [ ] Le build de votre branche `feature/ci-secu-<prenom>` est **vert** dans Jenkins, avec le Quality Gate `Passed`.
