@@ -2187,16 +2187,56 @@
 <p><img alt="Terminal bootstrap : image publiée, référence par empreinte sha256, clés Cosign créées, image signée et SBOM attaché" src="../img/atelier07-signer.png" /></p>
 </details>
 <h3 id="etape-3-verifier">Étape 3 : Vérifier<a class="headerlink" href="#etape-3-verifier" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> vérifiez la signature de <code>$REF</code> avec la clé <strong>publique</strong>. Comme il n'y a pas de journal public, ajoutez <code>--insecure-ignore-tlog=true</code>.</p>
-<details class="tip">
-<summary><strong>Indice : la commande</strong></summary>
-<p><code>cosign verify --help</code>. La clé passe par <code>--key</code>.</p>
-</details>
-<p><strong>À faire :</strong> jouez l'attaquant : remplacez l'image derrière <strong>le même tag</strong> par une image différente, publiez-la, puis vérifiez <strong>par le tag</strong> et <strong>par l'empreinte d'origine</strong>.</p>
-<details class="tip">
-<summary><strong>Indice : fabriquer une image différente</strong></summary>
-<p><code>docker build --label attaque=oui</code> suffit : une étiquette change l'empreinte.</p>
-</details>
+<p><strong>À faire :</strong> vérifiez la signature de votre image, avec la clé <strong>publique</strong>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Vérifie la signature de l'image désignée par son empreinte ($REF), avec la clé publique</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Code retour : 0 = signature valide</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cosign verify</code></td>
+<td style="text-align: left;">vérifie qu'une image porte une signature valide</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--key cosign.pub</code></td>
+<td style="text-align: left;">avec la clé <strong>publique</strong> : elle ne sait que vérifier, tout le monde peut l'avoir</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--insecure-ignore-tlog=true</code></td>
+<td style="text-align: left;">ne pas chercher la signature dans le journal public de Sigstore : nous ne l'y avons pas mise (<code>sans-journal.json</code>). Le mot <em>insecure</em> fait peur, mais c'est normal ici</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$REF</code></td>
+<td style="text-align: left;">l'image désignée par son <strong>empreinte</strong> (<code>…@sha256:…</code>), celle que vous avez signée</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat attendu : <code>The following checks were performed on each of these signatures</code>, suivi des détails de la signature, puis <code>0</code>.</p>
+<p><strong>À faire :</strong> jouez l'attaquant. Fabriquez une <strong>autre</strong> image, publiez-la <strong>sous le même tag</strong> que la vôtre, puis vérifiez à nouveau : une fois par le <strong>tag</strong>, une fois par l'<strong>empreinte d'origine</strong>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># L'attaquant fabrique une image différente : une simple étiquette suffit à changer l'empreinte</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>docker<span class="w"> </span>build<span class="w"> </span>--label<span class="w"> </span><span class="nv">attaque</span><span class="o">=</span>oui<span class="w"> </span>-t<span class="w"> </span><span class="nv">$IMAGE</span><span class="w"> </span>api/
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># … et la publie sous le MÊME tag, à la place de la vôtre</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="c1"># Vérification par le TAG ($IMAGE se termine par :secu-&lt;prenom&gt;)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="c1"># Code retour : 10 = pas de signature valide</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="c1"># Vérification par l'EMPREINTE d'origine ($REF)</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="c1"># Code retour : 0 = l'image d'origine est toujours signée et intacte</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</span></code></pre></div>
+<p><strong>Ce qui se passe :</strong> un <strong>tag</strong> (<code>secu-&lt;prenom&gt;</code>) n'est qu'une étiquette : l'attaquant l'a décollée de votre image pour la recoller sur la sienne. L'<strong>empreinte</strong> (<code>sha256:…</code>), elle, est calculée sur le contenu : elle désigne toujours votre image, et rien d'autre.</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -2213,10 +2253,10 @@
 <h3 id="etape-4-nettoyer">Étape 4 : Nettoyer<a class="headerlink" href="#etape-4-nettoyer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> la clé privée ne doit pas rester sur <code>bootstrap</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
