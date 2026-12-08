@@ -13,7 +13,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
 * **Environnement :** celui de l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md). Trivy, Cosign et Docker sont prêts sur `bootstrap`.
-* **Fournis par le formateur :** votre identifiant GitLab ; votre compte SonarQube, ou directement un **jeton d'analyse** SonarQube (exercice 1, étape 1.1, pour créer le vôtre).
+* **Fournis par le formateur :** votre identifiant GitLab ; votre compte SonarQube (vous y créerez votre jeton à l'exercice 1).
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (exercice 1, étape 4).
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](../00-Installation-Cluster-CloudShell/README.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
 * **Branche de départ :** `pratique-8.1-depart`. Elle contient une dépendance **volontairement vulnérable**.
@@ -120,10 +120,7 @@ Refaites `cd ~/padel365` et l'`export IMAGE=…`.
 
 #### 1.1 Obtenir votre jeton SonarQube
 
-SonarQube refuse une analyse anonyme : il faut un **jeton** (*token*), une sorte de mot de passe réservé aux outils. Deux possibilités :
-
-* **Le formateur vous l'a donné** (jeton d'analyse commun à la session) : passez directement à 1.2.
-* **Sinon, créez le vôtre**, en une minute :
+SonarQube refuse une analyse anonyme : il faut un **jeton** (*token*), une sorte de mot de passe réservé aux outils. Vous allez créer le vôtre, en une minute :
 
 1. Ouvrez SonarQube dans votre navigateur (l'adresse s'affiche avec `echo $SONAR_URL` sur `bootstrap`) et connectez-vous avec **votre** compte SonarQube (identifiant et mot de passe fournis par le formateur).
 2. Cliquez sur votre **avatar** (la lettre en haut à droite), puis sur **My account**.
