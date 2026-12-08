@@ -160,25 +160,28 @@ kubectl delete namespace padel365-dev --ignore-not-found
 kubectl -n argocd delete secret -l argocd.argoproj.io/secret-type=repository
 ```
 
-**À faire :** retirez votre dossier du dépôt GitOps, puis supprimez vos fichiers locaux. Si `~/gitops` n'existe pas, passez directement à la dernière commande.
+**À faire :** retirez votre dossier du dépôt GitOps. On part d'une **copie neuve** du dépôt : l'ancienne peut contenir des modifications non enregistrées qui bloqueraient Git.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Entre dans votre copie du dépôt GitOps
-cd ~/gitops
-# Récupère les commits de vos collègues
-git pull --rebase
-# Retire votre dossier (si Git répond « did not match any files », il n'existe pas : passez au cd)
+# Revient dans le dossier personnel
+cd ~
+# Supprime l'ancienne copie du dépôt et votre fichier d'application
+rm -rf ~/gitops ~/application.yaml
+# Récupère une copie neuve du dépôt GitOps
+git clone "$GITLAB_URL/padel365/gitops.git"
+# Entre dans le dépôt
+cd gitops
+# Retire votre dossier (si Git répond « did not match any files », il n'existe pas : c'est fini, passez à la dernière commande)
 git rm -r envs/<prenom>
 # Enregistre la suppression
 git commit -m "env(<prenom>): remise à zéro"
 # Publie
 git push
-# Revient dans le dossier personnel
+# Revient dans le dossier personnel et supprime cette copie : vous la recréerez à l'exercice 2
 cd ~
-# Supprime la copie locale du dépôt et votre fichier d'application
-rm -rf ~/gitops ~/application.yaml
+rm -rf ~/gitops
 ```
 
 | Ce qui est retiré | Où | Pourquoi |
@@ -187,7 +190,7 @@ rm -rf ~/gitops ~/application.yaml
 | le namespace `padel365-dev` | cluster | les pods, la base et son volume repartent de zéro (un volume de base n'est jamais supprimé tout seul) |
 | la connexion au dépôt | Argo CD (un Secret du namespace `argocd`) | vous la refaites à l'exercice 2 ; passer par `kubectl` évite d'avoir à se reconnecter à Argo CD |
 | `envs/<prenom>` | dépôt GitOps, sur GitLab | votre environnement sera réécrit à l'exercice 2 |
-| `~/gitops`, `~/application.yaml` | `bootstrap` | vous les recréez pendant l'atelier |
+| `~/gitops`, `~/application.yaml` | `bootstrap` | vous les recréez pendant l'atelier ; repartir d'une copie neuve évite les blocages de Git |
 
 **En résumé :** on efface l'application, ses données et son dossier Git, pour retrouver la situation du tout premier passage. Argo CD lui-même n'est pas touché : il reste installé.
 
@@ -807,6 +810,7 @@ Le retour arrière est un **nouveau** déploiement (ID 2) : l'historique garde l
 ![Terminal bootstrap : git revert du commit 1.4.1, push, /api/version revenu à 1.4.0, troisième entrée dans l'historique, rollback refusé car l'automatisation est active](img/atelier06-revert.png)
 
 </details>
+
 
 Pour recommencer l'atelier depuis le début, suivez l'encadré « 🔄 Repartez de zéro » de l'étape 0.
 
