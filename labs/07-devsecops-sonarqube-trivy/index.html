@@ -1598,7 +1598,12 @@
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Se place sur la branche de départ</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>git<span class="w"> </span>switch<span class="w"> </span>pratique-8.1-depart
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Vérifie la branche : doit afficher pratique-8.1-depart</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># Vérifie la bibliothèque piégée de l'atelier : doit afficher commons-text, puis la version 1.9</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
+<p>Résultat attendu : <code>pratique-8.1-depart</code>, puis <code>68:      &lt;artifactId&gt;commons-text&lt;/artifactId&gt;</code> et <code>69-      &lt;version&gt;1.9&lt;/version&gt;</code>. Rien ne s'affiche pour <code>commons-text</code> ? Vous êtes encore sur <code>main</code> : le <code>git switch</code> n'a pas fonctionné, relancez-le et lisez son message.</p>
 <p>Si <code>git switch</code> refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (<code>rm -rf ~/padel365</code>), revenez dans votre dossier personnel (<code>cd ~</code>) et recommencez ce bloc.</p>
 <p><strong>À faire :</strong> préparez le nom de votre image et connectez Docker au registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
