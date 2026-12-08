@@ -1536,7 +1536,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a>. Trivy, Cosign et Docker sont prêts sur <code>bootstrap</code>.</li>
-<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab ; votre compte SonarQube, ou directement un <strong>jeton d'analyse</strong> SonarQube (exercice 1, étape 1.1, pour créer le vôtre).</li>
+<li><strong>Fournis par le formateur :</strong> votre identifiant GitLab ; votre compte SonarQube (vous y créerez votre jeton à l'exercice 1).</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
 <li><strong>Branche de départ :</strong> <code>pratique-8.1-depart</code>. Elle contient une dépendance <strong>volontairement vulnérable</strong>.</li>
@@ -1626,15 +1626,9 @@
 </div>
 <h3 id="etape-1-lancer-lanalyse">Étape 1 : Lancer l'analyse<a class="headerlink" href="#etape-1-lancer-lanalyse" title="Permanent link">&para;</a></h3>
 <h4 id="11-obtenir-votre-jeton-sonarqube">1.1 Obtenir votre jeton SonarQube<a class="headerlink" href="#11-obtenir-votre-jeton-sonarqube" title="Permanent link">&para;</a></h4>
-<p>SonarQube refuse une analyse anonyme : il faut un <strong>jeton</strong> (<em>token</em>), une sorte de mot de passe réservé aux outils. Deux possibilités :</p>
-<ul>
-<li><strong>Le formateur vous l'a donné</strong> (jeton d'analyse commun à la session) : passez directement à 1.2.</li>
-<li>
-<p><strong>Sinon, créez le vôtre</strong>, en une minute :</p>
-</li>
-<li>
-<p>Ouvrez SonarQube dans votre navigateur (l'adresse s'affiche avec <code>echo $SONAR_URL</code> sur <code>bootstrap</code>) et connectez-vous avec <strong>votre</strong> compte SonarQube (identifiant et mot de passe fournis par le formateur).</p>
-</li>
+<p>SonarQube refuse une analyse anonyme : il faut un <strong>jeton</strong> (<em>token</em>), une sorte de mot de passe réservé aux outils. Vous allez créer le vôtre, en une minute :</p>
+<ol>
+<li>Ouvrez SonarQube dans votre navigateur (l'adresse s'affiche avec <code>echo $SONAR_URL</code> sur <code>bootstrap</code>) et connectez-vous avec <strong>votre</strong> compte SonarQube (identifiant et mot de passe fournis par le formateur).</li>
 <li>
 <p>Cliquez sur votre <strong>avatar</strong> (la lettre en haut à droite), puis sur <strong>My account</strong>.</p>
 <p><img alt="SonarQube, menu du compte ouvert en haut à droite : My account encadré en rouge" src="../img/atelier07-sonar-jeton-1-menu.png" /></p>
@@ -1651,7 +1645,7 @@
 <p><strong>Copiez le jeton tout de suite</strong>, avec le bouton à sa droite : il commence par <code>sqa_</code>, et SonarQube ne l'affiche <strong>qu'une seule fois</strong>. Perdu ? Cliquez sur <strong>Revoke</strong> dans la liste, puis recommencez.</p>
 <p><img alt="SonarQube : message New token atelier07 has been created, le jeton sqa_ (masqué sur la capture) et son bouton de copie encadrés en rouge ; le jeton apparaît dans la liste, type Global, expiration dans 30 jours" src="../img/atelier07-sonar-jeton-4-jeton.png" /></p>
 </li>
-</ul>
+</ol>
 <p>Le jeton ne s'écrit jamais dans un fichier ni dans Git : vous allez le ranger dans une variable du terminal.</p>
 <h4 id="12-preparer-le-terminal">1.2 Préparer le terminal<a class="headerlink" href="#12-preparer-le-terminal" title="Permanent link">&para;</a></h4>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
