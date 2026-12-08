@@ -527,28 +527,51 @@ Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualit
 
 ### Étape 1 : Générer le SBOM
 
-**À faire :** produisez l'inventaire de `$IMAGE` au format CycloneDX dans `sbom.cdx.json`. Puis ouvrez-le avec `micro` et répondez : contient-il `commons-text`, et en quelle version ?
+**Le SBOM, c'est quoi ?** *Software Bill of Materials* : la **liste des ingrédients** de votre image. Chaque bibliothèque et chaque paquet qu'elle contient, avec sa version exacte. Comme l'étiquette d'un produit alimentaire.
 
-<details class="tip" markdown>
-<summary><strong>Indice : générer</strong></summary>
+**À quoi ça sert ?** Le jour où une nouvelle faille est annoncée, on ne se demande plus « sommes-nous touchés ? » pendant deux jours : on cherche le nom de la bibliothèque dans le SBOM, et on a la réponse en une minute.
 
-Toujours `trivy image`, avec `--format` et `-o`.
+**À faire :** générez le SBOM de votre image, puis interrogez-le.
 
-</details>
+**Terminal `bootstrap`**
 
-<details class="tip" markdown>
-<summary><strong>Indice : interroger</strong></summary>
+```bash
+# Génère l'inventaire de l'image au format CycloneDX, dans le fichier sbom.cdx.json
+trivy image --format cyclonedx -o sbom.cdx.json $IMAGE
+# Vérifie que le fichier existe, et sa taille
+ls -lh sbom.cdx.json
+# Compte les bibliothèques et paquets inventoriés
+grep -c '"type": "library"' sbom.cdx.json
+# Cherche commons-text : la ligne suivante donne sa version
+grep -A1 '"name": "commons-text"' sbom.cdx.json
+```
 
-Dans `micro`, `Ctrl+F` puis `commons-text` : la ligne `"version"` du même composant suit de près. `Ctrl+Q` pour quitter.
-
-</details>
+| Commande | Ce qu'elle fait |
+| :--- | :--- |
+| `trivy image --format cyclonedx` | le **même outil** que pour le scan, mais au lieu de chercher des failles, il fait la **liste** de tout ce que contient l'image |
+| `-o sbom.cdx.json` | écrit cette liste dans un fichier (`-o` : *output*, sortie). **CycloneDX** est un format standard : n'importe quel autre outil sait le lire |
+| `ls -lh` | affiche le fichier et sa taille (`-h` : en Ko, Mo, lisible par un humain) |
+| `grep -c '"type": "library"'` | **compte** (`-c`) les lignes qui décrivent un composant : c'est le nombre d'ingrédients |
+| `grep -A1 '"name": "commons-text"'` | trouve la ligne du composant `commons-text` et affiche aussi **la ligne d'après** (`-A1`), celle de sa version |
 
 <details class="example" markdown>
 <summary><strong>Résultat attendu</strong></summary>
 
-![Terminal bootstrap : SBOM CycloneDX généré, 169 composants, commons-text en version 1.10.0](img/atelier07-sbom.png)
+Un fichier d'environ 240 Ko, environ 170 composants (le nombre exact dépend de l'image), et `commons-text` en version **`1.10.0`** : la version corrigée à l'exercice 2.
+
+![Terminal bootstrap : SBOM CycloneDX généré dans sbom.cdx.json (236 Ko), 168 composants, commons-text en version 1.10.0](img/atelier07-sbom.png)
 
 </details>
+
+**Envie de voir à quoi il ressemble ?** Ouvrez-le avec `micro sbom.cdx.json`, puis `Ctrl+F` et `commons-text` : vous verrez le bloc complet du composant (`group`, `name`, `version`, licence…). `Ctrl+Q` pour quitter, sans rien modifier.
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quelle version de `commons-text` le SBOM indique-t-il ? Est-ce la bonne ?
+2. Demain, une faille est annoncée dans une bibliothèque appelée `jackson-databind`. Quelle commande lanceriez-vous pour savoir si votre image l'utilise, et en quelle version ?
+
+</div>
 
 ### Étape 2 : Publier et signer
 
