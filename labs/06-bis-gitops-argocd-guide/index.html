@@ -1524,7 +1524,25 @@
 </span></code></pre></div>
 <p>Résultat attendu : <code>'admin:login' logged in successfully</code>.</p>
 <p><img alt="Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie" src="../img/atelier06-argocd-acces.png" /></p>
-<p>Ouvrez aussi l'interface web : <code>https://&lt;IP publique de k8s-control&gt;:30443</code> (console AWS, <strong>EC2</strong> → <strong>Instances</strong>, ligne <code>k8s-control</code>, colonne <strong>Adresse IPv4 publique</strong>), identifiant <code>admin</code>, même mot de passe ; acceptez l'avertissement de certificat. Gardez la page ouverte.</p>
+<p><strong>À faire :</strong> ouvrez aussi l'<strong>interface web</strong> d'Argo CD, dans votre navigateur. Vous la garderez ouverte pendant tout l'atelier.</p>
+<ol>
+<li>Relevez l'adresse <strong>publique</strong> de <code>k8s-control</code> : console AWS, <strong>EC2</strong> → <strong>Instances</strong>, ligne <strong><code>k8s-control</code></strong>, colonne <strong>Adresse IPv4 publique</strong>. (Le terminal utilise l'adresse <strong>interne</strong>, <code>NOEUD</code> ; votre navigateur, qui est sur Internet, utilise l'adresse <strong>publique</strong>.)</li>
+<li>
+<p>Ouvrez cette adresse, en <strong>https</strong>, sur le port <strong>30443</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>https://&lt;IP publique de k8s-control&gt;:30443
+</span></code></pre></div>
+</li>
+<li>
+<p>Le navigateur affiche « Votre connexion n'est pas privée » : c'est normal, Argo CD utilise un certificat qu'il a fabriqué lui-même. Cliquez sur <strong>Paramètres avancés</strong> (<em>Advanced</em>), puis sur <strong>Continuer vers … (non sécurisé)</strong> (<em>Continue to … (unsafe)</em>).</p>
+<p><img alt="Avertissement de certificat du navigateur : le lien Continue to 184.195.150.247 (unsafe), encadré en rouge" src="../img/atelier06bis-argocd-1-certificat.png" /></p>
+</li>
+<li>
+<p>Sur la page de connexion, saisissez <strong>Username</strong> <code>admin</code>, et dans <strong>Password</strong> le mot de passe copié avec <code>argocd admin initial-password</code>. Cliquez sur <strong>SIGN IN</strong>.</p>
+<p><img alt="Page de connexion d'Argo CD : Username admin, Password, et le bouton SIGN IN, encadrés en rouge" src="../img/atelier06bis-argocd-2-connexion.png" /></p>
+</li>
+</ol>
+<p>Vous arrivez sur la page <strong>Applications</strong>. Elle est vide pour l'instant : votre application apparaîtra à l'exercice 2.</p>
+<p><strong>En résumé :</strong> <code>https://&lt;IP publique de k8s-control&gt;:30443</code>, accepter le certificat, <code>admin</code> et le mot de passe initial.</p>
 <details class="warning">
 <summary><strong>Nouveau terminal ?</strong></summary>
 <p>Les variables disparaissent avec le terminal : refaites <code>PRENOM=&lt;prenom&gt;</code>, <code>NOEUD=…</code> et <code>cd ~/gitops</code>.</p>
@@ -1542,27 +1560,27 @@
 <p>Le dépôt contient le <strong>chart</strong> (comment déployer Padel365, le même pour tous) et, pour chaque stagiaire, un fichier de <strong>valeurs</strong> (les réglages de son déploiement). Vous allez créer le vôtre.</p>
 <p><strong>À faire :</strong> créez votre dossier, puis laissez la commande suivante écrire votre fichier de valeurs. Elle remplace d'elle-même <code>$REGISTRE</code> par l'adresse du registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Votre dossier dans le dépôt</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Écrit le fichier envs/&lt;prenom&gt;/values.yaml (tout ce qui est entre les deux EOF)</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="s">imagePullSecrets:</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="s">  - name: gitlab-registry</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="s">api:</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="s">  replicas: 2</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="s">  image:</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="s">    repo: $REGISTRE/padel365/padel365/api</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="s">    tag: "1.4.0"</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="s">web:</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="s">  image:</span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="s">    repo: $REGISTRE/padel365/padel365/web</span>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="s">    tag: "1.4.0"</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="s">  service:</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="s">    type: NodePort</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="s">    nodePort: 30365</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="s">EOF</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="c1"># Affiche le fichier écrit</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>cat<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Votre dossier dans le dépôt</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Écrit le fichier envs/&lt;prenom&gt;/values.yaml (tout ce qui est entre les deux EOF)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s">imagePullSecrets:</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s">  - name: gitlab-registry</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="s">api:</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="s">  replicas: 2</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="s">  image:</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="s">    repo: $REGISTRE/padel365/padel365/api</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="s">    tag: "1.4.0"</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="s">web:</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="s">  image:</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="s">    repo: $REGISTRE/padel365/padel365/web</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="s">    tag: "1.4.0"</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="s">  service:</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="s">    type: NodePort</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="s">    nodePort: 30365</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="s">EOF</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="c1"># Affiche le fichier écrit</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>cat<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml
 </span></code></pre></div>
 <table>
 <thead>
@@ -1593,23 +1611,23 @@
 <p><strong>En résumé :</strong> ce fichier décrit <strong>votre</strong> Padel365 : la version, le nombre d'exemplaires, l'adresse du site. Il ne contient aucun secret.</p>
 <p><strong>À faire :</strong> publiez votre fichier dans Git, sur la branche <code>main</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Crée le commit</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): padel365 1.4.0"</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Intègre les commits de vos collègues, depuis la branche main de GitLab</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Publie sur la branche main du dépôt gitops</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Crée le commit</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): padel365 1.4.0"</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Intègre les commits de vos collègues, depuis la branche main de GitLab</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Publie sur la branche main du dépôt gitops</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
 </span></code></pre></div>
 <p>Résultat attendu : <code>1 file changed</code>, puis le <code>push</code> vers <code>main</code>.</p>
 <h3 id="etape-2-donner-a-argo-cd-lacces-au-depot">Étape 2 : Donner à Argo CD l'accès au dépôt<a class="headerlink" href="#etape-2-donner-a-argo-cd-lacces-au-depot" title="Permanent link">&para;</a></h3>
 <p>Le dépôt est <strong>privé</strong> : Argo CD a besoin de vos identifiants pour le <strong>lire</strong>. On les lui donne une fois ; c'est lui qui viendra chercher les changements.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Enregistre le dépôt et vos identifiants dans Argo CD (le jeton est dans JETON depuis l'étape 0)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Liste les dépôts connus d'Argo CD : la colonne STATUS doit afficher Successful</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Enregistre le dépôt et vos identifiants dans Argo CD (le jeton est dans JETON depuis l'étape 0)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Liste les dépôts connus d'Argo CD : la colonne STATUS doit afficher Successful</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
 </span></code></pre></div>
 <p><img alt="Terminal bootstrap : dépôt gitops ajouté à Argo CD, statut Successful" src="../img/atelier06-repo-list.png" /></p>
 <details class="tip">
@@ -1635,28 +1653,28 @@
 <h3 id="etape-1-creer-lapplication">Étape 1 : Créer l'Application<a class="headerlink" href="#etape-1-creer-lapplication" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> laissez la commande écrire votre fichier <code>~/application.yaml</code>, puis lisez l'explication.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Écrit ~/application.yaml (hors du dépôt), avec votre prénom et l'adresse de GitLab</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>~/application.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s">apiVersion: argoproj.io/v1alpha1</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">kind: Application</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">metadata:</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">  name: padel365-$PRENOM</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s">  namespace: argocd</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="s">spec:</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="s">  project: default</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="s">  source:</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="s">    repoURL: $GITLAB_URL/padel365/gitops.git</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="s">    targetRevision: main</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="s">    path: charts/padel365</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="s">    helm:</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="s">      valueFiles:</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="s">        - ../../envs/$PRENOM/values.yaml</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="s">  destination:</span>
-</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="s">    server: https://kubernetes.default.svc</span>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="s">    namespace: padel365-dev</span>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="s">EOF</span>
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="c1"># Affiche le fichier écrit</span>
-</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>cat<span class="w"> </span>~/application.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Écrit ~/application.yaml (hors du dépôt), avec votre prénom et l'adresse de GitLab</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>~/application.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s">apiVersion: argoproj.io/v1alpha1</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s">kind: Application</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s">metadata:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s">  name: padel365-$PRENOM</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s">  namespace: argocd</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="s">spec:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="s">  project: default</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="s">  source:</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="s">    repoURL: $GITLAB_URL/padel365/gitops.git</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="s">    targetRevision: main</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="s">    path: charts/padel365</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="s">    helm:</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="s">      valueFiles:</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="s">        - ../../envs/$PRENOM/values.yaml</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="s">  destination:</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="s">    server: https://kubernetes.default.svc</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="s">    namespace: padel365-dev</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="s">EOF</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="c1"># Affiche le fichier écrit</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>cat<span class="w"> </span>~/application.yaml
 </span></code></pre></div>
 <table>
 <thead>
@@ -1687,27 +1705,69 @@
 <p><strong>En résumé :</strong> l'Application dit à Argo CD « lis ce dossier de Git, et fais-le exister dans ce namespace ».</p>
 <p><strong>À faire :</strong> créez l'Application, puis regardez son état, <strong>sans rien synchroniser</strong>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Crée l'objet Application dans le cluster</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Affiche son état et la liste de ses objets (si c'est vide, attendez 10 secondes et relancez)</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Crée l'objet Application dans le cluster</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Affiche son état et la liste de ses objets (si c'est vide, attendez 10 secondes et relancez)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
 </span></code></pre></div>
-<p>Résultat attendu : <code>Sync Status: OutOfSync</code>, <code>Health Status: Missing</code>, et 7 objets <code>OutOfSync</code>. Dans l'interface web, la tuile <code>padel365-&lt;prenom&gt;</code> est orange :</p>
-<p><img alt="Application dans Argo CD avant synchronisation : APP HEALTH Missing, SYNC STATUS OutOfSync, 7 objets OutOfSync" src="../img/atelier06-argocd-outofsync.png" /></p>
+<p>Résultat attendu, dans le terminal : <code>Sync Status: OutOfSync</code>, <code>Health Status: Missing</code>, et 7 objets <code>OutOfSync</code>.</p>
+<p><strong>À faire :</strong> voyez la même chose dans l'<strong>interface web</strong>.</p>
+<ol>
+<li>
+<p>Ouvrez la page des applications (ou rechargez-la) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>https://&lt;IP publique de k8s-control&gt;:30443/applications
+</span></code></pre></div>
+<p>Votre application apparaît sous forme de <strong>tuile</strong>, <code>padel365-&lt;prenom&gt;</code>, avec la bordure <strong>jaune</strong> et l'état <strong>Missing</strong> et <strong>OutOfSync</strong>.</p>
+<p><img alt="Page Applications d'Argo CD : la tuile padel365-testeur, Status Missing et OutOfSync, encadrés en rouge" src="../img/atelier06bis-argocd-3-tuile-outofsync.png" /></p>
+</li>
+<li>
+<p>Cliquez sur le <strong>nom</strong> de la tuile. Vous arrivez sur la page de l'application ; son adresse directe est :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>https://&lt;IP publique de k8s-control&gt;:30443/applications/argocd/padel365-&lt;prenom&gt;
+</span></code></pre></div>
+<p><img alt="Page de l'application padel365-testeur : SYNC STATUS OutOfSync en haut, la colonne des 7 objets à droite, et le filtre OutOfSync 7 à gauche, encadrés en rouge" src="../img/atelier06bis-argocd-4-objets-outofsync.png" /></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Où regarder</th>
+<th style="text-align: left;">Ce que vous voyez</th>
+<th style="text-align: left;">Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">en haut, <strong>APP HEALTH</strong> et <strong>SYNC STATUS</strong></td>
+<td style="text-align: left;"><code>Missing</code> et <code>OutOfSync</code></td>
+<td style="text-align: left;">l'application n'existe pas encore, et le cluster n'est pas conforme à Git</td>
+</tr>
+<tr>
+<td style="text-align: left;">à droite, <strong>l'arbre</strong></td>
+<td style="text-align: left;">les 7 objets que Git décrit : <code>padel365-db</code> (<code>secret</code>), trois <code>svc</code> (Services), deux <code>deploy</code> (Deployments), et la base (<code>sts</code>, plus bas)</td>
+<td style="text-align: left;">chaque objet porte deux petites icônes jaunes : le fantôme = <code>Missing</code>, la flèche = <code>OutOfSync</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">à gauche, <strong>SYNC STATUS</strong></td>
+<td style="text-align: left;"><code>OutOfSync 7</code></td>
+<td style="text-align: left;">7 objets ne sont pas encore dans le cluster</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> Argo CD a lu Git et connaît les 7 objets à créer, mais aucun n'existe encore : tout est jaune, en attente de votre ordre.</p>
 <p><strong>Pourquoi ?</strong> Git décrit 7 objets (Services, Deployments, base de données…) qui <strong>n'existent pas encore</strong> dans le cluster : Argo CD voit l'écart (<code>OutOfSync</code>) et les objets manquants (<code>Missing</code>). Mais il ne fait rien tout seul : il attend votre ordre.</p>
 <h3 id="etape-2-synchroniser">Étape 2 : Synchroniser<a class="headerlink" href="#etape-2-synchroniser" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> donnez l'ordre de synchroniser, attendez que tout soit prêt, puis vérifiez.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Ordre de synchronisation : Argo CD crée dans le cluster ce que Git décrit</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>sync<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Attend que l'application soit saine (4 minutes au plus)</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--health<span class="w"> </span>--timeout<span class="w"> </span><span class="m">240</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Les pods : 2 API, 1 site, 1 base, tous Running</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># La version déployée, à travers le site</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>curl<span class="w"> </span>http://<span class="nv">$NOEUD</span>:30365/api/version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Ordre de synchronisation : Argo CD crée dans le cluster ce que Git décrit</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>sync<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Attend que l'application soit saine (4 minutes au plus)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--health<span class="w"> </span>--timeout<span class="w"> </span><span class="m">240</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Les pods : 2 API, 1 site, 1 base, tous Running</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># La version déployée, à travers le site</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>curl<span class="w"> </span>http://<span class="nv">$NOEUD</span>:30365/api/version
 </span></code></pre></div>
-<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Dans l'interface web, la tuile devient verte ; cliquez dessus : l'arbre relie chaque Deployment à ses pods.</p>
+<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Dans l'interface web, sur la même page (<code>…/applications/argocd/padel365-&lt;prenom&gt;</code>), tout passe au <strong>vert</strong> : <strong>Healthy</strong> et <strong>Synced</strong>, et l'arbre relie maintenant chaque Deployment à ses pods.</p>
 <p><img alt="Application dans Argo CD après synchronisation : Healthy, Synced ; chaque Deployment relié à son ReplicaSet puis à ses pods" src="../img/atelier06-argocd-synced-healthy.png" /></p>
 <details class="tip">
 <summary><strong>Indice : l'application reste Progressing ou Degraded</strong></summary>
@@ -1735,20 +1795,20 @@
 <h3 id="etape-1-provoquer-une-derive">Étape 1 : Provoquer une dérive<a class="headerlink" href="#etape-1-provoquer-une-derive" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> modifiez le cluster <strong>sans passer par Git</strong> : passez l'API à 5 exemplaires. Puis demandez à Argo CD ce qu'il en pense.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Modification à la main : 5 exemplaires de l'API au lieu de 2</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy/padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># L'état de l'application : elle n'est plus conforme</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># L'écart, ligne par ligne : &lt; le cluster, &gt; Git</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>argocd<span class="w"> </span>app<span class="w"> </span>diff<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Modification à la main : 5 exemplaires de l'API au lieu de 2</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy/padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># L'état de l'application : elle n'est plus conforme</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># L'écart, ligne par ligne : &lt; le cluster, &gt; Git</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>argocd<span class="w"> </span>app<span class="w"> </span>diff<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
 </span></code></pre></div>
 <p>Résultat attendu : <code>OutOfSync</code>, et dans le <code>diff</code> : <code>&lt;   replicas: 5</code> (le cluster) contre <code>&gt;   replicas: 2</code> (Git). Argo CD a <strong>vu</strong> l'écart, mais ne l'a pas corrigé : la synchronisation est encore manuelle.</p>
 <p><img alt="Terminal bootstrap : API passée à 5 répliques, application OutOfSync, le diff montre replicas 5 dans le cluster et 2 dans Git" src="../img/atelier06-derive.png" /></p>
 <h3 id="etape-2-activer-la-reparation-automatique">Étape 2 : Activer la réparation automatique<a class="headerlink" href="#etape-2-activer-la-reparation-automatique" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> passez l'application en synchronisation <strong>automatique</strong>, avec réparation des dérives.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">set</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--sync-policy<span class="w"> </span>automated<span class="w"> </span>--self-heal<span class="w"> </span>--auto-prune
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">set</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--sync-policy<span class="w"> </span>automated<span class="w"> </span>--self-heal<span class="w"> </span>--auto-prune
 </span></code></pre></div>
 <table>
 <thead>
@@ -1775,12 +1835,12 @@
 <p><strong>En résumé :</strong> désormais, le cluster suit Git automatiquement, et toute modification à la main est défaite.</p>
 <p><strong>À faire :</strong> observez l'API revenir à 2 exemplaires, puis supprimez le site à la main et regardez-le revenir.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Supprime le site à la main</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>padel365-web<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Le site : il est déjà revenu (colonne AGE : quelques secondes)</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Supprime le site à la main</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>padel365-web<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Le site : il est déjà revenu (colonne AGE : quelques secondes)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>padel365-dev
 </span></code></pre></div>
 <p>Résultat attendu : <code>padel365-api 2/2</code>, et <code>padel365-web</code> recréé, avec un âge de quelques secondes.</p>
 <p><img alt="Terminal bootstrap : automatisation activée, l'API revient à 2 répliques, le frontend supprimé est recréé en quelques secondes" src="../img/atelier06-self-heal.png" /></p>
@@ -1795,21 +1855,21 @@
 <h2 id="nettoyer-ou-repartir-de-zero">Nettoyer, ou repartir de zéro<a class="headerlink" href="#nettoyer-ou-repartir-de-zero" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> à la fin de l'atelier, ou pour le recommencer, retirez ce que vous avez créé.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Supprime l'Application dans Argo CD</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>application<span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--ignore-not-found
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Supprime le namespace avec tout ce qu'il contient : pods, base, volume, secret</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Retire le dépôt déclaré dans Argo CD (« No resources found » : il n'y en avait pas)</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>argocd.argoproj.io/secret-type<span class="o">=</span>repository
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Retire votre dossier du dépôt GitOps</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>git<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): fin de l'atelier"</span>
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
-</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="c1"># Supprime vos fichiers locaux</span>
-</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="nb">cd</span><span class="w"> </span>~
-</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/gitops<span class="w"> </span>~/application.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Supprime l'Application dans Argo CD</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>application<span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--ignore-not-found
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Supprime le namespace avec tout ce qu'il contient : pods, base, volume, secret</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Retire le dépôt déclaré dans Argo CD (« No resources found » : il n'y en avait pas)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>argocd.argoproj.io/secret-type<span class="o">=</span>repository
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Retire votre dossier du dépôt GitOps</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>git<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): fin de l'atelier"</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="c1"># Supprime vos fichiers locaux</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/gitops<span class="w"> </span>~/application.yaml
 </span></code></pre></div>
 <p><strong>En résumé :</strong> on efface l'Application, ses objets, la connexion au dépôt et votre dossier Git. Argo CD, lui, reste installé.</p>
 <hr />
