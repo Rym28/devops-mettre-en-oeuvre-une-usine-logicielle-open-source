@@ -196,22 +196,10 @@ Les 4 lignes, en clair :
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>« Attendre le verdict » : qu'est-ce que cela veut dire ?</strong></p>
 
-Quand SonarQube reçoit le code, il ne répond pas tout de suite : il l'**analyse** pendant quelques secondes, puis le **juge**.
-
-* **Le juge, c'est le Quality Gate** (« porte de qualité ») : une liste de conditions, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ». Qui fait quoi, voir le tableau ci-dessous.
-* **Le verdict** est l'une de deux réponses : **Passed** (toutes les règles sont respectées : le code peut continuer) ou **Failed** (au moins une règle est violée : le code est refusé).
-* **Attendre le verdict** (`-Dsonar.qualitygate.wait=true`) : la commande ne rend la main **qu'une fois le verdict connu**. S'il est **Failed**, la commande **échoue**.
-
-Pourquoi c'est important : dans le pipeline, une commande qui échoue **arrête tout**. Un code refusé par SonarQube n'est donc jamais construit en image, ni publié, ni déployé. Sans cette attente, la commande réussirait dès l'envoi, même avec un code refusé : le contrôle ne servirait à rien.
-
-**Qui fait quoi ?** SonarQube **n'exécute aucun test** : il lit, il mesure, il juge.
-
-| Qui | Fait quoi | Dans Padel365 |
-| :--- | :--- | :--- |
-| **Les développeurs** | **écrivent** le code et les **tests** (des petits programmes qui vérifient que le code donne le bon résultat) | 13 tests, dans `api/src/test` |
-| **Maven** (dans la boîte) | **exécute** les tests (`verify`) ; un outil, JaCoCo, mesure au passage la **couverture** : la part du code réellement exercée par les tests | « 13 tests, tous passés ; couverture 54 % » |
-| **SonarQube** | **lit** le code pour y chercher des défauts (bugs, failles, code confus), à l'aide de **milliers de règles** fournies avec l'outil ; **reprend** la couverture mesurée par Maven | « 0 bug, 0 faille » |
-| **L'équipe** (responsable qualité, tech lead) | **choisit les conditions** du Quality Gate dans SonarQube : quels seuils sont acceptables | Padel365 utilise le Quality Gate par défaut, *Sonar way* |
+* SonarQube analyse le code, puis le **juge** avec son **Quality Gate** : une liste de conditions (aucun nouveau bug, aucune faille, code nouveau assez testé…), choisies par l'équipe.
+* Le **verdict** : **Passed** (le code peut continuer) ou **Failed** (le code est refusé).
+* `-Dsonar.qualitygate.wait=true` : la commande **attend** ce verdict, et **échoue** s'il est Failed. Dans le pipeline, cet échec arrête tout : un code refusé n'est jamais publié.
+* SonarQube **n'exécute pas** les tests : ce sont les développeurs qui les écrivent, et Maven qui les lance. SonarQube lit le code, reprend la couverture mesurée par Maven, et juge.
 
 Vous verrez le verdict de votre projet à l'étape 2.
 
@@ -269,9 +257,9 @@ Les chiffres varient selon la version du code et des règles : seul compte le ve
 
 ### Étape 3 : Ajouter l'analyse au pipeline
 
-Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins** qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du `Jenkinsfile` : vous les remettez.
+Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins** qui la lance à chaque push. Sur la branche de départ, les étapes de sécurité ont été retirées du `Jenkinsfile` : vous les remettez, et vous en ajoutez une troisième, qui **garde le rapport de SonarQube** avec chaque build.
 
-**À faire :** ouvrez le `Jenkinsfile` (`micro Jenkinsfile`). Repérez l'étape `stage('Tests')`, puis collez ces deux étapes **juste après elle**, avant `stage('Images')`.
+**À faire :** ouvrez le `Jenkinsfile` (`micro Jenkinsfile`). Repérez l'étape `stage('Tests')`, puis collez ces trois étapes **juste après elle**, avant `stage('Images')`.
 
 ```groovy
     stage('Qualité') {
@@ -291,6 +279,21 @@ Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins*
         }
       }
     }
+
+    stage('Rapport qualité') {
+      steps {
+        withSonarQubeEnv('sonar') {      // mêmes adresse et jeton que l'étape Qualité
+          sh '''
+            mkdir -p rapports
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/qualitygates/project_status?projectKey=padel365-api" -o rapports/sonar-verdict.json
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/measures/component?component=padel365-api&metricKeys=coverage,bugs,vulnerabilities,code_smells,security_hotspots,ncloc" -o rapports/sonar-mesures.json
+            curl -sf -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/issues/search?componentKeys=padel365-api&resolved=false&ps=500" -o rapports/sonar-problemes.json
+            cp api/target/sonar/report-task.txt rapports/sonar-analyse.txt
+          '''
+        }
+        archiveArtifacts artifacts: 'rapports/*', fingerprint: true   // range les fichiers avec le build
+      }
+    }
 ```
 
 | Ligne | Ce qu'elle fait |
@@ -298,6 +301,12 @@ Jusqu'ici, vous avez lancé l'analyse à la main. Dans l'usine, c'est **Jenkins*
 | `withSonarQubeEnv('sonar')` | fournit l'adresse et le jeton de SonarQube, rangés dans Jenkins : aucun secret dans le `Jenkinsfile` |
 | `mvn -B org.sonarsource…:sonar` | la même analyse que votre `docker run` de l'étape 1 ; la clé du projet est dans `pom.xml` |
 | `waitForQualityGate abortPipeline: true` | attend le verdict de SonarQube ; s'il est refusé, **le pipeline s'arrête** : l'image n'est ni construite ni publiée |
+| `stage('Rapport qualité')` | **garde une trace** de l'analyse avec le build : sans elle, le résultat n'existe que dans SonarQube, et il est remplacé à chaque nouvelle analyse |
+| `curl … api/qualitygates/project_status` | demande à SonarQube son **verdict** (Passed ou Failed, condition par condition) et l'écrit dans `sonar-verdict.json` |
+| `curl … api/measures/component` | les **chiffres** : couverture, bugs, vulnérabilités, mauvaises pratiques, points sensibles, lignes de code → `sonar-mesures.json` |
+| `curl … api/issues/search` | la **liste des problèmes** encore ouverts, fichier par fichier → `sonar-problemes.json` |
+| `report-task.txt` | la fiche de l'analyse, écrite par Maven : son numéro et le lien direct vers le tableau de bord SonarQube |
+| `archiveArtifacts` | range ces fichiers **avec le build**, dans Jenkins : on les retrouve dans un an, même si SonarQube a été réinstallé |
 
 Enregistrez (`Ctrl+S`), quittez (`Ctrl+Q`), puis vérifiez l'ordre des étapes.
 
@@ -452,13 +461,14 @@ git show origin/main:Jenkinsfile
 36:    stage('Tests') {
 45:    stage('Qualité') {
 55:    stage('Quality Gate') {
-63:    stage('Images') {
-70:    stage('Scan') {
-80:    stage('Publier') {
-92:    stage('Déployer (GitOps)') {
+63:    stage('Rapport qualité') {
+78:    stage('Images') {
+85:    stage('Scan') {
+95:    stage('Publier') {
+107:    stage('Déployer (GitOps)') {
 ```
 
-Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualité`, `Quality Gate`, `Images`, `Scan`, `Publier`.
+Vos numéros de ligne peuvent différer ; seul compte l'ordre : `Tests`, `Qualité`, `Quality Gate`, `Rapport qualité`, `Images`, `Scan`, `Publier`.
 
 </details>
 
@@ -582,6 +592,26 @@ git push
 
 </details>
 
+**À faire :** retrouvez le **rapport SonarQube** que votre étape `Rapport qualité` a rangé avec le build.
+
+1. Sur la page de votre branche, cliquez sur le build **#2**.
+2. Dans le cadre **Artefacts du build**, vous trouvez les quatre fichiers du rapport.
+
+    ![Jenkins, page du build #1 de feature/ci-secu-rapport : le cadre Artefacts du build, avec sonar-analyse.txt, sonar-mesures.json, sonar-problemes.json et sonar-verdict.json, encadré en rouge](img/atelier07-jenkins-artefacts.png)
+
+3. Cliquez sur **`sonar-mesures.json`**, puis cochez **Pretty-print** (en haut à gauche) pour le lire plus facilement.
+
+    ![Contenu de sonar-mesures.json, mis en forme : coverage 54.1, bugs 0, vulnerabilities 0 encadrés en rouge, ainsi que code_smells, ncloc 644 et security_hotspots](img/atelier07-jenkins-rapport-mesures.png)
+
+| Fichier | Ce qu'il contient |
+| :--- | :--- |
+| `sonar-verdict.json` | le verdict du Quality Gate : `"status": "OK"` (passé) ou `"ERROR"` (refusé), puis chaque condition avec sa valeur |
+| `sonar-mesures.json` | les chiffres : `coverage` (couverture, en %), `bugs`, `vulnerabilities`, `code_smells` (mauvaises pratiques), `security_hotspots` (points sensibles), `ncloc` (lignes de code) |
+| `sonar-problemes.json` | la liste des problèmes ouverts : `"total": 0` s'il n'y en a aucun |
+| `sonar-analyse.txt` | la fiche de l'analyse : son numéro et l'adresse de son tableau de bord. Cette adresse (`http://sonarqube:9000/…`) est celle que Jenkins utilise en interne : dans votre navigateur, ouvrez plutôt `echo $SONAR_URL` |
+
+Le build de la capture est un build d'essai ; sur votre branche, ces fichiers sont dans le build **#2**, et aussi dans le **#1** : le rapport est rangé avant l'étape `Scan`, donc même quand le build échoue ensuite.
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
@@ -605,8 +635,6 @@ git push
 ### Étape 1 : Générer le SBOM
 
 **Le SBOM, c'est quoi ?** *Software Bill of Materials* : la **liste des ingrédients** de votre image. Chaque bibliothèque et chaque paquet qu'elle contient, avec sa version exacte. Comme l'étiquette d'un produit alimentaire.
-
-**À quoi ça sert ?** Le jour où une nouvelle faille est annoncée, on ne se demande plus « sommes-nous touchés ? » pendant deux jours : on cherche le nom de la bibliothèque dans le SBOM, et on a la réponse en une minute.
 
 **À faire :** générez le SBOM de votre image, puis interrogez-le.
 
@@ -802,5 +830,6 @@ Le pipeline ne laisse plus passer une faille connue. Mais une fois l'application
 - [ ] Le premier scan Trivy renvoie `1` et cite `CVE-2022-42889` ; après correction, elle a disparu.
 - [ ] Le SBOM contient `commons-text` en version corrigée `1.10.0`.
 - [ ] `cosign verify` réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : `no signatures found`).
-- [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
+- [ ] Votre `Jenkinsfile` contient les étapes `Qualité`, `Quality Gate`, `Rapport qualité` (après `Tests`) et `Scan` (entre `Images` et `Publier`).
+- [ ] Les quatre fichiers `sonar-…` du rapport sont dans les **artefacts** de votre build Jenkins.
 - [ ] Dans Jenkins, votre branche `feature/ci-secu-<prenom>` montre un build **#1 rouge** (arrêté à `Scan`, faille `commons-text` 1.9), puis un build **#2 vert** après la correction.
