@@ -186,7 +186,15 @@ Les 4 lignes correspondent aux 4 temps ci-dessus :
 | 3. `mvn … verify …:sonar` | **le travail** : `verify` compile et lance les tests ; `…:sonar` envoie le résultat à SonarQube |
 | 4. `-Dsonar.…` | **les réglages** : le nom de **votre** projet dans SonarQube (`padel365-<prenom>`, pour ne pas mélanger avec vos collègues), et `qualitygate.wait=true` : attendre le verdict |
 
-Vous n'avez pas à retenir cette commande : dans l'usine, c'est **Jenkins** qui la lance (étape 3). Retenez seulement l'idée : **compiler, tester, envoyer à SonarQube, attendre le verdict**.
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>En résumé</strong></p>
+
+* Cette commande **emprunte une boîte** (un conteneur) qui contient Java et Maven, pour ne rien installer sur `bootstrap`.
+* Dans la boîte, quatre temps : **compiler** l'API, lancer ses **tests**, **envoyer** le résultat à SonarQube, **attendre le verdict** (le Quality Gate).
+* Vous ne modifiez que `<prenom>` : c'est le nom de **votre** projet dans SonarQube.
+* Vous n'avez pas à retenir la commande : dans l'usine, c'est **Jenkins** qui la lance à chaque push (étape 3).
+
+</div>
 
 **Résultat attendu :** la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes `WARNING`, sans importance, puis vous rend la main **sans ligne `ERROR`** : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.
 
