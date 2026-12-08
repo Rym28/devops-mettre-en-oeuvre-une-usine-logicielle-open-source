@@ -646,23 +646,46 @@ Votre empreinte `sha256:…` est différente. Gardez `$REF` : c'est elle que vou
 
 ### Étape 3 : Vérifier
 
-**À faire :** vérifiez la signature de `$REF` avec la clé **publique**. Comme il n'y a pas de journal public, ajoutez `--insecure-ignore-tlog=true`.
+**À faire :** vérifiez la signature de votre image, avec la clé **publique**.
 
-<details class="tip" markdown>
-<summary><strong>Indice : la commande</strong></summary>
+**Terminal `bootstrap`**
 
-`cosign verify --help`. La clé passe par `--key`.
+```bash
+# Vérifie la signature de l'image désignée par son empreinte ($REF), avec la clé publique
+cosign verify --key cosign.pub --insecure-ignore-tlog=true $REF
+# Code retour : 0 = signature valide
+echo $?
+```
 
-</details>
+| Morceau | Ce qu'il fait |
+| :--- | :--- |
+| `cosign verify` | vérifie qu'une image porte une signature valide |
+| `--key cosign.pub` | avec la clé **publique** : elle ne sait que vérifier, tout le monde peut l'avoir |
+| `--insecure-ignore-tlog=true` | ne pas chercher la signature dans le journal public de Sigstore : nous ne l'y avons pas mise (`sans-journal.json`). Le mot *insecure* fait peur, mais c'est normal ici |
+| `$REF` | l'image désignée par son **empreinte** (`…@sha256:…`), celle que vous avez signée |
 
-**À faire :** jouez l'attaquant : remplacez l'image derrière **le même tag** par une image différente, publiez-la, puis vérifiez **par le tag** et **par l'empreinte d'origine**.
+Résultat attendu : `The following checks were performed on each of these signatures`, suivi des détails de la signature, puis `0`.
 
-<details class="tip" markdown>
-<summary><strong>Indice : fabriquer une image différente</strong></summary>
+**À faire :** jouez l'attaquant. Fabriquez une **autre** image, publiez-la **sous le même tag** que la vôtre, puis vérifiez à nouveau : une fois par le **tag**, une fois par l'**empreinte d'origine**.
 
-`docker build --label attaque=oui` suffit : une étiquette change l'empreinte.
+**Terminal `bootstrap`**
 
-</details>
+```bash
+# L'attaquant fabrique une image différente : une simple étiquette suffit à changer l'empreinte
+docker build --label attaque=oui -t $IMAGE api/
+# … et la publie sous le MÊME tag, à la place de la vôtre
+docker push $IMAGE
+# Vérification par le TAG ($IMAGE se termine par :secu-<prenom>)
+cosign verify --key cosign.pub --insecure-ignore-tlog=true $IMAGE
+# Code retour : 10 = pas de signature valide
+echo $?
+# Vérification par l'EMPREINTE d'origine ($REF)
+cosign verify --key cosign.pub --insecure-ignore-tlog=true $REF
+# Code retour : 0 = l'image d'origine est toujours signée et intacte
+echo $?
+```
+
+**Ce qui se passe :** un **tag** (`secu-<prenom>`) n'est qu'une étiquette : l'attaquant l'a décollée de votre image pour la recoller sur la sienne. L'**empreinte** (`sha256:…`), elle, est calculée sur le contenu : elle désigne toujours votre image, et rien d'autre.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
