@@ -597,20 +597,6 @@ echo $REF
 
 **À faire :** créez votre paire de clés, puis signez l'image et attachez-lui son SBOM.
 
-<div class="admonition info" markdown>
-<p class="admonition-title"><strong>Le mot de passe Cosign : où le trouver ?</strong></p>
-
-**Nulle part : c'est vous qui l'inventez**, maintenant. Personne ne vous le donne.
-
-* Cosign va créer **votre** paire de clés. La clé **privée** (`cosign.key`) est celle qui signe : si quelqu'un la volait, il pourrait signer des images à votre place. Cosign la range donc **chiffrée**, protégée par un mot de passe.
-* Ce mot de passe, vous le choisissez : par exemple `Padel365-<prenom>!`. Tapez-le après `read -s COSIGN_PASSWORD`, puis `Entrée` (rien ne s'affiche, c'est voulu).
-* `export COSIGN_PASSWORD` le met à disposition de Cosign : `generate-key-pair` l'utilise pour **chiffrer** la clé, puis `sign` et `attest` l'utilisent pour la **déchiffrer** au moment de signer. Cosign ne vous le redemandera donc pas.
-* **Retenez-le** jusqu'à la fin de l'atelier : si vous ouvrez un nouveau terminal, refaites `read -s COSIGN_PASSWORD` et `export COSIGN_PASSWORD` avec **le même** mot de passe. Oublié ? Supprimez `cosign.key` et `cosign.pub`, et recommencez ce bloc avec un nouveau mot de passe.
-
-Dans l'usine, c'est pareil, en automatique : la clé et son mot de passe sont rangés dans les **credentials de Jenkins** (`cosign-key` et `cosign-pass`), et le pipeline les utilise sans que personne ne les voie.
-
-</div>
-
 **Terminal `bootstrap`**
 
 ```bash
