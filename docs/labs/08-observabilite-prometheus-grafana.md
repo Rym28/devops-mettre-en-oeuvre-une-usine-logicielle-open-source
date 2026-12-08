@@ -545,39 +545,72 @@ La cible apparaît dans la minute qui suit la création du `ServiceMonitor` : si
 
 ### Étape 5 : Générer du trafic et lire une métrique
 
-**La charge k6, c'est quoi ?** **k6** est un outil qui **simule des utilisateurs** : il envoie des requêtes à l'API, comme le feraient de vrais joueurs depuis leur téléphone. Le scénario `charge/samedi-soir.js` imite un samedi soir : il monte à **20 utilisateurs** en une minute, les garde 3 minutes, puis redescend. Chacun consulte en boucle le classement, les matchs et les joueurs (lecture seule : il n'enregistre aucun match). Sans ce trafic, l'API ne ferait rien, et vos graphiques resteraient vides.
+**Pourquoi cette étape ?** Une API que personne n'utilise n'a rien à mesurer : les compteurs restent à zéro et les graphiques vides. On va donc lui envoyer de l'activité de deux façons, puis aller lire le résultat dans Prometheus.
 
-Ouvrez un **deuxième** terminal `bootstrap` (nouvel onglet CloudShell, puis `ssh bootstrap`) : la charge y tournera pendant que vous travaillez dans le premier.
+| Qui | Fait quoi | Où |
+| :--- | :--- | :--- |
+| **k6** | simule des joueurs qui **consultent** le site pendant 4 min 30 | 2ᵉ terminal |
+| **vous** | **enregistrez** 3 matchs, à la main | 1er terminal |
+| **Prometheus** | relève les compteurs toutes les 15 s ; vous lisez le résultat | navigateur |
 
-**À faire :** dans le deuxième terminal, lancez la charge d'un samedi soir (20 utilisateurs pendant 4 minutes 30). Laissez-la tourner.
+#### 5.1 Lancer la charge k6, dans un deuxième terminal
+
+**La charge k6, c'est quoi ?** **k6** est un outil qui **simule des utilisateurs** : il envoie des requêtes à l'API, comme le feraient de vrais joueurs depuis leur téléphone. Le scénario `charge/samedi-soir.js` imite un samedi soir : il monte à **20 utilisateurs** en une minute, les garde 3 minutes, puis redescend. Chacun consulte en boucle le classement, les matchs et les joueurs : **il ne fait que lire**, il n'enregistre aucun match.
+
+Pendant ces 4 min 30, k6 **occupe son terminal**. D'où un **deuxième** terminal : ouvrez un nouvel onglet CloudShell, puis `ssh bootstrap`.
 
 **Terminal `bootstrap`** (deuxième terminal)
 
 ```bash
 # Se place dans le dépôt
 cd ~/padel365
-# Lance la charge k6 sur le site : remplacez 10.0.1.23 par l'adresse INTERNE de k8s-control (la valeur de NOEUD, étape 2)
-k6 run --quiet -e BASE_URL=http://10.0.1.23:30365 charge/samedi-soir.js
+# Nouveau terminal = variables perdues : redonnez l'adresse INTERNE de k8s-control (la même qu'à l'étape 2)
+NOEUD=10.0.1.23
+# Lance la charge sur le site Padel365 (port 30365 de k8s-control) ; laissez-la tourner
+k6 run --quiet -e BASE_URL=http://$NOEUD:30365 charge/samedi-soir.js
 ```
 
-**À faire :** dans le premier terminal, enregistrez un match. Lancez la commande **trois fois** : trois matchs.
+Rien ne s'affiche pendant la charge (`--quiet`) : c'est normal. À la fin, k6 affiche un résumé ; la ligne `checks` doit indiquer `100.00%`.
 
-**Terminal `bootstrap`**
+#### 5.2 Enregistrer trois matchs, dans le premier terminal
+
+Pendant que k6 tourne, revenez dans le **premier** terminal. Le compteur que vous allez observer, `padel365_matchs_enregistres_total`, compte les **matchs enregistrés** : il faut donc en enregistrer.
+
+**À faire :** lancez cette commande **trois fois** : trois matchs.
+
+**Terminal `bootstrap`** (premier terminal)
 
 ```bash
 # Enregistre un match (commande fournie prête) : la réponse commence par son numéro, "id"
 curl -X POST $NOEUD:30365/api/matchs -H 'Content-Type: application/json' -d '{"joueLe":"2026-12-01","lieu":"Atelier 08","joueurA1":1,"joueurA2":2,"joueurB1":3,"joueurB2":4,"score":"6-4 6-3"}'
 ```
 
-Résultat attendu : trois réponses qui commencent par `{"id":`. Quand k6 a fini, le deuxième terminal affiche son résumé.
+| Morceau | Ce qu'il veut dire |
+| :--- | :--- |
+| `curl -X POST` | envoyer des données à l'API (`POST` = créer quelque chose), au lieu de seulement lire |
+| `$NOEUD:30365/api/matchs` | l'adresse interne de `k8s-control`, port du site, page des matchs |
+| `-H 'Content-Type: application/json'` | prévient l'API que les données sont au format JSON |
+| `-d '{…}'` | le match lui-même : date, lieu, les quatre joueurs, le score |
 
-**À faire :** ouvrez `http://<IP publique de k8s-control>:30090/query`, tapez le nom de la métrique métier ci-dessous, puis cliquez sur **Execute**.
+Résultat attendu : trois réponses qui commencent par `{"id":`, avec un numéro différent à chaque fois.
+
+#### 5.3 Lire le compteur dans Prometheus, dans le navigateur
+
+**À faire :** dans votre **navigateur**, ouvrez la page des requêtes de Prometheus, avec l'adresse **publique** de `k8s-control` :
+
+```text
+http://<IP publique de k8s-control>:30090/query
+```
+
+Dans la grande zone de saisie, tapez le nom du compteur, puis cliquez sur **Execute** :
 
 ```text
 padel365_matchs_enregistres_total
 ```
 
-Résultat attendu : une valeur d'**au moins 3** : vos trois matchs, plus ceux que la charge `k6` a enregistrés. Prometheus l'a collectée lui-même, toutes les 15 secondes, grâce à votre `ServiceMonitor`.
+Résultat attendu : sous l'onglet **Table**, une ligne, avec la valeur **3** à droite : vos trois matchs (k6 n'en enregistre aucun). La ligne porte aussi des étiquettes, dont `application="padel365-api"` et `namespace="padel365-dev"` : ce sont celles vues à l'exercice 1. Prometheus a relevé cette valeur tout seul, toutes les 15 secondes, grâce à votre `ServiceMonitor`. L'onglet **Graph** montre la même valeur dans le temps : un escalier qui monte à chaque match.
+
+Une valeur plus petite que 3 ? Attendez 15 secondes (la prochaine relève), puis cliquez de nouveau sur **Execute**.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
