@@ -410,16 +410,45 @@ Le problème n'est donc pas dans le système, mais dans une **bibliothèque Java
 
 ### Étape 2 : Corriger
 
-La correction revient à l'équipe de développement : passer `commons-text` de la version `1.9` à la version `1.10.0`, celle que donne la colonne *Fixed Version* du rapport. Elle est fournie, en une commande.
+Corriger, c'est passer `commons-text` de la version `1.9` à la version `1.10.0`, celle que donne la colonne *Fixed Version* du rapport. La version est écrite dans `api/pom.xml`, la liste des bibliothèques de l'API : il suffit d'y changer **un nombre**.
+
+**À faire :** ouvrez le fichier, trouvez `commons-text`, et changez sa version.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API
-sed -i 's#<version>1.9</version>#<version>1.10.0</version>#' api/pom.xml
-# Vérifie : la ligne sous commons-text doit indiquer 1.10.0
-grep -n -A1 "commons-text" api/pom.xml
+# Ouvre la liste des bibliothèques de l'API
+micro api/pom.xml
 ```
+
+Dans `micro` :
+
+1. `Ctrl+F`, tapez `commons-text`, puis `Entrée` : le curseur se place sur la bonne bibliothèque.
+2. La ligne juste en dessous indique `<version>1.9</version>` : remplacez `1.9` par `1.10.0`.
+3. `Ctrl+S` pour enregistrer, `Ctrl+Q` pour quitter.
+
+Le bloc doit maintenant ressembler à ceci :
+
+```xml
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+      <version>1.10.0</version>
+    </dependency>
+```
+
+**À faire :** vérifiez votre modification, puis comparez-la à la version de Git.
+
+**Terminal `bootstrap`**
+
+```bash
+# Affiche la ligne commons-text et la suivante : elle doit indiquer 1.10.0
+grep -n -A1 "commons-text" api/pom.xml
+# Montre ce qui a changé depuis le dernier commit : une ligne retirée (-), une ajoutée (+)
+git diff api/pom.xml
+```
+
+Résultat attendu de `git diff` : `-      <version>1.9</version>` en rouge, `+      <version>1.10.0</version>` en vert. Rien d'autre ne doit avoir changé.
 
 **À faire :** reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer `0`.
 
