@@ -201,11 +201,20 @@ Les 4 lignes correspondent aux 4 temps ci-dessus :
 
 Quand SonarQube reçoit le code, il ne répond pas tout de suite : il l'**analyse** pendant quelques secondes, puis le **juge**.
 
-* **Le juge, c'est le Quality Gate** (« porte de qualité ») : une liste de règles fixée par l'équipe, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ».
+* **Le juge, c'est le Quality Gate** (« porte de qualité ») : une liste de conditions, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ». Qui fait quoi, voir le tableau ci-dessous.
 * **Le verdict** est l'une de deux réponses : **Passed** (toutes les règles sont respectées : le code peut continuer) ou **Failed** (au moins une règle est violée : le code est refusé).
 * **Attendre le verdict** (`-Dsonar.qualitygate.wait=true`) : la commande ne rend la main **qu'une fois le verdict connu**. S'il est **Failed**, la commande **échoue**.
 
 Pourquoi c'est important : dans le pipeline, une commande qui échoue **arrête tout**. Un code refusé par SonarQube n'est donc jamais construit en image, ni publié, ni déployé. Sans cette attente, la commande réussirait dès l'envoi, même avec un code refusé : le contrôle ne servirait à rien.
+
+**Qui fait quoi ?** SonarQube **n'exécute aucun test** : il lit, il mesure, il juge.
+
+| Qui | Fait quoi | Dans Padel365 |
+| :--- | :--- | :--- |
+| **Les développeurs** | **écrivent** le code et les **tests** (des petits programmes qui vérifient que le code donne le bon résultat) | 13 tests, dans `api/src/test` |
+| **Maven** (dans la boîte) | **exécute** les tests (`verify`) ; un outil, JaCoCo, mesure au passage la **couverture** : la part du code réellement exercée par les tests | « 13 tests, tous passés ; couverture 54 % » |
+| **SonarQube** | **lit** le code pour y chercher des défauts (bugs, failles, code confus), à l'aide de **milliers de règles** fournies avec l'outil ; **reprend** la couverture mesurée par Maven | « 0 bug, 0 faille » |
+| **L'équipe** (responsable qualité, tech lead) | **choisit les conditions** du Quality Gate dans SonarQube : quels seuils sont acceptables | Padel365 utilise le Quality Gate par défaut, *Sonar way* |
 
 Vous verrez le verdict de votre projet à l'étape 2.
 
