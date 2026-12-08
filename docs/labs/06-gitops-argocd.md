@@ -219,6 +219,31 @@ kubectl create secret docker-registry gitlab-registry -n padel365-dev \
   --docker-server=$REGISTRE --docker-username=<votre identifiant GitLab> --docker-password="$JETON"
 ```
 
+**À faire :** récupérez le dépôt GitOps et placez-vous sur sa branche de départ, `main`.
+
+**Terminal `bootstrap`**
+
+```bash
+# Revient dans le dossier personnel
+cd ~
+# Clone le dépôt GitOps (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)
+git clone "$GITLAB_URL/padel365/gitops.git"
+# Entre dans le dépôt
+cd ~/gitops
+# Récupère les branches à jour depuis GitLab
+git fetch origin
+# Se place sur la branche de départ, main (Git peut répondre « Already on 'main' » : c'est bon)
+git switch main
+# Met votre copie à jour avec la branche main de GitLab
+git pull origin main
+# Vérifie la branche : doit afficher main
+git branch --show-current
+# Liste le contenu du dépôt : charts (le chart) et envs (les dossiers des stagiaires)
+ls
+```
+
+Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre **jeton** comme mot de passe.
+
 ---
 
 ## Exercice 1 : Se connecter à Argo CD
@@ -362,18 +387,14 @@ gitops/
 
 </div>
 
-**À faire :** clonez le dépôt GitOps et déclarez votre identité Git (inutile si elle l'est déjà).
+**À faire :** placez-vous dans le dépôt GitOps récupéré à l'étape 0, sur la branche `main`, puis créez votre dossier.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Revient dans le dossier personnel
-cd ~
-# Clone le dépôt GitOps (identifiant et jeton GitLab)
-git clone "$GITLAB_URL/padel365/gitops.git"
-# Entre dans le dépôt
-cd gitops
-# Se place sur la branche main (après un clone, c'est déjà le cas : Git répond « Already on 'main' »)
+# Entre dans le dépôt GitOps (récupéré à l'étape 0)
+cd ~/gitops
+# Se place sur la branche main
 git switch main
 # Vérifie la branche : doit afficher main
 git branch --show-current
