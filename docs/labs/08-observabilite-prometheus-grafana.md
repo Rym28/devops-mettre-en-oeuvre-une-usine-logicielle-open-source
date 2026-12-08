@@ -657,10 +657,11 @@ Une valeur plus petite que 3 ? Attendez 15 secondes (la prochaine relève), puis
 
 * Un tableau de bord est un **fichier JSON** : l'équipe le versionne dans Git (`monitoring/`) et l'importe, comme du code.
 * Un panneau, c'est une **requête** sur les métriques, plus une **visualisation** (courbe, chiffre…).
+* **RED** = **R**ate (combien de requêtes), **E**rrors (combien échouent), **D**uration (en combien de temps) : les trois chiffres qui disent si un service va bien.
 
 </div>
 
-### Étape 1 : Importer le tableau de bord RED
+### Étape 1 : Importer le tableau de bord RED (débit, erreurs, durée)
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>RED : trois questions pour savoir si un service va bien</strong></p>
