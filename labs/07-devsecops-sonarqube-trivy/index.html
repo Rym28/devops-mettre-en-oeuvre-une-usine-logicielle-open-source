@@ -1004,10 +1004,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-corriger" class="md-nav__link">
+  <a href="#etape-2-ajouter-le-scan-au-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Corriger
+        Étape 2 : Ajouter le scan au pipeline
       
     </span>
   </a>
@@ -1015,10 +1015,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-ajouter-le-scan-au-pipeline" class="md-nav__link">
+  <a href="#etape-3-pousser-le-pipeline-doit-echouer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Ajouter le scan au pipeline
+        Étape 3 : Pousser : le pipeline doit échouer
       
     </span>
   </a>
@@ -1026,10 +1026,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-lancer-le-pipeline-et-le-regarder-travailler" class="md-nav__link">
+  <a href="#etape-4-corriger-puis-voir-le-pipeline-reussir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Lancer le pipeline et le regarder travailler
+        Étape 4 : Corriger, puis voir le pipeline réussir
       
     </span>
   </a>
@@ -1402,10 +1402,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-corriger" class="md-nav__link">
+  <a href="#etape-2-ajouter-le-scan-au-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Corriger
+        Étape 2 : Ajouter le scan au pipeline
       
     </span>
   </a>
@@ -1413,10 +1413,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-ajouter-le-scan-au-pipeline" class="md-nav__link">
+  <a href="#etape-3-pousser-le-pipeline-doit-echouer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Ajouter le scan au pipeline
+        Étape 3 : Pousser : le pipeline doit échouer
       
     </span>
   </a>
@@ -1424,10 +1424,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-lancer-le-pipeline-et-le-regarder-travailler" class="md-nav__link">
+  <a href="#etape-4-corriger-puis-voir-le-pipeline-reussir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Lancer le pipeline et le regarder travailler
+        Étape 4 : Corriger, puis voir le pipeline réussir
       
     </span>
   </a>
@@ -1684,14 +1684,6 @@
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span>SONAR_TOKEN
 </span></code></pre></div>
 <h4 id="13-lancer-lanalyse">1.3 Lancer l'analyse<a class="headerlink" href="#13-lancer-lanalyse" title="Permanent link">&para;</a></h4>
-<p><strong>L'idée, sans jargon.</strong> Pour être analysé, le code de l'API doit d'abord être <strong>compilé</strong> (transformé en programme) et <strong>testé</strong>. Cela demande deux outils de développeur, <strong>Java</strong> et <strong>Maven</strong>, qui ne sont pas installés sur <code>bootstrap</code>. Plutôt que de les installer, on <strong>emprunte une boîte toute prête</strong> (un conteneur Docker) qui les contient :</p>
-<ol>
-<li>Docker démarre la boîte, avec Java et Maven dedans.</li>
-<li>On lui <strong>prête votre dossier <code>api/</code></strong>, et on lui donne l'adresse de SonarQube et votre jeton.</li>
-<li>Dans la boîte, Maven <strong>compile</strong> l'API, lance ses <strong>tests</strong>, puis <strong>envoie</strong> le tout à SonarQube.</li>
-<li>SonarQube rend son <strong>verdict</strong> (le Quality Gate). La boîte <strong>disparaît</strong> : rien ne reste installé.</li>
-</ol>
-<p>C'est exactement ce que fera Jenkins à chaque push, à l'étape 3.</p>
 <p><strong>À faire :</strong> copiez la commande ci-dessous dans le terminal, après avoir remplacé <code>&lt;prenom&gt;</code> par votre prénom (<strong>2 fois</strong>, sur la dernière ligne). Rien d'autre à modifier.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Une seule commande, écrite sur 4 lignes : copiez les 4 lignes d'un coup</span>
@@ -1700,7 +1692,7 @@
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>verify<span class="w"> </span>org.sonarsource.scanner.maven:sonar-maven-plugin:sonar<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>-Dsonar.projectKey<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.projectName<span class="o">=</span>padel365-&lt;prenom&gt;<span class="w"> </span>-Dsonar.qualitygate.wait<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
-<p>Les 4 lignes correspondent aux 4 temps ci-dessus :</p>
+<p>Les 4 lignes, en clair :</p>
 <table>
 <thead>
 <tr>
@@ -2009,43 +2001,17 @@
 <p><strong>4. Le code retour : <code>echo $?</code> affiche <code>1</code>.</strong> Trivy a trouvé une faille, et <code>--exit-code 1</code> lui fait répondre « échec ». Dans un pipeline, l'étape serait rouge : l'image ne serait <strong>jamais publiée</strong>.</p>
 <p><strong>En une phrase :</strong> l'image contient une bibliothèque Java, <code>commons-text</code> en version 1.9, touchée par une faille critique ; il faut passer en 1.10.0, et tant que ce n'est pas fait, le pipeline refuse d'aller plus loin.</p>
 </details>
-<h3 id="etape-2-corriger">Étape 2 : Corriger<a class="headerlink" href="#etape-2-corriger" title="Permanent link">&para;</a></h3>
-<p>La correction revient à l'équipe de développement : passer <code>commons-text</code> de la version <code>1.9</code> à la version <code>1.10.0</code>, celle que donne la colonne <em>Fixed Version</em> du rapport. Elle est fournie, en une commande.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s#&lt;version&gt;1.9&lt;/version&gt;#&lt;version&gt;1.10.0&lt;/version&gt;#'</span><span class="w"> </span>api/pom.xml
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Vérifie : la ligne sous commons-text doit indiquer 1.10.0</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
-</span></code></pre></div>
-<p><strong>À faire :</strong> reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer <code>0</code>.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Reconstruit l'image sous le même nom : Docker remplace l'ancienne</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="nv">$IMAGE</span><span class="w"> </span>api/
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Le même scan qu'à l'étape 1</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>trivy<span class="w"> </span>image<span class="w"> </span>--scanners<span class="w"> </span>vuln<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span>--exit-code<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="nv">$IMAGE</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Le code retour : il doit valoir 0</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
-</span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : d'autres vulnérabilités restent</strong></summary>
-<p>Si elles ne concernent pas <code>commons-text</code>, elles ont été publiées depuis la préparation de l'atelier : demandez au formateur. Une exception assumée se consigne dans <code>.trivyignore</code>, avec une justification, un responsable et une date de revue.</p>
-</details>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>La même commande renvoie maintenant <code>0</code> : dans un pipeline, l'étape passerait.</p>
-<p><img alt="Terminal bootstrap : pom.xml passé en 1.10.0, image reconstruite, trivy ne trouve plus rien dans app.jar ; echo $? affiche 0" src="../img/atelier07-scan-apres.png" /></p>
-</details>
-<h3 id="etape-3-ajouter-le-scan-au-pipeline">Étape 3 : Ajouter le scan au pipeline<a class="headerlink" href="#etape-3-ajouter-le-scan-au-pipeline" title="Permanent link">&para;</a></h3>
+<h3 id="etape-2-ajouter-le-scan-au-pipeline">Étape 2 : Ajouter le scan au pipeline<a class="headerlink" href="#etape-2-ajouter-le-scan-au-pipeline" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> dans le <code>Jenkinsfile</code> (<code>micro Jenkinsfile</code>), collez cette étape <strong>entre</strong> <code>stage('Images')</code> et <code>stage('Publier')</code>.</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Scan'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="s1">          for img in $IMAGE_API $IMAGE_WEB; do</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="s1">            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="s1">          done</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="s1">        '''</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">      </span><span class="o">}</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Scan'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="n">sh</span><span class="w"> </span><span class="s1">'''</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s1">          for img in $IMAGE_API $IMAGE_WEB; do</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s1">            trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s1">          done</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="s1">        '''</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="o">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2071,8 +2037,8 @@
 </table>
 <p><strong>À faire :</strong> vérifiez l'ordre des étapes (<code>grep -n "stage(" Jenkinsfile</code>), puis comparez votre <code>Jenkinsfile</code> à celui de l'équipe.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Le Jenkinsfile de référence de l'équipe : repérez ses étapes Qualité, Quality Gate et Scan</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Le Jenkinsfile de référence de l'équipe : repérez ses étapes Qualité, Quality Gate et Scan</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>show<span class="w"> </span>origin/main:Jenkinsfile
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2083,37 +2049,36 @@
 </div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>30:    stage('Build') {
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>36:    stage('Tests') {
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>45:    stage('Qualité') {
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>55:    stage('Quality Gate') {
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>63:    stage('Images') {
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>70:    stage('Scan') {
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>80:    stage('Publier') {
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>92:    stage('Déployer (GitOps)') {
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>30:    stage('Build') {
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>36:    stage('Tests') {
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>45:    stage('Qualité') {
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>55:    stage('Quality Gate') {
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>63:    stage('Images') {
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>70:    stage('Scan') {
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>80:    stage('Publier') {
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>92:    stage('Déployer (GitOps)') {
 </span></code></pre></div>
 <p>Vos numéros de ligne peuvent différer ; seul compte l'ordre : <code>Tests</code>, <code>Qualité</code>, <code>Quality Gate</code>, <code>Images</code>, <code>Scan</code>, <code>Publier</code>.</p>
 </details>
-<h3 id="etape-4-lancer-le-pipeline-et-le-regarder-travailler">Étape 4 : Lancer le pipeline et le regarder travailler<a class="headerlink" href="#etape-4-lancer-le-pipeline-et-le-regarder-travailler" title="Permanent link">&para;</a></h3>
+<h3 id="etape-3-pousser-le-pipeline-doit-echouer">Étape 3 : Pousser : le pipeline doit échouer<a class="headerlink" href="#etape-3-pousser-le-pipeline-doit-echouer" title="Permanent link">&para;</a></h3>
 <p>Vos étapes <code>Qualité</code>, <code>Quality Gate</code> et <code>Scan</code> sont écrites, mais elles n'ont encore jamais tourné : un <code>Jenkinsfile</code> ne s'exécute que lorsqu'il est <strong>poussé</strong>. Comme à l'Atelier 04, le job Jenkins <code>padel365</code> construit automatiquement toute branche dont le nom commence par <code>feature/ci-</code>.</p>
-<p><strong>À faire :</strong> enregistrez vos deux modifications (le <code>Jenkinsfile</code> et la correction de <code>pom.xml</code>) sur une branche à votre nom, puis poussez-la.</p>
+<p>Vous n'avez <strong>pas encore corrigé</strong> <code>commons-text</code> : il est toujours en version <code>1.9</code>. C'est voulu : vous allez voir le pipeline <strong>refuser</strong> votre code.</p>
+<p><strong>À faire :</strong> créez votre branche, enregistrez le <code>Jenkinsfile</code>, puis poussez.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Crée votre branche ; son nom commence par feature/ci- : Jenkins la construira</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/ci-secu-&lt;prenom&gt;
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Prépare les deux fichiers modifiés</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>git<span class="w"> </span>add<span class="w"> </span>Jenkinsfile<span class="w"> </span>api/pom.xml
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Crée le commit</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"ci(&lt;prenom&gt;): étapes Qualité, Quality Gate et Scan"</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1"># Publie la branche sur GitLab : le webhook prévient Jenkins</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/ci-secu-&lt;prenom&gt;
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Crée votre branche ; son nom commence par feature/ci- : Jenkins la construira</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/ci-secu-&lt;prenom&gt;
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Prépare le Jenkinsfile modifié</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>git<span class="w"> </span>add<span class="w"> </span>Jenkinsfile
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Crée le commit</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"ci(&lt;prenom&gt;): étapes Qualité, Quality Gate et Scan"</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Publie la branche sur GitLab : le webhook prévient Jenkins</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/ci-secu-&lt;prenom&gt;
 </span></code></pre></div>
-<p><strong>À faire :</strong> ouvrez Jenkins (adresse : <code>echo $JENKINS_URL</code>), connectez-vous avec votre identifiant Jenkins, cliquez sur le job <strong><code>padel365</code></strong>, puis sur votre branche <strong><code>feature/ci-secu-&lt;prenom&gt;</code></strong>. Attendez la fin du build (2 à 4 minutes) : un rond <strong>vert</strong> à côté de <strong>#1</strong>.</p>
-<p><img alt="Jenkins, page de la branche feature/ci-secu-testeur : le bloc SonarQube Quality Gate (Padel365 API, Passed) et le build #1 réussi, encadrés en rouge" src="../img/atelier07-jenkins-branche.png" /></p>
-<p>La page de la branche affiche directement le verdict de SonarQube : <strong>Quality Gate Passed</strong>. Pour voir le travail de chaque étape, cliquez sur <strong>#1</strong>, puis sur <strong>Console Output</strong>.</p>
+<p><strong>À faire :</strong> ouvrez Jenkins (adresse : <code>echo $JENKINS_URL</code>), connectez-vous avec votre identifiant Jenkins, cliquez sur le job <strong><code>padel365</code></strong>, puis sur votre branche <strong><code>feature/ci-secu-&lt;prenom&gt;</code></strong>. Attendez la fin du build <strong>#1</strong> (2 à 4 minutes), puis ouvrez-le et cliquez sur <strong>Console Output</strong>.</p>
 <details class="example">
-<summary><strong>Résultat attendu : le journal (Console Output)</strong></summary>
-<p>Les extraits importants, dans l'ordre du pipeline. Vos identifiants et numéros sont différents.</p>
-<p><img alt="Console Output du build #1 : étape Qualité (ANALYSIS SUCCESSFUL), étape Quality Gate (Quality gate is OK), étape Scan (0 vulnérabilité dans les images api et web), étape Publier sautée, Finished: SUCCESS" src="../img/atelier07-jenkins-console.png" /></p>
+<summary><strong>Résultat attendu : le build #1 échoue</strong></summary>
+<p>Une <strong>croix rouge</strong> à côté de <strong>#1</strong>. Dans le journal :</p>
+<p><img alt="Console Output du build #1 : Quality gate is OK, puis l'étape Scan trouve CVE-2022-42889 (CRITICAL, commons-text 1.9, corrigée en 1.10.0), Publier sautée à cause de l'échec, ERROR: script returned exit code 1, Finished: FAILURE" src="../img/atelier07-jenkins-console-echec.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2123,19 +2088,89 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>(Qualité)</code> puis <code>ANALYSIS SUCCESSFUL</code></td>
-<td style="text-align: left;">Jenkins a lancé <strong>votre</strong> étape : la même analyse qu'à l'exercice 1, envoyée à SonarQube</td>
+<td style="text-align: left;"><code>(Qualité)</code>, puis <code>Quality gate is 'OK'</code></td>
+<td style="text-align: left;">le code lui-même est jugé correct par SonarQube : le pipeline continue</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>(Quality Gate)</code> puis <code>Quality gate is 'OK'</code></td>
-<td style="text-align: left;">Jenkins a <strong>attendu le verdict</strong> : passé, le pipeline continue</td>
+<td style="text-align: left;"><code>(Scan)</code>, puis <code>CVE-2022-42889 │ CRITICAL │ … │ 1.9 │ 1.10.0</code></td>
+<td style="text-align: left;"><strong>votre</strong> étape de scan a trouvé la faille, la même qu'à l'étape 1</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>(Scan)</code> puis <code>trivy image …</code> et des <code>0</code></td>
-<td style="text-align: left;"><strong>votre</strong> étape de scan, sur les deux images (API et site) : aucune faille grave, grâce à votre correction</td>
+<td style="text-align: left;"><code>ERROR: script returned exit code 1</code></td>
+<td style="text-align: left;">Trivy a répondu « échec » (<code>--exit-code 1</code>) : l'étape <code>Scan</code> est <strong>rouge</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>Stage "Publier" skipped</code></td>
+<td style="text-align: left;"><code>Stage "Publier" skipped due to earlier failure(s)</code></td>
+<td style="text-align: left;">l'image vulnérable n'est <strong>pas publiée</strong> : c'est exactement le but</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Finished: FAILURE</code></td>
+<td style="text-align: left;">le build est refusé</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>À quelle étape le pipeline s'est-il arrêté ? Pourquoi celle-là, et pas <code>Quality Gate</code> ?</li>
+<li>L'image vulnérable a-t-elle été publiée dans le registre ? Quelle ligne du journal le prouve ?</li>
+</ol>
+</div>
+<h3 id="etape-4-corriger-puis-voir-le-pipeline-reussir">Étape 4 : Corriger, puis voir le pipeline réussir<a class="headerlink" href="#etape-4-corriger-puis-voir-le-pipeline-reussir" title="Permanent link">&para;</a></h3>
+<p>La correction revient à l'équipe de développement : passer <code>commons-text</code> de la version <code>1.9</code> à la version <code>1.10.0</code>, celle que donne la colonne <em>Fixed Version</em> du rapport. Elle est fournie, en une commande.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Monte commons-text en 1.10.0 dans le fichier des dépendances de l'API</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s#&lt;version&gt;1.9&lt;/version&gt;#&lt;version&gt;1.10.0&lt;/version&gt;#'</span><span class="w"> </span>api/pom.xml
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Vérifie : la ligne sous commons-text doit indiquer 1.10.0</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
+</span></code></pre></div>
+<p><strong>À faire :</strong> reconstruisez l'image avec la bibliothèque corrigée, puis relancez le même scan : il doit maintenant renvoyer <code>0</code>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Reconstruit l'image sous le même nom : Docker remplace l'ancienne</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="nv">$IMAGE</span><span class="w"> </span>api/
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Le même scan qu'à l'étape 1</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>trivy<span class="w"> </span>image<span class="w"> </span>--scanners<span class="w"> </span>vuln<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span>--exit-code<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Le code retour : il doit valoir 0</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</span></code></pre></div>
+<details class="tip">
+<summary><strong>Indice : d'autres vulnérabilités restent</strong></summary>
+<p>Si elles ne concernent pas <code>commons-text</code>, elles ont été publiées depuis la préparation de l'atelier : demandez au formateur. Une exception assumée se consigne dans <code>.trivyignore</code>, avec une justification, un responsable et une date de revue.</p>
+</details>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p>La même commande renvoie maintenant <code>0</code> : vous allez le vérifier dans le pipeline.</p>
+<p><img alt="Terminal bootstrap : pom.xml passé en 1.10.0, image reconstruite, trivy ne trouve plus rien dans app.jar ; echo $? affiche 0" src="../img/atelier07-scan-apres.png" /></p>
+</details>
+<p><strong>À faire :</strong> enregistrez la correction et poussez-la sur <strong>la même branche</strong> : Jenkins relance le pipeline tout seul.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Prépare le pom.xml corrigé</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>git<span class="w"> </span>add<span class="w"> </span>api/pom.xml
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Crée le commit</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix(&lt;prenom&gt;): commons-text 1.10.0 (CVE-2022-42889)"</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Publie : Jenkins lance le build #2</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>git<span class="w"> </span>push
+</span></code></pre></div>
+<p><strong>À faire :</strong> dans Jenkins, sur votre branche, attendez la fin du build <strong>#2</strong> : un <strong>rond vert</strong>. La page de la branche affiche aussi le verdict de SonarQube : <strong>Quality Gate Passed</strong>.</p>
+<p><img alt="Jenkins, page de la branche feature/ci-secu-demo : le bloc SonarQube Quality Gate (Padel365 API, Passed) et la liste des builds, #2 réussi (rond vert) au-dessus de #1 en échec (croix rouge), encadrés en rouge" src="../img/atelier07-jenkins-branche.png" /></p>
+<details class="example">
+<summary><strong>Résultat attendu : le journal du build #2</strong></summary>
+<p><img alt="Console Output du build #2 : Quality gate is OK, étape Scan sans faille (0) pour les images api et web, Publier sautée (branche feature), Finished: SUCCESS" src="../img/atelier07-jenkins-console.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ce que vous lisez</th>
+<th style="text-align: left;">Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>(Scan)</code>, puis des <code>0</code> pour les images <code>api</code> et <code>web</code></td>
+<td style="text-align: left;">plus aucune faille grave : votre correction est bien dans l'image</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Stage "Publier" skipped due to when conditional</code></td>
 <td style="text-align: left;">normal : sur une branche <code>feature/…</code>, l'équipe ne publie pas ; seule <code>main</code> publie</td>
 </tr>
 <tr>
@@ -2148,8 +2183,8 @@
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>Vous n'avez lancé ni SonarQube ni Trivy à la main cette fois. Qui l'a fait, et qu'est-ce qui l'a déclenché ?</li>
-<li>Si vous aviez poussé <strong>avant</strong> de corriger <code>commons-text</code> (version <code>1.9</code>), à quelle étape le pipeline se serait-il arrêté, et avec quel résultat ?</li>
+<li>Vous n'avez lancé ni SonarQube ni Trivy à la main pour ces deux builds. Qui l'a fait, et qu'est-ce qui l'a déclenché ?</li>
+<li>Comparez les lignes <code>Publier</code> des builds #1 et #2 : pourquoi l'étape est-elle sautée dans les deux cas, mais pas pour la même raison ?</li>
 </ol>
 </div>
 <hr />
@@ -2166,14 +2201,14 @@
 <p><strong>À quoi ça sert ?</strong> Le jour où une nouvelle faille est annoncée, on ne se demande plus « sommes-nous touchés ? » pendant deux jours : on cherche le nom de la bibliothèque dans le SBOM, et on a la réponse en une minute.</p>
 <p><strong>À faire :</strong> générez le SBOM de votre image, puis interrogez-le.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Génère l'inventaire de l'image au format CycloneDX, dans le fichier sbom.cdx.json</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>trivy<span class="w"> </span>image<span class="w"> </span>--format<span class="w"> </span>cyclonedx<span class="w"> </span>-o<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$IMAGE</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Vérifie que le fichier existe, et sa taille</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>ls<span class="w"> </span>-lh<span class="w"> </span>sbom.cdx.json
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Compte les bibliothèques et paquets inventoriés</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s1">'"type": "library"'</span><span class="w"> </span>sbom.cdx.json
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Cherche commons-text : la ligne suivante donne sa version</span>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s1">'"name": "commons-text"'</span><span class="w"> </span>sbom.cdx.json
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Génère l'inventaire de l'image au format CycloneDX, dans le fichier sbom.cdx.json</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>trivy<span class="w"> </span>image<span class="w"> </span>--format<span class="w"> </span>cyclonedx<span class="w"> </span>-o<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Vérifie que le fichier existe, et sa taille</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>ls<span class="w"> </span>-lh<span class="w"> </span>sbom.cdx.json
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Compte les bibliothèques et paquets inventoriés</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s1">'"type": "library"'</span><span class="w"> </span>sbom.cdx.json
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="c1"># Cherche commons-text : la ligne suivante donne sa version</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s1">'"name": "commons-text"'</span><span class="w"> </span>sbom.cdx.json
 </span></code></pre></div>
 <table>
 <thead>
@@ -2221,30 +2256,30 @@
 <h3 id="etape-2-publier-et-signer">Étape 2 : Publier et signer<a class="headerlink" href="#etape-2-publier-et-signer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> publiez l'image et relevez son empreinte.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Publie l'image ; la dernière ligne donne son empreinte : digest: sha256:…</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> rangez la référence <strong>par empreinte</strong> de l'image dans la variable <code>REF</code> : l'adresse de l'image, <code>@</code>, puis l'empreinte copiée (sans le tag).</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Remplacez sha256:… par l'empreinte affichée par docker push</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="nv">$REGISTRE</span>/padel365/padel365/api@sha256:…
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># Affiche la référence</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Remplacez sha256:… par l'empreinte affichée par docker push</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REF</span><span class="o">=</span><span class="nv">$REGISTRE</span>/padel365/padel365/api@sha256:…
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Affiche la référence</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> créez votre paire de clés, puis signez l'image et attachez-lui son SBOM.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Choisissez VOUS-MÊME un mot de passe pour votre clé (ex. Padel365-&lt;prenom&gt;!), écrivez-le, puis Entrée (rien ne s'affiche) ; retenez-le</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
-</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
-</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
-</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="c1"># Signe l'empreinte de l'image</span>
-</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
-</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
-</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Choisissez VOUS-MÊME un mot de passe pour votre clé (ex. Padel365-&lt;prenom&gt;!), écrivez-le, puis Entrée (rien ne s'affiche) ; retenez-le</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Le rend visible pour cosign, qui ne le redemandera pas</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nb">export</span><span class="w"> </span>COSIGN_PASSWORD
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="c1"># Crée cosign.key (privée, à garder) et cosign.pub (publique, à diffuser)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="c1"># Configuration sans journal public : rien n'est publié hors de l'usine</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>cosign<span class="w"> </span>signing-config<span class="w"> </span>create<span class="w"> </span>&gt;<span class="w"> </span>sans-journal.json
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="c1"># Signe l'empreinte de l'image</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>cosign<span class="w"> </span>sign<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="c1"># Attache le SBOM, lui aussi signé</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>cosign<span class="w"> </span>attest<span class="w"> </span>--yes<span class="w"> </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--signing-config<span class="w"> </span>sans-journal.json<span class="w"> </span>--type<span class="w"> </span>cyclonedx<span class="w"> </span>--predicate<span class="w"> </span>sbom.cdx.json<span class="w"> </span><span class="nv">$REF</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Pourquoi <code>sans-journal.json</code> ?</strong></p>
@@ -2258,10 +2293,10 @@
 <h3 id="etape-3-verifier">Étape 3 : Vérifier<a class="headerlink" href="#etape-3-verifier" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> vérifiez la signature de votre image, avec la clé <strong>publique</strong>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Vérifie la signature de l'image désignée par son empreinte ($REF), avec la clé publique</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Code retour : 0 = signature valide</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Vérifie la signature de l'image désignée par son empreinte ($REF), avec la clé publique</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Code retour : 0 = signature valide</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2301,18 +2336,18 @@
 <summary><strong>Pour aller plus loin : jouez l'attaquant</strong></summary>
 <p>Que se passe-t-il si quelqu'un remplace votre image ? Fabriquez une <strong>autre</strong> image, publiez-la <strong>sous le même tag</strong> que la vôtre, puis vérifiez à nouveau : une fois par le <strong>tag</strong>, une fois par l'<strong>empreinte d'origine</strong>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># L'attaquant fabrique une image différente : une simple étiquette suffit à changer l'empreinte</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>docker<span class="w"> </span>build<span class="w"> </span>--label<span class="w"> </span><span class="nv">attaque</span><span class="o">=</span>oui<span class="w"> </span>-t<span class="w"> </span><span class="nv">$IMAGE</span><span class="w"> </span>api/
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># … et la publie sous le MÊME tag, à la place de la vôtre</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c1"># Vérification par le TAG ($IMAGE se termine par :secu-&lt;prenom&gt;)</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$IMAGE</span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="c1"># Code retour : 10 = pas de signature valide</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="c1"># Vérification par l'EMPREINTE d'origine ($REF)</span>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
-</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="c1"># Code retour : 0 = l'image d'origine est toujours signée et intacte</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># L'attaquant fabrique une image différente : une simple étiquette suffit à changer l'empreinte</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>docker<span class="w"> </span>build<span class="w"> </span>--label<span class="w"> </span><span class="nv">attaque</span><span class="o">=</span>oui<span class="w"> </span>-t<span class="w"> </span><span class="nv">$IMAGE</span><span class="w"> </span>api/
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="c1"># … et la publie sous le MÊME tag, à la place de la vôtre</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="c1"># Vérification par le TAG ($IMAGE se termine par :secu-&lt;prenom&gt;)</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$IMAGE</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="c1"># Code retour : 10 = pas de signature valide</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="c1"># Vérification par l'EMPREINTE d'origine ($REF)</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>cosign<span class="w"> </span>verify<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--insecure-ignore-tlog<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">$REF</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="c1"># Code retour : 0 = l'image d'origine est toujours signée et intacte</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
 </span></code></pre></div>
 <p><strong>Ce qui se passe :</strong> un <strong>tag</strong> (<code>secu-&lt;prenom&gt;</code>) n'est qu'une étiquette : l'attaquant l'a décollée de votre image pour la recoller sur la sienne. L'<strong>empreinte</strong> (<code>sha256:…</code>), elle, est calculée sur le contenu : elle désigne toujours votre image, et rien d'autre.</p>
 <p><strong>À vous de répondre :</strong> que répond Cosign pour le tag ? Pour l'empreinte d'origine ? Pourquoi ?</p>
@@ -2322,10 +2357,10 @@
 <h3 id="etape-4-nettoyer">Étape 4 : Nettoyer<a class="headerlink" href="#etape-4-nettoyer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> la clé privée ne doit pas rester sur <code>bootstrap</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Supprime les clés, le SBOM et la configuration de signature</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>cosign.key<span class="w"> </span>cosign.pub<span class="w"> </span>sbom.cdx.json<span class="w"> </span>sans-journal.json
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># Oublie les mots de passe du terminal</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="nb">unset</span><span class="w"> </span>SONAR_TOKEN<span class="w"> </span>COSIGN_PASSWORD
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
@@ -2345,7 +2380,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le SBOM contient <code>commons-text</code> en version corrigée <code>1.10.0</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>cosign verify</code> réussit sur l'empreinte signée (et, si vous avez joué l'attaquant, échoue sur le tag remplacé : <code>no signatures found</code>).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre <code>Jenkinsfile</code> contient les étapes <code>Qualité</code>, <code>Quality Gate</code> (après <code>Tests</code>) et <code>Scan</code> (entre <code>Images</code> et <code>Publier</code>).</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le build de votre branche <code>feature/ci-secu-&lt;prenom&gt;</code> est <strong>vert</strong> dans Jenkins, avec le Quality Gate <code>Passed</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans Jenkins, votre branche <code>feature/ci-secu-&lt;prenom&gt;</code> montre un build <strong>#1 rouge</strong> (arrêté à <code>Scan</code>, faille <code>commons-text</code> 1.9), puis un build <strong>#2 vert</strong> après la correction.</li>
 </ul>
 
 
