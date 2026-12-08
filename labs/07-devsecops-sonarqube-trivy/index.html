@@ -1709,6 +1709,17 @@
 <li>Vous n'avez pas à retenir la commande : dans l'usine, c'est <strong>Jenkins</strong> qui la lance à chaque push (étape 3).</li>
 </ul>
 </div>
+<div class="admonition info">
+<p class="admonition-title"><strong>« Attendre le verdict » : qu'est-ce que cela veut dire ?</strong></p>
+<p>Quand SonarQube reçoit le code, il ne répond pas tout de suite : il l'<strong>analyse</strong> pendant quelques secondes, puis le <strong>juge</strong>.</p>
+<ul>
+<li><strong>Le juge, c'est le Quality Gate</strong> (« porte de qualité ») : une liste de règles fixée par l'équipe, par exemple « aucun nouveau bug », « aucune faille de sécurité », « le code nouveau est assez couvert par des tests ».</li>
+<li><strong>Le verdict</strong> est l'une de deux réponses : <strong>Passed</strong> (toutes les règles sont respectées : le code peut continuer) ou <strong>Failed</strong> (au moins une règle est violée : le code est refusé).</li>
+<li><strong>Attendre le verdict</strong> (<code>-Dsonar.qualitygate.wait=true</code>) : la commande ne rend la main <strong>qu'une fois le verdict connu</strong>. S'il est <strong>Failed</strong>, la commande <strong>échoue</strong>.</li>
+</ul>
+<p>Pourquoi c'est important : dans le pipeline, une commande qui échoue <strong>arrête tout</strong>. Un code refusé par SonarQube n'est donc jamais construit en image, ni publié, ni déployé. Sans cette attente, la commande réussirait dès l'envoi, même avec un code refusé : le contrôle ne servirait à rien.</p>
+<p>Vous verrez le verdict de votre projet à l'étape 2.</p>
+</div>
 <p><strong>Résultat attendu :</strong> la commande travaille une à deux minutes (Maven télécharge ce qu'il lui faut la première fois). Elle affiche quelques lignes <code>WARNING</code>, sans importance, puis vous rend la main <strong>sans ligne <code>ERROR</code></strong> : c'est réussi. Le verdict se lit dans SonarQube, à l'étape 2.</p>
 <details class="tip">
 <summary><strong>Indice : la commande échoue</strong></summary>
