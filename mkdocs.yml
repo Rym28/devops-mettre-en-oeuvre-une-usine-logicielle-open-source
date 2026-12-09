@@ -90,6 +90,7 @@ exclude_docs: |
 
 nav:
   - Accueil: index.md
+  - "Usine : adresses et comptes": usine.md
   - Ateliers Pratiques:
       - Vue d'Ensemble: labs/index.md
       - "Jour 1":
