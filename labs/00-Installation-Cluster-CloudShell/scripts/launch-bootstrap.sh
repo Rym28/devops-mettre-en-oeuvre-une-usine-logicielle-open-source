@@ -306,6 +306,16 @@ done
 [ "$ready" -eq 1 ] || die "${NAME} (${IP}) ne répond pas en SSH : le port 22 sortant est-il filtré par votre réseau ?"
 ok "« ssh bootstrap » fonctionne depuis votre poste."
 
+# Clé du Learner Lab (vockey, fichier labsuser.pem de « AWS Details ») : autorisée aussi,
+# pour se connecter à bootstrap depuis son PC sans créer de clé
+VOCKEY="$(ec2 Action=DescribeKeyPairs KeyName.1=vockey IncludePublicKey=true 2>/dev/null | tr '\n' ' ' \
+  | sed -n 's:.*<publicKey>[[:space:]]*\(ssh-[a-z0-9-]*\)[[:space:]]*\([A-Za-z0-9+/=]*\).*:\1 \2:p')" || VOCKEY=""
+if [ -n "$VOCKEY" ] && ssh -n bootstrap "grep -qF '${VOCKEY}' ~/.ssh/authorized_keys || echo '${VOCKEY} vockey-labsuser' >> ~/.ssh/authorized_keys"; then
+  ok "Clé labsuser.pem du Learner Lab autorisée sur bootstrap (connexion depuis votre PC)."
+else
+  echo "   Clé labsuser.pem non autorisée (paire vockey introuvable) : la connexion depuis votre PC ne fonctionnera pas."
+fi
+
 # ------------------------------------------------------------------------------
 step 6 "Suite"
 # ------------------------------------------------------------------------------
@@ -313,6 +323,10 @@ echo ""
 echo "Tout se pilote depuis votre terminal avec ssh :"
 echo "  ssh bootstrap                       terminal sur bootstrap (sortie : exit)"
 echo "  ssh bootstrap kubectl get nodes     une commande, sans ouvrir de terminal"
+echo ""
+echo "Depuis votre PC (PowerShell), avec labsuser.pem téléchargé depuis AWS Details :"
+echo "  ssh -i \$HOME\\Downloads\\labsuser.pem -L 8080:localhost:8080 -L 8081:localhost:8081 ubuntu@${IP}"
+echo "  puis, dans le navigateur de votre PC : http://localhost:8080"
 echo ""
 if [ "$CREATED" -eq 1 ]; then
   if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then

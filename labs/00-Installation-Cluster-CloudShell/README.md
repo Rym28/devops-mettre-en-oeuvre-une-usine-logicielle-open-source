@@ -175,6 +175,43 @@ Plus bas, les quatre portées cochées, puis le bouton *Generate token*.
 
 </details>
 
+### Étape 5 (facultative) : Ouvrir `bootstrap` depuis votre PC
+
+CloudShell suffit pour tous les ateliers. Mais depuis votre PC, une seule commande vous donne un terminal sur `bootstrap` **et** vous permet d'ouvrir dans votre navigateur l'application qui y tourne (Padel365 à l'Atelier 02).
+
+**À faire :** récupérez la clé de votre Learner Lab et l'adresse de `bootstrap`.
+
+1. Dans la page du Learner Lab : **AWS Details** → **Download PEM**. Le fichier `labsuser.pem` arrive dans votre dossier **Téléchargements**.
+2. Dans la console AWS : **EC2** → **Instances** → ligne `bootstrap`, colonne **Adresse IPv4 publique** : notez-la.
+
+**À faire :** connectez-vous. Remplacez `<IP de bootstrap>` par l'adresse notée.
+
+**Terminal PowerShell, sur votre PC**
+
+```powershell
+# Ouvre un terminal sur bootstrap et relie les ports 8080 et 8081 de bootstrap à ceux de votre PC
+ssh -i $HOME\Downloads\labsuser.pem -L 8080:localhost:8080 -L 8081:localhost:8081 ubuntu@<IP de bootstrap>
+```
+
+À la première connexion, répondez `yes` à la question sur l'empreinte du serveur. L'invite devient `ubuntu@bootstrap` : tous les blocs **Terminal `bootstrap`** des ateliers se tapent ici. Tant que ce terminal est ouvert, `http://localhost:8080` dans le navigateur de votre PC affiche l'application lancée sur `bootstrap`.
+
+<details class="tip" markdown>
+<summary><strong>Indice : la connexion échoue</strong></summary>
+
+* **Le fichier s'appelle `labsuser (1).pem` :** le navigateur a gardé une ancienne copie. Mettez ce nom dans la commande, entre guillemets : `-i "$HOME\Downloads\labsuser (1).pem"`.
+* **`Permission denied (publickey)` :** la clé vient d'une autre session du Learner Lab, ou `bootstrap` a été créé avant cette étape. Retéléchargez la clé, puis relancez la commande d'installation dans CloudShell (« Le matin : tout redémarrer ») : elle autorise la clé.
+* **`UNPROTECTED PRIVATE KEY FILE` ou `bad permissions` :** d'autres utilisateurs du PC peuvent lire la clé (souvent parce qu'elle a été déplacée hors de **Téléchargements**), et `ssh` la refuse. Réservez-la à votre compte, puis relancez la connexion :
+
+    ```powershell
+    # Retire les droits hérités et ne laisse que la lecture à votre compte
+    icacls $HOME\Downloads\labsuser.pem /inheritance:r /grant:r "${env:USERNAME}:(R)"
+    ```
+
+* **`Connection timed out` :** votre réseau bloque le port 22 (SSH). Restez sur CloudShell.
+* **macOS ou Linux :** protégez d'abord la clé avec `chmod 400 ~/Downloads/labsuser.pem`, puis utilisez la même commande avec `~/Downloads/labsuser.pem`.
+
+</details>
+
 ---
 
 ## Le soir, le matin, la fin

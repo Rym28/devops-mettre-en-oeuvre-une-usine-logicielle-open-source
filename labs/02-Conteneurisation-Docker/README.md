@@ -532,6 +532,13 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 
 </details>
 
+<details class="tip" markdown>
+<summary><strong>Voir Padel365 dans le navigateur de votre PC</strong></summary>
+
+Si vous êtes connecté à `bootstrap` depuis votre PC ([Atelier 00, étape 5](../00-Installation-Cluster-CloudShell/README.md#etape-5-facultative-ouvrir-bootstrap-depuis-votre-pc)), ouvrez `http://localhost:8080` dans votre navigateur : c'est le frontend, et `http://localhost:8080/api/version` la réponse de l'API à travers lui. Depuis CloudShell seul, restez sur `curl`.
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
