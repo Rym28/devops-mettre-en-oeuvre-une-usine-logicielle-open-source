@@ -472,7 +472,7 @@ cp .env.example .env
 * **`api`**
     * se construit depuis le dossier `./api` et produit l'image `padel365/api:dev` ;
     * démarre seulement quand `db` est **en bonne santé** (`condition: service_healthy`) ;
-    * reçoit ses variables d'environnement (déjà écrites : l'adresse de la base, son utilisateur, son mot de passe lu dans `.env`, et le commit Git) ;
+    * reçoit ses variables d'environnement (déjà écrites : l'adresse de la base, son utilisateur et son mot de passe lu dans `.env`) ;
     * publie son port 8080 sur le port **8081** de `bootstrap`.
 * **`web`**
     * se construit depuis le dossier `./web` et produit l'image `padel365/web:dev` ;
