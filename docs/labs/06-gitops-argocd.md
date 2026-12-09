@@ -415,9 +415,9 @@ micro envs/<prenom>/values.yaml
 echo $REGISTRE
 ```
 
-Résultat attendu : une adresse comme `registry.3-228-190-10.sslip.io`. **C'est la valeur de `<registre>`** : copiez-la.
+Résultat attendu : une adresse comme `registry.44-217-239-104.sslip.io`. **C'est la valeur de `<registre>`** : copiez-la.
 
-**À faire :** écrivez les valeurs de votre environnement. **Remplacez `<registre>` par sa valeur**, celle affichée par `echo $REGISTRE` : par exemple, `<registre>/padel365/padel365/api` devient `registry.3-228-190-10.sslip.io/padel365/padel365/api`.
+**À faire :** écrivez les valeurs de votre environnement. **Remplacez `<registre>` par sa valeur**, celle affichée par `echo $REGISTRE` : par exemple, `<registre>/padel365/padel365/api` devient `registry.44-217-239-104.sslip.io/padel365/padel365/api`.
 
 | Réglage | Valeur |
 | :--- | :--- |
@@ -569,7 +569,7 @@ micro ~/application.yaml
 | Valeurs | votre fichier, par un chemin **relatif au chart** |
 | Destination | le cluster où tourne Argo CD, namespace `padel365-dev` |
 
-**Remplacez `<GITLAB_URL>` par sa valeur**, celle affichée par `echo $GITLAB_URL` : par exemple, `<GITLAB_URL>/padel365/gitops.git` devient `https://gitlab.3-228-190-10.sslip.io/padel365/gitops.git`.
+**Remplacez `<GITLAB_URL>` par sa valeur**, celle affichée par `echo $GITLAB_URL` : par exemple, `<GITLAB_URL>/padel365/gitops.git` devient `https://gitlab.44-217-239-104.sslip.io/padel365/gitops.git`.
 
 <details class="tip" markdown>
 <summary><strong>Indice : découvrir les champs</strong></summary>

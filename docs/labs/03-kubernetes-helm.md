@@ -314,10 +314,10 @@ echo $REGISTRE
 micro ~/mes-valeurs.yaml
 ```
 
-Dans un fichier YAML, `$REGISTRE` n'est pas remplacé : recopiez l'adresse affichée. Avec le registre `registry.3-228-190-10.sslip.io`, la ligne de l'image de l'API s'écrit :
+Dans un fichier YAML, `$REGISTRE` n'est pas remplacé : recopiez l'adresse affichée. Avec le registre `registry.44-217-239-104.sslip.io`, la ligne de l'image de l'API s'écrit :
 
 ```yaml
-    repo: registry.3-228-190-10.sslip.io/padel365/padel365/api
+    repo: registry.44-217-239-104.sslip.io/padel365/padel365/api
 ```
 
 Pas de `:1.4.0` à la fin : le tag est une autre clé, déjà donnée par `values-dev.yaml`.
