@@ -1895,8 +1895,8 @@
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>padel365<span class="w"> </span>-n<span class="w"> </span>padel365-dev
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Supprime la ConfigMap du tableau de bord (si elle existe)</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>delete<span class="w"> </span>configmap<span class="w"> </span>padel365-red
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Supprime le clone local du dépôt</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/padel365
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Supprime le clone local du dépôt (sudo : l'analyse SonarQube de l'Atelier 07 y a laissé des fichiers appartenant à root)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>~/padel365
 </span></code></pre></div>
 <p>Puis reprenez l'étape 0.2. La pile de supervision peut rester installée : la commande de l'étape 0.1 est relançable.</p>
 </details>

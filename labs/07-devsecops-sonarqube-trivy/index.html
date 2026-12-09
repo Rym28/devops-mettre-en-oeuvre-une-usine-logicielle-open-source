@@ -1771,7 +1771,7 @@
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"commons-text"</span><span class="w"> </span>api/pom.xml
 </span></code></pre></div>
 <p>Résultat attendu : <code>pratique-8.1-depart</code>, puis <code>68:      &lt;artifactId&gt;commons-text&lt;/artifactId&gt;</code> et <code>69-      &lt;version&gt;1.9&lt;/version&gt;</code>. Rien ne s'affiche pour <code>commons-text</code> ? Vous êtes encore sur <code>main</code> : le <code>git switch</code> n'a pas fonctionné, relancez-le et lisez son message.</p>
-<p>Si <code>git switch</code> refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (<code>rm -rf ~/padel365</code>), revenez dans votre dossier personnel (<code>cd ~</code>) et recommencez ce bloc.</p>
+<p>Si <code>git switch</code> refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (<code>sudo rm -rf ~/padel365</code>), revenez dans votre dossier personnel (<code>cd ~</code>) et recommencez ce bloc. <code>sudo</code> est nécessaire si vous avez déjà lancé l'analyse SonarQube de l'exercice 1 : le conteneur Maven a créé <code>api/target/</code> au nom de <code>root</code>.</p>
 <p><strong>À faire :</strong> préparez le nom de votre image et connectez Docker au registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Nom complet de votre image</span>
