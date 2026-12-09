@@ -144,8 +144,8 @@ Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, 
 helm uninstall padel365 -n padel365-dev
 # Supprime la ConfigMap du tableau de bord (si elle existe)
 kubectl -n monitoring delete configmap padel365-red
-# Supprime le clone local du dépôt
-rm -rf ~/padel365
+# Supprime le clone local du dépôt (sudo : l'analyse SonarQube de l'Atelier 07 y a laissé des fichiers appartenant à root)
+sudo rm -rf ~/padel365
 ```
 
 Puis reprenez l'étape 0.2. La pile de supervision peut rester installée : la commande de l'étape 0.1 est relançable.

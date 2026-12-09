@@ -84,7 +84,7 @@ grep -n -A1 "commons-text" api/pom.xml
 
 Résultat attendu : `pratique-8.1-depart`, puis `68:      <artifactId>commons-text</artifactId>` et `69-      <version>1.9</version>`. Rien ne s'affiche pour `commons-text` ? Vous êtes encore sur `main` : le `git switch` n'a pas fonctionné, relancez-le et lisez son message.
 
-Si `git switch` refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (`rm -rf ~/padel365`), revenez dans votre dossier personnel (`cd ~`) et recommencez ce bloc.
+Si `git switch` refuse de changer de branche à cause de fichiers modifiés, supprimez votre copie (`sudo rm -rf ~/padel365`), revenez dans votre dossier personnel (`cd ~`) et recommencez ce bloc. `sudo` est nécessaire si vous avez déjà lancé l'analyse SonarQube de l'exercice 1 : le conteneur Maven a créé `api/target/` au nom de `root`.
 
 **À faire :** préparez le nom de votre image et connectez Docker au registre de l'usine.
 
