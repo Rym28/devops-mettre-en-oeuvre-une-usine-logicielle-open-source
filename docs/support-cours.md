@@ -6,9 +6,8 @@ Cette page rassemble le support de la **partie cours** de la formation **DevOps 
 
 ## Support de présentation
 
-Le support de cours (166 diapositives) se consulte ci-dessous. Naviguez avec les boutons ou les flèches du clavier (cliquez d'abord sur la visionneuse).
+Le support de cours (166 diapositives) se consulte ci-dessous, **en lecture seule** : il n'est pas téléchargeable. Naviguez avec les boutons ou les flèches du clavier (cliquez d'abord sur la visionneuse).
 
-[:material-file-pdf-box: Télécharger le support de cours (PDF)](assets/MG7080_DevOps_Support-Cours.pdf){ .md-button .md-button--primary }
 <div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="166" data-base="../assets/slides/">
   <div class="sv-stage"><img class="sv-img" src="../assets/slides/slide-001.webp" alt="Diapositive 1" draggable="false"></div>
   <div class="sv-bar">
