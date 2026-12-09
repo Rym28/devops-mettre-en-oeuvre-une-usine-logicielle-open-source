@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vos attentes · Formation DevOps</title>
+<style>
+:root{--navy:#2d2f4b;--red:#ff5a5f;--red-d:#e63946;--bg:#f4f5f9;--ink:#2d2f4b;--note:#fdf39a;--note-d:#8a8200}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:28px 28px 24px;display:flex;gap:24px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(28px,4.2vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+header h1 span{color:var(--red)}
+header p{margin:10px 0 0;font-size:clamp(15px,1.6vw,19px);color:#c9cbe0}
+.rules{background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:15px;line-height:1.65;max-width:560px;flex:1 1 360px}
+.rules b{color:var(--red-d);font-weight:700}
+.rules .sub{display:block}
+</style>
+<header>
+  <div>
+    <h1>Vos attentes <span>· DevOps</span></h1>
+    <p>À la fin de ces 2 jours, je veux savoir…</p>
+  </div>
+  <div class="rules">
+    <b>3 minutes</b> · 1 à 3 post-it par personne (<span id="nPart">12</span> participants) · <b>une idée par post-it</b>
+    <span class="sub">Commencez par « <b>Savoir…</b> »</span>
+    <span class="sub">⭐ = bonus si le temps le permet · ✔ = atteint (en clôture)</span>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:20px 30px 0}
+.compose{flex:1 1 420px;display:flex;gap:10px;background:#fff;border:2px solid #dfe2ec;border-radius:16px;padding:10px}
+.compose textarea{flex:1;border:0;outline:0;resize:none;font:500 16px/1.4 Inter,sans-serif;color:var(--ink);min-height:48px;background:transparent}
+.compose label{display:flex;align-items:center;gap:6px;font-size:14px;color:#5b5e7a;white-space:nowrap;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:0 20px;font:700 15px Inter,sans-serif;cursor:pointer;background:var(--red);color:#fff;min-height:44px}
+.btn:hover{background:var(--red-d)}
+.btn:disabled{background:#c9cbd8;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid #dfe2ec}
+.btn.ghost:hover{background:#eef0f6}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.timer{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #dfe2ec;border-radius:16px;padding:10px 14px}
+.timer output{font:800 26px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.timer output.end{color:var(--red-d)}
+.meta{margin:8px 34px 0;font-size:13.5px;color:#5b5e7a;display:flex;gap:16px;flex-wrap:wrap;min-height:20px}
+.meta .warn{color:var(--red-d);font-weight:600}
+</style>
+<div class="bar">
+  <form class="compose" id="form">
+    <textarea id="txt" rows="2" maxlength="120" aria-label="Votre attente"></textarea>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:6px">
+      <label><input type="checkbox" id="star"> ⭐ bonus</label>
+      <button class="btn" id="add" type="submit">Coller le post-it</button>
+    </div>
+  </form>
+  <div class="timer">
+    <output id="clock" aria-live="off">3:00</output>
+    <button class="btn" id="go" type="button">Démarrer</button>
+    <button class="btn ghost" id="rst" type="button">↺</button>
+  </div>
+</div>
+<div class="meta"><span id="total"></span><span id="status" class="warn"></span>
+  <span style="margin-left:auto;display:flex;gap:8px">
+    <button class="btn ghost sm" id="exp" type="button">Exporter</button>
+    <button class="btn ghost sm" id="imp" type="button">Importer</button>
+    <button class="btn ghost sm" id="clr" type="button">Tout effacer</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </span></div>
+
+<style>
+.board{margin:12px 30px 30px;background:#fff;border:3px solid #dfe2ec;border-radius:26px;min-height:68vh;padding:30px 36px;display:flex;flex-wrap:wrap;gap:28px 34px;align-content:flex-start}
+.note{position:relative;width:176px;min-height:128px;padding:14px 14px 30px;background:var(--note);color:#33331a;font-size:15px;line-height:1.35;font-weight:500;
+  box-shadow:0 8px 14px -6px rgba(45,47,75,.35),0 1px 2px rgba(45,47,75,.2);transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s;word-wrap:break-word;overflow-wrap:anywhere}
+.note:hover{transform:rotate(0) scale(1.04);z-index:2}
+.note .tag{position:absolute;left:14px;bottom:9px;font-size:12.5px;color:var(--note-d)}
+.note .acts{position:absolute;right:8px;bottom:6px;display:flex;gap:2px}
+.note .acts button{border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;padding:3px;border-radius:6px;opacity:.28;filter:grayscale(1)}
+.note .acts button:hover,.note .acts button.on{opacity:1;filter:none;background:rgba(255,255,255,.5)}
+.note.done{background:#c8f0c8}
+.note.done .tag{color:#1c6b2a}
+.note .badge{position:absolute;top:-10px;right:-8px;font-size:22px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.note.ex{opacity:.92}
+.empty{align-self:center;margin:auto;color:#9a9cb3;font-size:15px;display:none}
+@media (max-width:640px){.board{margin:12px 12px 24px;padding:22px 16px;gap:22px}.bar{margin:16px 12px 0}.meta{margin:8px 16px 0}.note{width:calc(50% - 12px)}}
+</style>
+<main class="board" id="board" aria-label="Mur de post-it"></main>
+
+<script>
+const KEY = 'attentes-devops-v1';
+const EXAMPLES = [
+  "Savoir expliquer la différence entre CI, livraison continue et déploiement continu",
+  "Savoir conteneuriser une application avec Docker",
+  "Savoir écrire un pipeline CI/CD qui build, teste et déploie",
+  "Savoir décrire une infrastructure avec Terraform (IaC)",
+  "Savoir diagnostiquer un déploiement qui échoue"
+];
+const $ = id => document.getElementById(id);
+const board = $('board'), txt = $('txt'), START = "Savoir ";
+txt.value = START;
+
+let notes = [];
+try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { notes = []; }
+if (!Array.isArray(notes)) notes = [];
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch(e) { flash("Sauvegarde locale impossible : pensez à exporter."); } }
+
+function rot(id){ let h=0; for(const c of String(id)) h=(h*31+c.charCodeAt(0))|0; return ((Math.abs(h)%50)-25)/10; }
+function mk(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+let ft; function flash(m){ $('status').textContent=m; clearTimeout(ft); ft=setTimeout(()=>$('status').textContent='',4000); }
+
+function render(){
+  board.replaceChildren();
+  EXAMPLES.forEach((t,i)=>{
+    const n = mk('div','note ex',t); n.style.setProperty('--r',rot('ex'+i)+'deg');
+    n.append(mk('span','tag','exemple')); board.append(n);
+  });
+  notes.forEach(o=>{
+    const n = mk('div','note'+(o.done?' done':''), o.text);
+    n.style.setProperty('--r',rot(o.id)+'deg');
+    if(o.star) n.append(mk('span','badge','⭐'));
+    n.append(mk('span','tag', o.done ? 'atteint ✔' : ''));
+    const acts = mk('div','acts');
+    const bs = mk('button', o.star?'on':'', '⭐'); bs.title='Bonus'; bs.onclick=()=>{ o.star=!o.star; save(); render(); };
+    const bd = mk('button', o.done?'on':'', '✔'); bd.title='Atteint'; bd.onclick=()=>{ o.done=!o.done; save(); render(); };
+    const bx = mk('button','', '🗑'); bx.title='Retirer'; bx.onclick=()=>{ notes=notes.filter(x=>x!==o); save(); render(); };
+    acts.append(bs,bd,bx); n.append(acts); board.append(n);
+  });
+  const done = notes.filter(o=>o.done).length;
+  $('total').textContent = `${notes.length} attente${notes.length>1?'s':''} collée${notes.length>1?'s':''}` + (done ? ` · ${done} atteinte${done>1?'s':''} ✔` : '');
+}
+
+$('form').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  let t = txt.value.trim();
+  if(t.length < 8) return flash('Complétez votre phrase après « Savoir… ».');
+  if(!/^savoir/i.test(t)) t = 'Savoir ' + t.charAt(0).toLowerCase()+t.slice(1);
+  notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), text:t, star:$('star').checked, done:false});
+  save(); txt.value = START; $('star').checked=false; txt.focus(); render();
+});
+txt.addEventListener('keydown', ev=>{ if(ev.key==='Enter' && !ev.shiftKey){ ev.preventDefault(); $('form').requestSubmit(); } });
+
+/* Export / import / effacer */
+$('exp').onclick = ()=>{
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));
+  a.download = 'attentes-devops.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('imp').onclick = ()=>$('file').click();
+$('file').onchange = async ev=>{
+  const f = ev.target.files[0]; if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(!Array.isArray(d)) throw 0;
+    notes = d.filter(o=>o && typeof o.text==='string').map(o=>({id:String(o.id||Math.random().toString(36).slice(2)), text:o.text.slice(0,120), star:!!o.star, done:!!o.done}));
+    save(); render(); flash('Import réussi.');
+  }catch(e){ flash('Fichier invalide.'); }
+  ev.target.value='';
+};
+$('clr').onclick = ()=>{ if(confirm('Effacer tous les post-it ?')){ notes=[]; save(); render(); } };
+
+/* Minuteur */
+let left = 180, tick = null;
+const fmt = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function showClock(){ $('clock').textContent=fmt(left); $('clock').classList.toggle('end', left===0); }
+$('go').onclick = ()=>{
+  if(tick){ clearInterval(tick); tick=null; $('go').textContent='Reprendre'; return; }
+  if(left===0) left=180;
+  $('go').textContent='Pause';
+  tick = setInterval(()=>{ left--; showClock(); if(left<=0){ clearInterval(tick); tick=null; $('go').textContent='Démarrer'; flash('Temps écoulé !'); } },1000);
+  showClock();
+};
+$('rst').onclick = ()=>{ clearInterval(tick); tick=null; left=180; $('go').textContent='Démarrer'; showClock(); };
+
+render();
+</script>
+</body>
+</html>
