@@ -278,42 +278,35 @@ Votre rôle de DevOps n'est pas d'écrire ces tests : c'est de les **faire tourn
 
 </div>
 
-**À faire :** ajoutez deux étapes après `Outils`, dans le bloc `stages`, en complétant les trois `???` de ce squelette.
+**À faire :** ajoutez ces deux étapes après `Outils`, dans le bloc `stages`.
 
 ```groovy
+    // Compile et empaquette l'API, sans lancer les tests
     stage('Build') {
       steps {
-        dir('api') { sh '???' }
+        dir('api') { sh 'mvn -B package -DskipTests' }
       }
     }
+    // Lance les tests, puis publie leurs rapports, même en cas d'échec
     stage('Tests') {
       steps {
-        dir('api') { sh '???' }
+        dir('api') { sh 'mvn -B verify' }
       }
       post {
-        always { junit '???' }
+        always { junit 'api/target/surefire-reports/*.xml' }
       }
     }
 ```
 
-| `???` | Ce qu'il faut obtenir |
-| :--- | :--- |
-| dans `Build` | compiler et empaqueter l'API avec Maven, **sans** lancer les tests |
-| dans `Tests` | lancer les tests avec Maven (`verify`) |
-| dans `junit` | les rapports de tests : `api/target/surefire-reports/*.xml` |
-
-| Mot-clé | Rôle |
+| Élément | Rôle |
 | :--- | :--- |
 | `dir('api') { … }` | exécute la commande dans le dossier `api` du dépôt |
+| `mvn -B package -DskipTests` | compile et empaquette l'API en JAR, **sans** lancer les tests |
+| `mvn -B verify` | relance la construction, **avec** les tests |
 | `post { always { … } }` | s'exécute à la fin de l'étape, **même si les tests échouent** |
-| `junit '…'` | publie les rapports de tests dans Jenkins (page **Tests**) |
+| `junit 'api/target/surefire-reports/*.xml'` | publie les rapports de tests dans Jenkins (page **Tests**) ; le chemin part de la racine du dépôt, car `junit` est hors du bloc `dir('api')` |
 
-<details class="tip" markdown>
-<summary><strong>Indice : les commandes Maven</strong></summary>
-
-`mvn -B package` et `mvn -B verify`. Les tests se sautent avec `-DskipTests`.
-
-</details>
+**En résumé :** `Build` vérifie que l'API compile, `Tests` vérifie qu'elle fonctionne, et Jenkins garde le résultat des tests, qu'ils passent ou non.
 
 **À faire :** commitez et poussez le `Jenkinsfile` enrichi.
 
