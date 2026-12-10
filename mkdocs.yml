@@ -99,6 +99,7 @@ nav:
           - "Atelier 01 : Workflow collaboratif avec Git": labs/01-git-workflow-collaboratif.md
           - "Atelier 02 : Conteneuriser Padel365 avec Docker": labs/02-conteneurisation-docker.md
           - "Atelier 03 : Kubernetes et Helm": labs/03-kubernetes-helm.md
+          - "Atelier 03 bis : Kubernetes et Helm, version allégée": labs/03-bis-kubernetes-helm-allege.md
           - "Atelier 04 : Intégration continue avec Jenkins": labs/04-integration-continue-jenkins.md
       - "Jour 2":
           - "Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible": labs/05-iac-opentofu-ansible.md

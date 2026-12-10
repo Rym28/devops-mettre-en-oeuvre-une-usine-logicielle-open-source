@@ -32,6 +32,7 @@ Chaque atelier part de **sa** branche `pratique-N.x-depart` de Padel365 et de l'
 | **[01](01-git-workflow-collaboratif.md)** | **Workflow collaboratif avec Git** | Clone, branche de fonctionnalité, commit, push, Merge Request, revue de code, trunk-based development |
 | **[02](02-conteneurisation-docker.md)** | **Conteneuriser Padel365 avec Docker** | Dockerfile multi-stage, utilisateur non root, cache, `HEALTHCHECK`, Docker Compose, volumes |
 | **[03](03-kubernetes-helm.md)** | **Kubernetes et Helm** | Deployment, Service, StatefulSet, chart et values, secret de registre, rolling update, rollback, coût des requests |
+| **[03 bis](03-bis-kubernetes-helm-allege.md)** | **Kubernetes et Helm, version allégée** | Les trois mises en situation seules : écrire le chart, paramétrer les valeurs, déployer et vérifier |
 | **[04](04-integration-continue-jenkins.md)** | **Intégration continue avec Jenkins** | Jenkinsfile déclaratif, webhook, tests, image, credentials, comparaison GitHub Actions / GitLab CI |
 
 ## Jour 2
