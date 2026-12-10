@@ -538,6 +538,7 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 L'API fonctionne (8081 est son port direct) : c'est le relais du frontend qui échoue. Sur le port 8080, Nginx (conteneur `web`) transmet `/api/` à l'adresse `API_URL`.
 
 * `502 Bad Gateway` : `API_URL` est faux. Il désigne l'API **vue depuis le conteneur `web`** : le nom du service et le port **dans le conteneur** (`8080`), pas le port publié sur `bootstrap` (`8081`), et jamais `localhost` (dans le conteneur `web`, `localhost` est le conteneur `web` lui-même). `docker compose logs web` montre l'adresse essayée (`upstream: "http://…"`). Corrigez `compose.yaml`, puis relancez `docker compose up -d`.
+* `502` alors que `API_URL` vaut bien `http://api:8080` : l'API a été recréée (nouvelle adresse) après le démarrage de `web`, et Nginx garde l'ancienne. Relancez le frontend : `docker compose restart web`.
 * `502` juste après le lancement, puis plus rien : l'API démarrait encore. Attendez qu'elle soit `healthy` dans `docker compose ps`.
 * `Connection refused` : le service `web` ne tourne pas ou n'est pas publié sur 8080 (`docker compose ps`, colonne `PORTS`).
 
