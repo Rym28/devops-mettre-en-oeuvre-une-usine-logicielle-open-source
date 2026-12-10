@@ -1,11 +1,9 @@
 # Atelier 04 : Intégration continue avec Jenkins et Pipeline as Code
 
 ### Objectifs Pédagogiques :
-* **Écrire** un pipeline Jenkins déclaratif (`Jenkinsfile`) versionné avec le code, et **le faire évoluer** étape par étape.
-* **Déclencher** automatiquement le pipeline à chaque `git push`, et **lire** son journal, ses étapes et ses résultats de tests.
-* **Constater** qu'un test cassé bloque la chaîne, puis la réparer.
-* **Construire** l'image Docker de l'API et la **publier** dans le registre de l'usine, avec un tag unique.
-* **Comparer** un pipeline Jenkins avec ses équivalents GitHub Actions et GitLab CI.
+* **Écrire** un `Jenkinsfile` déclaratif.
+* **Déclencher** automatiquement le pipeline lors d'un push Git.
+* **Publier** l'image Docker construite dans un registre de conteneurs.
 
 > Programme MG7080 : chapitre 5 « Intégration continue avec Jenkins et Pipeline as Code » · Objectif 4
 
@@ -30,7 +28,7 @@
 
 L'équipe décide que **chaque `git push` déclenche un pipeline Jenkins** qui compile, teste, construit l'image et la publie dans le registre, avec un tag qui désigne le commit. Le pipeline est décrit dans un fichier `Jenkinsfile`, versionné avec le code : c'est le **Pipeline as Code**.
 
-Votre mission : écrire ce pipeline sur votre branche, en partant d'un pipeline minimal, et l'enrichir jusqu'à publier l'image de l'API.
+Votre mission : écrire ce pipeline sur votre branche, en partant d'un pipeline minimal, et l'enrichir jusqu'à publier l'image de l'API. Tout le code est fourni : vous le recopiez, le poussez, et observez ce que fait Jenkins.
 
 ```text
 git push ─► GitLab ─(webhook)─► Jenkins ─► Build ─► Tests ─► Image ─► Publier ─► registre de l'usine
@@ -40,8 +38,7 @@ git push ─► GitLab ─(webhook)─► Jenkins ─► Build ─► Tests ─�
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 
 * Les encadrés rouges **« À vous de répondre »** contiennent les questions : notez vos réponses, elles sont reprises en fin d'atelier.
-* Les encadrés **« Indice »** sont repliés : ouvrez-les seulement si vous bloquez.
-* **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Cherchez d'abord. Une commande déjà vue n'est plus donnée : retrouvez-la dans le cours ou avec `--help`.
+* **Tout le code est donné.** Recopiez chaque bloc à l'endroit indiqué, puis lisez le tableau qui l'explique.
 * Remplacez partout `<prenom>` par votre prénom en minuscules, sans accent (exemple : `lea`).
 * Pour modifier un fichier sur `bootstrap` : `micro fichier`, puis `Ctrl+S` pour enregistrer et `Ctrl+Q` pour quitter (`Ctrl+C` / `Ctrl+V` pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec `Ctrl+Maj+V`.
 
@@ -241,11 +238,9 @@ git push -u origin feature/ci-<prenom>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
 * Le pipeline rejoue **les mêmes commandes** que sur un poste, mais sur une machine propre et à chaque push : c'est l'**intégration continue**.
-* Un test qui échoue **arrête** le pipeline : rien de cassé ne va plus loin.
+* Jenkins garde le résultat des tests de chaque build, visible par toute l'équipe.
 
 </div>
-
-### Étape 1 : Ajouter les étapes Build et Tests
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Maven en deux minutes</strong></p>
@@ -278,42 +273,35 @@ Votre rôle de DevOps n'est pas d'écrire ces tests : c'est de les **faire tourn
 
 </div>
 
-**À faire :** ajoutez deux étapes après `Outils`, dans le bloc `stages`, en complétant les trois `???` de ce squelette.
+**À faire :** ajoutez ces deux étapes après `Outils`, dans le bloc `stages`.
 
 ```groovy
+    // Compile et empaquette l'API, sans lancer les tests
     stage('Build') {
       steps {
-        dir('api') { sh '???' }
+        dir('api') { sh 'mvn -B package -DskipTests' }
       }
     }
+    // Lance les tests, puis publie leurs rapports, même en cas d'échec
     stage('Tests') {
       steps {
-        dir('api') { sh '???' }
+        dir('api') { sh 'mvn -B verify' }
       }
       post {
-        always { junit '???' }
+        always { junit 'api/target/surefire-reports/*.xml' }
       }
     }
 ```
 
-| `???` | Ce qu'il faut obtenir |
-| :--- | :--- |
-| dans `Build` | compiler et empaqueter l'API avec Maven, **sans** lancer les tests |
-| dans `Tests` | lancer les tests avec Maven (`verify`) |
-| dans `junit` | les rapports de tests : `api/target/surefire-reports/*.xml` |
-
-| Mot-clé | Rôle |
+| Élément | Rôle |
 | :--- | :--- |
 | `dir('api') { … }` | exécute la commande dans le dossier `api` du dépôt |
+| `mvn -B package -DskipTests` | compile et empaquette l'API en JAR, **sans** lancer les tests |
+| `mvn -B verify` | relance la construction, **avec** les tests |
 | `post { always { … } }` | s'exécute à la fin de l'étape, **même si les tests échouent** |
-| `junit '…'` | publie les rapports de tests dans Jenkins (page **Tests**) |
+| `junit 'api/target/surefire-reports/*.xml'` | publie les rapports de tests dans Jenkins (page **Tests**) ; le chemin part de la racine du dépôt, car `junit` est hors du bloc `dir('api')` |
 
-<details class="tip" markdown>
-<summary><strong>Indice : les commandes Maven</strong></summary>
-
-`mvn -B package` et `mvn -B verify`. Les tests se sautent avec `-DskipTests`.
-
-</details>
+**En résumé :** `Build` vérifie que l'API compile, `Tests` vérifie qu'elle fonctionne, et Jenkins garde le résultat des tests, qu'ils passent ou non.
 
 **À faire :** commitez et poussez le `Jenkinsfile` enrichi.
 
@@ -340,109 +328,6 @@ Dans Jenkins, suivez le nouveau build : les étapes `Outils`, `Build` et `Tests`
 
 1. Combien de tests ont été exécutés ? Dans quelles classes ?
 2. Pourquoi `mvn package` est-il lancé avec `-DskipTests` dans l'étape `Build` ?
-
-</div>
-
-### Étape 2 : Casser un test, puis le réparer
-
-Vous allez jouer le **développeur qui se trompe**, pour voir ce que fait le pipeline.
-
-* **Le test visé** s'appelle `victoire_en_deux_sets`. Il vérifie une règle simple : avec le score `6-4 6-3`, l'équipe A a gagné les deux sets, donc **c'est l'équipe A qui gagne le match**.
-* **La modification** : vous changez une seule lettre pour que le test attende la victoire de l'équipe **B**. Le test devient faux, comme après une erreur d'inattention. Vous ne touchez pas à l'application, seulement à ce que le test attend.
-* **L'objectif** : constater que l'erreur est détectée **toute seule, en quelques minutes**, par le pipeline, sans que personne n'ait relancé les tests à la main ; puis réparer proprement.
-
-<details class="info" markdown>
-<summary><strong>Comment ce test fonctionne (à lire avant de modifier)</strong></summary>
-
-Deux fichiers du dépôt sont en jeu :
-
-* **le code de l'application**, `api/src/main/java/fr/padel365/match/Score.java`, qui calcule le vainqueur : il lit le score set par set, compte les sets gagnés par chaque équipe, et la première à 2 sets gagne. Pour `6-4 6-3`, A gagne le premier set (6 > 4), puis le deuxième (6 > 3) : **A gagne** ;
-* **le test**, `api/src/test/java/fr/padel365/match/ScoreTest.java`, qui appelle ce calcul et compare sa réponse à ce qu'il attend :
-
-```java
-assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.A);
-//          ─── lire le score ───  ─ qui a gagné ? ─  ─ j'attends A ─
-```
-
-Pendant l'étape `Tests` du pipeline, `mvn verify` compile les deux fichiers puis lance **JUnit**, l'outil de tests de Java : il exécute chaque test, qui appelle réellement le calcul de `Score.java`, et range les résultats dans `api/target/surefire-reports/` ; Jenkins les affiche dans **Tests**. L'application n'est **pas démarrée** : ni serveur, ni base de données, seul ce petit calcul est appelé. C'est un **test unitaire**, qui dure quelques millisecondes.
-
-Votre modification change seulement **ce que le test attend** (`Equipe.B`). Le calcul, lui, répond toujours A : « attendu B, obtenu A », le test échoue et le build passe au rouge. Dans la réalité, c'est souvent l'inverse (le code est modifié et le calcul devient faux) ; pour le pipeline, l'effet est le même.
-
-</details>
-
-**À faire :** introduisez la régression, vérifiez-la avec `git diff`, puis committez, poussez et observez le pipeline.
-
-**Terminal `bootstrap`**
-
-```bash
-# Ouvre le fichier de tests du score dans micro
-micro api/src/test/java/fr/padel365/match/ScoreTest.java
-```
-
-Dans `micro` : `Ctrl+F`, tapez `6-4 6-3`, puis Entrée. Sur la ligne trouvée, remplacez `Equipe.A` par `Equipe.B` (une seule lettre change). Enregistrez (`Ctrl+S`) et quittez (`Ctrl+Q`).
-
-```bash
-# Affiche la modification : une seule ligne, une seule lettre
-git diff
-```
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu de <code>git diff</code></strong></summary>
-
-Une seule ligne change, une seule lettre aussi :
-
-```diff
--        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.A);
-+        assertThat(Score.lire("6-4 6-3").gagnant()).isEqualTo(Equipe.B);
-```
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Indice : committer et pousser</strong></summary>
-
-Mêmes commandes qu'à l'Atelier 01 ; un message de type `test:` convient.
-
-</details>
-
-Le build passe au **rouge** : l'étape `Tests` échoue et la suite du pipeline n'est pas exécutée. Lisez la cause dans **Tests**.
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
-
-![Page Tests du build rouge : 1 test en échec, victoire_en_deux_sets de fr.padel365.match.ScoreTest, marqué Regression](img/atelier04-jenkins-test-echoue.png)
-
-</details>
-
-**À faire :** annulez le commit fautif **sans le supprimer de l'historique**, puis poussez.
-
-**Terminal `bootstrap`**
-
-```bash
-# Crée un nouveau commit qui annule le dernier commit (HEAD), sans ouvrir d'éditeur
-git revert --no-edit HEAD
-# Affiche les 3 derniers commits : le commit fautif, puis son annulation
-git log --oneline -3
-# Pousse l'annulation : le webhook relance le pipeline
-git push
-```
-
-`git revert` n'efface rien : il **ajoute** un commit qui fait l'inverse du commit fautif (ici, `Equipe.B` redevient `Equipe.A`). L'historique garde la trace de l'erreur et de sa correction.
-
-Le build suivant repasse au vert.
-
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
-
-![Page de la branche feature/ci-adam dans Jenkins : le build rouge #3, puis le build #4 de nouveau vert ; la courbe Test Result Trend montre la régression](img/atelier04-jenkins-branche.png)
-
-</details>
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Qui a prévenu l'équipe de la régression, et combien de temps après le push ?
-2. Dans `git log --oneline -3`, le commit fautif a-t-il disparu ? Pourquoi est-ce préférable sur une branche que d'autres ont déjà récupérée ?
 
 </div>
 
@@ -482,26 +367,22 @@ Ces trois variables sont utilisables dans toutes les étapes, sous la forme `$IM
 
 ### Étape 2 : Construire l'image
 
-Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'est celle de l'[Atelier 02](02-conteneurisation-docker.md), avec le nom `$IMAGE_API` et le dossier `api/`.
+**À faire :** ajoutez l'étape `Image` après `Tests`. Elle lance la même commande qu'à l'[Atelier 02](02-conteneurisation-docker.md), avec le nom `$IMAGE_API` et le dossier `api/`.
 
 ```groovy
+    // Construit l'image de l'API à partir du Dockerfile du dossier api/
     stage('Image') {
       steps {
-        sh '???'
+        sh 'docker build -t $IMAGE_API api/'
       }
     }
 ```
 
-<details class="tip" markdown>
-<summary><strong>Indice : la commande de construction</strong></summary>
-
-`docker build -t <nom de l'image> <dossier contenant le Dockerfile>`. Avec des guillemets simples, `$IMAGE_API` est remplacée par le shell de l'agent, pas par Jenkins.
-
-</details>
+Avec des guillemets simples, `$IMAGE_API` est remplacée par le shell de l'agent, pas par Jenkins.
 
 ### Étape 3 : Publier l'image
 
-**À faire :** ajoutez l'étape `Publier` après `Image`. Le bloc qui donne accès au registre est fourni : écrivez seulement la commande qui publie l'image.
+**À faire :** ajoutez l'étape `Publier` après `Image`.
 
 ```groovy
     stage('Publier') {
@@ -511,19 +392,20 @@ Ajoutez une étape `Image` après `Tests`. Écrivez vous-même la commande : c'e
             usernameVariable: 'U', passwordVariable: 'P')]) {
           // Se connecte au registre ; Jenkins masque le mot de passe dans le journal
           sh 'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'
-          // À ÉCRIRE : publier l'image $IMAGE_API
-          sh '???'
+          // Publie l'image dans le registre
+          sh 'docker push $IMAGE_API'
         }
       }
     }
 ```
 
-<details class="tip" markdown>
-<summary><strong>Indice : publier une image</strong></summary>
+| Élément | Rôle |
+| :--- | :--- |
+| `withCredentials([...]) { … }` | prête le credential `registry` aux commandes du bloc, dans les variables `U` et `P`, puis les efface |
+| `docker login … --password-stdin` | se connecte au registre ; le mot de passe passe par l'entrée standard, jamais sur la ligne de commande |
+| `docker push $IMAGE_API` | envoie l'image construite à l'étape `Image` dans le registre de l'usine |
 
-`docker push <nom de l'image>`, comme à l'Atelier 02 (« Pour aller plus loin »).
-
-</details>
+**En résumé :** Jenkins se connecte au registre avec un credential qu'il garde chiffré, puis y publie l'image.
 
 **À faire :** ajoutez enfin, après l'accolade qui ferme `stages`, ce bloc final, fourni.
 
@@ -589,95 +471,11 @@ git log -1
 
 ---
 
-## Exercice 4 : Jenkins, GitHub Actions, GitLab CI
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-* Jenkins n'est pas le seul outil d'intégration continue : GitHub Actions et GitLab CI font la même chose, avec un vocabulaire différent.
-* Les notions restent les mêmes : un **fichier** dans le dépôt, un **déclencheur**, une **machine** qui exécute, des **étapes**, des **secrets**.
-
-</div>
-
-Cet exercice se fait **en lisant** : aucune commande à taper. Le même pipeline, réduit à « compiler et tester à chaque push », s'écrit ainsi dans les trois outils.
-
-**À faire :** pour chacun des trois fichiers ci-dessous, repérez trois choses : **quand** il se déclenche, **sur quelle machine** il s'exécute, et **quelle commande** il lance. Le tableau qui suit les fichiers vous aide.
-
-**Jenkins (`Jenkinsfile`)**
-
-```groovy
-pipeline {
-  agent { label 'docker' }
-  stages {
-    stage('Tests') {
-      steps {
-        dir('api') { sh 'mvn -B verify' }
-      }
-    }
-  }
-}
-```
-
-**GitHub Actions (`.github/workflows/ci.yml`)**
-
-```yaml
-on: push
-jobs:
-  tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
-      - run: mvn -B verify
-        working-directory: api
-```
-
-**GitLab CI (`.gitlab-ci.yml`)**
-
-```yaml
-tests:
-  stage: test
-  image: maven:3.9-eclipse-temurin-21
-  script:
-    - cd api && mvn -B verify
-```
-
-Lecture des deux nouveaux fichiers, ligne par ligne :
-
-| Ligne | GitHub Actions | GitLab CI |
-| :--- | :--- | :--- |
-| Quand ? | `on: push` : à chaque push | rien d'écrit : par défaut, à chaque push |
-| Sur quelle machine ? | `runs-on: ubuntu-latest` : une machine Linux fournie par GitHub, où `setup-java` installe Java 21 | `image: maven:3.9-eclipse-temurin-21` : un conteneur Docker qui a déjà Maven et Java 21 |
-| Quelle commande ? | `run: mvn -B verify`, dans le dossier `api` | `script: cd api && mvn -B verify` |
-| Récupérer le code | `uses: actions/checkout@v4` (à écrire) | automatique |
-
-| Notion | Jenkins | GitHub Actions | GitLab CI |
-| :--- | :--- | :--- | :--- |
-| Fichier du pipeline | `Jenkinsfile` (racine) | `.github/workflows/*.yml` | `.gitlab-ci.yml` (racine) |
-| Déclencheur | webhook du dépôt, scan de branches | `on: push`, `on: pull_request`… | push, Merge Request, planification |
-| Machine d'exécution | **agent** (`agent { label … }`) | **runner** (`runs-on`) | **runner** (`image:` Docker) |
-| Unité de travail | `stage`, exécutées dans l'ordre | `job`, **en parallèle** sauf `needs:` | `job` regroupés par `stage` |
-| Condition | `when { branch 'main' }` | `if:` / filtres `branches:` | `rules:` |
-| Secrets | Credentials Jenkins (`withCredentials`) | `secrets.NOM` | variables CI/CD masquées |
-| Artefact | `archiveArtifacts`, `junit` | `actions/upload-artifact` | `artifacts:` |
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Dans chacun des trois outils, comment s'appelle la **machine** qui exécute le pipeline ?
-2. Quel **nom de fichier** porte le pipeline dans GitHub Actions ? Et dans GitLab CI ?
-3. Où range-t-on un **secret** (par exemple le mot de passe du registre) dans chacun des trois outils ?
-
-</div>
-
----
-
 ## À retenir
 
 * Le pipeline est du **code** : le `Jenkinsfile` vit dans le dépôt, évolue sur une branche et se relit en Merge Request comme le reste.
 * Un **webhook** GitLab déclenche le pipeline à chaque push : compiler et tester ne dépend plus de la mémoire de chacun.
-* Les étapes (`stage`) s'enchaînent dans l'ordre ; une étape qui échoue **arrête** la chaîne : un test cassé ne produit pas d'image.
+* Les étapes (`stage`) s'enchaînent dans l'ordre ; une étape qui échoue **arrête** la chaîne : un test en échec ne produit pas d'image.
 * L'**artefact** publié (image, jar) porte un tag unique qui le relie à son commit.
 * Les secrets restent dans Jenkins (`withCredentials`), jamais dans le `Jenkinsfile`.
 
@@ -689,16 +487,14 @@ Chaque push produit désormais une image testée et tracée. Reste un geste manu
 
 - [ ] `Jenkinsfile` est à la racine de votre branche `feature/ci-<prenom>`, avec les étapes `Outils`, `Build`, `Tests`, `Image` et `Publier`.
 - [ ] Un `git push` déclenche un build de `feature/ci-<prenom>` dans le job `padel365`, sans clic.
-- [ ] Le build avec un test cassé est rouge et s'arrête à l'étape `Tests` ; le build suivant (`git revert`) est vert.
 - [ ] La page du dernier build affiche les résultats de tests et le jar archivé.
 - [ ] `docker pull $REGISTRE/padel365/padel365/api:ci-<prenom>-<commit>` récupère votre image depuis `bootstrap`.
-- [ ] Vous savez situer `agent`, `stage`, `when` et `withCredentials` par rapport à leurs équivalents GitHub Actions et GitLab CI.
 
 ---
 
-## Annexe : `Jenkinsfile` complet, en cas de blocage
+## Annexe : `Jenkinsfile` complet
 
-À n'utiliser que si vous restez bloqué après les indices. Remplacez `<prenom>` par votre prénom (deux endroits).
+Le fichier final, pour comparer avec le vôtre si un build échoue. Remplacez `<prenom>` par votre prénom (deux endroits).
 
 ```groovy
 pipeline {

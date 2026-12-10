@@ -101,8 +101,10 @@ nav:
           - "Atelier 03 : Kubernetes et Helm": labs/03-kubernetes-helm.md
           - "Atelier 03 bis : Kubernetes et Helm, version allégée": labs/03-bis-kubernetes-helm-allege.md
           - "Atelier 04 : Intégration continue avec Jenkins": labs/04-integration-continue-jenkins.md
+          - "Atelier 04 bis : Intégration continue avec Jenkins, version complète": labs/04-bis-integration-continue-jenkins-complet.md
       - "Jour 2":
           - "Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible": labs/05-iac-opentofu-ansible.md
+          - "Atelier 05 bis : OpenTofu et Ansible, version complète": labs/05-bis-iac-opentofu-ansible-complet.md
           - "Atelier 06 : Déploiement continu GitOps avec Argo CD": labs/06-gitops-argocd.md
           - "Atelier 06 bis : GitOps avec Argo CD, version guidée": labs/06-bis-gitops-argocd-guide.md
           - "Atelier 07 : DevSecOps, qualité et sécurité": labs/07-devsecops-sonarqube-trivy.md

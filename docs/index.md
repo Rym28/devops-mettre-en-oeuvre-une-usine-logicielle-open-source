@@ -79,7 +79,7 @@ flowchart LR
 
     ---
 
-    Infrastructure déclarative, `plan` / `apply`, état, configuration idempotente.
+    Fichiers OpenTofu, `plan` / `apply`, configuration de base avec Ansible.
 
     [:octicons-arrow-right-24: Accéder à l'Atelier 05](labs/05-iac-opentofu-ansible.md)
 
