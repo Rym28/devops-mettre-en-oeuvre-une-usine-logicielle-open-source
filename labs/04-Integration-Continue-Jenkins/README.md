@@ -86,11 +86,42 @@ Section **Scan Pipeline Multibranches Triggers** : **Scan by webhook** est coch�
 
 ### 7. Le déclencheur, côté GitLab : le webhook
 
-Dans GitLab, projet `padel365/padel365` → *Settings* → *Webhooks* : un webhook appelle l'adresse de Jenkins, suivie de `multibranch-webhook-trigger/invoke?token=padel365` (le même jeton), à chaque **push**.
+Un **webhook** est une adresse web que GitLab appelle quand un événement se produit dans le projet. Ici, l'événement est un **push**, et l'adresse est celle de Jenkins : à chaque push, GitLab « sonne » chez Jenkins, qui scanne les branches et lance le build.
 
-![Écran du formateur, GitLab, Settings > Webhooks du projet padel365 : l'URL du webhook vers Jenkins, encadrée en rouge, avec l'événement Push events](img/atelier04-webhook-gitlab.png)
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Pourquoi vous ne voyez pas ce menu</strong></p>
 
-![Écran du formateur, GitLab, détail du webhook : la case Push events (« A commit or branch is pushed »), encadrée en rouge](img/atelier04-webhook-gitlab-push.png)
+Le menu **Settings** d'un projet n'apparaît qu'aux comptes **Maintainer** ou **Owner**. Votre compte GitLab est **Developer** sur `padel365/padel365` : avec lui, ce menu est absent, c'est normal. Les écrans ci-dessous sont ceux du formateur, connecté avec le compte d'administration.
+
+</div>
+
+Voici comment le formateur a créé le webhook, étape par étape :
+
+1. Se connecter à GitLab avec un compte **Maintainer** du projet, puis ouvrir le projet **`padel365/padel365`**.
+2. Dans le menu de gauche, tout en bas : **Settings** → **Webhooks**.
+3. Cliquer sur **Add new webhook**.
+4. Remplir le formulaire :
+
+    | Champ | Valeur saisie |
+    | :--- | :--- |
+    | **URL** | l'adresse de Jenkins, suivie de `/multibranch-webhook-trigger/invoke?token=padel365`, par exemple `https://jenkins.<adresse>.sslip.io/multibranch-webhook-trigger/invoke?token=padel365` |
+    | **Name** | facultatif : laissé vide |
+    | **Secret token** | vide : Jenkins vérifie déjà le jeton `padel365` placé dans l'URL (point 6) |
+    | **Trigger** | **Push events** coché, avec **All branches** ; toutes les autres cases décochées |
+    | **SSL verification** | **Enable SSL verification** coché : Jenkins a un vrai certificat HTTPS |
+
+    **En résumé :** l'URL désigne Jenkins et porte le jeton du job, et seul l'événement « push » déclenche l'appel.
+
+5. Cliquer sur **Add webhook** (en bas du formulaire). Le webhook apparaît dans la liste **Project Hooks**, avec son URL et l'événement **Push events**.
+
+    ![Écran du formateur, GitLab, Settings > Webhooks du projet padel365 : l'URL du webhook vers Jenkins, encadrée en rouge, avec l'événement Push events](img/atelier04-webhook-gitlab.png)
+
+6. Vérifier le réglage : sur la ligne du webhook, **Edit** montre le détail, dont la case **Push events** (« A commit or branch is pushed »).
+
+    ![Écran du formateur, GitLab, détail du webhook : la case Push events (« A commit or branch is pushed »), encadrée en rouge](img/atelier04-webhook-gitlab-push.png)
+
+7. Tester sans pousser de code : sur la ligne du webhook, **Test** → **Push events**. En haut de la page, GitLab affiche `Hook executed successfully: HTTP 200` : Jenkins a bien répondu.
+8. En cas de problème plus tard : **Edit**, puis la section **Recent events**, en bas de page, liste chaque appel avec la réponse de Jenkins. Une erreur de connexion signale une adresse fausse. Attention : Jenkins répond `200` même si le jeton est faux ; si le build ne part pas malgré un `200`, comparez le jeton de l'URL avec celui du job (point 6).
 
 ### 8. L'adresse du registre, et la machine qui exécute
 
