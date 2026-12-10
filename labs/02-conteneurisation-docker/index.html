@@ -2182,6 +2182,15 @@
 <p>(colonnes et réponse abrégées : seuls le nom et la version comptent ici ; la réponse de <code>curl</code> s'affiche sans retour à la ligne, juste avant l'invite)</p>
 </details>
 <details class="tip">
+<summary><strong>Indice : <code>curl localhost:8081/api/version</code> répond, mais pas <code>localhost:8080</code></strong></summary>
+<p>L'API fonctionne (8081 est son port direct) : c'est le relais du frontend qui échoue. Sur le port 8080, Nginx (conteneur <code>web</code>) transmet <code>/api/</code> à l'adresse <code>API_URL</code>.</p>
+<ul>
+<li><code>502 Bad Gateway</code> : <code>API_URL</code> est faux. Il désigne l'API <strong>vue depuis le conteneur <code>web</code></strong> : le nom du service et le port <strong>dans le conteneur</strong> (<code>8080</code>), pas le port publié sur <code>bootstrap</code> (<code>8081</code>), et jamais <code>localhost</code> (dans le conteneur <code>web</code>, <code>localhost</code> est le conteneur <code>web</code> lui-même). <code>docker compose logs web</code> montre l'adresse essayée (<code>upstream: "http://…"</code>). Corrigez <code>compose.yaml</code>, puis relancez <code>docker compose up -d</code>.</li>
+<li><code>502</code> juste après le lancement, puis plus rien : l'API démarrait encore. Attendez qu'elle soit <code>healthy</code> dans <code>docker compose ps</code>.</li>
+<li><code>Connection refused</code> : le service <code>web</code> ne tourne pas ou n'est pas publié sur 8080 (<code>docker compose ps</code>, colonne <code>PORTS</code>).</li>
+</ul>
+</details>
+<details class="tip">
 <summary><strong>Voir Padel365 dans le navigateur de votre PC</strong></summary>
 <p>Si vous êtes connecté à <code>bootstrap</code> depuis votre PC (<a href="../00-installation-cluster-cloudshell/#etape-5-facultative-ouvrir-bootstrap-depuis-votre-pc">Atelier 00, étape 5</a>), ouvrez <code>http://localhost:8080</code> dans votre navigateur : c'est le frontend, et <code>http://localhost:8080/api/version</code> la réponse de l'API à travers lui. Depuis CloudShell seul, restez sur <code>curl</code>.</p>
 </details>
