@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/06-gitops-argocd/">
       
       
-        <link rel="prev" href="../05-bis-iac-opentofu-ansible-complet/">
+        <link rel="prev" href="../05-iac-opentofu-ansible/">
       
       
-        <link rel="next" href="../06-bis-gitops-argocd-guide/">
+        <link rel="next" href="../07-devsecops-sonarqube-trivy/">
       
       
         
@@ -567,8 +567,6 @@
       
         
       
-        
-      
     
     
     
@@ -785,34 +783,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../04-bis-integration-continue-jenkins-complet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 04 bis : Intégration continue avec Jenkins, version complète
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -831,10 +801,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -907,34 +873,6 @@
     
   
     Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-bis-iac-opentofu-ansible-complet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 bis : OpenTofu et Ansible, version complète
   
 
     
@@ -1037,22 +975,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avant-de-commencer-ce-qui-est-deja-installe" class="md-nav__link">
+  <a href="#etape-0-preparer-le-terminal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Avant de commencer : ce qui est déjà installé
+        Étape 0 : Préparer le terminal
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Avant de commencer : ce qui est déjà installé">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-connecter-argo-cd-au-depot-git-de-lapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Connecter Argo CD au dépôt Git de l'application
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Connecter Argo CD au dépôt Git de l&#39;application">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#la-commande-2-expliquee" class="md-nav__link">
+  <a href="#etape-1-decrire-votre-environnement-dans-git" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La commande 2, expliquée
+        Étape 1 : Décrire votre environnement dans Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-donner-a-argo-cd-lacces-au-depot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Donner à Argo CD l'accès au dépôt
       
     </span>
   </a>
@@ -1065,33 +1025,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#etape-0-preparer-lenvironnement" class="md-nav__link">
+  <a href="#exercice-2-declencher-une-synchronisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 0 : Préparer l'environnement
+        Exercice 2 : Déclencher une synchronisation
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-1-se-connecter-a-argo-cd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 1 : Se connecter à Argo CD
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 1 : Se connecter à Argo CD">
+    <nav class="md-nav" aria-label="Exercice 2 : Déclencher une synchronisation">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-verifier-quargo-cd-tourne" class="md-nav__link">
+  <a href="#etape-1-creer-lapplication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Vérifier qu'Argo CD tourne
+        Étape 1 : Créer l'Application
       
     </span>
   </a>
@@ -1099,10 +1048,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-se-connecter" class="md-nav__link">
+  <a href="#etape-2-synchroniser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Se connecter
+        Étape 2 : Synchroniser
       
     </span>
   </a>
@@ -1115,76 +1064,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-connecter-le-depot-et-synchroniser" class="md-nav__link">
+  <a href="#exercice-3-observer-la-reconciliation-automatique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Connecter le dépôt et synchroniser
+        Exercice 3 : Observer la réconciliation automatique
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Connecter le dépôt et synchroniser">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-decrire-votre-environnement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Décrire votre environnement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-connecter-le-depot-a-argo-cd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Connecter le dépôt à Argo CD
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-creer-lapplication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 : Créer l'application
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-synchroniser" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Synchroniser
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-observer-la-reconciliation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 : Observer la réconciliation
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 3 : Observer la réconciliation">
+    <nav class="md-nav" aria-label="Exercice 3 : Observer la réconciliation automatique">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1199,10 +1087,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-activer-lautomatisation" class="md-nav__link">
+  <a href="#etape-2-activer-la-reparation-automatique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Activer l'automatisation
+        Étape 2 : Activer la réparation automatique
       
     </span>
   </a>
@@ -1215,41 +1103,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
+  <a href="#nettoyer-ou-repartir-de-zero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
+        Nettoyer, ou repartir de zéro
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-deployer-la-version-141" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Déployer la version 1.4.1
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-revenir-en-arriere" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Revenir en arrière
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1279,34 +1139,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../06-bis-gitops-argocd-guide/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 bis : GitOps avec Argo CD, version guidée
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1486,22 +1318,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avant-de-commencer-ce-qui-est-deja-installe" class="md-nav__link">
+  <a href="#etape-0-preparer-le-terminal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Avant de commencer : ce qui est déjà installé
+        Étape 0 : Préparer le terminal
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Avant de commencer : ce qui est déjà installé">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-connecter-argo-cd-au-depot-git-de-lapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Connecter Argo CD au dépôt Git de l'application
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Connecter Argo CD au dépôt Git de l&#39;application">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#la-commande-2-expliquee" class="md-nav__link">
+  <a href="#etape-1-decrire-votre-environnement-dans-git" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La commande 2, expliquée
+        Étape 1 : Décrire votre environnement dans Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-donner-a-argo-cd-lacces-au-depot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Donner à Argo CD l'accès au dépôt
       
     </span>
   </a>
@@ -1514,33 +1368,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#etape-0-preparer-lenvironnement" class="md-nav__link">
+  <a href="#exercice-2-declencher-une-synchronisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 0 : Préparer l'environnement
+        Exercice 2 : Déclencher une synchronisation
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-1-se-connecter-a-argo-cd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 1 : Se connecter à Argo CD
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 1 : Se connecter à Argo CD">
+    <nav class="md-nav" aria-label="Exercice 2 : Déclencher une synchronisation">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-verifier-quargo-cd-tourne" class="md-nav__link">
+  <a href="#etape-1-creer-lapplication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Vérifier qu'Argo CD tourne
+        Étape 1 : Créer l'Application
       
     </span>
   </a>
@@ -1548,10 +1391,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-se-connecter" class="md-nav__link">
+  <a href="#etape-2-synchroniser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Se connecter
+        Étape 2 : Synchroniser
       
     </span>
   </a>
@@ -1564,76 +1407,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-connecter-le-depot-et-synchroniser" class="md-nav__link">
+  <a href="#exercice-3-observer-la-reconciliation-automatique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Connecter le dépôt et synchroniser
+        Exercice 3 : Observer la réconciliation automatique
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Connecter le dépôt et synchroniser">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-decrire-votre-environnement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Décrire votre environnement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-connecter-le-depot-a-argo-cd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Connecter le dépôt à Argo CD
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-creer-lapplication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 : Créer l'application
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-synchroniser" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Synchroniser
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-observer-la-reconciliation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 : Observer la réconciliation
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 3 : Observer la réconciliation">
+    <nav class="md-nav" aria-label="Exercice 3 : Observer la réconciliation automatique">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1648,10 +1430,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-activer-lautomatisation" class="md-nav__link">
+  <a href="#etape-2-activer-la-reparation-automatique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Activer l'automatisation
+        Étape 2 : Activer la réparation automatique
       
     </span>
   </a>
@@ -1664,41 +1446,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" class="md-nav__link">
+  <a href="#nettoyer-ou-repartir-de-zero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git
+        Nettoyer, ou repartir de zéro
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-deployer-la-version-141" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Déployer la version 1.4.1
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-revenir-en-arriere" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Revenir en arrière
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1747,865 +1501,490 @@
 <h1 id="atelier-06-deploiement-continu-gitops-avec-argo-cd">Atelier 06 : Déploiement continu GitOps avec Argo CD<a class="headerlink" href="#atelier-06-deploiement-continu-gitops-avec-argo-cd" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Comprendre</strong> comment Argo CD a été installé, s'y <strong>connecter</strong>, puis <strong>relier</strong> le dépôt GitOps de Padel365.</li>
-<li><strong>Déclencher</strong> une synchronisation et <strong>lire</strong> l'état d'une application (<code>Synced</code>, <code>OutOfSync</code>, <code>Healthy</code>).</li>
-<li><strong>Observer</strong> la réconciliation automatique après une modification manuelle du cluster.</li>
-<li><em>(Pour aller plus loin, facultatif)</em> <strong>Déployer</strong> une version, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</li>
+<li><strong>Connecter</strong> Argo CD au dépôt Git de l'application.</li>
+<li><strong>Déclencher</strong> une synchronisation.</li>
+<li><strong>Observer</strong> la réconciliation automatique de l'état de l'application.</li>
 </ul>
 <blockquote>
-<p>Programme MG7080 : chapitre 7 « Déploiement continu GitOps avec Argo CD » · Objectif 6</p>
+<p>Programme MG7080 : chapitre 7 « Déploiement continu GitOps avec Argo CD » · Objectif 6. <strong>Tout est donné</strong> : les fichiers s'écrivent seuls ; vous lancez les commandes et vous observez.</p>
 </blockquote>
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : <code>ssh bootstrap</code> fonctionne, le cluster répond, le CLI <code>argocd</code> est installé. <strong>Argo CD est déjà installé dans votre cluster</strong> (voir « Avant de commencer »).</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> : <code>ssh bootstrap</code> fonctionne, le cluster répond, le CLI <code>argocd</code> est installé. <strong>Argo CD est déjà installé dans votre cluster</strong> : vous n'avez rien à installer.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant GitLab.</li>
-<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (exercice 1, étape 4).</li>
-<li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-installation-cluster-cloudshell/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
-<li><strong>Branche de départ :</strong> <code>main</code>, dans le dépôt <strong><code>padel365/gitops</code></strong> (et non <code>padel365/padel365</code> comme dans les autres ateliers). Il n'y a pas de branche <code>pratique-…</code> : c'est la branche <code>main</code> elle-même qu'Argo CD lit, et sur laquelle vous poussez. Le dépôt contient le chart (<code>charts/padel365</code>) et <strong>un dossier par stagiaire</strong> (<code>envs/&lt;prenom&gt;</code>) : vous ne modifiez que le vôtre.</li>
+<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab.</li>
+<li><strong>Branche de départ :</strong> <code>main</code>, dans le dépôt <strong><code>padel365/gitops</code></strong>. Ce dépôt contient le chart de Padel365 (<code>charts/padel365</code>) et un dossier par stagiaire (<code>envs/&lt;prenom&gt;</code>).</li>
+<li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>.</li>
 </ul>
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
-<p>À l'Atelier 05, l'infrastructure est devenue du code. Mais le déploiement de l'application reste une commande tapée à la main (<code>helm upgrade</code>) : personne ne sait dire qui a déployé quoi, et un correctif appliqué en urgence avec <code>kubectl</code> la nuit dernière a disparu au déploiement suivant.</p>
-<p>L'équipe adopte <strong>GitOps</strong> : Git décrit l'état voulu, et un agent <strong>dans le cluster</strong>, Argo CD, y ramène la réalité en permanence.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Vous -&gt; git push -&gt; dépôt gitops  &lt;- Argo CD (dans le cluster) compare et applique -&gt; padel365-dev
+<p>Jusqu'ici, Padel365 était déployé à la main, avec <code>helm upgrade</code>. L'équipe adopte <strong>GitOps</strong> : le dépôt Git décrit l'application voulue, et <strong>Argo CD</strong>, installé dans le cluster, fait en sorte que le cluster lui ressemble, en permanence.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Vous -&gt; git push -&gt; dépôt gitops  &lt;- Argo CD (dans le cluster) lit Git, compare, applique -&gt; namespace padel365-dev
 </span></code></pre></div>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Terme</th>
-<th style="text-align: left;">Signification</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Application</strong></td>
-<td style="text-align: left;">L'objet Argo CD qui relie un dossier Git à un namespace</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Synced / OutOfSync</strong></td>
-<td style="text-align: left;">Le cluster est conforme, ou non, à Git</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Healthy</strong></td>
-<td style="text-align: left;">Les objets déployés fonctionnent</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Self-heal</strong></td>
-<td style="text-align: left;">Argo CD annule seul une modification manuelle</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition tip">
-<p class="admonition-title"><strong>Mode d'emploi</strong></p>
-<ul>
-<li>Remplacez <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent.</li>
-<li><strong>Dans les fichiers YAML</strong>, remplacez <code>&lt;registre&gt;</code> par la valeur de <code>echo $REGISTRE</code>, et <code>&lt;GITLAB_URL&gt;</code> par la valeur de <code>echo $GITLAB_URL</code> : un fichier YAML ne comprend pas <code>$REGISTRE</code> ni <code>$GITLAB_URL</code>, il faut y écrire l'adresse elle-même.</li>
-<li><strong>Vous complétez deux fichiers</strong> (<code>values.yaml</code> et <code>application.yaml</code>) à partir d'un tableau ; les encadrés <strong>« Indice »</strong> vous aident. <strong>Les commandes, elles, sont données</strong> et commentées.</li>
-<li>Répondez aux encadrés rouges avant d'ouvrir les encadrés « Résultat attendu ».</li>
-<li>Dans <code>micro</code> : <code>Ctrl+S</code> pour enregistrer, <code>Ctrl+Q</code> pour quitter.</li>
-</ul>
-</div>
-<hr />
-<h2 id="avant-de-commencer-ce-qui-est-deja-installe">Avant de commencer : ce qui est déjà installé<a class="headerlink" href="#avant-de-commencer-ce-qui-est-deja-installe" title="Permanent link">&para;</a></h2>
-<p>Argo CD est une application Kubernetes comme une autre : des pods, des Services, rangés dans leur propre namespace, <code>argocd</code>. Pour gagner du temps, <strong>il a été installé dans votre cluster en même temps que le cluster lui-même</strong>, par le script de l'Atelier 00 (<code>create-cluster.sh</code>, étape « Argo CD »). Vous n'avez rien à installer.</p>
-<p>Voici les quatre commandes que ce script a lancées pour vous. <strong>Ne les tapez pas</strong> : lisez-les, elles sont reprises en cours.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Un namespace dédié à Argo CD</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>argocd
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># 2. Argo CD 3.6.1, depuis le fichier d'installation officiel (une version fixée, jamais « latest »)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">#    --server-side : certaines définitions sont trop grosses pour un apply classique</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># 3. Le Service argocd-server rendu joignable sur le port 30443 de chaque nœud (NodePort)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"type":"NodePort","ports":[{"name":"https","port":443,"nodePort":30443}]}}'</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 4. Attendre que tous ses composants soient prêts</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>deployment<span class="w"> </span>--all<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Available<span class="w"> </span>--timeout<span class="o">=</span>600s
-</span></code></pre></div>
-<h4 id="la-commande-2-expliquee">La commande 2, expliquée<a class="headerlink" href="#la-commande-2-expliquee" title="Permanent link">&para;</a></h4>
-<p><strong>Un fichier YAML… qui est sur Internet.</strong> Vous connaissez <code>kubectl apply -f deployment.yaml</code> : <code>-f</code> veut dire « lis ce fichier », et le fichier est sur votre disque. Ici, après <code>-f</code>, on donne une <strong>adresse web</strong> au lieu d'un nom de fichier : <code>kubectl</code> télécharge le fichier, le lit, puis crée tout ce qu'il décrit. C'est exactement comme si vous l'aviez d'abord enregistré sur votre disque.</p>
-<p><strong>Que dit cette adresse ?</strong> C'est l'emplacement du fichier d'installation sur GitHub, publié par les auteurs d'Argo CD :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>https://raw.githubusercontent.com / argoproj / argo-cd / v3.6.1 / manifests/install.yaml
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>        └─ GitHub, fichier brut    └ l'équipe └ le projet └ la version └ le fichier d'installation
-</span></code></pre></div>
-<ul>
-<li><code>argoproj</code> est l'équipe qui développe Argo CD, <code>argo-cd</code> le projet.</li>
-<li><code>v3.6.1</code> est la <strong>version</strong> : on la fixe toujours, pour que tout le monde installe exactement la même chose.</li>
-<li><code>raw</code> (« brut ») : on récupère <strong>le fichier lui-même</strong>, pas la page GitHub qui l'affiche avec des menus. <code>kubectl</code> a besoin du texte seul.</li>
-<li>Curieux ? Collez cette adresse dans votre navigateur : vous verrez un très long fichier YAML (plusieurs milliers de lignes), avec des <code>kind: Deployment</code>, <code>kind: Service</code>… comme ceux de l'Atelier 03.</li>
-</ul>
-<p>Les autres morceaux de la commande :</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">Mot</th>
 <th style="text-align: left;">Ce qu'il veut dire</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>kubectl apply</code></td>
-<td style="text-align: left;">« crée ces objets dans le cluster, ou mets-les à jour s'ils existent déjà »</td>
+<td style="text-align: left;"><strong>Application</strong></td>
+<td style="text-align: left;">l'objet Argo CD qui relie <strong>un dossier Git</strong> (où lire) à <strong>un namespace</strong> (où appliquer)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>-n argocd</code></td>
-<td style="text-align: left;">dans le namespace <code>argocd</code>, créé par la commande 1</td>
+<td style="text-align: left;"><strong>Synced / OutOfSync</strong></td>
+<td style="text-align: left;">le cluster est conforme à Git, ou non</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>--server-side</code></td>
-<td style="text-align: left;">c'est le cluster qui fait le travail, pas <code>kubectl</code>. Sans cette option, la commande échoue : certains objets du fichier (les CRD, ci-dessous) sont trop gros pour la méthode classique</td>
+<td style="text-align: left;"><strong>Healthy</strong></td>
+<td style="text-align: left;">les pods déployés fonctionnent</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>\</code> en fin de ligne</td>
-<td style="text-align: left;">la commande continue à la ligne suivante : c'est une seule commande, et l'adresse s'écrit d'un seul tenant</td>
+<td style="text-align: left;"><strong>Réconciliation</strong></td>
+<td style="text-align: left;">Argo CD compare Git et le cluster, et corrige l'écart</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title"><strong>Un nouveau type d'objet : la CRD</strong></p>
-<p>Vous connaissez les objets <strong>de base</strong> de Kubernetes : <code>Pod</code>, <code>Deployment</code>, <code>Service</code>, <code>Secret</code>… Cette liste est fixe : Kubernetes ne connaît <strong>pas</strong> d'objet « Application ».</p>
-<p>Le fichier d'installation contient donc aussi des <strong>CRD</strong> (<em>Custom Resource Definition</em>, « définition de ressource personnalisée »). Une CRD <strong>apprend un nouveau type d'objet à Kubernetes</strong>. Celle d'Argo CD lui dit : « il existe maintenant un objet <code>Application</code>, avec tels champs : une source, une destination… ».</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Avant l'installation</th>
-<th style="text-align: left;">Après l'installation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>kind: Application</code> → refusé : Kubernetes ne connaît pas ce type</td>
-<td style="text-align: left;"><code>kind: Application</code> → accepté, comme un <code>Deployment</code></td>
-</tr>
-</tbody>
-</table>
-<p>C'est grâce à cette CRD qu'à l'exercice 2 vous écrirez un fichier <code>kind: Application</code> et que <code>kubectl apply</code> l'acceptera. Pour voir les types ajoutés par Argo CD :</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Liste les types d'objets ajoutés au cluster : ceux d'Argo CD finissent par argoproj.io</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>crd
-</span></code></pre></div>
-<p>Résultat attendu, parmi d'autres lignes : <code>applications.argoproj.io</code>, <code>applicationsets.argoproj.io</code> et <code>appprojects.argoproj.io</code>.</p>
-<p>Vous en recroiserez une à l'Atelier 08 : <code>ServiceMonitor</code>, ajouté par Prometheus.</p>
+<p><strong>En résumé :</strong> Git dit ce qu'on veut, Argo CD le fait exister, et le remet en place si quelqu'un y touche.</p>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Mode d'emploi</strong></p>
+<ul>
+<li>Remplacez <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent, <strong>une seule fois</strong> : à l'étape 0. Ensuite, la variable <code>PRENOM</code> s'en charge.</li>
+<li>Les fichiers YAML ne sont <strong>pas</strong> à remplir : une commande les écrit pour vous, avec les bonnes adresses. Vous les lisez, et on vous explique chaque ligne.</li>
+<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, puis <code>Ctrl+S</code> pour enregistrer et <code>Ctrl+Q</code> pour quitter.</li>
+</ul>
 </div>
-<p>Une fois tout créé, Argo CD tourne sous forme de pods, comme une application ordinaire :</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Composant (pod)</th>
-<th style="text-align: left;">Son rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>argocd-server</code></td>
-<td style="text-align: left;">l'interface web et l'API, utilisées par le CLI <code>argocd</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>argocd-repo-server</code></td>
-<td style="text-align: left;">lit les dépôts Git et fabrique les manifestes (Helm)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>argocd-application-controller</code></td>
-<td style="text-align: left;">compare Git et le cluster, puis applique l'écart</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>argocd-redis</code>, <code>argocd-dex-server</code>, <code>…-applicationset-…</code>, <code>…-notifications-…</code></td>
-<td style="text-align: left;">cache, connexion, génération d'applications, notifications</td>
-</tr>
-</tbody>
-</table>
-<p>À l'installation, Argo CD crée aussi un compte <code>admin</code>, avec un mot de passe <strong>généré au hasard</strong> et rangé dans le cluster : vous le lirez à l'exercice 1.</p>
 <hr />
-<h2 id="etape-0-preparer-lenvironnement">Étape 0 : Préparer l'environnement<a class="headerlink" href="#etape-0-preparer-lenvironnement" title="Permanent link">&para;</a></h2>
-<p><strong>À faire :</strong> ouvrez un terminal sur <code>bootstrap</code> depuis CloudShell.</p>
+<h2 id="etape-0-preparer-le-terminal">Étape 0 : Préparer le terminal<a class="headerlink" href="#etape-0-preparer-le-terminal" title="Permanent link">&para;</a></h2>
+<p><strong>À faire :</strong> ouvrez un terminal sur <code>bootstrap</code>.</p>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ssh<span class="w"> </span>bootstrap
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Ouvre une session SSH sur bootstrap</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh<span class="w"> </span>bootstrap
 </span></code></pre></div>
-<details class="warning">
-<summary><strong>🔄 Repartez de zéro (atelier déjà commencé)</strong></summary>
-<p>À faire <strong>seulement</strong> si vous recommencez l'atelier : il retire tout ce que vous aviez créé, dans le cluster, dans Argo CD et dans le dépôt GitOps. Ensuite, reprenez l'étape 0 normalement.</p>
+<p><strong>À faire :</strong> donnez votre prénom au terminal, une fois pour toutes.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 1. Supprime votre application dans Argo CD (sans effet si elle n'existe pas)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>application<span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--ignore-not-found
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># 2. Supprime le namespace avec tout ce qu'il contient : pods, base de données, volume, secret</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># 3. Retire le dépôt GitOps déclaré dans Argo CD (« No resources found » : il n'y en avait pas, c'est normal)</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>argocd.argoproj.io/secret-type<span class="o">=</span>repository
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Votre prénom, en minuscules, sans accent (exemple : PRENOM=lea)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">PRENOM</span><span class="o">=</span>&lt;prenom&gt;
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Vérifie : doit afficher votre prénom</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$PRENOM</span>
 </span></code></pre></div>
-<p><strong>À faire :</strong> retirez votre dossier du dépôt GitOps. On part d'une <strong>copie neuve</strong> du dépôt : l'ancienne peut contenir des modifications non enregistrées qui bloqueraient Git.</p>
+<p><strong>À faire :</strong> préparez un namespace vide pour l'application, et donnez au cluster le droit de télécharger les images de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Revient dans le dossier personnel</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>~
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Supprime l'ancienne copie du dépôt et votre fichier d'application</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/gitops<span class="w"> </span>~/application.yaml
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Récupère une copie neuve du dépôt GitOps</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Entre dans le dépôt</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">cd</span><span class="w"> </span>gitops
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1"># Retire votre dossier (si Git répond « did not match any files », il n'existe pas : c'est fini, passez à la dernière commande)</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>git<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1"># Enregistre la suppression</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(&lt;prenom&gt;): remise à zéro"</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c1"># Publie</span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>git<span class="w"> </span>push
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="c1"># Revient dans le dossier personnel et supprime cette copie : vous la recréerez à l'exercice 2</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="nb">cd</span><span class="w"> </span>~
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/gitops
-</span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Ce qui est retiré</th>
-<th style="text-align: left;">Où</th>
-<th style="text-align: left;">Pourquoi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">l'objet <code>Application</code></td>
-<td style="text-align: left;">Argo CD (namespace <code>argocd</code>)</td>
-<td style="text-align: left;">sinon Argo CD continuerait de redéployer l'ancienne version</td>
-</tr>
-<tr>
-<td style="text-align: left;">le namespace <code>padel365-dev</code></td>
-<td style="text-align: left;">cluster</td>
-<td style="text-align: left;">les pods, la base et son volume repartent de zéro (un volume de base n'est jamais supprimé tout seul)</td>
-</tr>
-<tr>
-<td style="text-align: left;">la connexion au dépôt</td>
-<td style="text-align: left;">Argo CD (un Secret du namespace <code>argocd</code>)</td>
-<td style="text-align: left;">vous la refaites à l'exercice 2 ; passer par <code>kubectl</code> évite d'avoir à se reconnecter à Argo CD</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>envs/&lt;prenom&gt;</code></td>
-<td style="text-align: left;">dépôt GitOps, sur GitLab</td>
-<td style="text-align: left;">votre environnement sera réécrit à l'exercice 2</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>~/gitops</code>, <code>~/application.yaml</code></td>
-<td style="text-align: left;"><code>bootstrap</code></td>
-<td style="text-align: left;">vous les recréez pendant l'atelier ; repartir d'une copie neuve évite les blocages de Git</td>
-</tr>
-</tbody>
-</table>
-<p><strong>En résumé :</strong> on efface l'application, ses données et son dossier Git, pour retrouver la situation du tout premier passage. Argo CD lui-même n'est pas touché : il reste installé.</p>
-</details>
-<p><strong>À faire :</strong> repartez d'un namespace vide, pour qu'Argo CD soit seul à gérer l'application.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Recrée le namespace de l'application</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
-</span></code></pre></div>
-<p><strong>À faire :</strong> donnez au cluster le droit de tirer les images du registre de l'usine.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Range votre jeton GitLab dans la variable JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Crée le secret d'accès au registre, utilisé par le chart (imagePullSecrets)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Supprime Padel365 s'il a été installé à la main (Atelier 03) ; sans effet sinon</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Recrée le namespace de l'application</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>padel365-dev
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Range votre jeton GitLab dans JETON : collez-le, puis Entrée (rien ne s'affiche, c'est voulu)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Crée le secret d'accès au registre de l'usine (identifiant GitLab + jeton)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>docker-registry<span class="w"> </span>gitlab-registry<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span>--docker-server<span class="o">=</span><span class="nv">$REGISTRE</span><span class="w"> </span>--docker-username<span class="o">=</span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--docker-password<span class="o">=</span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> récupérez le dépôt GitOps et placez-vous sur sa branche de départ, <code>main</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Revient dans le dossier personnel</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">cd</span><span class="w"> </span>~
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Clone le dépôt GitOps (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Entre dans le dépôt</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># Récupère les branches à jour depuis GitLab</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Se place sur la branche de départ, main (Git peut répondre « Already on 'main' » : c'est bon)</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># Met votre copie à jour avec la branche main de GitLab</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="c1"># Vérifie la branche : doit afficher main</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="c1"># Liste le contenu du dépôt : charts (le chart) et envs (les dossiers des stagiaires)</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>ls
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Revient dans le dossier personnel</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Clone le dépôt GitOps (si Git répond « already exists », il est déjà cloné : passez à la ligne suivante)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Entre dans le dépôt</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Récupère les branches à jour depuis GitLab</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Se place sur la branche main (Git peut répondre « Already on 'main' » : c'est bon)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1"># Met votre copie à jour avec la branche main de GitLab</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># Vérifie la branche : doit afficher main</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
 </span></code></pre></div>
-<p>Git ne demande plus rien si vous avez enregistré vos identifiants (Atelier 01, étape 1) ; sinon, saisissez votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe.</p>
-<hr />
-<h2 id="exercice-1-se-connecter-a-argo-cd">Exercice 1 : Se connecter à Argo CD<a class="headerlink" href="#exercice-1-se-connecter-a-argo-cd" title="Permanent link">&para;</a></h2>
-<div class="admonition abstract">
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-<ul>
-<li>Argo CD tourne <strong>dans le cluster</strong>, comme n'importe quelle application.</li>
-<li>C'est lui qui <strong>tire</strong> les changements depuis Git : aucun outil extérieur n'a besoin d'un accès au cluster.</li>
-</ul>
-</div>
-<h3 id="etape-1-verifier-quargo-cd-tourne">Étape 1 : Vérifier qu'Argo CD tourne<a class="headerlink" href="#etape-1-verifier-quargo-cd-tourne" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> listez les pods d'Argo CD, puis son Service.</p>
+<p><strong>À faire :</strong> connectez le CLI <code>argocd</code> à Argo CD, avec le compte <code>admin</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Les composants d'Argo CD : tous doivent être Running, 1/1</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Le Service de l'interface : la colonne PORT(S) contient 443:30443</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>argocd-server<span class="w"> </span>-n<span class="w"> </span>argocd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Les 7 composants d'Argo CD doivent être Running</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>argocd
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Affiche les nœuds : relevez l'INTERNAL-IP de la ligne k8s-control</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Range cette adresse dans NOEUD : remplacez 10.0.1.23 par la valeur lue</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Affiche le mot de passe d'admin, généré par Argo CD à son installation : copiez la première ligne</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>argocd<span class="w"> </span>admin<span class="w"> </span>initial-password<span class="w"> </span>-n<span class="w"> </span>argocd
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># Connexion (--insecure : certificat auto-signé) ; au mot de passe, collez celui copié</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
 </span></code></pre></div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Sept pods <code>Running</code>, et un Service de type <code>NodePort</code> sur <code>443:30443</code>. Vos noms de pods, vos âges et vos adresses sont différents.</p>
-<p><img alt="Terminal bootstrap : les sept pods d'Argo CD Running, puis le Service argocd-server de type NodePort avec 443:30443" src="../img/atelier06-argocd-pods.png" /></p>
-</details>
-<details class="warning">
-<summary><strong>Pas de namespace <code>argocd</code>, ou des pods qui ne sont pas Running ?</strong></summary>
-<p>Le matin, le cluster vient de redémarrer : attendez une minute et relancez. Si <code>kubectl get pods -n argocd</code> répond <code>No resources found</code>, votre cluster a été créé avant l'ajout d'Argo CD au script : tapez <code>cluster-create</code> dans le terminal <code>bootstrap</code> (2 à 3 minutes). Il installe Argo CD sans toucher au reste du cluster. Sinon, appelez le formateur.</p>
-</details>
-<h3 id="etape-2-se-connecter">Étape 2 : Se connecter<a class="headerlink" href="#etape-2-se-connecter" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> connectez le CLI <code>argocd</code> avec le compte <code>admin</code>.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Affiche le mot de passe initial d'admin, généré par Argo CD : copiez-le</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>argocd<span class="w"> </span>admin<span class="w"> </span>initial-password<span class="w"> </span>-n<span class="w"> </span>argocd
-</span></code></pre></div>
-<div class="admonition info">
-<p class="admonition-title"><strong>Le mot de passe d'Argo CD : d'où vient-il ?</strong></p>
-<ul>
-<li><strong>Identifiant :</strong> toujours <code>admin</code>.</li>
-<li><strong>Mot de passe :</strong> Argo CD l'a <strong>tiré au hasard</strong> à son installation, puis l'a rangé dans le cluster, dans un Secret nommé <code>argocd-initial-admin-secret</code>. Personne ne l'a choisi : ni vous, ni le formateur.</li>
-<li><strong>Le lire :</strong> la commande ci-dessus. La <strong>première ligne</strong> affichée est le mot de passe ; la phrase en anglais qui suit conseille seulement de le changer.</li>
-<li><strong>Chacun le sien :</strong> Argo CD est installé dans <strong>votre</strong> cluster : votre mot de passe est différent de celui de vos collègues.</li>
-<li><strong>Oublié ?</strong> Relancez simplement <code>argocd admin initial-password -n argocd</code> : il s'affiche à nouveau, autant de fois que nécessaire.</li>
-<li>Il sert deux fois : pour <code>argocd login</code> ci-dessous, et pour l'interface web.</li>
-</ul>
-</div>
-<div class="admonition info">
-<p class="admonition-title"><strong>Quel nœud choisir pour <code>NOEUD</code> ?</strong></p>
-<p><code>NOEUD</code> est l'adresse d'un des <strong>trois nœuds de votre cluster</strong> (<code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code>), où Argo CD a été installé. Prenez <strong>n'importe lequel</strong> : le Service <code>argocd-server</code> est de type <code>NodePort</code>, donc Argo CD répond sur le port <code>30443</code> de <strong>chaque</strong> nœud, même si ses pods tournent sur un autre. Kubernetes fait suivre la demande au bon pod.</p>
-<p>Prenez bien l'adresse de la colonne <strong>INTERNAL-IP</strong> (elle commence par <code>172.31.</code> ou <code>10.</code>) : <code>bootstrap</code> est dans le même réseau AWS que le cluster et la joint directement. L'IP publique (colonne absente ici, visible dans la console AWS) ne sert qu'au navigateur.</p>
-</div>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Range l'adresse d'un nœud du cluster dans NOEUD : remplacez 10.0.1.23 par une INTERNAL-IP affichée (n'importe lequel des 3)</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Connexion (--insecure : le certificat d'Argo CD est auto-signé) ; au mot de passe, collez celui copié</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>argocd<span class="w"> </span>login<span class="w"> </span><span class="nv">$NOEUD</span>:30443<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--insecure
-</span></code></pre></div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p><code>'admin:login' logged in successfully</code>. Le mot de passe est masqué sur la capture ; le vôtre s'affiche en clair.</p>
+<p>Résultat attendu : <code>'admin:login' logged in successfully</code>.</p>
 <p><img alt="Terminal bootstrap : adresses internes des nœuds, mot de passe initial (masqué), puis connexion du CLI argocd réussie" src="../img/atelier06-argocd-acces.png" /></p>
-</details>
-<p>Ouvrez aussi l'interface dans votre navigateur : <code>https://&lt;IP publique d'un nœud&gt;:30443</code>, identifiant <code>admin</code>, même mot de passe, celui affiché par <code>argocd admin initial-password -n argocd</code> (acceptez l'avertissement de certificat). Les IP publiques se lisent dans la console AWS (<strong>EC2</strong> → <strong>Instances</strong>), comme dans l'annexe « Ouvrir une application du cluster dans votre navigateur » de l'Atelier 00. Gardez la page ouverte.</p>
+<p><strong>À faire :</strong> ouvrez aussi l'<strong>interface web</strong> d'Argo CD, dans votre navigateur. Vous la garderez ouverte pendant tout l'atelier.</p>
+<ol>
+<li>Relevez l'adresse <strong>publique</strong> de <code>k8s-control</code> : console AWS, <strong>EC2</strong> → <strong>Instances</strong>, ligne <strong><code>k8s-control</code></strong>, colonne <strong>Adresse IPv4 publique</strong>. (Le terminal utilise l'adresse <strong>interne</strong>, <code>NOEUD</code> ; votre navigateur, qui est sur Internet, utilise l'adresse <strong>publique</strong>.)</li>
+<li>
+<p>Ouvrez cette adresse, en <strong>https</strong>, sur le port <strong>30443</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>https://&lt;IP publique de k8s-control&gt;:30443
+</span></code></pre></div>
+</li>
+<li>
+<p>Le navigateur affiche « Votre connexion n'est pas privée » : c'est normal, Argo CD utilise un certificat qu'il a fabriqué lui-même. Cliquez sur <strong>Paramètres avancés</strong> (<em>Advanced</em>), puis sur <strong>Continuer vers … (non sécurisé)</strong> (<em>Continue to … (unsafe)</em>).</p>
+<p><img alt="Avertissement de certificat du navigateur : le lien Continue to 184.195.150.247 (unsafe), encadré en rouge" src="../img/atelier06bis-argocd-1-certificat.png" /></p>
+</li>
+<li>
+<p>Sur la page de connexion, saisissez <strong>Username</strong> <code>admin</code>, et dans <strong>Password</strong> le mot de passe copié avec <code>argocd admin initial-password</code>. Cliquez sur <strong>SIGN IN</strong>.</p>
+<p><img alt="Page de connexion d'Argo CD : Username admin, Password, et le bouton SIGN IN, encadrés en rouge" src="../img/atelier06bis-argocd-2-connexion.png" /></p>
+</li>
+</ol>
+<p>Vous arrivez sur la page <strong>Applications</strong>. Elle est vide pour l'instant : votre application apparaîtra à l'exercice 2.</p>
+<p><strong>En résumé :</strong> <code>https://&lt;IP publique de k8s-control&gt;:30443</code>, accepter le certificat, <code>admin</code> et le mot de passe initial.</p>
 <details class="warning">
 <summary><strong>Nouveau terminal ?</strong></summary>
-<p>La variable <code>NOEUD</code> disparaît avec le terminal : refaites <code>NOEUD=…</code> avec la même adresse.</p>
+<p>Les variables disparaissent avec le terminal : refaites <code>PRENOM=&lt;prenom&gt;</code>, <code>NOEUD=…</code> et <code>cd ~/gitops</code>.</p>
 </details>
 <hr />
-<h2 id="exercice-2-connecter-le-depot-et-synchroniser">Exercice 2 : Connecter le dépôt et synchroniser<a class="headerlink" href="#exercice-2-connecter-le-depot-et-synchroniser" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-1-connecter-argo-cd-au-depot-git-de-lapplication">Exercice 1 : Connecter Argo CD au dépôt Git de l'application<a class="headerlink" href="#exercice-1-connecter-argo-cd-au-depot-git-de-lapplication" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Une <code>Application</code> relie <strong>une source</strong> (dépôt, branche, dossier) à <strong>une destination</strong> (cluster, namespace).</li>
-<li>Sans automatisation, Argo CD <strong>constate</strong> l'écart mais attend votre ordre pour le combler.</li>
+<li>Votre environnement est <strong>un fichier dans Git</strong> : on déploie en écrivant dans Git, pas en tapant <code>helm</code>.</li>
+<li>Argo CD doit avoir le droit de <strong>lire</strong> le dépôt : on le lui donne une fois.</li>
 </ul>
 </div>
-<h3 id="etape-1-decrire-votre-environnement">Étape 1 : Décrire votre environnement<a class="headerlink" href="#etape-1-decrire-votre-environnement" title="Permanent link">&para;</a></h3>
-<div class="admonition info">
-<p class="admonition-title"><strong>Pourquoi un dossier <code>envs/</code> et un fichier <code>values.yaml</code> ?</strong></p>
-<p>Le dépôt GitOps contient deux choses bien séparées :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>gitops/
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>├── charts/padel365/          LE CHART : comment déployer Padel365 (templates des Deployments, Services…)
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>│                             le même pour tout le monde ; on ne le modifie pas
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>└── envs/                     LES ENVIRONNEMENTS : ce qui change d'un déploiement à l'autre
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    ├── lea/values.yaml       l'environnement de Léa
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    ├── hugo/values.yaml      celui de Hugo
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    └── &lt;prenom&gt;/values.yaml  le vôtre, que vous allez créer
-</span></code></pre></div>
-<ul>
-<li><strong>Le chart</strong> est le <em>modèle</em> (vu à l'Atelier 03) : il décrit <strong>comment</strong> déployer Padel365. Il est écrit une fois.</li>
-<li><strong>Le <code>values.yaml</code> d'un environnement</strong> donne <strong>les réglages propres à ce déploiement</strong> : quelle version d'image (le <em>tag</em>), combien de répliques, quel port… Il est court : on n'y écrit que ce qui change.</li>
-<li>Argo CD <strong>assemble les deux</strong> : le chart, plus votre <code>values.yaml</code>, donnent les objets Kubernetes de <strong>votre</strong> Padel365. C'est l'équivalent de <code>helm install … -f values.yaml</code> de l'Atelier 03, mais fait par Argo CD à partir de Git.</li>
-</ul>
-<p><strong>Pourquoi un dossier par stagiaire ?</strong> Dans une entreprise, on aurait <code>envs/dev</code>, <code>envs/recette</code>, <code>envs/prod</code> : un dossier par environnement. Ici, chacun a le sien (<code>envs/&lt;prenom&gt;</code>) : tout le monde travaille dans le même dépôt sans toucher aux réglages des autres.</p>
-<p><strong>Pourquoi c'est important pour la suite ?</strong> Ce fichier devient <strong>la commande de déploiement</strong> : dans la partie « Pour aller plus loin », pour déployer la version 1.4.1, vous changerez simplement le tag dans <code>envs/&lt;prenom&gt;/values.yaml</code> et vous pousserez. Argo CD fera le reste.</p>
-<p><code>mkdir -p envs/&lt;prenom&gt;</code> crée votre dossier ; <code>micro envs/&lt;prenom&gt;/values.yaml</code> crée le fichier (vide) et l'ouvre pour que vous y écriviez vos réglages.</p>
-</div>
-<p><strong>À faire :</strong> placez-vous dans le dépôt GitOps récupéré à l'étape 0, sur la branche <code>main</code>, puis créez votre dossier.</p>
+<h3 id="etape-1-decrire-votre-environnement-dans-git">Étape 1 : Décrire votre environnement dans Git<a class="headerlink" href="#etape-1-decrire-votre-environnement-dans-git" title="Permanent link">&para;</a></h3>
+<p>Le dépôt contient le <strong>chart</strong> (comment déployer Padel365, le même pour tous) et, pour chaque stagiaire, un fichier de <strong>valeurs</strong> (les réglages de son déploiement). Vous allez créer le vôtre.</p>
+<p><strong>À faire :</strong> créez votre dossier, puis laissez la commande suivante écrire votre fichier de valeurs. Elle remplace d'elle-même <code>$REGISTRE</code> par l'adresse du registre de l'usine.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Entre dans le dépôt GitOps (récupéré à l'étape 0)</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Se place sur la branche main</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Vérifie la branche : doit afficher main</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># Vérifie votre identité Git ; si rien ne s'affiche, reprenez l'étape 1 de l'Atelier 01</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>git<span class="w"> </span>config<span class="w"> </span>user.name
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="c1"># Crée votre dossier</span>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># Ouvre votre fichier de valeurs</span>
-</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>micro<span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Votre dossier dans le dépôt</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Écrit le fichier envs/&lt;prenom&gt;/values.yaml (tout ce qui est entre les deux EOF)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s">imagePullSecrets:</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s">  - name: gitlab-registry</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="s">api:</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="s">  replicas: 2</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="s">  image:</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="s">    repo: $REGISTRE/padel365/padel365/api</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="s">    tag: "1.4.0"</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="s">web:</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="s">  image:</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="s">    repo: $REGISTRE/padel365/padel365/web</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="s">    tag: "1.4.0"</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="s">  service:</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="s">    type: NodePort</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="s">    nodePort: 30365</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="s">EOF</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="c1"># Affiche le fichier écrit</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>cat<span class="w"> </span>envs/<span class="nv">$PRENOM</span>/values.yaml
 </span></code></pre></div>
-<p><strong>À faire :</strong> affichez l'adresse du registre de l'usine : vous allez la recopier dans le fichier.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># L'adresse du registre de l'usine, enregistrée à l'Atelier 00</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$REGISTRE</span>
-</span></code></pre></div>
-<p>Résultat attendu : une adresse comme <code>registry.44-217-239-104.sslip.io</code>. <strong>C'est la valeur de <code>&lt;registre&gt;</code></strong> : copiez-la.</p>
-<p><strong>À faire :</strong> écrivez les valeurs de votre environnement. <strong>Remplacez <code>&lt;registre&gt;</code> par sa valeur</strong>, celle affichée par <code>echo $REGISTRE</code> : par exemple, <code>&lt;registre&gt;/padel365/padel365/api</code> devient <code>registry.44-217-239-104.sslip.io/padel365/padel365/api</code>.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Réglage</th>
-<th style="text-align: left;">Valeur</th>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">Ce qu'elle veut dire</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Secret d'accès au registre</td>
-<td style="text-align: left;"><code>gitlab-registry</code></td>
+<td style="text-align: left;"><code>imagePullSecrets: gitlab-registry</code></td>
+<td style="text-align: left;">le <strong>nom</strong> du secret créé à l'étape 0, pour télécharger les images (le mot de passe, lui, n'est jamais dans Git)</td>
 </tr>
 <tr>
-<td style="text-align: left;">API</td>
-<td style="text-align: left;">2 répliques, image <code>&lt;registre&gt;/padel365/padel365/api</code>, tag <code>1.4.0</code></td>
+<td style="text-align: left;"><code>api.replicas: 2</code></td>
+<td style="text-align: left;">deux exemplaires de l'API</td>
 </tr>
 <tr>
-<td style="text-align: left;">Frontend</td>
-<td style="text-align: left;">image <code>&lt;registre&gt;/padel365/padel365/web</code>, tag <code>1.4.0</code>, Service <code>NodePort</code> sur <code>30365</code></td>
+<td style="text-align: left;"><code>image.repo</code> et <code>tag: "1.4.0"</code></td>
+<td style="text-align: left;">quelle image, dans quelle version : celles du registre de l'usine</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>web.service: NodePort 30365</code></td>
+<td style="text-align: left;">le site sera joignable sur le port <code>30365</code> de chaque nœud</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title"><strong>« Secret d'accès au registre » : de quoi s'agit-il ?</strong></p>
-<p>Les images de Padel365 sont dans le <strong>registre de l'usine</strong>, qui est <strong>privé</strong> : pour télécharger une image, il faut un identifiant et un mot de passe, comme vous avec <code>docker login</code>.</p>
-<p>Mais ici, ce n'est pas vous qui téléchargez l'image : ce sont les <strong>nœuds du cluster</strong>, au moment de démarrer les pods. Il faut donc leur donner ces identifiants. On les range dans un <strong>Secret</strong> Kubernetes, et on indique dans le chart le nom de ce Secret.</p>
-<ol>
-<li><strong>Le Secret existe déjà</strong> : vous l'avez créé à l'étape 0, avec votre identifiant GitLab et votre jeton. Son nom est <code>gitlab-registry</code> (<code>kubectl create secret docker-registry gitlab-registry …</code>).</li>
-<li><strong>Dans votre <code>values.yaml</code></strong>, la clé <code>imagePullSecrets</code> (en anglais : « secrets pour tirer les images ») donne simplement <strong>le nom</strong> de ce Secret. Le chart le recopie dans chaque pod.</li>
-</ol>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span><span class="w">          </span><span class="c1"># les Secrets à utiliser pour télécharger les images</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gitlab-registry</span><span class="w">  </span><span class="c1"># le nom du Secret créé à l'étape 0 (une liste : d'où le tiret)</span>
-</span></code></pre></div>
-<p>Le mot de passe n'apparaît donc <strong>jamais</strong> dans Git : seul le <strong>nom</strong> du Secret y est écrit. Sans cette ligne, les pods restent en <code>ImagePullBackOff</code> : le registre refuse de donner l'image.</p>
-</div>
-<details class="tip">
-<summary><strong>Indice : où trouver le nom des clés ?</strong></summary>
-<p><code>cat charts/padel365/values.yaml</code> : reprenez la même hiérarchie, et n'écrivez que ce qui change.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">imagePullSecrets</span><span class="p">:</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">            </span><span class="c1"># le nom du Secret créé à l'étape 0</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nt">api</span><span class="p">:</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">    </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="s">"???"</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="nt">web</span><span class="p">:</span>
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
-</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">    </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span></code></pre></div>
-</details>
-<div class="admonition info">
-<p class="admonition-title"><strong>Sur quelle branche travaillez-vous ?</strong></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Branche</th>
-<th style="text-align: left;">Pourquoi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>sur <code>bootstrap</code></strong> (votre copie)</td>
-<td style="text-align: left;"><code>main</code> : <code>git switch main</code> vous y place, <code>git branch --show-current</code> le vérifie</td>
-<td style="text-align: left;">pas besoin d'en créer une autre</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>sur GitLab</strong> (où vous poussez)</td>
-<td style="text-align: left;"><code>main</code> du dépôt <code>padel365/gitops</code> : <code>git push origin main</code> l'écrit en toutes lettres (<code>origin</code> = le dépôt sur GitLab)</td>
-<td style="text-align: left;">c'est la branche qu'Argo CD lit (<code>targetRevision: main</code>, exercice 2, étape 3)</td>
-</tr>
-</tbody>
-</table>
-<p>Contrairement aux Ateliers 01 et 04, on ne crée <strong>pas</strong> de branche <code>feature/…</code> ni de Merge Request : chacun n'écrit que dans <strong>son</strong> dossier <code>envs/&lt;prenom&gt;</code>, donc personne ne touche aux fichiers des autres. Le formateur a autorisé les stagiaires à pousser directement sur <code>main</code> de <strong>ce</strong> dépôt uniquement. Comme tout le monde pousse sur la même branche, on récupère d'abord les commits des collègues (<code>git pull --rebase</code>) avant de publier.</p>
-<p><strong>En résumé :</strong> vous travaillez sur <code>main</code>, et vous poussez sur <code>main</code> du dépôt <code>gitops</code> ; votre dossier <code>envs/&lt;prenom&gt;</code> vous évite les conflits.</p>
-</div>
-<p><strong>À faire :</strong> avant de publier, vérifiez que vous avez bien remplacé <code>&lt;registre&gt;</code> par la vraie adresse : c'est l'erreur la plus fréquente.</p>
+<p><strong>En résumé :</strong> ce fichier décrit <strong>votre</strong> Padel365 : la version, le nombre d'exemplaires, l'adresse du site. Il ne contient aucun secret.</p>
+<p><strong>À faire :</strong> publiez votre fichier dans Git, sur la branche <code>main</code>.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Affiche les lignes des images : elles doivent commencer par l'adresse du registre (comme echo $REGISTRE), jamais par &lt;registre&gt;</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"repo:"</span><span class="w"> </span>envs/&lt;prenom&gt;/values.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Crée le commit</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): padel365 1.4.0"</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Intègre les commits de vos collègues, depuis la branche main de GitLab</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Publie sur la branche main du dépôt gitops</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
 </span></code></pre></div>
-<p>Résultat attendu : deux lignes, <code>repo: registry.…/padel365/padel365/api</code> et <code>repo: registry.…/padel365/padel365/web</code>. Si vous lisez encore <code>&lt;registre&gt;</code>, rouvrez le fichier (<code>micro envs/&lt;prenom&gt;/values.yaml</code>) et corrigez : sinon, les pods ne pourront pas télécharger leurs images (<code>ImagePullBackOff</code>).</p>
-<p><strong>À faire :</strong> publiez votre environnement dans Git, sur la branche <code>main</code>.</p>
+<p>Résultat attendu : <code>1 file changed</code>, puis le <code>push</code> vers <code>main</code>.</p>
+<h3 id="etape-2-donner-a-argo-cd-lacces-au-depot">Étape 2 : Donner à Argo CD l'accès au dépôt<a class="headerlink" href="#etape-2-donner-a-argo-cd-lacces-au-depot" title="Permanent link">&para;</a></h3>
+<p>Le dépôt est <strong>privé</strong> : Argo CD a besoin de vos identifiants pour le <strong>lire</strong>. On les lui donne une fois ; c'est lui qui viendra chercher les changements.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Prépare uniquement votre dossier</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>git<span class="w"> </span>add<span class="w"> </span>envs/&lt;prenom&gt;
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Crée le commit, sur votre branche locale main</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(&lt;prenom&gt;): padel365 1.4.0"</span>
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Vérifie que vous êtes bien sur main avant de publier</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="c1"># Intègre les commits de vos collègues, depuis la branche main de GitLab (origin)</span>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="c1"># Publie votre branche main vers la branche main du dépôt gitops, sur GitLab</span>
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Enregistre le dépôt et vos identifiants dans Argo CD (le jeton est dans JETON depuis l'étape 0)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Liste les dépôts connus d'Argo CD : la colonne STATUS doit afficher Successful</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
 </span></code></pre></div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Seul votre dossier <code>envs/&lt;prenom&gt;</code> est dans le commit (<code>1 file changed</code>).</p>
-<p><img alt="Terminal bootstrap : commit env(lea), git pull --rebase à jour, puis push sur main du dépôt gitops" src="../img/atelier06-gitops-push.png" /></p>
-</details>
-<h3 id="etape-2-connecter-le-depot-a-argo-cd">Étape 2 : Connecter le dépôt à Argo CD<a class="headerlink" href="#etape-2-connecter-le-depot-a-argo-cd" title="Permanent link">&para;</a></h3>
-<p>Le dépôt est privé : Argo CD a besoin de vos accès en lecture.</p>
-<p><strong>À faire :</strong> déclarez le dépôt dans Argo CD.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Range le jeton dans JETON, comme à l'étape 0 (inutile si JETON est encore défini)</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>JETON
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># Enregistre le dépôt et ses identifiants dans Argo CD</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>argocd<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span><span class="s2">"</span><span class="nv">$GITLAB_URL</span><span class="s2">/padel365/gitops.git"</span><span class="w"> </span>--username<span class="w"> </span>&lt;votre<span class="w"> </span>identifiant<span class="w"> </span>GitLab&gt;<span class="w"> </span>--password<span class="w"> </span><span class="s2">"</span><span class="nv">$JETON</span><span class="s2">"</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c1"># La colonne STATUS doit afficher Successful</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>argocd<span class="w"> </span>repo<span class="w"> </span>list
-</span></code></pre></div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
 <p><img alt="Terminal bootstrap : dépôt gitops ajouté à Argo CD, statut Successful" src="../img/atelier06-repo-list.png" /></p>
-</details>
-<h3 id="etape-3-creer-lapplication">Étape 3 : Créer l'application<a class="headerlink" href="#etape-3-creer-lapplication" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> écrivez la définition de l'application.</p>
-<p><code>Application</code> n'est pas un objet de base de Kubernetes : c'est le type ajouté par la <strong>CRD</strong> d'Argo CD (« Avant de commencer »). Il s'écrit et s'applique pourtant comme un <code>Deployment</code> : <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, <code>spec</code>.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Ouvre un nouveau fichier, hors du dépôt</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>micro<span class="w"> </span>~/application.yaml
-</span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Champ</th>
-<th style="text-align: left;">Ce qu'il faut obtenir</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Type d'objet</td>
-<td style="text-align: left;"><code>Application</code>, API <code>argoproj.io/v1alpha1</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Nom et namespace</td>
-<td style="text-align: left;"><code>padel365-&lt;prenom&gt;</code>, dans <code>argocd</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Projet</td>
-<td style="text-align: left;"><code>default</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Source</td>
-<td style="text-align: left;">le dépôt GitOps <code>&lt;GITLAB_URL&gt;/padel365/gitops.git</code>, branche <code>main</code>, dossier du chart</td>
-</tr>
-<tr>
-<td style="text-align: left;">Valeurs</td>
-<td style="text-align: left;">votre fichier, par un chemin <strong>relatif au chart</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Destination</td>
-<td style="text-align: left;">le cluster où tourne Argo CD, namespace <code>padel365-dev</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Remplacez <code>&lt;GITLAB_URL&gt;</code> par sa valeur</strong>, celle affichée par <code>echo $GITLAB_URL</code> : par exemple, <code>&lt;GITLAB_URL&gt;/padel365/gitops.git</code> devient <code>https://gitlab.44-217-239-104.sslip.io/padel365/gitops.git</code>.</p>
 <details class="tip">
-<summary><strong>Indice : découvrir les champs</strong></summary>
-<p><code>kubectl explain application.spec</code> puis <code>application.spec.source</code> et <code>application.spec.destination</code>. Un exemple proche est dans le cours.</p>
+<summary><strong>Indice : JETON est vide (nouveau terminal)</strong></summary>
+<p>Refaites <code>read -s JETON</code>, collez votre jeton GitLab, puis relancez <code>argocd repo add</code>.</p>
 </details>
-<details class="tip">
-<summary><strong>Indice : le chemin relatif</strong></summary>
-<p>Depuis <code>charts/padel365</code>, remontez de deux niveaux (<code>../../</code>) pour atteindre <code>envs/</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : l'adresse du cluster local</strong></summary>
-<p><code>https://kubernetes.default.svc</code>, dans <code>destination.server</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : le squelette</strong></summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">    </span><span class="nt">repoURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">    </span><span class="nt">targetRevision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="w">    </span><span class="nt">helm</span><span class="p">:</span>
-</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">      </span><span class="nt">valueFiles</span><span class="p">:</span>
-</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
-</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a><span class="w">    </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span>
-</span></code></pre></div>
-</details>
-<p><strong>À faire :</strong> créez l'application et regardez son état, sans rien synchroniser.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Crée l'objet Application</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Affiche (si l'état est encore vide, attendez dix secondes et relancez) l'état de l'application et de chaque objet</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-&lt;prenom&gt;
-</span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>Quels sont <code>Sync Status</code> et <code>Health Status</code> ? Pourquoi ?</li>
-<li>Combien d'objets Kubernetes l'application contient-elle ?</li>
-<li>Des pods tournent-ils déjà dans <code>padel365-dev</code> ?</li>
+<li>Dans quel fichier, et sur quelle branche, se trouve maintenant la description de votre Padel365 ?</li>
+<li>Qui va lire ce fichier : vous, ou Argo CD ?</li>
 </ol>
 </div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Sync Policy:        Manual
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>Sync Status:        OutOfSync from main (9e7b1ec)
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>Health Status:      Missing
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>GROUP  KIND         NAMESPACE     NAME          STATUS     HEALTH   HOOK  MESSAGE
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>       Secret       padel365-dev  padel365-db   OutOfSync  Missing
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>       Service      padel365-dev  padel365-api  OutOfSync  Missing
-</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>       Service      padel365-dev  padel365-db   OutOfSync  Missing
-</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>       Service      padel365-dev  padel365-web  OutOfSync  Missing
-</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>apps   Deployment   padel365-dev  padel365-api  OutOfSync  Missing
-</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>apps   Deployment   padel365-dev  padel365-web  OutOfSync  Missing
-</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>apps   StatefulSet  padel365-dev  padel365-db   OutOfSync  Missing
-</span></code></pre></div>
-<p>Dans l'interface web, la tuile <code>padel365-&lt;prenom&gt;</code> montre le même état :</p>
-<p><img alt="Application padel365-adam dans Argo CD avant synchronisation : APP HEALTH Missing, SYNC STATUS OutOfSync, 7 objets OutOfSync" src="../img/atelier06-argocd-outofsync.png" /></p>
-</details>
-<h3 id="etape-4-synchroniser">Étape 4 : Synchroniser<a class="headerlink" href="#etape-4-synchroniser" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> donnez l'ordre de synchroniser, attendez que l'application soit saine, puis vérifiez.</p>
+<hr />
+<h2 id="exercice-2-declencher-une-synchronisation">Exercice 2 : Déclencher une synchronisation<a class="headerlink" href="#exercice-2-declencher-une-synchronisation" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Une <strong>Application</strong> relie un dossier Git à un namespace.</li>
+<li>Sans automatisation, Argo CD <strong>voit</strong> l'écart, mais attend votre ordre pour le combler : c'est la <strong>synchronisation</strong>.</li>
+</ul>
+</div>
+<h3 id="etape-1-creer-lapplication">Étape 1 : Créer l'Application<a class="headerlink" href="#etape-1-creer-lapplication" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> laissez la commande écrire votre fichier <code>~/application.yaml</code>, puis lisez l'explication.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Ordre de synchronisation : Argo CD crée dans le cluster ce que Git décrit</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>sync<span class="w"> </span>padel365-&lt;prenom&gt;
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># Attend que l'application soit saine (240 secondes au plus)</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--health<span class="w"> </span>--timeout<span class="w"> </span><span class="m">240</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># Les pods : 2 API, 1 site, 1 base, tous Running</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1"># La version déployée, à travers le site (port 30365)</span>
-</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>curl<span class="w"> </span>http://<span class="nv">$NOEUD</span>:30365/api/version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Écrit ~/application.yaml (hors du dépôt), avec votre prénom et l'adresse de GitLab</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>~/application.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s">apiVersion: argoproj.io/v1alpha1</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s">kind: Application</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s">metadata:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s">  name: padel365-$PRENOM</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s">  namespace: argocd</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="s">spec:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="s">  project: default</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="s">  source:</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="s">    repoURL: $GITLAB_URL/padel365/gitops.git</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="s">    targetRevision: main</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="s">    path: charts/padel365</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="s">    helm:</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="s">      valueFiles:</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="s">        - ../../envs/$PRENOM/values.yaml</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="s">  destination:</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="s">    server: https://kubernetes.default.svc</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="s">    namespace: padel365-dev</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="s">EOF</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="c1"># Affiche le fichier écrit</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>cat<span class="w"> </span>~/application.yaml
 </span></code></pre></div>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Commande</th>
-<th style="text-align: left;">Ce qu'elle fait</th>
+<th style="text-align: left;">Bloc</th>
+<th style="text-align: left;">Ce qu'il veut dire</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>argocd app sync</code></td>
-<td style="text-align: left;">applique Git au cluster, <strong>une fois</strong>, maintenant</td>
+<td style="text-align: left;"><code>kind: Application</code></td>
+<td style="text-align: left;">un objet d'Argo CD (ajouté à Kubernetes à son installation) ; il s'écrit comme un Deployment</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>argocd app wait --health --timeout 240</code></td>
-<td style="text-align: left;">rend la main quand les pods sont prêts (<code>Healthy</code>), ou échoue au bout de 4 minutes</td>
+<td style="text-align: left;"><code>metadata</code></td>
+<td style="text-align: left;">son nom, <code>padel365-&lt;prenom&gt;</code>, et son rangement : le namespace <code>argocd</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>kubectl get pods</code></td>
-<td style="text-align: left;">vérifie que les 4 pods tournent</td>
+<td style="text-align: left;"><code>source</code></td>
+<td style="text-align: left;"><strong>où lire</strong> : le dépôt <code>gitops</code>, la branche <code>main</code>, le dossier du chart, et <strong>votre</strong> fichier de valeurs (chemin compté depuis le chart, d'où <code>../../</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>curl …/api/version</code></td>
-<td style="text-align: left;">interroge l'API à travers le site : la version déployée</td>
+<td style="text-align: left;"><code>destination</code></td>
+<td style="text-align: left;"><strong>où appliquer</strong> : ce cluster-ci, namespace <code>padel365-dev</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>En résumé :</strong> on ordonne la synchronisation, on attend qu'elle aboutisse, puis on vérifie que l'application répond.</p>
-<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Un pod de l'API peut afficher <code>RESTARTS 1</code> : il a démarré avant la base de données ; c'est normal.</p>
-<p>Dans l'interface web, ouvrez la tuile <code>padel365-&lt;prenom&gt;</code> : l'arbre relie chaque Deployment à ses pods.</p>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p><img alt="Application padel365-adam dans Argo CD après synchronisation : Healthy, Synced, Sync OK ; chaque Deployment est relié à son ReplicaSet puis à ses pods" src="../img/atelier06-argocd-synced-healthy.png" /></p>
-</details>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Le même résultat dans le terminal :</p>
-<p><img alt="Terminal bootstrap : synchronisation réussie, application Synced et Healthy, quatre pods Running, puis /api/version" src="../img/atelier06-sync-sain.png" /></p>
-</details>
+<p><strong>En résumé :</strong> l'Application dit à Argo CD « lis ce dossier de Git, et fais-le exister dans ce namespace ».</p>
+<p><strong>À faire :</strong> créez l'Application, puis regardez son état, <strong>sans rien synchroniser</strong>.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Crée l'objet Application dans le cluster</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>~/application.yaml
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Affiche son état et la liste de ses objets (si c'est vide, attendez 10 secondes et relancez)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+</span></code></pre></div>
+<p>Résultat attendu, dans le terminal : <code>Sync Status: OutOfSync</code>, <code>Health Status: Missing</code>, et 7 objets <code>OutOfSync</code>.</p>
+<p><strong>À faire :</strong> voyez la même chose dans l'<strong>interface web</strong>.</p>
+<ol>
+<li>
+<p>Ouvrez la page des applications (ou rechargez-la) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>https://&lt;IP publique de k8s-control&gt;:30443/applications
+</span></code></pre></div>
+<p>Votre application apparaît sous forme de <strong>tuile</strong>, <code>padel365-&lt;prenom&gt;</code>, avec la bordure <strong>jaune</strong> et l'état <strong>Missing</strong> et <strong>OutOfSync</strong>.</p>
+<p><img alt="Page Applications d'Argo CD : la tuile padel365-testeur, Status Missing et OutOfSync, encadrés en rouge" src="../img/atelier06bis-argocd-3-tuile-outofsync.png" /></p>
+</li>
+<li>
+<p>Cliquez sur le <strong>nom</strong> de la tuile. Vous arrivez sur la page de l'application ; son adresse directe est :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>https://&lt;IP publique de k8s-control&gt;:30443/applications/argocd/padel365-&lt;prenom&gt;
+</span></code></pre></div>
+<p><img alt="Page de l'application padel365-testeur : SYNC STATUS OutOfSync en haut, la colonne des 7 objets à droite, et le filtre OutOfSync 7 à gauche, encadrés en rouge" src="../img/atelier06bis-argocd-4-objets-outofsync.png" /></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Où regarder</th>
+<th style="text-align: left;">Ce que vous voyez</th>
+<th style="text-align: left;">Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">en haut, <strong>APP HEALTH</strong> et <strong>SYNC STATUS</strong></td>
+<td style="text-align: left;"><code>Missing</code> et <code>OutOfSync</code></td>
+<td style="text-align: left;">l'application n'existe pas encore, et le cluster n'est pas conforme à Git</td>
+</tr>
+<tr>
+<td style="text-align: left;">à droite, <strong>l'arbre</strong></td>
+<td style="text-align: left;">les 7 objets que Git décrit : <code>padel365-db</code> (<code>secret</code>), trois <code>svc</code> (Services), deux <code>deploy</code> (Deployments), et la base (<code>sts</code>, plus bas)</td>
+<td style="text-align: left;">chaque objet porte deux petites icônes jaunes : le fantôme = <code>Missing</code>, la flèche = <code>OutOfSync</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">à gauche, <strong>SYNC STATUS</strong></td>
+<td style="text-align: left;"><code>OutOfSync 7</code></td>
+<td style="text-align: left;">7 objets ne sont pas encore dans le cluster</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> Argo CD a lu Git et connaît les 7 objets à créer, mais aucun n'existe encore : tout est jaune, en attente de votre ordre.</p>
+<p><strong>Pourquoi ?</strong> Git décrit 7 objets (Services, Deployments, base de données…) qui <strong>n'existent pas encore</strong> dans le cluster : Argo CD voit l'écart (<code>OutOfSync</code>) et les objets manquants (<code>Missing</code>). Mais il ne fait rien tout seul : il attend votre ordre.</p>
+<h3 id="etape-2-synchroniser">Étape 2 : Synchroniser<a class="headerlink" href="#etape-2-synchroniser" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> donnez l'ordre de synchroniser, attendez que tout soit prêt, puis vérifiez.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Ordre de synchronisation : Argo CD crée dans le cluster ce que Git décrit</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>argocd<span class="w"> </span>app<span class="w"> </span>sync<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Attend que l'application soit saine (4 minutes au plus)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--health<span class="w"> </span>--timeout<span class="w"> </span><span class="m">240</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Les pods : 2 API, 1 site, 1 base, tous Running</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># La version déployée, à travers le site</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>curl<span class="w"> </span>http://<span class="nv">$NOEUD</span>:30365/api/version
+</span></code></pre></div>
+<p>Résultat attendu : <code>Synced</code> et <code>Healthy</code>, 4 pods <code>Running</code>, et <code>"commit":"1.4.0"</code>. Un pod de l'API peut afficher <code>RESTARTS 1</code> : il a démarré avant la base de données, puis a redémarré tout seul ; c'est normal. Dans l'interface web, sur la même page (<code>…/applications/argocd/padel365-&lt;prenom&gt;</code>), tout passe au <strong>vert</strong> : <strong>Healthy</strong> et <strong>Synced</strong>, et l'arbre relie maintenant chaque Deployment à ses pods.</p>
+<p><img alt="Application dans Argo CD après synchronisation : Healthy, Synced ; chaque Deployment relié à son ReplicaSet puis à ses pods" src="../img/atelier06-argocd-synced-healthy.png" /></p>
 <details class="tip">
-<summary><strong>Indice : l'application reste <code>Progressing</code> ou <code>Degraded</code></strong></summary>
+<summary><strong>Indice : l'application reste Progressing ou Degraded</strong></summary>
 <ul>
-<li><code>ImagePullBackOff</code> dans <code>kubectl get pods</code> : adresse du registre, tag ou secret <code>gitlab-registry</code> erronés (<code>kubectl describe pod -n padel365-dev &lt;pod&gt;</code>).</li>
-<li><code>ComparisonError</code> dans <code>argocd app get</code> : chemin <code>valueFiles</code> faux, ou dossier <code>envs/&lt;prenom&gt;</code> non poussé.</li>
+<li><code>ImagePullBackOff</code> dans <code>kubectl get pods -n padel365-dev</code> : le secret <code>gitlab-registry</code> est faux ; refaites-le (étape 0) et relancez <code>argocd app sync</code>.</li>
+<li><code>ComparisonError</code> dans <code>argocd app get</code> : votre fichier de valeurs n'a pas été poussé ; refaites le <code>git push origin main</code> de l'exercice 1.</li>
 </ul>
 </details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Avant <code>argocd app sync</code>, des pods tournaient-ils dans <code>padel365-dev</code> ? Pourquoi ?</li>
+<li>Avez-vous tapé <code>helm</code> ou <code>kubectl apply</code> sur le chart ? Qui a créé les pods ?</li>
+</ol>
+</div>
 <hr />
-<h2 id="exercice-3-observer-la-reconciliation">Exercice 3 : Observer la réconciliation<a class="headerlink" href="#exercice-3-observer-la-reconciliation" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-3-observer-la-reconciliation-automatique">Exercice 3 : Observer la réconciliation automatique<a class="headerlink" href="#exercice-3-observer-la-reconciliation-automatique" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Une modification faite hors de Git s'appelle une <strong>dérive</strong> : Argo CD la voit immédiatement.</li>
-<li>Avec <strong>self-heal</strong>, il l'annule : Git est la seule façon de changer le cluster.</li>
+<li>Une modification faite à la main, hors de Git, s'appelle une <strong>dérive</strong> : Argo CD la voit.</li>
+<li>Avec la <strong>réparation automatique</strong>, il l'annule : Git reste la seule façon de changer le cluster.</li>
 </ul>
 </div>
 <h3 id="etape-1-provoquer-une-derive">Étape 1 : Provoquer une dérive<a class="headerlink" href="#etape-1-provoquer-une-derive" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> passez l'API à 5 répliques <strong>sans passer par Git</strong>, puis demandez à Argo CD ce qu'il en pense.</p>
+<p><strong>À faire :</strong> modifiez le cluster <strong>sans passer par Git</strong> : passez l'API à 5 exemplaires. Puis demandez à Argo CD ce qu'il en pense.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># Modification à la main : 5 exemplaires de l'API au lieu de 2</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy/padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="c1"># L'état de l'application : elle n'est plus conforme</span>
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-&lt;prenom&gt;
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="c1"># L'écart, ligne par ligne, entre le cluster et Git</span>
-</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>argocd<span class="w"> </span>app<span class="w"> </span>diff<span class="w"> </span>padel365-&lt;prenom&gt;
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Modification à la main : 5 exemplaires de l'API au lieu de 2</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy/padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># L'état de l'application : elle n'est plus conforme</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>argocd<span class="w"> </span>app<span class="w"> </span>get<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># L'écart, ligne par ligne : &lt; le cluster, &gt; Git</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>argocd<span class="w"> </span>app<span class="w"> </span>diff<span class="w"> </span>padel365-<span class="nv">$PRENOM</span>
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Commande</th>
-<th style="text-align: left;">Ce qu'elle fait</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>kubectl scale … --replicas=5</code></td>
-<td style="text-align: left;">change le nombre d'exemplaires <strong>directement dans le cluster</strong>, sans toucher à Git : c'est une <strong>dérive</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>argocd app get</code></td>
-<td style="text-align: left;">l'état de l'application : elle passe à <code>OutOfSync</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>argocd app diff</code></td>
-<td style="text-align: left;">les lignes qui diffèrent : <code>&lt;</code> ce qu'il y a dans le <strong>cluster</strong>, <code>&gt;</code> ce que dit <strong>Git</strong></td>
-</tr>
-</tbody>
-</table>
-<p><strong>En résumé :</strong> Argo CD <strong>voit</strong> l'écart, mais ne le corrige pas encore : la synchronisation est manuelle.</p>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Quel est le statut de l'application ? Argo CD a-t-il corrigé l'écart ?</li>
-<li>Dans le <code>diff</code>, quelle valeur est dans Git ? Dans le cluster ?</li>
-</ol>
-</div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Dans le <code>diff</code>, la ligne <code>&lt;</code> est le cluster, la ligne <code>&gt;</code> est Git.</p>
+<p>Résultat attendu : <code>OutOfSync</code>, et dans le <code>diff</code> : <code>&lt;   replicas: 5</code> (le cluster) contre <code>&gt;   replicas: 2</code> (Git). Argo CD a <strong>vu</strong> l'écart, mais ne l'a pas corrigé : la synchronisation est encore manuelle.</p>
 <p><img alt="Terminal bootstrap : API passée à 5 répliques, application OutOfSync, le diff montre replicas 5 dans le cluster et 2 dans Git" src="../img/atelier06-derive.png" /></p>
-</details>
-<h3 id="etape-2-activer-lautomatisation">Étape 2 : Activer l'automatisation<a class="headerlink" href="#etape-2-activer-lautomatisation" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> activez la synchronisation automatique, <strong>avec</strong> réparation des dérives et suppression de ce qui disparaît de Git.</p>
+<h3 id="etape-2-activer-la-reparation-automatique">Étape 2 : Activer la réparation automatique<a class="headerlink" href="#etape-2-activer-la-reparation-automatique" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> passez l'application en synchronisation <strong>automatique</strong>, avec réparation des dérives.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">set</span><span class="w"> </span>padel365-&lt;prenom&gt;<span class="w"> </span>--sync-policy<span class="w"> </span>automated<span class="w"> </span>--self-heal<span class="w"> </span>--auto-prune
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">set</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--sync-policy<span class="w"> </span>automated<span class="w"> </span>--self-heal<span class="w"> </span>--auto-prune
 </span></code></pre></div>
+<p><strong>En résumé :</strong> Git devient la seule source de vérité. Ce qu'on ajoute dans Git est créé dans le cluster, ce qu'on y modifie est appliqué, ce qu'on en retire est supprimé, et toute modification faite à la main sur le cluster est annulée.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Option</th>
 <th style="text-align: left;">Ce qu'elle fait</th>
+<th style="text-align: left;">Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--sync-policy automated</code></td>
-<td style="text-align: left;">Argo CD applique Git <strong>tout seul</strong>, sans attendre votre ordre</td>
+<td style="text-align: left;">Argo CD applique Git <strong>tout seul</strong>, sans attendre <code>argocd app sync</code></td>
+<td style="text-align: left;">un commit passe <code>replicas: 2</code> à <code>3</code> : le 3ᵉ pod de l'API apparaît sans aucune commande</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--self-heal</code></td>
 <td style="text-align: left;">il <strong>annule</strong> les modifications faites à la main (les dérives)</td>
+<td style="text-align: left;">le <code>kubectl scale --replicas=5</code> de l'étape 1 est défait : l'API revient à 2</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--auto-prune</code></td>
 <td style="text-align: left;">il <strong>supprime</strong> du cluster ce qui a disparu de Git</td>
+<td style="text-align: left;">un Service retiré du chart puis commité disparaît aussi du cluster</td>
 </tr>
 </tbody>
 </table>
-<p><strong>En résumé :</strong> désormais, le cluster suit Git automatiquement, et toute modification à la main est défaite.</p>
+<p>Sans <code>--self-heal</code>, Argo CD signalerait les modifications faites à la main sans les corriger. Sans <code>--auto-prune</code>, il créerait et modifierait des objets mais n'en supprimerait jamais.</p>
 <p><strong>À faire :</strong> observez l'API revenir à 2 exemplaires, puis supprimez le site à la main et regardez-le revenir.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="c1"># Supprime le site à la main</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>padel365-web<span class="w"> </span>-n<span class="w"> </span>padel365-dev
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="c1"># Le site : il est déjà revenu (colonne AGE : quelques secondes)</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>padel365-api<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Supprime le site à la main</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>padel365-web<span class="w"> </span>-n<span class="w"> </span>padel365-dev
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Le site : il est déjà revenu (colonne AGE : quelques secondes)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>padel365-dev
 </span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : le déclarer dans le YAML</strong></summary>
-<p>La même chose s'écrit dans <code>application.yaml</code>, sous <code>spec.syncPolicy.automated</code> : <code>kubectl explain application.spec.syncPolicy.automated</code>.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : l'API est encore à 5 répliques</strong></summary>
-<p>La réparation n'est pas instantanée : Argo CD vérifie le cluster à intervalles réguliers. Attendez une minute, puis relancez <code>kubectl get deploy padel365-api -n padel365-dev</code> : la colonne <code>READY</code> revient à <code>2/2</code>.</p>
-</details>
+<p>Résultat attendu : <code>padel365-api 2/2</code>, et <code>padel365-web</code> recréé, avec un âge de quelques secondes.</p>
+<p><img alt="Terminal bootstrap : automatisation activée, l'API revient à 2 répliques, le frontend supprimé est recréé en quelques secondes" src="../img/atelier06-self-heal.png" /></p>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>Combien de répliques a l'API ? Qui a fait ce changement ?</li>
+<li>Combien d'exemplaires a l'API maintenant ? Qui a fait ce changement, et d'après quoi ?</li>
 <li>Un collègue veut corriger la production en urgence avec <code>kubectl edit</code>. Que va-t-il se passer ? Que doit-il faire à la place ?</li>
 </ol>
 </div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>L'âge du Deployment <code>padel365-web</code> (15 s) montre qu'il vient d'être recréé par Argo CD.</p>
-<p><img alt="Terminal bootstrap : automatisation activée, l'API revient à 2 répliques, le frontend supprimé est recréé en quelques secondes" src="../img/atelier06-self-heal.png" /></p>
-</details>
-<p>Pour recommencer l'atelier depuis le début, suivez l'encadré « 🔄 Repartez de zéro » de l'étape 0.</p>
 <hr />
-<h2 id="pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git">Pour aller plus loin (facultatif) : déployer et revenir en arrière par Git<a class="headerlink" href="#pour-aller-plus-loin-facultatif-deployer-et-revenir-en-arriere-par-git" title="Permanent link">&para;</a></h2>
-<div class="admonition tip">
-<p class="admonition-title"><strong>Facultatif</strong></p>
-<p>Cette partie n'est pas obligatoire : faites-la si vous avez terminé les exercices 1 à 3 en avance. Elle montre la suite logique du GitOps : <strong>déployer une nouvelle version</strong>, puis <strong>revenir en arrière</strong>, uniquement par des commits Git.</p>
-</div>
-<div class="admonition abstract">
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-<ul>
-<li>Déployer = <strong>committer</strong>. Revenir en arrière = <strong><code>git revert</code></strong>. L'historique Git est le journal des déploiements.</li>
-</ul>
-</div>
-<h3 id="etape-1-deployer-la-version-141">Étape 1 : Déployer la version 1.4.1<a class="headerlink" href="#etape-1-deployer-la-version-141" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> déployez la version <code>1.4.1</code> de l'API et du frontend <strong>uniquement avec Git</strong> (message <code>deploy(&lt;prenom&gt;): padel365 1.4.1</code>), en intégrant d'abord les commits de vos collègues. Faites relire Git à Argo CD sans attendre, puis prouvez que la nouvelle version tourne et affichez l'historique des déploiements.</p>
-<details class="tip">
-<summary><strong>Indice : pousser sans écraser les autres</strong></summary>
-<p><code>git pull --rebase origin main</code> avant <code>git push origin main</code> : vous intégrez d'abord les commits de vos collègues.</p>
-</details>
-<details class="tip">
-<summary><strong>Indice : relire Git tout de suite</strong></summary>
-<p><code>argocd app get</code> accepte une option de rafraîchissement ; attendez 20 s, puis <code>argocd app wait</code> avec <code>--sync</code> et <code>--health</code>.</p>
-</details>
-<p>Le champ <code>commit</code> de <code>/api/version</code> doit avoir changé (<code>1.4.1</code>) ; le champ <code>version</code> vient du code de l'API et reste <code>1.4.0</code>.</p>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p><img alt="Terminal bootstrap : commit deploy(lea) 1.4.1 poussé, application Synced et Healthy, /api/version indique le commit 1.4.1, historique à deux déploiements" src="../img/atelier06-deploy-141.png" /></p>
-</details>
-<h3 id="etape-2-revenir-en-arriere">Étape 2 : Revenir en arrière<a class="headerlink" href="#etape-2-revenir-en-arriere" title="Permanent link">&para;</a></h3>
-<p>La version 1.4.1 pose problème : revenez à la précédente.</p>
-<p><strong>À faire :</strong> revenez à la version précédente <strong>sans supprimer de commit</strong>, publiez, puis vérifiez <code>/api/version</code>.</p>
-<details class="tip">
-<summary><strong>Indice : annuler un commit partagé</strong></summary>
-<p>Vu à l'Atelier 01 et dans le cours : une commande crée le commit inverse. <code>git log --oneline</code> donne son identifiant ; <code>--no-edit</code> évite l'éditeur.</p>
-</details>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Essayez <code>argocd app rollback padel365-&lt;prenom&gt; 1</code>. Que répond Argo CD ? Pourquoi est-ce logique en GitOps ?</li>
-<li>Comment sauriez-vous, dans un an, qui a déployé la 1.4.1 et quand elle a été retirée ?</li>
-<li>Dans le <code>Jenkinsfile</code> de Padel365, l'étape « Déployer (GitOps) » n'utilise ni <code>kubectl</code> ni <code>helm</code>. Que fait-elle, et quel avantage de sécurité en tirez-vous ?</li>
-</ol>
-</div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Le retour arrière est un <strong>nouveau</strong> déploiement (ID 2) : l'historique garde la trace du 1.4.1.</p>
-<p><img alt="Terminal bootstrap : git revert du commit 1.4.1, push, /api/version revenu à 1.4.0, troisième entrée dans l'historique, rollback refusé car l'automatisation est active" src="../img/atelier06-revert.png" /></p>
-</details>
+<h2 id="nettoyer-ou-repartir-de-zero">Nettoyer, ou repartir de zéro<a class="headerlink" href="#nettoyer-ou-repartir-de-zero" title="Permanent link">&para;</a></h2>
+<p><strong>À faire :</strong> à la fin de l'atelier, ou pour le recommencer, retirez ce que vous avez créé.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Supprime l'Application dans Argo CD</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>application<span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--ignore-not-found
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Supprime le namespace avec tout ce qu'il contient : pods, base, volume, secret</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>padel365-dev<span class="w"> </span>--ignore-not-found
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Retire le dépôt déclaré dans Argo CD (« No resources found » : il n'y en avait pas)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>argocd.argoproj.io/secret-type<span class="o">=</span>repository
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Retire votre dossier du dépôt GitOps</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="nb">cd</span><span class="w"> </span>~/gitops
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>git<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>envs/<span class="nv">$PRENOM</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"env(</span><span class="nv">$PRENOM</span><span class="s2">): fin de l'atelier"</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="c1"># Supprime vos fichiers locaux</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/gitops<span class="w"> </span>~/application.yaml
+</span></code></pre></div>
+<p><strong>En résumé :</strong> on efface l'Application, ses objets, la connexion au dépôt et votre dossier Git. Argo CD, lui, reste installé.</p>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
-<li>En GitOps, <strong>Git décrit l'état voulu</strong> ; un agent dans le cluster y ramène la réalité en continu.</li>
-<li><code>OutOfSync</code> signale un écart ; <strong>self-heal</strong> l'annule ; <strong>prune</strong> supprime ce qui a disparu de Git.</li>
-<li>Déployer = committer, revenir en arrière = <code>git revert</code> : tout est tracé, relu et rejouable.</li>
-<li>La CI (Jenkins) n'a <strong>aucun accès au cluster</strong> : elle écrit un tag dans Git, Argo CD fait le reste.</li>
+<li>En GitOps, <strong>Git décrit l'état voulu</strong> ; Argo CD, dans le cluster, le <strong>lit</strong> et le fait exister.</li>
+<li><strong>Connecter</strong> le dépôt donne à Argo CD le droit de lire ; l'<strong>Application</strong> relie un dossier Git à un namespace.</li>
+<li><strong>Synchroniser</strong>, c'est appliquer Git au cluster : à la main (<code>argocd app sync</code>) ou automatiquement.</li>
+<li>La <strong>réconciliation</strong> défait toute modification faite à la main : pour changer le cluster, on change Git.</li>
 </ul>
-<p>Déployer ne prend plus qu'un commit. Mais on livre désormais aussi vite… les failles. L'Atelier 07 ajoute des <strong>garde-fous de qualité et de sécurité</strong> dans le pipeline.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>argocd repo list</code> affiche <code>Successful</code> pour le dépôt <code>gitops</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>argocd app get padel365-&lt;prenom&gt;</code> affiche <code>Synced</code> et <code>Healthy</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un Deployment supprimé à la main réapparaît seul.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <em>(Facultatif, « Pour aller plus loin »)</em> <code>/api/version</code> a changé après votre commit, puis est revenu à sa valeur après <code>git revert</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <em>(Facultatif)</em> <code>argocd app history padel365-&lt;prenom&gt;</code> montre au moins 3 déploiements.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avant la synchronisation, l'application est <code>OutOfSync</code> / <code>Missing</code> ; après, <code>Synced</code> / <code>Healthy</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>curl http://$NOEUD:30365/api/version</code> affiche <code>"commit":"1.4.0"</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après <code>kubectl scale … --replicas=5</code>, <code>argocd app diff</code> montre l'écart avec Git.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avec l'automatisation, l'API revient seule à 2 exemplaires et le site supprimé réapparaît.</li>
 </ul>
 
 
