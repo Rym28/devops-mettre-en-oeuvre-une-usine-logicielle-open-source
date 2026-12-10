@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/labs/05-iac-opentofu-ansible/">
       
       
-        <link rel="prev" href="../04-integration-continue-jenkins/">
+        <link rel="prev" href="../04-bis-integration-continue-jenkins-complet/">
       
       
-        <link rel="next" href="../06-gitops-argocd/">
+        <link rel="next" href="../05-bis-iac-opentofu-ansible-complet/">
       
       
         
@@ -567,6 +567,8 @@
       
         
       
+        
+      
     
     
     
@@ -783,6 +785,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-bis-integration-continue-jenkins-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 bis : Intégration continue avec Jenkins, version complète
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -801,6 +831,8 @@
   
     
     
+      
+        
       
         
       
@@ -1144,21 +1176,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-relancer-puis-voir-le-resultat-dans-aws" class="md-nav__link">
+  <a href="#etape-3-voir-le-resultat-dans-aws" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Relancer, puis voir le résultat dans AWS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-changer-le-code-voir-le-changement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Changer le code, voir le changement
+        Étape 3 : Voir le résultat dans AWS
       
     </span>
   </a>
@@ -1205,10 +1226,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-relancer-puis-prevoir-avant-dagir" class="md-nav__link">
+  <a href="#etape-3-verifier-le-resultat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Relancer, puis prévoir avant d'agir
+        Étape 3 : Vérifier le résultat
       
     </span>
   </a>
@@ -1254,10 +1275,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#annexe-fichiers-complets-en-cas-de-blocage" class="md-nav__link">
+  <a href="#annexe-fichiers-complets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Annexe : fichiers complets, en cas de blocage
+        Annexe : fichiers complets
       
     </span>
   </a>
@@ -1268,6 +1289,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bis-iac-opentofu-ansible-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 bis : OpenTofu et Ansible, version complète
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1698,21 +1747,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-relancer-puis-voir-le-resultat-dans-aws" class="md-nav__link">
+  <a href="#etape-3-voir-le-resultat-dans-aws" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Relancer, puis voir le résultat dans AWS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-changer-le-code-voir-le-changement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Changer le code, voir le changement
+        Étape 3 : Voir le résultat dans AWS
       
     </span>
   </a>
@@ -1759,10 +1797,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-relancer-puis-prevoir-avant-dagir" class="md-nav__link">
+  <a href="#etape-3-verifier-le-resultat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Relancer, puis prévoir avant d'agir
+        Étape 3 : Vérifier le résultat
       
     </span>
   </a>
@@ -1808,10 +1846,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#annexe-fichiers-complets-en-cas-de-blocage" class="md-nav__link">
+  <a href="#annexe-fichiers-complets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Annexe : fichiers complets, en cas de blocage
+        Annexe : fichiers complets
       
     </span>
   </a>
@@ -1841,10 +1879,9 @@
 <h1 id="atelier-05-infrastructure-as-code-avec-opentofu-et-ansible">Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible<a class="headerlink" href="#atelier-05-infrastructure-as-code-avec-opentofu-et-ansible" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Compléter</strong> une configuration OpenTofu : étiquettes, variables et machines.</li>
-<li><strong>Planifier</strong> et <strong>appliquer</strong>, puis <strong>démontrer</strong> l'idempotence.</li>
-<li><strong>Compléter</strong> un playbook Ansible, puis vérifier qu'il est idempotent.</li>
-<li><strong>Relier</strong> les deux outils, puis <strong>détruire</strong> proprement.</li>
+<li><strong>Écrire</strong> les fichiers de configuration OpenTofu.</li>
+<li><strong>Exécuter</strong> les commandes <code>plan</code> et <code>apply</code>.</li>
+<li><strong>Appliquer</strong> une configuration de base avec Ansible.</li>
 </ul>
 <blockquote>
 <p>Programme MG7080 : chapitre 6 « Infrastructure as Code avec OpenTofu et Ansible » · Objectif 5</p>
@@ -1880,7 +1917,7 @@
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 <ul>
 <li>Les encadrés rouges <strong>« À vous de répondre »</strong> contiennent les questions : notez vos réponses, elles sont reprises en fin d'atelier.</li>
-<li><strong>Vous complétez le code.</strong> Les blocs difficiles sont fournis et expliqués ; à vous de remplacer les <code>???</code>. Les encadrés <strong>« Indice »</strong> vous aident : cherchez d'abord, ouvrez-les ensuite.</li>
+<li><strong>Tout le code est donné.</strong> Recopiez chaque bloc dans le fichier indiqué, puis lisez le tableau qui l'explique. Les encadrés <strong>« Indice »</strong> sont repliés : ouvrez-les si une commande échoue.</li>
 <li>Remplacez partout <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent (exemple : <code>lea</code>).</li>
 <li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, puis <code>Ctrl+S</code> pour enregistrer et <code>Ctrl+Q</code> pour quitter (<code>Ctrl+C</code> / <code>Ctrl+V</code> pour copier-coller, la souris pour sélectionner). Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
 </ul>
@@ -1916,7 +1953,7 @@
 <tr>
 <td style="text-align: left;"><code>variables.tf</code></td>
 <td style="text-align: left;">les entrées du projet : environnement, région, clé SSH, adresse autorisée, passphrase</td>
-<td style="text-align: left;">oui : vous y ajoutez deux variables</td>
+<td style="text-align: left;">oui : vous y recopiez deux variables</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>modules/vpc/</code></td>
@@ -1926,7 +1963,7 @@
 <tr>
 <td style="text-align: left;"><code>main.tf</code>, <code>outputs.tf</code></td>
 <td style="text-align: left;">presque vides</td>
-<td style="text-align: left;">oui : vous y recopiez des blocs fournis et en complétez d'autres</td>
+<td style="text-align: left;">oui : vous y recopiez les blocs fournis</td>
 </tr>
 </tbody>
 </table>
@@ -1955,7 +1992,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>socle.yml</code></td>
-<td style="text-align: left;">le playbook, que vous compléterez</td>
+<td style="text-align: left;">le playbook, que vous écrirez</td>
 </tr>
 </tbody>
 </table>
@@ -2035,15 +2072,15 @@
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="na">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.region</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Remplacez-le par ce bloc, en complétant les deux <code>???</code> avec les valeurs du tableau :</p>
+<p>Remplacez-le par ce bloc :</p>
 <div class="language-hcl highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">provider</span><span class="w"> </span><span class="nv">"aws"</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="na">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.region</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nb">default_tags</span><span class="w"> </span><span class="p">{</span><span class="c1">                       # étiquettes posées sur TOUTES les ressources</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="na">projet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"???"</span><span class="c1">            # le nom du projet</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="na">projet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365"</span><span class="c1">       # le nom du projet</span>
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="na">environnement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.env</span><span class="c1">          # la variable env : dev, recette ou prod</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="na">centre_cout</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"???"</span><span class="c1">            # le centre de coût qui paie</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="na">centre_cout</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"CC-1042"</span><span class="c1">        # le centre de coût qui paie</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="na">gere_par</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">"opentofu"</span><span class="c1">       # qui a créé la ressource</span>
 </span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">  </span><span class="p">}</span>
@@ -2063,7 +2100,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>environnement</code></td>
-<td style="text-align: left;">la variable <code>env</code> (déjà écrite : <code>var.env</code>, sans guillemets, car c'est une variable)</td>
+<td style="text-align: left;">la variable <code>env</code> : <code>var.env</code>, sans guillemets, car c'est une variable</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>centre_cout</code></td>
@@ -2075,7 +2112,7 @@
 </tr>
 </tbody>
 </table>
-<p>Vous verrez le résultat à l'exercice 2 : vos machines, leurs disques et leur réseau porteront ces quatre étiquettes, sans que vous les ayez écrites ailleurs.</p>
+<p><strong>En résumé :</strong> ces quatre étiquettes, écrites une seule fois, seront posées sur vos machines, leurs disques et leur réseau. Vous le verrez à l'exercice 2.</p>
 <h3 id="etape-3-recopier-les-blocs-fournis">Étape 3 : Recopier les blocs fournis<a class="headerlink" href="#etape-3-recopier-les-blocs-fournis" title="Permanent link">&para;</a></h3>
 <p>Ces blocs sont fournis : recopiez-les dans les bons fichiers, et lisez l'explication de chacun.</p>
 <p><strong>Dans <code>main.tf</code>, après le provider : le module réseau.</strong> Le module <code>vpc</code> crée le réseau, le sous-réseau et le pare-feu. On l'appelle avec une valeur pour chacune de ses entrées (étape 1) :</p>
@@ -2150,10 +2187,10 @@
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="na">nb_nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
 </span></code></pre></div>
 <h3 id="etape-4-declarer-les-variables-et-les-machines">Étape 4 : Déclarer les variables et les machines<a class="headerlink" href="#etape-4-declarer-les-variables-et-les-machines" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> dans <code>variables.tf</code>, ajoutez ces deux variables à la fin du fichier, en complétant les trois <code>???</code> (le type et la valeur par défaut).</p>
+<p><strong>À faire :</strong> dans <code>variables.tf</code>, ajoutez ces deux variables à la fin du fichier.</p>
 <div class="language-hcl highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"nb_nodes"</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nombre de machines (1 à 3)"</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">              # un nombre</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">number</span><span class="c1">           # un nombre</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span><span class="c1">                   # contrainte fournie : refuser moins de 1 ou plus de 3</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&gt;</span><span class="p">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="err">&amp;&amp;</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&lt;</span><span class="p">=</span><span class="w"> </span><span class="m">3</span>
@@ -2163,22 +2200,41 @@
 </span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
 </span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"instance_type"</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Type des machines"</span>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">              # un texte</span>
-</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"???"</span><span class="c1">            # la taille t3.small</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="c1">           # un texte</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"t3.small"</span><span class="c1">       # la taille des machines</span>
 </span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="p">}</span>
 </span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : les types</strong></summary>
-<p>Regardez la variable <code>env</code>, déjà dans le fichier : <code>type = string</code> pour un texte. Pour un nombre : <code>number</code>.</p>
-</details>
-<p><strong>À faire :</strong> dans <code>main.tf</code>, après les blocs de l'étape 3, ajoutez la ressource des machines. Les lignes difficiles sont écrites ; complétez les quatre <code>???</code>, qui lisent une variable ou un bloc déjà écrit.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">Ce qu'elle dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>type = number</code> / <code>type = string</code></td>
+<td style="text-align: left;">la variable attend un nombre, ou un texte</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>default</code></td>
+<td style="text-align: left;">la valeur prise si on n'en donne pas d'autre</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>validation</code></td>
+<td style="text-align: left;">refuse une valeur hors de la plage : OpenTofu s'arrête avant de contacter AWS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> une variable déclare une entrée du projet, avec son type, sa valeur par défaut et ses limites.</p>
+<p><strong>À faire :</strong> dans <code>main.tf</code>, après les blocs de l'étape 3, ajoutez la ressource des machines. Chaque ligne lit une variable, un bloc déjà écrit ou une sortie du module.</p>
 <div class="language-hcl highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"node"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # le nombre de machines : la variable nb_nodes</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # l'image de l'étape 3</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # la variable instance_type</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="c1">                         # le nombre de machines : la variable nb_nodes</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="nv">data.aws_ami.ubuntu.id</span><span class="c1">               # l'image de l'étape 3</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nv">var.instance_type</span><span class="c1">                    # la variable instance_type</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="na">subnet_id</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="nv">module.reseau.subnet_id</span><span class="c1">              # le sous-réseau, sortie du module</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="na">vpc_security_group_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">module.reseau.security_group_id</span><span class="p">]</span><span class="c1">    # le pare-feu du module (une liste : crochets)</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="p">???</span><span class="c1">                                  # le nom de la paire de clés de l'étape 3</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_key_pair.formation.key_name</span><span class="c1">      # le nom de la paire de clés de l'étape 3</span>
 </span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
 </span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">  </span><span class="nb">root_block_device</span><span class="w"> </span><span class="p">{</span><span class="c1">                                           # le disque de la machine</span>
 </span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="na">volume_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="c1">                                            # 20 Go</span>
@@ -2190,21 +2246,19 @@
 </span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="p">}</span>
 </span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : écrire une référence</strong></summary>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Pour lire…</th>
 <th style="text-align: left;">On écrit</th>
-<th style="text-align: left;">Exemple</th>
+<th style="text-align: left;">Exemple dans ce bloc</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">une variable</td>
 <td style="text-align: left;"><code>var.nom</code></td>
-<td style="text-align: left;"><code>var.env</code></td>
+<td style="text-align: left;"><code>var.nb_nodes</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">une source de données</td>
@@ -2223,7 +2277,7 @@
 </tr>
 </tbody>
 </table>
-</details>
+<p><strong>En résumé :</strong> un bloc en lit un autre par une <strong>référence</strong> ; OpenTofu en déduit l'ordre de création (le réseau et la paire de clés avant les machines).</p>
 <details class="tip">
 <summary><strong>Pourquoi <code>count.index + 1</code> ?</strong></summary>
 <p><code>count = 2</code> crée deux exemplaires, numérotés à partir de <strong>0</strong> : <code>node[0]</code> et <code>node[1]</code>. On ajoute 1 pour que les noms commencent à 1 : <code>padel365-dev-1</code>, <code>padel365-dev-2</code>.</p>
@@ -2239,7 +2293,7 @@
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li><code>plan</code> montre ; <code>apply</code> agit ; l'<strong>état</strong> permet de ne changer que l'écart.</li>
+<li><code>plan</code> montre ce qui va être fait, sans rien toucher ; <code>apply</code> le fait.</li>
 </ul>
 </div>
 <h3 id="etape-1-fournir-les-valeurs-personnelles">Étape 1 : Fournir les valeurs personnelles<a class="headerlink" href="#etape-1-fournir-les-valeurs-personnelles" title="Permanent link">&para;</a></h3>
@@ -2298,7 +2352,7 @@
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
 <li>Combien de ressources le plan crée-t-il (dernière ligne, <code>Plan: … to add</code>) ? Combien viennent du module (les lignes qui commencent par <code># module.reseau</code>) ?</li>
-<li>Relancez le plan en ajoutant <code>-var nb_nodes=5</code>. Lisez la fin : quel message apparaît ? Une machine a-t-elle été créée ?</li>
+<li>Quelle différence entre <code>tofu plan</code> et <code>tofu apply</code> ?</li>
 </ol>
 </div>
 <details class="example">
@@ -2307,14 +2361,7 @@
 <p><img alt="Terminal bootstrap : fmt, init, validate, puis le plan : 9 ressources à créer, IP connues après l'application" src="../img/atelier05-init-plan.png" /></p>
 <p><img alt="Terminal bootstrap : apply du plan enregistré, 9 ressources créées, puis la sortie ips" src="../img/atelier05-apply.png" /></p>
 </details>
-<h3 id="etape-3-relancer-puis-voir-le-resultat-dans-aws">Étape 3 : Relancer, puis voir le résultat dans AWS<a class="headerlink" href="#etape-3-relancer-puis-voir-le-resultat-dans-aws" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> relancez <strong>le même</strong> plan (avec <code>formation.tfvars</code>), sans rien appliquer. Lisez la dernière ligne.</p>
-<details class="tip">
-<summary><strong>Indice : que regarder ?</strong></summary>
-<p>La dernière ligne du plan : <code>No changes</code> ou <code>Plan: … to add</code>.</p>
-<p>Le plan affiche <code>Changes to Outputs</code> sans aucune ressource à changer ? Vos machines ont été arrêtées puis redémarrées (fin de session du Learner Lab) : AWS leur a donné de <strong>nouvelles IP publiques</strong>, que l'état ne connaît pas encore. <code>tofu apply -refresh-only -var-file=formation.tfvars</code> met l'état et la sortie <code>ips</code> à jour sans rien modifier dans AWS.</p>
-</details>
-<p>Résultat attendu : <code>No changes. Your infrastructure matches the configuration.</code> Le code n'a pas changé, les machines existent déjà : il n'y a rien à faire. C'est l'<strong>idempotence</strong>.</p>
+<h3 id="etape-3-voir-le-resultat-dans-aws">Étape 3 : Voir le résultat dans AWS<a class="headerlink" href="#etape-3-voir-le-resultat-dans-aws" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> listez les machines du compte avec la commande vue dans « Avant de commencer » : vos deux machines <code>padel365-dev-1</code> et <code>padel365-dev-2</code> sont apparues, à côté de celles qui existaient déjà.</p>
 <p><img alt="Terminal bootstrap : la liste des machines du compte après apply, avec padel365-dev-1 et padel365-dev-2 en plus de bootstrap, du cluster et de l'usine" src="../img/atelier05-aws-apres.png" /></p>
 <p>Les mêmes machines sont visibles dans la <strong>console web AWS</strong> (bouton <strong>AWS</strong> du Learner Lab, puis service <strong>EC2</strong> → <strong>Instances</strong>, région <code>us-east-1</code>). Tapez <code>padel365</code> dans la zone de filtre :</p>
@@ -2327,84 +2374,57 @@
 <li>Vous n'avez pas écrit <code>centre_cout</code> dans le bloc <code>aws_instance</code>. D'où vient cette étiquette ?</li>
 </ol>
 </div>
-<h3 id="etape-4-changer-le-code-voir-le-changement">Étape 4 : Changer le code, voir le changement<a class="headerlink" href="#etape-4-changer-le-code-voir-le-changement" title="Permanent link">&para;</a></h3>
-<p>Vous voulez une troisième machine. On ne la crée pas à la main dans la console : on <strong>change le code</strong>, et OpenTofu calcule l'écart.</p>
-<p><strong>À faire :</strong> dans <code>formation.tfvars</code> (<code>micro formation.tfvars</code>), remplacez <code>nb_nodes = 2</code> par <code>nb_nodes = 3</code>. Puis calculez le plan et appliquez-le.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Le plan avec la nouvelle valeur</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>tofu<span class="w"> </span>plan<span class="w"> </span>-var-file<span class="o">=</span>formation.tfvars<span class="w"> </span>-out<span class="o">=</span>plan.tfplan
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># Applique ce plan</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>tofu<span class="w"> </span>apply<span class="w"> </span>plan.tfplan
-</span></code></pre></div>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Lisez la dernière ligne du plan : combien de ressources à ajouter, à modifier, à détruire ? Quelle machine est ajoutée ?</li>
-<li>Les deux premières machines ont-elles été recréées ?</li>
-</ol>
-</div>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p>Les deux machines existantes sont seulement relues (<code>Refreshing state</code>) ; une seule est ajoutée. Vos IP et identifiants sont différents.</p>
-<p><img alt="Terminal bootstrap : plan avec nb_nodes = 3, seule aws_instance.node[2] (padel365-dev-3) sera créée, Plan: 1 to add, 0 to change, 0 to destroy ; puis apply : 1 added, trois IP en sortie" src="../img/atelier05-trois-machines.png" /></p>
-</details>
-<p>Dans la console AWS (actualisez la liste), <code>padel365-dev-3</code> apparaît à côté des deux autres.</p>
-<p><strong>À faire :</strong> revenez à <code>nb_nodes = 2</code> dans <code>formation.tfvars</code>, puis relancez les deux mêmes commandes. Lisez la dernière ligne du plan : cette fois, OpenTofu <strong>détruit</strong> une machine, <code>padel365-dev-3</code>. Le code dit 2 : il en reste 2.</p>
-<details class="example">
-<summary><strong>Résultat attendu</strong></summary>
-<p><img alt="Terminal bootstrap : plan avec nb_nodes = 2, aws_instance.node[2] (padel365-dev-3) sera détruite, Plan: 0 to add, 0 to change, 1 to destroy ; puis apply : 1 destroyed, deux IP en sortie" src="../img/atelier05-retour-deux.png" /></p>
-</details>
 <hr />
 <h2 id="exercice-3-ecrire-le-playbook-ansible">Exercice 3 : Écrire le playbook Ansible<a class="headerlink" href="#exercice-3-ecrire-le-playbook-ansible" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Un playbook décrit un <strong>état voulu</strong> ; le relancer ne change rien.</li>
-<li><code>--check --diff</code> montre ce qui changerait, sans rien modifier.</li>
+<li>Un playbook décrit un <strong>état voulu</strong> : Ansible met chaque machine en conformité.</li>
+<li>Ansible <strong>configure</strong> les machines qu'OpenTofu a <strong>créées</strong>.</li>
 </ul>
 </div>
 <div class="admonition info">
 <p class="admonition-title"><strong>Un playbook Ansible en deux minutes</strong></p>
 <p>Un playbook est un fichier YAML (l'indentation compte : deux espaces par niveau). Il dit <strong>sur quelles machines</strong> agir et <strong>quel état obtenir</strong>, tâche par tâche :</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines</span><span class="w">         </span><span class="c1"># un « play »</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodes</span><span class="w">                     </span><span class="c1"># sur quelles machines : un groupe de l'inventaire</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lea</span><span class="w">                     </span><span class="c1"># une variable, réutilisée plus bas par {{ admin }}</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span><span class="w">        </span><span class="c1"># une tâche = un module + l'état voulu</span>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span><span class="w">         </span><span class="c1"># le module : gérer des paquets</span>
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">]</span>
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span><span class="w">             </span><span class="c1"># « présents », pas « installe-les »</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines</span><span class="w">         </span><span class="c1"># un « play »</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodes</span><span class="w">                     </span><span class="c1"># sur quelles machines : un groupe de l'inventaire</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lea</span><span class="w">                     </span><span class="c1"># une variable, réutilisée plus bas par {{ admin }}</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span><span class="w">        </span><span class="c1"># une tâche = un module + l'état voulu</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span><span class="w">         </span><span class="c1"># le module : gérer des paquets</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">]</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span><span class="w">             </span><span class="c1"># « présents », pas « installe-les »</span>
 </span></code></pre></div>
 <p>À chaque tâche, Ansible compare l'état voulu à la machine : <code>ok</code> (déjà conforme, rien à faire) ou <code>changed</code> (il a corrigé). C'est pourquoi relancer un playbook ne change rien.</p>
 </div>
 <h3 id="etape-1-linventaire">Étape 1 : L'inventaire<a class="headerlink" href="#etape-1-linventaire" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> affichez les IP de vos machines, puis créez l'inventaire : la liste des machines sur lesquelles Ansible agira.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Dossier Ansible</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/ansible
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># Les IP de vos machines (sortie de l'exercice 2)</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>tofu<span class="w"> </span>-chdir<span class="o">=</span>../infra<span class="w"> </span>output<span class="w"> </span>ips
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c1"># Crée l'inventaire</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>micro<span class="w"> </span>inventaire
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Dossier Ansible</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/ansible
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Les IP de vos machines (sortie de l'exercice 2)</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>tofu<span class="w"> </span>-chdir<span class="o">=</span>../infra<span class="w"> </span>output<span class="w"> </span>ips
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Crée l'inventaire</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>micro<span class="w"> </span>inventaire
 </span></code></pre></div>
 <p>Écrivez dans <code>inventaire</code> le nom du groupe entre crochets, puis une IP par ligne (les vôtres) :</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">[nodes]</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="na">&lt;IP de la machine 1&gt;</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="na">&lt;IP de la machine 2&gt;</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">[nodes]</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="na">&lt;IP de la machine 1&gt;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="na">&lt;IP de la machine 2&gt;</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> testez la connexion à toutes les machines du groupe.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># La clé privée qu'Ansible utilisera pour se connecter</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANSIBLE_PRIVATE_KEY_FILE</span><span class="o">=</span>~/.ssh/padel365
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Le module ping sur toutes les machines du groupe nodes</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>ansible<span class="w"> </span>nodes<span class="w"> </span>-m<span class="w"> </span>ping
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># La clé privée qu'Ansible utilisera pour se connecter</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANSIBLE_PRIVATE_KEY_FILE</span><span class="o">=</span>~/.ssh/padel365
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Le module ping sur toutes les machines du groupe nodes</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>ansible<span class="w"> </span>nodes<span class="w"> </span>-m<span class="w"> </span>ping
 </span></code></pre></div>
 <p>Résultat attendu : <code>SUCCESS</code> et <code>"ping": "pong"</code> pour chaque machine.</p>
 <details class="tip">
 <summary><strong>Indice : UNREACHABLE</strong></summary>
-<p>Machine qui démarre (attendez une minute), clé non exportée, <code>cidr_admin</code> faux au moment de l'<code>apply</code>, ou IP périmées après un redémarrage du Learner Lab (voir l'indice « que regarder ? » de l'exercice 2, puis régénérez l'inventaire).</p>
+<p>Machine qui démarre (attendez une minute), clé non exportée, ou <code>cidr_admin</code> faux au moment de l'<code>apply</code>. Après un redémarrage du Learner Lab, les machines ont de <strong>nouvelles IP publiques</strong> : <code>tofu -chdir=../infra apply -refresh-only -var-file=formation.tfvars</code> met la sortie <code>ips</code> à jour sans rien modifier dans AWS ; corrigez ensuite l'inventaire.</p>
 </details>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
@@ -2413,89 +2433,103 @@
 <h3 id="etape-2-les-paquets-et-le-compte">Étape 2 : Les paquets et le compte<a class="headerlink" href="#etape-2-les-paquets-et-le-compte" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> déposez d'abord votre clé publique là où le playbook la cherchera.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Dossier du playbook</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/ansible
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Votre clé publique, à votre prénom</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>cp<span class="w"> </span>~/.ssh/padel365.pub<span class="w"> </span>cles/&lt;prenom&gt;.pub
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Dossier du playbook</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/ansible
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Votre clé publique, à votre prénom</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>cp<span class="w"> </span>~/.ssh/padel365.pub<span class="w"> </span>cles/&lt;prenom&gt;.pub
 </span></code></pre></div>
-<p><strong>À faire :</strong> ouvrez <code>socle.yml</code> (<code>micro socle.yml</code>), remplacez tout son contenu par ce squelette et complétez les quatre <code>???</code>.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines Padel365</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                       </span><span class="c1"># le groupe de votre inventaire</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                     </span><span class="c1"># votre prénom</span>
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
-</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span>
-</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span>
-</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fail2ban</span><span class="p p-Indicator">]</span>
-</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                 </span><span class="c1"># présents</span>
-</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">        </span><span class="nt">update_cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># met à jour la liste des paquets…</span>
-</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">        </span><span class="nt">cache_valid_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span><span class="w">     </span><span class="c1"># … si elle a plus d'une heure</span>
-</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="w">        </span><span class="nt">lock_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span><span class="w">          </span><span class="c1"># attend 5 min si apt est déjà occupé</span>
-</span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>
-</span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Compte administrateur</span>
-</span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="w">      </span><span class="nt">ansible.builtin.user</span><span class="p">:</span>
-</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span><span class="w">        </span><span class="c1"># la variable admin</span>
-</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="w">        </span><span class="nt">groups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                </span><span class="c1"># le groupe des administrateurs Ubuntu</span>
-</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a><span class="w">        </span><span class="nt">append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">               </span><span class="c1"># sans perdre ses autres groupes</span>
-</span><span id="__span-24-21"><a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a><span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/bash</span>
-</span><span id="__span-24-22"><a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>
-</span><span id="__span-24-23"><a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clé SSH de l'administrateur</span>
-</span><span id="__span-24-24"><a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a><span class="w">      </span><span class="nt">ansible.posix.authorized_key</span><span class="p">:</span>
-</span><span id="__span-24-25"><a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a><span class="w">        </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span>
-</span><span id="__span-24-26"><a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a><span class="w">        </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">lookup('file',</span><span class="nv"> </span><span class="s">'cles/'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">'.pub')</span><span class="nv"> </span><span class="s">}}"</span><span class="w">   </span><span class="c1"># lit votre fichier cles/&lt;prenom&gt;.pub</span>
+<p><strong>À faire :</strong> ouvrez <code>socle.yml</code> (<code>micro socle.yml</code>) et remplacez tout son contenu par ce playbook, en remplaçant <code>&lt;prenom&gt;</code> par votre prénom.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines Padel365</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodes</span><span class="w">                     </span><span class="c1"># le groupe de votre inventaire</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;prenom&gt;</span><span class="w">                </span><span class="c1"># votre prénom</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span>
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fail2ban</span><span class="p p-Indicator">]</span>
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span><span class="w">             </span><span class="c1"># présents</span>
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">        </span><span class="nt">update_cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># met à jour la liste des paquets…</span>
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">        </span><span class="nt">cache_valid_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span><span class="w">     </span><span class="c1"># … si elle a plus d'une heure</span>
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">        </span><span class="nt">lock_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span><span class="w">          </span><span class="c1"># attend 5 min si apt est déjà occupé</span>
+</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>
+</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Compte administrateur</span>
+</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">      </span><span class="nt">ansible.builtin.user</span><span class="p">:</span>
+</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span><span class="w">        </span><span class="c1"># la variable admin</span>
+</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">        </span><span class="nt">groups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo</span><span class="w">               </span><span class="c1"># le groupe des administrateurs Ubuntu</span>
+</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">        </span><span class="nt">append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">               </span><span class="c1"># sans perdre ses autres groupes</span>
+</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/bash</span>
+</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>
+</span><span id="__span-23-23"><a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clé SSH de l'administrateur</span>
+</span><span id="__span-23-24"><a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a><span class="w">      </span><span class="nt">ansible.posix.authorized_key</span><span class="p">:</span>
+</span><span id="__span-23-25"><a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a><span class="w">        </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span>
+</span><span id="__span-23-26"><a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a><span class="w">        </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">lookup('file',</span><span class="nv"> </span><span class="s">'cles/'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">'.pub')</span><span class="nv"> </span><span class="s">}}"</span><span class="w">   </span><span class="c1"># lit votre fichier cles/&lt;prenom&gt;.pub</span>
 </span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : les quatre valeurs</strong></summary>
-<p>Le groupe est entre crochets dans votre fichier <code>inventaire</code>. Pour un paquet installé, l'état s'écrit <code>present</code>. Le groupe des administrateurs Ubuntu s'appelle <code>sudo</code>.</p>
-</details>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tâche</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">État voulu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Paquets de base</td>
+<td style="text-align: left;"><code>ansible.builtin.apt</code></td>
+<td style="text-align: left;"><code>curl</code>, <code>chrony</code> et <code>fail2ban</code> sont installés (<code>present</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Compte administrateur</td>
+<td style="text-align: left;"><code>ansible.builtin.user</code></td>
+<td style="text-align: left;">le compte <code>&lt;prenom&gt;</code> existe et appartient au groupe <code>sudo</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Clé SSH de l'administrateur</td>
+<td style="text-align: left;"><code>ansible.posix.authorized_key</code></td>
+<td style="text-align: left;">votre clé publique autorise la connexion à ce compte</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> le playbook décrit l'état voulu de chaque machine (paquets, compte, clé), et Ansible le met en place sur tout le groupe <code>nodes</code>.</p>
 <p><strong>À faire :</strong> vérifiez la syntaxe, puis appliquez le playbook.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Vérifie la syntaxe, sans se connecter aux machines</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ansible-playbook<span class="w"> </span>socle.yml<span class="w"> </span>--syntax-check
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># Applique le playbook sur les machines du groupe</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>ansible-playbook<span class="w"> </span>socle.yml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Vérifie la syntaxe, sans se connecter aux machines</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>ansible-playbook<span class="w"> </span>socle.yml<span class="w"> </span>--syntax-check
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="c1"># Applique le playbook sur les machines du groupe</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>ansible-playbook<span class="w"> </span>socle.yml
 </span></code></pre></div>
-<h3 id="etape-3-relancer-puis-prevoir-avant-dagir">Étape 3 : Relancer, puis prévoir avant d'agir<a class="headerlink" href="#etape-3-relancer-puis-prevoir-avant-dagir" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> relancez exactement la même commande <code>ansible-playbook socle.yml</code>, et comparez le résumé final (<code>PLAY RECAP</code>) des deux passages.</p>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Combien de tâches <code>changed</code> à la première application ? À la seconde ? Pourquoi ?</li>
-</ol>
-</div>
-<p><strong>À faire :</strong> dans <code>socle.yml</code>, ajoutez le paquet <code>tree</code> à la liste : <code>[curl, chrony, fail2ban, tree]</code>. Puis demandez à Ansible ce qui <strong>changerait</strong>, sans rien installer.</p>
-<p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># --check : simule, sans rien modifier ; --diff : montre les différences</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>ansible-playbook<span class="w"> </span>socle.yml<span class="w"> </span>--check<span class="w"> </span>--diff
-</span></code></pre></div>
+<h3 id="etape-3-verifier-le-resultat">Étape 3 : Vérifier le résultat<a class="headerlink" href="#etape-3-verifier-le-resultat" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> connectez-vous à une machine avec <strong>votre</strong> compte, créé par Ansible.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Connexion avec votre compte (une IP de votre inventaire)</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/padel365<span class="w"> </span>&lt;prenom&gt;@&lt;IP&gt;
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="c1"># Vos groupes : sudo doit y figurer</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>id
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="c1"># Revient sur bootstrap</span>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="nb">exit</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Connexion avec votre compte (une IP de votre inventaire)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/padel365<span class="w"> </span>&lt;prenom&gt;@&lt;IP&gt;
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># Vos groupes : sudo doit y figurer</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>id
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># Revient sur bootstrap</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="nb">exit</span>
 </span></code></pre></div>
 <details class="example">
 <summary><strong>Résultat attendu</strong></summary>
-<p>Première application : les tâches sont <code>changed</code> (en jaune). Seconde : tout est <code>ok</code> (en vert) et <code>changed=0</code> : la machine est déjà conforme, il n'y a rien à refaire.</p>
-<p><img alt="Terminal bootstrap : première application du playbook, changed=3 ; seconde application, changed=0" src="../img/atelier05-playbook-deux-passes.png" /></p>
-<p>Avec <code>--check --diff</code>, rien n'est installé : Ansible montre seulement que <code>tree</code> serait ajouté. Votre compte appartient au groupe <code>sudo</code>.</p>
-<p><img alt="Terminal bootstrap : simulation avec --check --diff, tree serait installé (changed=1), puis connexion avec le compte lea, membre du groupe sudo" src="../img/atelier05-check-diff-ssh.png" /></p>
+<p>À l'application du playbook, les trois tâches sont <code>changed</code> (en jaune) sur chaque machine : Ansible a installé les paquets, créé le compte et déposé la clé. La connexion avec votre compte réussit, et <code>id</code> affiche le groupe <code>sudo</code>.</p>
 </details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Dans le résumé final (<code>PLAY RECAP</code>), combien de tâches sont <code>changed</code> sur chaque machine ? Que signifie <code>changed</code> ?</li>
+</ol>
+</div>
 <hr />
 <h2 id="exercice-4-detruire">Exercice 4 : Détruire<a class="headerlink" href="#exercice-4-detruire" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> supprimez tout ce que vous avez créé, puis vérifiez que l'état est vide.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># Dossier OpenTofu</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/infra
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="c1"># Détruit tout ce que l'état connaît : répondez yes</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>tofu<span class="w"> </span>destroy<span class="w"> </span>-var-file<span class="o">=</span>formation.tfvars
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="c1"># Liste les ressources de l'état : rien ne doit s'afficher</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>tofu<span class="w"> </span>state<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># Dossier OpenTofu</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nb">cd</span><span class="w"> </span>~/padel365/infra
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="c1"># Détruit tout ce que l'état connaît : répondez yes</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>tofu<span class="w"> </span>destroy<span class="w"> </span>-var-file<span class="o">=</span>formation.tfvars
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="c1"># Liste les ressources de l'état : rien ne doit s'afficher</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>tofu<span class="w"> </span>state<span class="w"> </span>list
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2514,169 +2548,167 @@
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
 <ul>
 <li>OpenTofu <strong>crée</strong> l'infrastructure (<code>resource</code>), <strong>lit</strong> ce qui existe déjà (<code>data</code>), et <strong>réutilise</strong> modules et variables par simple référence.</li>
-<li><code>plan</code> montre l'écart entre le code, l'<strong>état</strong> et la réalité ; <code>apply</code> ne change que cet écart : c'est l'<strong>idempotence</strong>.</li>
+<li><code>plan</code> montre l'écart entre le code, l'<strong>état</strong> et la réalité, sans rien toucher ; <code>apply</code> applique cet écart.</li>
 <li>L'état est précieux et sensible : partagé et verrouillé en équipe (backend GitLab), <strong>chiffré</strong>, jamais versionné.</li>
 <li>Les <strong>étiquettes</strong> posées une fois dans le provider (<code>default_tags</code>) attribuent chaque coût à un projet et un centre de coût.</li>
-<li>Ansible <strong>configure</strong> ce qu'OpenTofu a créé : un playbook décrit un état voulu, relançable sans effet (<code>changed=0</code>), prévisualisable avec <code>--check --diff</code>.</li>
+<li>Ansible <strong>configure</strong> ce qu'OpenTofu a créé : un playbook décrit un état voulu (paquets, comptes, clés) et l'applique à tout un groupe de machines.</li>
 </ul>
 <p>L'infrastructure se crée et se configure désormais en quelques commandes rejouables. Reste un geste manuel : déployer chaque nouvelle version de l'application (<code>helm upgrade</code>), sans trace de qui a déployé quoi. L'Atelier 06 le confie à <strong>Argo CD</strong>.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vos <code>main.tf</code>, <code>variables.tf</code>, <code>outputs.tf</code> et <code>formation.tfvars</code> sont complets : <code>tofu validate</code> répond <code>Success</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tofu plan</code> après l'<code>apply</code> affiche <code>No changes</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Passer à <code>nb_nodes = 3</code> n'a ajouté que <code>padel365-dev-3</code>, sans toucher aux deux autres.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tofu plan -var nb_nodes=5</code> est refusé.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tofu apply plan.tfplan</code> a créé vos deux machines <code>padel365-dev-1</code> et <code>padel365-dev-2</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vos machines portent <code>centre_cout</code> = <code>CC-1042</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La seconde exécution de <code>socle.yml</code> affiche <code>changed=0</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ansible-playbook socle.yml</code> se termine sans <code>failed</code> sur les deux machines.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous vous connectez en SSH avec votre compte, créé par Ansible.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tofu state list</code> n'affiche plus rien à la fin.</li>
 </ul>
 <hr />
-<h2 id="annexe-fichiers-complets-en-cas-de-blocage">Annexe : fichiers complets, en cas de blocage<a class="headerlink" href="#annexe-fichiers-complets-en-cas-de-blocage" title="Permanent link">&para;</a></h2>
-<p>À n'utiliser que si vous restez bloqué après les indices. Remplacez <code>&lt;prenom&gt;</code> par votre prénom.</p>
+<h2 id="annexe-fichiers-complets">Annexe : fichiers complets<a class="headerlink" href="#annexe-fichiers-complets" title="Permanent link">&para;</a></h2>
+<p>Les fichiers finaux, pour comparer avec les vôtres si une commande échoue. Remplacez <code>&lt;prenom&gt;</code> par votre prénom.</p>
 <p>Les fichiers <strong>fournis</strong> par la branche de départ, que vous n'avez pas modifiés (<code>versions.tf</code> et le module <code>modules/vpc/</code>), ne sont pas répétés. La région est déclarée dans <code>variables.tf</code> : la variable <code>region</code>, avec la valeur par défaut <code>us-east-1</code>. C'est pourquoi <code>formation.tfvars</code> ne la répète pas.</p>
 <p><strong><code>infra/main.tf</code></strong></p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">provider</span><span class="w"> </span><span class="nv">"aws"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="na">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.region</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">  </span><span class="nb">default_tags</span><span class="w"> </span><span class="p">{</span><span class="c1"> # étiquettes posées sur TOUTES les ressources</span>
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">    </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">      </span><span class="na">projet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365"</span><span class="c1"> # le nom du projet</span>
-</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">      </span><span class="na">environnement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.env</span><span class="c1">    # la variable env : dev, recette ou prod</span>
-</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">      </span><span class="na">centre_cout</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"CC-1042"</span><span class="c1">  # le centre de coût qui paie</span>
-</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">      </span><span class="na">gere_par</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">"opentofu"</span><span class="c1"> # qui a créé la ressource</span>
-</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="p">}</span>
-</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a>
-</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="kr">module</span><span class="w"> </span><span class="nv">"reseau"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w">  </span><span class="na">source</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"./modules/vpc"</span><span class="c1">       # le dossier du module</span>
-</span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w">  </span><span class="na">nom</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}"</span><span class="c1"> # entrée nom : padel365-dev</span>
-</span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">  </span><span class="na">cidr</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s2">"10.20.0.0/16"</span><span class="c1">        # entrée cidr : la plage d'adresses du réseau</span>
-</span><span id="__span-29-18"><a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">  </span><span class="na">cidr_admin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cidr_admin</span><span class="c1">        # entrée cidr_admin : la seule adresse autorisée en SSH</span>
-</span><span id="__span-29-19"><a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="p">}</span>
-</span><span id="__span-29-20"><a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a>
-</span><span id="__span-29-21"><a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="c1"># L'image Ubuntu existe déjà chez AWS : on la LIT (data), on ne la crée pas</span>
-</span><span id="__span-29-22"><a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="kr">data</span><span class="w"> </span><span class="nc">"aws_ami"</span><span class="w"> </span><span class="nv">"ubuntu"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-23"><a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a><span class="w">  </span><span class="na">most_recent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1">             # s'il y en a plusieurs : la plus récente</span>
-</span><span id="__span-29-24"><a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a><span class="w">  </span><span class="na">owners</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"099720109477"</span><span class="p">]</span><span class="c1"> # publiée par ce compte AWS : Canonical, l'éditeur d'Ubuntu</span>
-</span><span id="__span-29-25"><a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a>
-</span><span id="__span-29-26"><a id="__codelineno-29-26" name="__codelineno-29-26" href="#__codelineno-29-26"></a><span class="w">  </span><span class="nb">filter</span><span class="w"> </span><span class="p">{</span><span class="c1">                                                                   # ne garder que les images…</span>
-</span><span id="__span-29-27"><a id="__codelineno-29-27" name="__codelineno-29-27" href="#__codelineno-29-27"></a><span class="w">    </span><span class="na">name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"name"</span><span class="c1">                                                          # … dont le nom…</span>
-</span><span id="__span-29-28"><a id="__codelineno-29-28" name="__codelineno-29-28" href="#__codelineno-29-28"></a><span class="w">    </span><span class="na">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"</span><span class="p">]</span><span class="c1"> # … correspond à ce motif</span>
-</span><span id="__span-29-29"><a id="__codelineno-29-29" name="__codelineno-29-29" href="#__codelineno-29-29"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-29-30"><a id="__codelineno-29-30" name="__codelineno-29-30" href="#__codelineno-29-30"></a><span class="p">}</span>
-</span><span id="__span-29-31"><a id="__codelineno-29-31" name="__codelineno-29-31" href="#__codelineno-29-31"></a>
-</span><span id="__span-29-32"><a id="__codelineno-29-32" name="__codelineno-29-32" href="#__codelineno-29-32"></a><span class="c1"># La paire de clés SSH n'existe pas encore : on la CRÉE (resource)</span>
-</span><span id="__span-29-33"><a id="__codelineno-29-33" name="__codelineno-29-33" href="#__codelineno-29-33"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_key_pair"</span><span class="w"> </span><span class="nv">"formation"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-34"><a id="__codelineno-29-34" name="__codelineno-29-34" href="#__codelineno-29-34"></a><span class="w">  </span><span class="na">key_name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}"</span><span class="c1"> # son nom dans AWS : padel365-dev</span>
-</span><span id="__span-29-35"><a id="__codelineno-29-35" name="__codelineno-29-35" href="#__codelineno-29-35"></a><span class="w">  </span><span class="na">public_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cle_ssh_publique</span><span class="c1">  # la clé publique, fournie à l'exercice 2</span>
-</span><span id="__span-29-36"><a id="__codelineno-29-36" name="__codelineno-29-36" href="#__codelineno-29-36"></a><span class="p">}</span>
-</span><span id="__span-29-37"><a id="__codelineno-29-37" name="__codelineno-29-37" href="#__codelineno-29-37"></a>
-</span><span id="__span-29-38"><a id="__codelineno-29-38" name="__codelineno-29-38" href="#__codelineno-29-38"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"node"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-39"><a id="__codelineno-29-39" name="__codelineno-29-39" href="#__codelineno-29-39"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="c1">                      # le nombre de machines : la variable nb_nodes</span>
-</span><span id="__span-29-40"><a id="__codelineno-29-40" name="__codelineno-29-40" href="#__codelineno-29-40"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="nv">data.aws_ami.ubuntu.id</span><span class="c1">            # l'image de l'étape 3</span>
-</span><span id="__span-29-41"><a id="__codelineno-29-41" name="__codelineno-29-41" href="#__codelineno-29-41"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nv">var.instance_type</span><span class="c1">                 # la variable instance_type</span>
-</span><span id="__span-29-42"><a id="__codelineno-29-42" name="__codelineno-29-42" href="#__codelineno-29-42"></a><span class="w">  </span><span class="na">subnet_id</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="nv">module.reseau.subnet_id</span><span class="c1">           # le sous-réseau, sortie du module</span>
-</span><span id="__span-29-43"><a id="__codelineno-29-43" name="__codelineno-29-43" href="#__codelineno-29-43"></a><span class="w">  </span><span class="na">vpc_security_group_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">module.reseau.security_group_id</span><span class="p">]</span><span class="c1"> # le pare-feu du module (une liste : crochets)</span>
-</span><span id="__span-29-44"><a id="__codelineno-29-44" name="__codelineno-29-44" href="#__codelineno-29-44"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_key_pair.formation.key_name</span><span class="c1">   # le nom de la paire de clés de l'étape 3</span>
-</span><span id="__span-29-45"><a id="__codelineno-29-45" name="__codelineno-29-45" href="#__codelineno-29-45"></a>
-</span><span id="__span-29-46"><a id="__codelineno-29-46" name="__codelineno-29-46" href="#__codelineno-29-46"></a><span class="w">  </span><span class="nb">root_block_device</span><span class="w"> </span><span class="p">{</span><span class="c1">  # le disque de la machine</span>
-</span><span id="__span-29-47"><a id="__codelineno-29-47" name="__codelineno-29-47" href="#__codelineno-29-47"></a><span class="w">    </span><span class="na">volume_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="c1">   # 20 Go</span>
-</span><span id="__span-29-48"><a id="__codelineno-29-48" name="__codelineno-29-48" href="#__codelineno-29-48"></a><span class="w">    </span><span class="na">encrypted</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1"> # chiffré</span>
-</span><span id="__span-29-49"><a id="__codelineno-29-49" name="__codelineno-29-49" href="#__codelineno-29-49"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-29-50"><a id="__codelineno-29-50" name="__codelineno-29-50" href="#__codelineno-29-50"></a>
-</span><span id="__span-29-51"><a id="__codelineno-29-51" name="__codelineno-29-51" href="#__codelineno-29-51"></a><span class="w">  </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-29-52"><a id="__codelineno-29-52" name="__codelineno-29-52" href="#__codelineno-29-52"></a><span class="w">    </span><span class="na">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}-${count.index + 1}"</span><span class="c1"> # padel365-dev-1, padel365-dev-2</span>
-</span><span id="__span-29-53"><a id="__codelineno-29-53" name="__codelineno-29-53" href="#__codelineno-29-53"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-29-54"><a id="__codelineno-29-54" name="__codelineno-29-54" href="#__codelineno-29-54"></a><span class="p">}</span>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">provider</span><span class="w"> </span><span class="nv">"aws"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="na">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.region</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span><span class="nb">default_tags</span><span class="w"> </span><span class="p">{</span><span class="c1"> # étiquettes posées sur TOUTES les ressources</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">      </span><span class="na">projet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365"</span><span class="c1"> # le nom du projet</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">      </span><span class="na">environnement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.env</span><span class="c1">    # la variable env : dev, recette ou prod</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">      </span><span class="na">centre_cout</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"CC-1042"</span><span class="c1">  # le centre de coût qui paie</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">      </span><span class="na">gere_par</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">"opentofu"</span><span class="c1"> # qui a créé la ressource</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="p">}</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="kr">module</span><span class="w"> </span><span class="nv">"reseau"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">  </span><span class="na">source</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"./modules/vpc"</span><span class="c1">       # le dossier du module</span>
+</span><span id="__span-27-16"><a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">  </span><span class="na">nom</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}"</span><span class="c1"> # entrée nom : padel365-dev</span>
+</span><span id="__span-27-17"><a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="w">  </span><span class="na">cidr</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s2">"10.20.0.0/16"</span><span class="c1">        # entrée cidr : la plage d'adresses du réseau</span>
+</span><span id="__span-27-18"><a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a><span class="w">  </span><span class="na">cidr_admin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cidr_admin</span><span class="c1">        # entrée cidr_admin : la seule adresse autorisée en SSH</span>
+</span><span id="__span-27-19"><a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="p">}</span>
+</span><span id="__span-27-20"><a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a>
+</span><span id="__span-27-21"><a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a><span class="c1"># L'image Ubuntu existe déjà chez AWS : on la LIT (data), on ne la crée pas</span>
+</span><span id="__span-27-22"><a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a><span class="kr">data</span><span class="w"> </span><span class="nc">"aws_ami"</span><span class="w"> </span><span class="nv">"ubuntu"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-23"><a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a><span class="w">  </span><span class="na">most_recent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1">             # s'il y en a plusieurs : la plus récente</span>
+</span><span id="__span-27-24"><a id="__codelineno-27-24" name="__codelineno-27-24" href="#__codelineno-27-24"></a><span class="w">  </span><span class="na">owners</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"099720109477"</span><span class="p">]</span><span class="c1"> # publiée par ce compte AWS : Canonical, l'éditeur d'Ubuntu</span>
+</span><span id="__span-27-25"><a id="__codelineno-27-25" name="__codelineno-27-25" href="#__codelineno-27-25"></a>
+</span><span id="__span-27-26"><a id="__codelineno-27-26" name="__codelineno-27-26" href="#__codelineno-27-26"></a><span class="w">  </span><span class="nb">filter</span><span class="w"> </span><span class="p">{</span><span class="c1">                                                                   # ne garder que les images…</span>
+</span><span id="__span-27-27"><a id="__codelineno-27-27" name="__codelineno-27-27" href="#__codelineno-27-27"></a><span class="w">    </span><span class="na">name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"name"</span><span class="c1">                                                          # … dont le nom…</span>
+</span><span id="__span-27-28"><a id="__codelineno-27-28" name="__codelineno-27-28" href="#__codelineno-27-28"></a><span class="w">    </span><span class="na">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"</span><span class="p">]</span><span class="c1"> # … correspond à ce motif</span>
+</span><span id="__span-27-29"><a id="__codelineno-27-29" name="__codelineno-27-29" href="#__codelineno-27-29"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-27-30"><a id="__codelineno-27-30" name="__codelineno-27-30" href="#__codelineno-27-30"></a><span class="p">}</span>
+</span><span id="__span-27-31"><a id="__codelineno-27-31" name="__codelineno-27-31" href="#__codelineno-27-31"></a>
+</span><span id="__span-27-32"><a id="__codelineno-27-32" name="__codelineno-27-32" href="#__codelineno-27-32"></a><span class="c1"># La paire de clés SSH n'existe pas encore : on la CRÉE (resource)</span>
+</span><span id="__span-27-33"><a id="__codelineno-27-33" name="__codelineno-27-33" href="#__codelineno-27-33"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_key_pair"</span><span class="w"> </span><span class="nv">"formation"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-34"><a id="__codelineno-27-34" name="__codelineno-27-34" href="#__codelineno-27-34"></a><span class="w">  </span><span class="na">key_name</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}"</span><span class="c1"> # son nom dans AWS : padel365-dev</span>
+</span><span id="__span-27-35"><a id="__codelineno-27-35" name="__codelineno-27-35" href="#__codelineno-27-35"></a><span class="w">  </span><span class="na">public_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cle_ssh_publique</span><span class="c1">  # la clé publique, fournie à l'exercice 2</span>
+</span><span id="__span-27-36"><a id="__codelineno-27-36" name="__codelineno-27-36" href="#__codelineno-27-36"></a><span class="p">}</span>
+</span><span id="__span-27-37"><a id="__codelineno-27-37" name="__codelineno-27-37" href="#__codelineno-27-37"></a>
+</span><span id="__span-27-38"><a id="__codelineno-27-38" name="__codelineno-27-38" href="#__codelineno-27-38"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"node"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-39"><a id="__codelineno-27-39" name="__codelineno-27-39" href="#__codelineno-27-39"></a><span class="w">  </span><span class="na">count</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="c1">                      # le nombre de machines : la variable nb_nodes</span>
+</span><span id="__span-27-40"><a id="__codelineno-27-40" name="__codelineno-27-40" href="#__codelineno-27-40"></a><span class="w">  </span><span class="na">ami</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="nv">data.aws_ami.ubuntu.id</span><span class="c1">            # l'image de l'étape 3</span>
+</span><span id="__span-27-41"><a id="__codelineno-27-41" name="__codelineno-27-41" href="#__codelineno-27-41"></a><span class="w">  </span><span class="na">instance_type</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nv">var.instance_type</span><span class="c1">                 # la variable instance_type</span>
+</span><span id="__span-27-42"><a id="__codelineno-27-42" name="__codelineno-27-42" href="#__codelineno-27-42"></a><span class="w">  </span><span class="na">subnet_id</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="nv">module.reseau.subnet_id</span><span class="c1">           # le sous-réseau, sortie du module</span>
+</span><span id="__span-27-43"><a id="__codelineno-27-43" name="__codelineno-27-43" href="#__codelineno-27-43"></a><span class="w">  </span><span class="na">vpc_security_group_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">module.reseau.security_group_id</span><span class="p">]</span><span class="c1"> # le pare-feu du module (une liste : crochets)</span>
+</span><span id="__span-27-44"><a id="__codelineno-27-44" name="__codelineno-27-44" href="#__codelineno-27-44"></a><span class="w">  </span><span class="na">key_name</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_key_pair.formation.key_name</span><span class="c1">   # le nom de la paire de clés de l'étape 3</span>
+</span><span id="__span-27-45"><a id="__codelineno-27-45" name="__codelineno-27-45" href="#__codelineno-27-45"></a>
+</span><span id="__span-27-46"><a id="__codelineno-27-46" name="__codelineno-27-46" href="#__codelineno-27-46"></a><span class="w">  </span><span class="nb">root_block_device</span><span class="w"> </span><span class="p">{</span><span class="c1">  # le disque de la machine</span>
+</span><span id="__span-27-47"><a id="__codelineno-27-47" name="__codelineno-27-47" href="#__codelineno-27-47"></a><span class="w">    </span><span class="na">volume_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="c1">   # 20 Go</span>
+</span><span id="__span-27-48"><a id="__codelineno-27-48" name="__codelineno-27-48" href="#__codelineno-27-48"></a><span class="w">    </span><span class="na">encrypted</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1"> # chiffré</span>
+</span><span id="__span-27-49"><a id="__codelineno-27-49" name="__codelineno-27-49" href="#__codelineno-27-49"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-27-50"><a id="__codelineno-27-50" name="__codelineno-27-50" href="#__codelineno-27-50"></a>
+</span><span id="__span-27-51"><a id="__codelineno-27-51" name="__codelineno-27-51" href="#__codelineno-27-51"></a><span class="w">  </span><span class="nb">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-52"><a id="__codelineno-27-52" name="__codelineno-27-52" href="#__codelineno-27-52"></a><span class="w">    </span><span class="na">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"padel365-${var.env}-${count.index + 1}"</span><span class="c1"> # padel365-dev-1, padel365-dev-2</span>
+</span><span id="__span-27-53"><a id="__codelineno-27-53" name="__codelineno-27-53" href="#__codelineno-27-53"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-27-54"><a id="__codelineno-27-54" name="__codelineno-27-54" href="#__codelineno-27-54"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong><code>infra/variables.tf</code></strong> (les cinq premières variables sont fournies ; vous avez ajouté <code>nb_nodes</code> et <code>instance_type</code>)</p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"region"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Région AWS"</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"us-east-1"</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="p">}</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"env"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Environnement : dev, recette ou prod"</span>
-</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nf">contains</span><span class="p">([</span><span class="s2">"dev", "recette", "prod"</span><span class="p">],</span><span class="w"> </span><span class="nv">var.env</span><span class="p">)</span>
-</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"env doit valoir dev, recette ou prod."</span>
-</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="p">}</span>
-</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>
-</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"cle_ssh_publique"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Clé publique SSH déposée sur les machines (utilisateur ubuntu)"</span>
-</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="p">}</span>
-</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a>
-</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"cidr_admin"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Plage autorisée en SSH"</span>
-</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a><span class="p">}</span>
-</span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a>
-</span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"passphrase_etat"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-27"><a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Passphrase de chiffrement de l'état (16 caractères minimum)"</span>
-</span><span id="__span-30-28"><a id="__codelineno-30-28" name="__codelineno-30-28" href="#__codelineno-30-28"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-</span><span id="__span-30-29"><a id="__codelineno-30-29" name="__codelineno-30-29" href="#__codelineno-30-29"></a><span class="w">  </span><span class="na">sensitive</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="no">true</span>
-</span><span id="__span-30-30"><a id="__codelineno-30-30" name="__codelineno-30-30" href="#__codelineno-30-30"></a><span class="p">}</span>
-</span><span id="__span-30-31"><a id="__codelineno-30-31" name="__codelineno-30-31" href="#__codelineno-30-31"></a>
-</span><span id="__span-30-32"><a id="__codelineno-30-32" name="__codelineno-30-32" href="#__codelineno-30-32"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"nb_nodes"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-33"><a id="__codelineno-30-33" name="__codelineno-30-33" href="#__codelineno-30-33"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nombre de machines (1 à 3)"</span>
-</span><span id="__span-30-34"><a id="__codelineno-30-34" name="__codelineno-30-34" href="#__codelineno-30-34"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">number</span><span class="c1"> # un nombre</span>
-</span><span id="__span-30-35"><a id="__codelineno-30-35" name="__codelineno-30-35" href="#__codelineno-30-35"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
-</span><span id="__span-30-36"><a id="__codelineno-30-36" name="__codelineno-30-36" href="#__codelineno-30-36"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span><span class="c1"> # contrainte fournie : refuser moins de 1 ou plus de 3</span>
-</span><span id="__span-30-37"><a id="__codelineno-30-37" name="__codelineno-30-37" href="#__codelineno-30-37"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&gt;</span><span class="p">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="err">&amp;&amp;</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&lt;</span><span class="p">=</span><span class="w"> </span><span class="m">3</span>
-</span><span id="__span-30-38"><a id="__codelineno-30-38" name="__codelineno-30-38" href="#__codelineno-30-38"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nb_nodes doit être compris entre 1 et 3."</span>
-</span><span id="__span-30-39"><a id="__codelineno-30-39" name="__codelineno-30-39" href="#__codelineno-30-39"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-30-40"><a id="__codelineno-30-40" name="__codelineno-30-40" href="#__codelineno-30-40"></a><span class="p">}</span>
-</span><span id="__span-30-41"><a id="__codelineno-30-41" name="__codelineno-30-41" href="#__codelineno-30-41"></a>
-</span><span id="__span-30-42"><a id="__codelineno-30-42" name="__codelineno-30-42" href="#__codelineno-30-42"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"instance_type"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-30-43"><a id="__codelineno-30-43" name="__codelineno-30-43" href="#__codelineno-30-43"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Type des machines"</span>
-</span><span id="__span-30-44"><a id="__codelineno-30-44" name="__codelineno-30-44" href="#__codelineno-30-44"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="c1">     # un texte</span>
-</span><span id="__span-30-45"><a id="__codelineno-30-45" name="__codelineno-30-45" href="#__codelineno-30-45"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"t3.small"</span><span class="c1"> # la taille t3.small</span>
-</span><span id="__span-30-46"><a id="__codelineno-30-46" name="__codelineno-30-46" href="#__codelineno-30-46"></a><span class="p">}</span>
+<p><strong><code>infra/variables.tf</code></strong> (les cinq premières variables sont dans la branche de départ ; vous avez ajouté <code>nb_nodes</code> et <code>instance_type</code>)</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"region"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Région AWS"</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"us-east-1"</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">}</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"env"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Environnement : dev, recette ou prod"</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nf">contains</span><span class="p">([</span><span class="s2">"dev", "recette", "prod"</span><span class="p">],</span><span class="w"> </span><span class="nv">var.env</span><span class="p">)</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"env doit valoir dev, recette ou prod."</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="p">}</span>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"cle_ssh_publique"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Clé publique SSH déposée sur les machines (utilisateur ubuntu)"</span>
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="p">}</span>
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>
+</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"cidr_admin"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-22"><a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Plage autorisée en SSH"</span>
+</span><span id="__span-28-23"><a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-28-24"><a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a><span class="p">}</span>
+</span><span id="__span-28-25"><a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a>
+</span><span id="__span-28-26"><a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"passphrase_etat"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Passphrase de chiffrement de l'état (16 caractères minimum)"</span>
+</span><span id="__span-28-28"><a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-28-29"><a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a><span class="w">  </span><span class="na">sensitive</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="no">true</span>
+</span><span id="__span-28-30"><a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a><span class="p">}</span>
+</span><span id="__span-28-31"><a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a>
+</span><span id="__span-28-32"><a id="__codelineno-28-32" name="__codelineno-28-32" href="#__codelineno-28-32"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"nb_nodes"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-33"><a id="__codelineno-28-33" name="__codelineno-28-33" href="#__codelineno-28-33"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nombre de machines (1 à 3)"</span>
+</span><span id="__span-28-34"><a id="__codelineno-28-34" name="__codelineno-28-34" href="#__codelineno-28-34"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">number</span><span class="c1"> # un nombre</span>
+</span><span id="__span-28-35"><a id="__codelineno-28-35" name="__codelineno-28-35" href="#__codelineno-28-35"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-28-36"><a id="__codelineno-28-36" name="__codelineno-28-36" href="#__codelineno-28-36"></a><span class="w">  </span><span class="nb">validation</span><span class="w"> </span><span class="p">{</span><span class="c1"> # contrainte fournie : refuser moins de 1 ou plus de 3</span>
+</span><span id="__span-28-37"><a id="__codelineno-28-37" name="__codelineno-28-37" href="#__codelineno-28-37"></a><span class="w">    </span><span class="na">condition</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&gt;</span><span class="p">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="err">&amp;&amp;</span><span class="w"> </span><span class="nv">var.nb_nodes</span><span class="w"> </span><span class="err">&lt;</span><span class="p">=</span><span class="w"> </span><span class="m">3</span>
+</span><span id="__span-28-38"><a id="__codelineno-28-38" name="__codelineno-28-38" href="#__codelineno-28-38"></a><span class="w">    </span><span class="na">error_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nb_nodes doit être compris entre 1 et 3."</span>
+</span><span id="__span-28-39"><a id="__codelineno-28-39" name="__codelineno-28-39" href="#__codelineno-28-39"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-28-40"><a id="__codelineno-28-40" name="__codelineno-28-40" href="#__codelineno-28-40"></a><span class="p">}</span>
+</span><span id="__span-28-41"><a id="__codelineno-28-41" name="__codelineno-28-41" href="#__codelineno-28-41"></a>
+</span><span id="__span-28-42"><a id="__codelineno-28-42" name="__codelineno-28-42" href="#__codelineno-28-42"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"instance_type"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-43"><a id="__codelineno-28-43" name="__codelineno-28-43" href="#__codelineno-28-43"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Type des machines"</span>
+</span><span id="__span-28-44"><a id="__codelineno-28-44" name="__codelineno-28-44" href="#__codelineno-28-44"></a><span class="w">  </span><span class="na">type</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="c1">     # un texte</span>
+</span><span id="__span-28-45"><a id="__codelineno-28-45" name="__codelineno-28-45" href="#__codelineno-28-45"></a><span class="w">  </span><span class="na">default</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"t3.small"</span><span class="c1"> # la taille t3.small</span>
+</span><span id="__span-28-46"><a id="__codelineno-28-46" name="__codelineno-28-46" href="#__codelineno-28-46"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><strong><code>infra/outputs.tf</code></strong></p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">output</span><span class="w"> </span><span class="nv">"ips"</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"IP publiques des machines"</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span><span class="na">value</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_instance.node</span><span class="p">[</span><span class="err">*</span><span class="p">].</span><span class="err">public_ip</span><span class="c1"> # [*] : toutes les machines</span>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="p">}</span>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">output</span><span class="w"> </span><span class="nv">"ips"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"IP publiques des machines"</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="na">value</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_instance.node</span><span class="p">[</span><span class="err">*</span><span class="p">].</span><span class="err">public_ip</span><span class="c1"> # [*] : toutes les machines</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><strong><code>infra/formation.tfvars</code></strong></p>
-<div class="language-hcl highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="na">env</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev"</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="na">nb_nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="na">env</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev"</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="na">nb_nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
 </span></code></pre></div>
-<p><strong><code>ansible/socle.yml</code></strong> (sans le paquet <code>tree</code> de l'exercice 3, étape 3)</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines Padel365</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodes</span><span class="w">                     </span><span class="c1"># le groupe de votre inventaire</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;prenom&gt;</span><span class="w">                </span><span class="c1"># votre prénom</span>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
-</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span>
-</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span>
-</span><span id="__span-33-10"><a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fail2ban</span><span class="p p-Indicator">]</span>
-</span><span id="__span-33-11"><a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span><span class="w">             </span><span class="c1"># présents</span>
-</span><span id="__span-33-12"><a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a><span class="w">        </span><span class="nt">update_cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># met à jour la liste des paquets…</span>
-</span><span id="__span-33-13"><a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a><span class="w">        </span><span class="nt">cache_valid_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span><span class="w">     </span><span class="c1"># … si elle a plus d'une heure</span>
-</span><span id="__span-33-14"><a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a><span class="w">        </span><span class="nt">lock_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span><span class="w">          </span><span class="c1"># attend 5 min si apt est déjà occupé</span>
-</span><span id="__span-33-15"><a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a>
-</span><span id="__span-33-16"><a id="__codelineno-33-16" name="__codelineno-33-16" href="#__codelineno-33-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Compte administrateur</span>
-</span><span id="__span-33-17"><a id="__codelineno-33-17" name="__codelineno-33-17" href="#__codelineno-33-17"></a><span class="w">      </span><span class="nt">ansible.builtin.user</span><span class="p">:</span>
-</span><span id="__span-33-18"><a id="__codelineno-33-18" name="__codelineno-33-18" href="#__codelineno-33-18"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span><span class="w">        </span><span class="c1"># la variable admin</span>
-</span><span id="__span-33-19"><a id="__codelineno-33-19" name="__codelineno-33-19" href="#__codelineno-33-19"></a><span class="w">        </span><span class="nt">groups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo</span><span class="w">               </span><span class="c1"># le groupe des administrateurs Ubuntu</span>
-</span><span id="__span-33-20"><a id="__codelineno-33-20" name="__codelineno-33-20" href="#__codelineno-33-20"></a><span class="w">        </span><span class="nt">append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">               </span><span class="c1"># sans perdre ses autres groupes</span>
-</span><span id="__span-33-21"><a id="__codelineno-33-21" name="__codelineno-33-21" href="#__codelineno-33-21"></a><span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/bash</span>
-</span><span id="__span-33-22"><a id="__codelineno-33-22" name="__codelineno-33-22" href="#__codelineno-33-22"></a>
-</span><span id="__span-33-23"><a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clé SSH de l'administrateur</span>
-</span><span id="__span-33-24"><a id="__codelineno-33-24" name="__codelineno-33-24" href="#__codelineno-33-24"></a><span class="w">      </span><span class="nt">ansible.posix.authorized_key</span><span class="p">:</span>
-</span><span id="__span-33-25"><a id="__codelineno-33-25" name="__codelineno-33-25" href="#__codelineno-33-25"></a><span class="w">        </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span>
-</span><span id="__span-33-26"><a id="__codelineno-33-26" name="__codelineno-33-26" href="#__codelineno-33-26"></a><span class="w">        </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">lookup('file',</span><span class="nv"> </span><span class="s">'cles/'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">'.pub')</span><span class="nv"> </span><span class="s">}}"</span><span class="w">   </span><span class="c1"># lit votre fichier cles/&lt;prenom&gt;.pub</span>
+<p><strong><code>ansible/socle.yml</code></strong></p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Socle des machines Padel365</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodes</span><span class="w">                     </span><span class="c1"># le groupe de votre inventaire</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># avec les droits administrateur (sudo)</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">  </span><span class="nt">vars</span><span class="p">:</span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">    </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;prenom&gt;</span><span class="w">                </span><span class="c1"># votre prénom</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paquets de base</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">      </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span>
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">curl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrony</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fail2ban</span><span class="p p-Indicator">]</span>
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span><span class="w">             </span><span class="c1"># présents</span>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">        </span><span class="nt">update_cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># met à jour la liste des paquets…</span>
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">        </span><span class="nt">cache_valid_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span><span class="w">     </span><span class="c1"># … si elle a plus d'une heure</span>
+</span><span id="__span-31-14"><a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="w">        </span><span class="nt">lock_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span><span class="w">          </span><span class="c1"># attend 5 min si apt est déjà occupé</span>
+</span><span id="__span-31-15"><a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a>
+</span><span id="__span-31-16"><a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Compte administrateur</span>
+</span><span id="__span-31-17"><a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a><span class="w">      </span><span class="nt">ansible.builtin.user</span><span class="p">:</span>
+</span><span id="__span-31-18"><a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span><span class="w">        </span><span class="c1"># la variable admin</span>
+</span><span id="__span-31-19"><a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a><span class="w">        </span><span class="nt">groups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo</span><span class="w">               </span><span class="c1"># le groupe des administrateurs Ubuntu</span>
+</span><span id="__span-31-20"><a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a><span class="w">        </span><span class="nt">append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">               </span><span class="c1"># sans perdre ses autres groupes</span>
+</span><span id="__span-31-21"><a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a><span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/bash</span>
+</span><span id="__span-31-22"><a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a>
+</span><span id="__span-31-23"><a id="__codelineno-31-23" name="__codelineno-31-23" href="#__codelineno-31-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clé SSH de l'administrateur</span>
+</span><span id="__span-31-24"><a id="__codelineno-31-24" name="__codelineno-31-24" href="#__codelineno-31-24"></a><span class="w">      </span><span class="nt">ansible.posix.authorized_key</span><span class="p">:</span>
+</span><span id="__span-31-25"><a id="__codelineno-31-25" name="__codelineno-31-25" href="#__codelineno-31-25"></a><span class="w">        </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">}}"</span>
+</span><span id="__span-31-26"><a id="__codelineno-31-26" name="__codelineno-31-26" href="#__codelineno-31-26"></a><span class="w">        </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">lookup('file',</span><span class="nv"> </span><span class="s">'cles/'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">'.pub')</span><span class="nv"> </span><span class="s">}}"</span><span class="w">   </span><span class="c1"># lit votre fichier cles/&lt;prenom&gt;.pub</span>
 </span></code></pre></div>
 
 

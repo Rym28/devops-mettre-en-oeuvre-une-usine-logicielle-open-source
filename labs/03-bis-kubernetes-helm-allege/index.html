@@ -569,6 +569,8 @@
       
         
       
+        
+      
     
     
     
@@ -1037,6 +1039,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-bis-integration-continue-jenkins-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 bis : Intégration continue avec Jenkins, version complète
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1053,6 +1083,8 @@
   
     
     
+      
+        
       
         
       
@@ -1127,6 +1159,34 @@
     
   
     Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bis-iac-opentofu-ansible-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 bis : OpenTofu et Ansible, version complète
   
 
     
@@ -1885,9 +1945,9 @@
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Affiche les nœuds avec leur adresse interne (colonne INTERNAL-IP)</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
 </span></code></pre></div>
-<p><strong>À faire :</strong> rangez l'adresse interne d'un nœud dans la variable <code>NOEUD</code>, puis demandez sa version à Padel365.</p>
+<p><strong>À faire :</strong> rangez l'adresse interne d'un nœud dans la variable <code>NOEUD</code>, puis demandez sa version à Padel365. Prenez n'importe quel nœud de la liste, control plane ou worker : un Service NodePort ouvre le port 30365 sur <strong>tous</strong> les nœuds du cluster, et chacun relaie la requête vers un pod du frontend, où qu'il tourne.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Remplacez 10.0.1.23 par une INTERNAL-IP affichée ci-dessus</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Remplacez 10.0.1.23 par l'INTERNAL-IP de l'un des nœuds affichés ci-dessus (peu importe lequel)</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">NOEUD</span><span class="o">=</span><span class="m">10</span>.0.1.23
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Demande la version déployée au frontend (NodePort 30365), qui relaie /api vers l'API</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>curl<span class="w"> </span><span class="nv">$NOEUD</span>:30365/api/version

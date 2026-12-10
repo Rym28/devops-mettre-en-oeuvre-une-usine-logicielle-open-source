@@ -567,6 +567,8 @@
       
         
       
+        
+      
     
     
     
@@ -783,6 +785,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-bis-integration-continue-jenkins-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 bis : Intégration continue avec Jenkins, version complète
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -801,6 +831,8 @@
   
     
     
+      
+        
       
         
       
@@ -875,6 +907,34 @@
     
   
     Atelier 05 : Infrastructure as Code avec OpenTofu et Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bis-iac-opentofu-ansible-complet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 bis : OpenTofu et Ansible, version complète
   
 
     
@@ -1932,29 +1992,34 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Synchronisation automatique + réparation des dérives + suppression de ce qui disparaît de Git</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>argocd<span class="w"> </span>app<span class="w"> </span><span class="nb">set</span><span class="w"> </span>padel365-<span class="nv">$PRENOM</span><span class="w"> </span>--sync-policy<span class="w"> </span>automated<span class="w"> </span>--self-heal<span class="w"> </span>--auto-prune
 </span></code></pre></div>
+<p><strong>En résumé :</strong> Git devient la seule source de vérité. Ce qu'on ajoute dans Git est créé dans le cluster, ce qu'on y modifie est appliqué, ce qu'on en retire est supprimé, et toute modification faite à la main sur le cluster est annulée.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Option</th>
 <th style="text-align: left;">Ce qu'elle fait</th>
+<th style="text-align: left;">Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--sync-policy automated</code></td>
-<td style="text-align: left;">Argo CD applique Git <strong>tout seul</strong>, sans attendre votre ordre</td>
+<td style="text-align: left;">Argo CD applique Git <strong>tout seul</strong>, sans attendre <code>argocd app sync</code></td>
+<td style="text-align: left;">un commit passe <code>replicas: 2</code> à <code>3</code> : le 3ᵉ pod de l'API apparaît sans aucune commande</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--self-heal</code></td>
 <td style="text-align: left;">il <strong>annule</strong> les modifications faites à la main (les dérives)</td>
+<td style="text-align: left;">le <code>kubectl scale --replicas=5</code> de l'étape 1 est défait : l'API revient à 2</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--auto-prune</code></td>
 <td style="text-align: left;">il <strong>supprime</strong> du cluster ce qui a disparu de Git</td>
+<td style="text-align: left;">un Service retiré du chart puis commité disparaît aussi du cluster</td>
 </tr>
 </tbody>
 </table>
-<p><strong>En résumé :</strong> désormais, le cluster suit Git automatiquement, et toute modification à la main est défaite.</p>
+<p>Sans <code>--self-heal</code>, Argo CD signalerait les modifications faites à la main sans les corriger. Sans <code>--auto-prune</code>, il créerait et modifierait des objets mais n'en supprimerait jamais.</p>
 <p><strong>À faire :</strong> observez l'API revenir à 2 exemplaires, puis supprimez le site à la main et regardez-le revenir.</p>
 <p><strong>Terminal <code>bootstrap</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># L'API : revient à 2/2 (si vous lisez encore 3/5 ou 5/5, attendez une minute et relancez)</span>
