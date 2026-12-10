@@ -67,12 +67,14 @@ supports/
 *Support-Cours*.pdf
 !docs/assets/XW335_Kubernetes_Support-Cours.pdf
 
-# Versions complètes des ateliers 04, 05 et 06 : réservées au formateur (dépôt privé)
+# Versions complètes des ateliers 04, 05, 06 et 07 : réservées au formateur (dépôt privé)
 /labs/04-bis-*/
 /labs/05-bis-*/
 /labs/06-bis-*/
+/labs/07-bis-*/
 /docs/labs/04-bis-*
 /docs/labs/05-bis-*
 /docs/labs/06-bis-*
+/docs/labs/07-bis-*
 
 # Ateliers du Jour 2 : tous publiés (05, 07 puis 06)
