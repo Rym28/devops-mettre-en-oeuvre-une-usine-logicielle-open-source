@@ -430,13 +430,15 @@ Résultat attendu : `OutOfSync`, et dans le `diff` : `<   replicas: 5` (le clust
 argocd app set padel365-$PRENOM --sync-policy automated --self-heal --auto-prune
 ```
 
-| Option | Ce qu'elle fait |
-| :--- | :--- |
-| `--sync-policy automated` | Argo CD applique Git **tout seul**, sans attendre votre ordre |
-| `--self-heal` | il **annule** les modifications faites à la main (les dérives) |
-| `--auto-prune` | il **supprime** du cluster ce qui a disparu de Git |
+**En résumé :** Git devient la seule source de vérité. Ce qu'on ajoute dans Git est créé dans le cluster, ce qu'on y modifie est appliqué, ce qu'on en retire est supprimé, et toute modification faite à la main sur le cluster est annulée.
 
-**En résumé :** désormais, le cluster suit Git automatiquement, et toute modification à la main est défaite.
+| Option | Ce qu'elle fait | Exemple |
+| :--- | :--- | :--- |
+| `--sync-policy automated` | Argo CD applique Git **tout seul**, sans attendre `argocd app sync` | un commit passe `replicas: 2` à `3` : le 3ᵉ pod de l'API apparaît sans aucune commande |
+| `--self-heal` | il **annule** les modifications faites à la main (les dérives) | le `kubectl scale --replicas=5` de l'étape 1 est défait : l'API revient à 2 |
+| `--auto-prune` | il **supprime** du cluster ce qui a disparu de Git | un Service retiré du chart puis commité disparaît aussi du cluster |
+
+Sans `--self-heal`, Argo CD signalerait les modifications faites à la main sans les corriger. Sans `--auto-prune`, il créerait et modifierait des objets mais n'en supprimerait jamais.
 
 **À faire :** observez l'API revenir à 2 exemplaires, puis supprimez le site à la main et regardez-le revenir.
 

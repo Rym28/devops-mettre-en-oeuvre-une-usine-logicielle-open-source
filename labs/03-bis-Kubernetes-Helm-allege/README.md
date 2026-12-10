@@ -353,12 +353,12 @@ kubectl get svc -n padel365-dev
 kubectl get nodes -o wide
 ```
 
-**À faire :** rangez l'adresse interne d'un nœud dans la variable `NOEUD`, puis demandez sa version à Padel365.
+**À faire :** rangez l'adresse interne d'un nœud dans la variable `NOEUD`, puis demandez sa version à Padel365. Prenez n'importe quel nœud de la liste, control plane ou worker : un Service NodePort ouvre le port 30365 sur **tous** les nœuds du cluster, et chacun relaie la requête vers un pod du frontend, où qu'il tourne.
 
 **Terminal `bootstrap`**
 
 ```bash
-# Remplacez 10.0.1.23 par une INTERNAL-IP affichée ci-dessus
+# Remplacez 10.0.1.23 par l'INTERNAL-IP de l'un des nœuds affichés ci-dessus (peu importe lequel)
 NOEUD=10.0.1.23
 # Demande la version déployée au frontend (NodePort 30365), qui relaie /api vers l'API
 curl $NOEUD:30365/api/version
