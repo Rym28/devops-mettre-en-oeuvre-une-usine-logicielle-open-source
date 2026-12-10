@@ -533,6 +533,17 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 </details>
 
 <details class="tip" markdown>
+<summary><strong>Indice : <code>curl localhost:8081/api/version</code> répond, mais pas <code>localhost:8080</code></strong></summary>
+
+L'API fonctionne (8081 est son port direct) : c'est le relais du frontend qui échoue. Sur le port 8080, Nginx (conteneur `web`) transmet `/api/` à l'adresse `API_URL`.
+
+* `502 Bad Gateway` : `API_URL` est faux. Il désigne l'API **vue depuis le conteneur `web`** : le nom du service et le port **dans le conteneur** (`8080`), pas le port publié sur `bootstrap` (`8081`), et jamais `localhost` (dans le conteneur `web`, `localhost` est le conteneur `web` lui-même). `docker compose logs web` montre l'adresse essayée (`upstream: "http://…"`). Corrigez `compose.yaml`, puis relancez `docker compose up -d`.
+* `502` juste après le lancement, puis plus rien : l'API démarrait encore. Attendez qu'elle soit `healthy` dans `docker compose ps`.
+* `Connection refused` : le service `web` ne tourne pas ou n'est pas publié sur 8080 (`docker compose ps`, colonne `PORTS`).
+
+</details>
+
+<details class="tip" markdown>
 <summary><strong>Voir Padel365 dans le navigateur de votre PC</strong></summary>
 
 Si vous êtes connecté à `bootstrap` depuis votre PC ([Atelier 00, étape 5](../00-Installation-Cluster-CloudShell/README.md#etape-5-facultative-ouvrir-bootstrap-depuis-votre-pc)), ouvrez `http://localhost:8080` dans votre navigateur : c'est le frontend, et `http://localhost:8080/api/version` la réponse de l'API à travers lui. Depuis CloudShell seul, restez sur `curl`.
