@@ -79,7 +79,6 @@ exclude_docs: |
   application.md
   setup-environnement.md
   cluster-aws-express.md
-  corrections/
   labs/01-provisionnement-cluster.md
   labs/02-pods-trois-briques.md
   labs/03-deploiements-resilience-rollback.md
@@ -106,5 +105,17 @@ nav:
           - "Atelier 06 : Déploiement continu GitOps avec Argo CD": labs/06-gitops-argocd.md
           - "Atelier 07 : DevSecOps, qualité et sécurité": labs/07-devsecops-sonarqube-trivy.md
           - "Atelier 08 : Observabilité avec Prometheus et Grafana": labs/08-observabilite-prometheus-grafana.md
+  - Corrigés:
+      - Vue d'Ensemble: corrections/index.md
+      - "Corrigé 01 : Workflow collaboratif avec Git": corrections/01-git-workflow-collaboratif.md
+      - "Corrigé 02 : Conteneuriser Padel365 avec Docker": corrections/02-conteneurisation-docker.md
+      - "Corrigé 03 : Kubernetes et Helm": corrections/03-kubernetes-helm.md
+      - "Corrigé 03 bis : Kubernetes et Helm, version allégée": corrections/03-bis-kubernetes-helm-allege.md
+      - "Corrigé 04 : Intégration continue avec Jenkins": corrections/04-integration-continue-jenkins.md
+      - "Corrigé 05 : OpenTofu et Ansible": corrections/05-iac-opentofu-ansible.md
+      - "Corrigé 06 : GitOps avec Argo CD": corrections/06-gitops-argocd.md
+      - "Corrigé 07 : DevSecOps": corrections/07-devsecops-sonarqube-trivy.md
+      - "Corrigé 08 : Observabilité avec Prometheus et Grafana": corrections/08-observabilite-prometheus-grafana.md
   - Support de Cours: support-cours.md
+  - Téléchargements: telechargements.md
   - Évaluation des Acquis: evaluation.md

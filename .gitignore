@@ -62,10 +62,10 @@ campus-app/
 __pycache__/
 /config
 
-# Support de cours source (PDF) : jamais publié, lecture seule via docs/assets/slides/
+# Support de cours : seul le PDF exporté dans docs/telechargements/ est publié (téléchargeable depuis le 11 déc. 2026)
 supports/
 *Support-Cours*.pdf
-!docs/assets/XW335_Kubernetes_Support-Cours.pdf
+!docs/telechargements/MG7080_DevOps_Support-Cours.pdf
 
 # Versions complètes des ateliers 04, 05, 06 et 07 : réservées au formateur (dépôt privé)
 /labs/04-bis-*/

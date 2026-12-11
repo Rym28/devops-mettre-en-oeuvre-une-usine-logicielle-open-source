@@ -1,0 +1,12 @@
+{
+  "00-Installation-Cluster-CloudShell": "2f94eef895a0ff02b85ca856500a1776d81600a4052907123798974cafe206c1",
+  "01-Git-Workflow-Collaboratif": "f277b8c9a6a01605a0a4d71484c8321c6041dd715a38ab7e6066472204f153cb",
+  "02-Conteneurisation-Docker": "816fe8998b6a3f5d09639c283824c8d8dc2728fdc4ecf2739348344b27564c22",
+  "03-bis-Kubernetes-Helm-allege": "23bcd56126d5d5699d6c194f8f59e97c41d5f5a468876b8d9bec503a17104602",
+  "03-Kubernetes-Helm": "28f42dbedaf695b621400ae8876091250c7579b703dcf185ede55035329ad588",
+  "04-Integration-Continue-Jenkins": "98dec7062fb78d8230ff7d2a1cbb1755dcaf4341a114fe046397a3c7c005af88",
+  "05-IaC-OpenTofu-Ansible": "daf685247676c69e8b20d34d1abfac11ea46b598eaf909825e53d71b52cb8476",
+  "06-GitOps-ArgoCD": "39932cb5f9a0f996e6f2a0c4d23affb474a49cbef62dedff304bbb97c1451f7c",
+  "07-DevSecOps-SonarQube-Trivy": "7539973a149a9f2c7647ddd645786620befcc4d982a29a0869e54e18f0a59639",
+  "08-Observabilite-Prometheus-Grafana": "f6cb6594a5ccbe5b1cd38c5ca32803faed9cc8870a9b82a791923cbfd75cdfc5"
+}
