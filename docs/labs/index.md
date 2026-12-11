@@ -42,7 +42,7 @@ Chaque atelier part de **sa** branche `pratique-N.x-depart` de Padel365 et de l'
 | **[05](05-iac-opentofu-ansible.md)** | **Infrastructure as Code avec OpenTofu et Ansible** | Fichiers OpenTofu (code fourni), `plan` / `apply`, étiquettes de coûts, configuration de base avec Ansible |
 | **[06](06-gitops-argocd.md)** | **Déploiement continu GitOps avec Argo CD** | Git source de vérité, Application Argo CD, synchronisation, réconciliation, dérive |
 | **[07](07-devsecops-sonarqube-trivy.md)** | **DevSecOps** | SonarQube et Quality Gate, Trivy, SBOM, signature Cosign |
-| **[08](08-observabilite-prometheus-grafana.md)** | **Observabilité avec Prometheus et Grafana** | Métriques, ServiceMonitor, PromQL, tableau de bord, alerte |
+| **[08](08-observabilite-prometheus-grafana.md)** | **Observabilité avec Prometheus et Grafana** | Métriques Micrometer, ServiceMonitor, cible Prometheus, tableau de bord RED et panneau PromQL |
 
 ---
 

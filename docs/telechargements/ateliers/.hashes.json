@@ -8,5 +8,6 @@
   "05-IaC-OpenTofu-Ansible": "daf685247676c69e8b20d34d1abfac11ea46b598eaf909825e53d71b52cb8476",
   "06-GitOps-ArgoCD": "39932cb5f9a0f996e6f2a0c4d23affb474a49cbef62dedff304bbb97c1451f7c",
   "07-DevSecOps-SonarQube-Trivy": "7539973a149a9f2c7647ddd645786620befcc4d982a29a0869e54e18f0a59639",
-  "08-Observabilite-Prometheus-Grafana": "f6cb6594a5ccbe5b1cd38c5ca32803faed9cc8870a9b82a791923cbfd75cdfc5"
+  "08-Observabilite-Prometheus-Grafana": "f21a25d1e54d7292aca978c4821aa6ef43747f5c581a9210a04925668fc0dd27",
+  "08-bis-Observabilite-Prometheus-Grafana-allege": "f455a42d712e2cfc447a8ffb11c5bd5afe9171fc027e81852e65e55071d804d9"
 }
