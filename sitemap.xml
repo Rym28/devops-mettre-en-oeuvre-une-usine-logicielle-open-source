@@ -17,7 +17,51 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/telechargements/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/usine/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/01-git-workflow-collaboratif/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/02-conteneurisation-docker/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/03-bis-kubernetes-helm-allege/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/03-kubernetes-helm/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/04-integration-continue-jenkins/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/05-iac-opentofu-ansible/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/06-gitops-argocd/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/07-devsecops-sonarqube-trivy/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/devops-mettre-en-oeuvre-une-usine-logicielle-open-source/corrections/08-observabilite-prometheus-grafana/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
